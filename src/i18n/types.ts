@@ -55,8 +55,7 @@ export interface SiteDictionary {
   about: {
     kicker: string;
     captionEn: string;
-    titleLine1: string;
-    titleLine2: string;
+    title: string;
     leadCopy: string;
     secondaryCopy: string;
     prevLabel: string;

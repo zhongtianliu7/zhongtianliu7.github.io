@@ -13,35 +13,105 @@ const dict = getDictionary(locale);
 ---
 
 <BaseLayout locale={locale} page="about">
-  <section class="subpage-stage intro-motion" aria-labelledby="about-title">
+  <section class="subpage-stage about-stage intro-motion" aria-labelledby="about-title">
     <div class="page-kicker">
       <span class="section-tick" aria-hidden="true"></span>
       <span>{dict.about.kicker}</span>
       <span class="caption-en">{dict.about.captionEn}</span>
     </div>
 
-    <div class="about-grid">
-      <div class="about-left">
-        <h1 class="page-title" id="about-title">
-          <span>{dict.about.titleLine1}</span><br />
-          <span class="muted-title">{dict.about.titleLine2}</span>
-        </h1>
-        <div class="personal-traits" aria-label={dict.traitsAria}>
-          {profile.traits.map((trait) => <span class="trait-chip">{trait.label[locale]}</span>)}
+    <div class="about-head">
+      <h1 class="about-title" id="about-title">{dict.about.title}</h1>
+      <div class="personal-traits" aria-label={dict.traitsAria}>
+        {profile.traits.map((trait) => <span class="trait-chip">{trait.label[locale]}</span>)}
+      </div>
+    </div>
+
+    <article class="about-panel intro-motion-delay">
+      <div class="about-emblem" aria-hidden="true">
+        <svg class="about-emblem-svg" viewBox="0 0 200 180" fill="none">
+          <defs>
+            <linearGradient id="about-mark-grad" x1="26" y1="62" x2="168" y2="118" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--mark-grad-1)" />
+              <stop offset="100%" stop-color="var(--mark-grad-2)" />
+            </linearGradient>
+            <linearGradient id="about-accent-grad" x1="94" y1="62" x2="176" y2="118" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--accent-grad-1)" />
+              <stop offset="100%" stop-color="var(--accent-grad-2)" />
+            </linearGradient>
+          </defs>
+
+          <!-- Subtle calibration frame & concentric radar arcs -->
+          <path class="canvas-grid" d="M0 45H200M0 90H200M0 135H200M50 0V180M100 0V180M150 0V180" />
+          <circle class="canvas-orbit" cx="100" cy="90" r="68" />
+          <circle class="canvas-orbit" cx="100" cy="90" r="46" stroke-dasharray="4 5" />
+          <path class="canvas-corner" d="M8 22V8H22M178 8H192V22M8 158V172H22M178 172H192V158" />
+
+          <!-- Subtle horizontal harmonic wave -->
+          <path
+            class="signal-ghost"
+            d="M14 96H44C54 96 58 84 66 84C74 84 78 108 86 108C94 108 100 72 108 72C116 72 122 106 130 106C138 106 144 96 154 96H186"
+          />
+
+          <!-- Precision MID artistic mark -->
+          <g transform="translate(26 65) scale(1.16)">
+            <path
+              d="M6 35L11.5 7H20.5L27.5 22L39.5 7H48.5L43 35H35.5L39.2 16.2L27.2 31.5H23.2L17.4 16.2L13.7 35H6Z"
+              fill="url(#about-mark-grad)"
+            />
+            <path d="M59.8 7H67.8L66.3 14.2H58.3L59.8 7Z" fill="url(#about-accent-grad)" />
+            <path d="M57.5 18.2H65.5L62.2 35H54.2L57.5 18.2Z" fill="url(#about-mark-grad)" />
+            <path
+              fill-rule="evenodd"
+              d="M77.5 7H95C108.5 7 114.5 13 112.4 21.8C110.5 29.8 103 35 89.5 35H72L77.5 7ZM83.6 13.8L80.8 28.2H90.5C98.5 28.2 102.7 26.2 103.8 21.6C105 16.8 101.5 13.8 93.5 13.8H83.6Z"
+              fill="url(#about-mark-grad)"
+            />
+            <path d="M117.5 28.4H124L122.7 35H116.2L117.5 28.4Z" fill="url(#about-accent-grad)" />
+          </g>
+
+          <circle class="signal-node-ring" cx="100" cy="44" r="6.5" />
+          <circle class="signal-node" cx="100" cy="44" r="2.5" />
+          <circle class="signal-node" cx="152" cy="134" r="2.2" />
+        </svg>
+        <div class="about-emblem-meta">
+          <span>MID // PROFILE</span>
+          <span>NODE · 01</span>
         </div>
       </div>
 
-      <div class="about-right">
+      <div class="about-narrative">
         <p class="lead-copy">{dict.about.leadCopy}</p>
+        <span class="about-rule" aria-hidden="true"></span>
         <p class="secondary-copy">{dict.about.secondaryCopy}</p>
       </div>
-    </div>
+    </article>
 
     <div class="facts-strip intro-motion-delay">
       {
         profile.aboutFacts.map((fact) => (
           <div class="fact-cell">
-            <span class="fact-label">{fact.label[locale]}</span>
+            <div class="fact-top">
+              <span class="fact-icon" aria-hidden="true">
+                {fact.id === 'focus' && (
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M2 12h4l2.5-5 4 10 3-7 2 2H22" />
+                  </svg>
+                )}
+                {fact.id === 'traits' && (
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="m14.8 9.2-1.9 5.6-5.6 1.9 1.9-5.6 5.6-1.9Z" />
+                  </svg>
+                )}
+                {fact.id === 'space' && (
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3.5" y="4.5" width="17" height="15" rx="3" />
+                    <path d="M3.5 9.5h17M9.5 9.5v10" />
+                  </svg>
+                )}
+              </span>
+              <span class="fact-label">{fact.label[locale]}</span>
+            </div>
             <span class="fact-value">{fact.value[locale]}</span>
           </div>
         ))

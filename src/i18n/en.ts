@@ -76,8 +76,7 @@ export const en: SiteDictionary = {
   about: {
     kicker: '01 · About Me',
     captionEn: 'PROFILE / MID',
-    titleLine1: 'Learning, movement,',
-    titleLine2: 'and life',
+    title: 'Learning, movement & life',
     leadCopy:
       'Currently focused on learning and research in electronic information and signal processing, while staying curious about emerging technology and AI tools.',
     secondaryCopy:

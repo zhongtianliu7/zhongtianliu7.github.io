@@ -72,8 +72,7 @@ export const zh: SiteDictionary = {
   about: {
     kicker: '01 · 关于我',
     captionEn: 'PROFILE / MID',
-    titleLine1: '学习，运动，',
-    titleLine2: '与生活',
+    title: '学习、运动与生活',
     leadCopy: '目前聚焦电子信息与信号处理相关的学习与科研，同时也持续关注前沿技术与 AI 工具的探索。',
     secondaryCopy:
       '自律、热爱运动，是我的个人特点。足球、台球、羽毛球和健身是我的运动兴趣；书法与旅游，也是我享受的生活领域。',
