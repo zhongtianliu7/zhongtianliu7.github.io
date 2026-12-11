@@ -1,0 +1,241 @@
+{
+  "browser": "Local Chrome, isolated temporary profile",
+  "errors": [],
+  "failedResources": [],
+  "results": [
+    {
+      "scheme": "a",
+      "status": 200,
+      "themeToggle": true,
+      "brokenAnchors": [],
+      "states": [
+        {
+          "width": 320,
+          "language": "zh",
+          "clientWidth": 305,
+          "pageWidth": 305,
+          "overflowing": []
+        },
+        {
+          "width": 320,
+          "language": "en",
+          "clientWidth": 305,
+          "pageWidth": 305,
+          "overflowing": []
+        },
+        {
+          "width": 390,
+          "language": "zh",
+          "clientWidth": 375,
+          "pageWidth": 375,
+          "overflowing": []
+        },
+        {
+          "width": 390,
+          "language": "en",
+          "clientWidth": 375,
+          "pageWidth": 375,
+          "overflowing": []
+        },
+        {
+          "width": 768,
+          "language": "zh",
+          "clientWidth": 753,
+          "pageWidth": 753,
+          "overflowing": []
+        },
+        {
+          "width": 768,
+          "language": "en",
+          "clientWidth": 753,
+          "pageWidth": 753,
+          "overflowing": []
+        },
+        {
+          "width": 1024,
+          "language": "zh",
+          "clientWidth": 1009,
+          "pageWidth": 1009,
+          "overflowing": []
+        },
+        {
+          "width": 1024,
+          "language": "en",
+          "clientWidth": 1009,
+          "pageWidth": 1009,
+          "overflowing": []
+        },
+        {
+          "width": 1440,
+          "language": "zh",
+          "clientWidth": 1425,
+          "pageWidth": 1425,
+          "overflowing": []
+        },
+        {
+          "width": 1440,
+          "language": "en",
+          "clientWidth": 1425,
+          "pageWidth": 1425,
+          "overflowing": []
+        }
+      ]
+    },
+    {
+      "scheme": "b",
+      "status": 200,
+      "themeToggle": true,
+      "brokenAnchors": [],
+      "states": [
+        {
+          "width": 320,
+          "language": "zh",
+          "clientWidth": 305,
+          "pageWidth": 305,
+          "overflowing": []
+        },
+        {
+          "width": 320,
+          "language": "en",
+          "clientWidth": 305,
+          "pageWidth": 305,
+          "overflowing": []
+        },
+        {
+          "width": 390,
+          "language": "zh",
+          "clientWidth": 375,
+          "pageWidth": 375,
+          "overflowing": []
+        },
+        {
+          "width": 390,
+          "language": "en",
+          "clientWidth": 375,
+          "pageWidth": 375,
+          "overflowing": []
+        },
+        {
+          "width": 768,
+          "language": "zh",
+          "clientWidth": 753,
+          "pageWidth": 753,
+          "overflowing": []
+        },
+        {
+          "width": 768,
+          "language": "en",
+          "clientWidth": 753,
+          "pageWidth": 753,
+          "overflowing": []
+        },
+        {
+          "width": 1024,
+          "language": "zh",
+          "clientWidth": 1009,
+          "pageWidth": 1009,
+          "overflowing": []
+        },
+        {
+          "width": 1024,
+          "language": "en",
+          "clientWidth": 1009,
+          "pageWidth": 1009,
+          "overflowing": []
+        },
+        {
+          "width": 1440,
+          "language": "zh",
+          "clientWidth": 1425,
+          "pageWidth": 1425,
+          "overflowing": []
+        },
+        {
+          "width": 1440,
+          "language": "en",
+          "clientWidth": 1425,
+          "pageWidth": 1425,
+          "overflowing": []
+        }
+      ]
+    },
+    {
+      "scheme": "c",
+      "status": 200,
+      "themeToggle": true,
+      "brokenAnchors": [],
+      "states": [
+        {
+          "width": 320,
+          "language": "zh",
+          "clientWidth": 305,
+          "pageWidth": 305,
+          "overflowing": []
+        },
+        {
+          "width": 320,
+          "language": "en",
+          "clientWidth": 305,
+          "pageWidth": 305,
+          "overflowing": []
+        },
+        {
+          "width": 390,
+          "language": "zh",
+          "clientWidth": 375,
+          "pageWidth": 375,
+          "overflowing": []
+        },
+        {
+          "width": 390,
+          "language": "en",
+          "clientWidth": 375,
+          "pageWidth": 375,
+          "overflowing": []
+        },
+        {
+          "width": 768,
+          "language": "zh",
+          "clientWidth": 753,
+          "pageWidth": 753,
+          "overflowing": []
+        },
+        {
+          "width": 768,
+          "language": "en",
+          "clientWidth": 753,
+          "pageWidth": 753,
+          "overflowing": []
+        },
+        {
+          "width": 1024,
+          "language": "zh",
+          "clientWidth": 1009,
+          "pageWidth": 1009,
+          "overflowing": []
+        },
+        {
+          "width": 1024,
+          "language": "en",
+          "clientWidth": 1009,
+          "pageWidth": 1009,
+          "overflowing": []
+        },
+        {
+          "width": 1440,
+          "language": "zh",
+          "clientWidth": 1425,
+          "pageWidth": 1425,
+          "overflowing": []
+        },
+        {
+          "width": 1440,
+          "language": "en",
+          "clientWidth": 1425,
+          "pageWidth": 1425,
+          "overflowing": []
+        }
+      ]
+    }
+  ]
+}

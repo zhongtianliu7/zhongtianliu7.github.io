@@ -1,0 +1,239 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-scheme="b"
+  data-theme="dark"
+  data-title-zh="MID — 首页 · 频域"
+  data-title-en="MID — Home · Frequency"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="MID 个人网站视觉原型 · 方案 B 频域（首页）" />
+    <meta name="theme-color" content="#0B1117" data-dark="#0B1117" data-light="#F4F8FB" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>MID — 首页 · 频域</title>
+    <script>
+      try {
+        const params = new URLSearchParams(location.search);
+        const qTheme = params.get('theme');
+        const savedTheme = localStorage.getItem('mid-prototype-theme-b');
+        const theme = (qTheme === 'light' || qTheme === 'dark') ? qTheme : savedTheme;
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        const qLang = params.get('lang');
+        const savedLang = localStorage.getItem('mid-prototype-lang');
+        const lang = (qLang === 'en' || qLang === 'zh') ? qLang : savedLang;
+        if (lang === 'en') document.documentElement.dataset.initLang = 'en';
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="../shared/fonts.css?v=7" />
+    <link rel="stylesheet" href="../shared/preview.css?v=7" />
+    <link rel="stylesheet" href="./style.css?v=7" />
+    <script src="../shared/preview.js?v=7" defer></script>
+  </head>
+  <body>
+    <aside class="prototype-bar" aria-label="设计方案预览" data-aria-zh="设计方案预览" data-aria-en="Design study preview">
+      <a href="../index.html" data-zh="MID / 视觉提案" data-en="MID / Design Studies">MID / 视觉提案</a>
+      <nav aria-label="切换设计方案" data-aria-zh="切换设计方案" data-aria-en="Switch design study">
+        <a href="../a/index.html" data-zh="A 静序" data-en="A Stillness">A 静序</a>
+        <a href="./index.html" aria-current="page" data-zh="B 频域" data-en="B Frequency">B 频域</a>
+        <a href="../c/index.html" data-zh="C 行迹" data-en="C Trajectory">C 行迹</a>
+      </nav>
+      <span data-zh="视觉原型 · 多页超链接模式" data-en="Visual prototype · Multi-page navigation">视觉原型 · 多页超链接模式</span>
+    </aside>
+
+    <a class="skip-link" href="#main" data-zh="跳至主要内容" data-en="Skip to content">跳至主要内容</a>
+
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="./index.html" aria-label="MID 首页" data-aria-zh="MID 首页" data-aria-en="MID Home">
+          <svg class="brand-art" viewBox="0 0 132 42" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="nav-mid-grad" x1="8" y1="6" x2="118" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--mark-grad-1)" />
+                <stop offset="100%" stop-color="var(--mark-grad-2)" />
+              </linearGradient>
+              <linearGradient id="nav-accent-grad" x1="58" y1="7" x2="126" y2="35" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--accent-grad-1)" />
+                <stop offset="100%" stop-color="var(--accent-grad-2)" />
+              </linearGradient>
+            </defs>
+            <path d="M6 35L11.5 7H20.5L27.5 22L39.5 7H48.5L43 35H35.5L39.2 16.2L27.2 31.5H23.2L17.4 16.2L13.7 35H6Z" fill="url(#nav-mid-grad)" />
+            <path d="M59.8 7H67.8L66.3 14.2H58.3L59.8 7Z" fill="url(#nav-accent-grad)" />
+            <path d="M57.5 18.2H65.5L62.2 35H54.2L57.5 18.2Z" fill="url(#nav-mid-grad)" />
+            <path fill-rule="evenodd" d="M77.5 7H95C108.5 7 114.5 13 112.4 21.8C110.5 29.8 103 35 89.5 35H72L77.5 7ZM83.6 13.8L80.8 28.2H90.5C98.5 28.2 102.7 26.2 103.8 21.6C105 16.8 101.5 13.8 93.5 13.8H83.6Z" fill="url(#nav-mid-grad)" />
+            <path d="M117.5 28.4H124L122.7 35H116.2L117.5 28.4Z" fill="url(#nav-accent-grad)" />
+          </svg>
+        </a>
+
+        <div class="header-right">
+          <nav class="page-nav" aria-label="页面导航" data-aria-zh="页面导航" data-aria-en="Primary navigation">
+            <a href="./index.html" aria-current="page" data-zh="首页" data-en="Home">首页</a>
+            <a href="./about.html" data-zh="关于" data-en="About">关于</a>
+            <a href="./interests.html" data-zh="兴趣" data-en="Interests">兴趣</a>
+            <a href="./explore.html" data-zh="探索" data-en="Explore">探索</a>
+          </nav>
+
+          <div class="header-controls">
+            <button type="button" class="language-button" data-language-toggle aria-label="Switch to English" title="Switch to English">
+              <span data-lang-opt="zh" data-active="true">中</span>
+              <span class="lang-sep" aria-hidden="true">/</span>
+              <span data-lang-opt="en" data-active="false">EN</span>
+            </button>
+            <button type="button" class="theme-button" data-theme-toggle aria-label="切换到浅色模式" title="切换到浅色模式">
+              <span class="theme-icon-wrap" aria-hidden="true">
+                <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.5 14A8.7 8.7 0 0 1 10 3.5 8.7 8.7 0 1 0 20.5 14Z" />
+                </svg>
+                <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </svg>
+              </span>
+              <span class="theme-label" data-theme-label>浅色</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="home-stage" aria-labelledby="hero-title">
+          <div class="hero-intro intro-motion">
+            <div class="hero-summary">
+              <p class="eyebrow"><span class="small-rule" aria-hidden="true"></span><span data-zh="WELCOME · 个人空间" data-en="WELCOME · PERSONAL SPACE">WELCOME · 个人空间</span></p>
+              <h1 class="hero-identity" id="hero-title" data-zh="欢迎来到我的个人空间" data-en="Welcome to my personal space">欢迎来到我的个人空间</h1>
+              <p class="hero-lead" data-zh="关注技术与 AI 探索，保持自律，也热爱运动与生活。" data-en="Interested in technology and AI, grounded in self-discipline, and passionate about sport and life.">关注技术与 AI 探索，保持自律，也热爱运动与生活。</p>
+            </div>
+
+            <div class="hero-traits" aria-label="个人特点" data-aria-zh="个人特点" data-aria-en="Personal traits">
+              <span class="trait-chip" data-zh="自律" data-en="Self-discipline">自律</span>
+              <span class="trait-chip" data-zh="热爱运动" data-en="Love of sport">热爱运动</span>
+            </div>
+          </div>
+
+          <div class="brand-canvas intro-motion-delay" aria-hidden="true">
+            <svg class="hero-mark" viewBox="0 0 1200 280" fill="none">
+              <defs>
+                <linearGradient id="hero-mid-grad" x1="150" y1="36" x2="940" y2="246" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="var(--mark-grad-1)" />
+                  <stop offset="100%" stop-color="var(--mark-grad-2)" />
+                </linearGradient>
+                <linearGradient id="hero-accent-grad" x1="510" y1="40" x2="980" y2="240" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="var(--accent-grad-1)" />
+                  <stop offset="100%" stop-color="var(--accent-grad-2)" />
+                </linearGradient>
+                <clipPath id="hero-mid-clip">
+                  <path d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145Z" />
+                  <path d="M517 114H577L551 236H491L517 114Z" />
+                  <path fill-rule="evenodd" d="M664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44ZM709 91L688 189H756C814 189 845 178 853 147C862 112 836 91 778 91H709Z" />
+                </clipPath>
+              </defs>
+
+              <!-- Layer 1: Architectural calibration grid & orbital radar rings -->
+              <path class="canvas-grid" d="M0 70H1200M0 140H1200M0 210H1200M120 0V280M360 0V280M600 0V280M840 0V280M1080 0V280" />
+              <ellipse class="canvas-orbit" cx="556" cy="142" rx="468" ry="102" transform="rotate(-8 556 142)" />
+              <ellipse class="canvas-orbit" cx="556" cy="142" rx="350" ry="70" transform="rotate(6 556 142)" stroke-dasharray="6 7" />
+              <circle class="canvas-orbit" cx="1074" cy="116" r="52" />
+              <circle class="canvas-orbit" cx="1074" cy="116" r="24" stroke-dasharray="4 4" />
+              <path class="canvas-detail" d="M1012 116H1136M1074 54V178" />
+              <path class="canvas-corner" d="M6 26V6H26M1174 6H1194V26M6 254V274H26M1174 274H1194V254" />
+              <text class="canvas-meta" x="28" y="30">MID // IDENTITY SYSTEM</text>
+              <text class="canvas-meta" x="1032" y="30">FREQ · 01</text>
+
+              <!-- Layer 2: Offset wireframe blueprint echo -->
+              <g class="mark-echo" transform="translate(12 -10)">
+                <path d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145Z" />
+                <path d="M532 44H592L581 96H521L532 44ZM517 114H577L551 236H491L517 114Z" />
+                <path fill-rule="evenodd" d="M664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44ZM709 91L688 189H756C814 189 845 178 853 147C862 112 836 91 778 91H709Z" />
+              </g>
+
+              <!-- Layer 3: Ghost harmonic echo wave -->
+              <path class="signal-ghost" d="M0 156H250C294 156 312 128 344 128C376 128 394 180 426 180C458 180 478 90 510 90C544 90 562 204 596 204C628 204 650 112 686 112C718 112 738 156 780 156H1200" />
+
+              <!-- Layer 4: Sculpted artistic MID monumental letterforms -->
+              <path d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145Z" fill="url(#hero-mid-grad)" />
+              <path d="M532 44H592L581 96H521L532 44Z" fill="url(#hero-accent-grad)" />
+              <path d="M517 114H577L551 236H491L517 114Z" fill="url(#hero-mid-grad)" />
+              <path fill-rule="evenodd" d="M664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44ZM709 91L688 189H756C814 189 845 178 853 147C862 112 836 91 778 91H709Z" fill="url(#hero-mid-grad)" />
+              <path d="M936 196H980L971.5 236H927.5L936 196Z" fill="url(#hero-accent-grad)" />
+
+              <!-- Precision sheen edge strokes -->
+              <path class="mark-edge" d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145ZM517 114H577L551 236H491L517 114ZM664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44Z" />
+
+              <!-- Layer 5: Primary modulated chirp/pulse signal ribbon + inverted pass-through -->
+              <path class="signal-back" d="M0 144H286C318 144 328 128 346 128C365 128 378 172 396 172C414 172 426 102 446 102C466 102 480 202 500 202C520 202 536 72 558 72C578 72 594 212 616 212C636 212 650 118 670 118C690 118 706 160 728 160C748 160 760 144 786 144H1200" />
+              <g clip-path="url(#hero-mid-clip)">
+                <path class="signal-front" d="M0 144H286C318 144 328 128 346 128C365 128 378 172 396 172C414 172 426 102 446 102C466 102 480 202 500 202C520 202 536 72 558 72C578 72 594 212 616 212C636 212 650 118 670 118C690 118 706 160 728 160C748 160 760 144 786 144H1200" />
+              </g>
+
+              <!-- Precision signal intersection nodes -->
+              <circle class="signal-node-ring" cx="558" cy="72" r="10" />
+              <circle class="signal-node" cx="558" cy="72" r="3.8" />
+              <circle class="signal-node" cx="446" cy="102" r="3" />
+              <circle class="signal-node" cx="1074" cy="116" r="3.5" />
+            </svg>
+            <div class="canvas-caption">
+              <span>SIGNAL · FORM · MOTION</span>
+              <span data-zh="点击下方任意板块，直接跳转对应页面" data-en="Select any section below to jump directly to its page">点击下方任意板块，直接跳转对应页面</span>
+            </div>
+          </div>
+
+          <nav class="portal-grid intro-motion-delay" aria-label="页面快捷入口" data-aria-zh="页面快捷入口" data-aria-en="Direct page directory">
+            <a class="portal-link" href="./about.html">
+              <div class="portal-top">
+                <span class="portal-index">01 / ABOUT</span>
+                <svg class="portal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </div>
+              <h2 class="portal-title" data-zh="关于我" data-en="About Me">关于我</h2>
+              <p class="portal-desc" data-zh="个人简介、特点与关注方向" data-en="Personal profile, traits &amp; focus">个人简介、特点与关注方向</p>
+            </a>
+
+            <a class="portal-link" href="./interests.html">
+              <div class="portal-top">
+                <span class="portal-index">02 / INTERESTS</span>
+                <svg class="portal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </div>
+              <h2 class="portal-title" data-zh="兴趣爱好" data-en="Interests">兴趣爱好</h2>
+              <p class="portal-desc" data-zh="足球、台球、羽毛球、健身、书法与旅游" data-en="Football, billiards, badminton, fitness, calligraphy &amp; travel">足球、台球、羽毛球、健身、书法与旅游</p>
+            </a>
+
+            <a class="portal-link" href="./explore.html">
+              <div class="portal-top">
+                <span class="portal-index">03 / EXPLORATION</span>
+                <svg class="portal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </div>
+              <h2 class="portal-title" data-zh="当前探索" data-en="Explorations">当前探索</h2>
+              <p class="portal-desc" data-zh="ISAC · AFDM · MIMO、科研编程与 AI 探索" data-en="ISAC · AFDM · MIMO, scientific computing &amp; AI">ISAC · AFDM · MIMO、科研编程与 AI 探索</p>
+            </a>
+          </nav>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-main">
+          <a class="footer-brand" href="./index.html" aria-label="MID 首页" data-aria-zh="MID 首页" data-aria-en="MID Home">
+            <svg class="footer-brand-art" viewBox="0 0 132 42" fill="none" aria-hidden="true">
+              <path d="M6 35L11.5 7H20.5L27.5 22L39.5 7H48.5L43 35H35.5L39.2 16.2L27.2 31.5H23.2L17.4 16.2L13.7 35H6Z" fill="var(--text)" />
+              <path d="M59.8 7H67.8L66.3 14.2H58.3L59.8 7Z" fill="var(--accent)" />
+              <path d="M57.5 18.2H65.5L62.2 35H54.2L57.5 18.2Z" fill="var(--text)" />
+              <path fill-rule="evenodd" d="M77.5 7H95C108.5 7 114.5 13 112.4 21.8C110.5 29.8 103 35 89.5 35H72L77.5 7ZM83.6 13.8L80.8 28.2H90.5C98.5 28.2 102.7 26.2 103.8 21.6C105 16.8 101.5 13.8 93.5 13.8H83.6Z" fill="var(--text)" />
+              <path d="M117.5 28.4H124L122.7 35H116.2L117.5 28.4Z" fill="var(--accent)" />
+            </svg>
+          </a>
+          <p data-zh="学习、探索与生活的个人空间。" data-en="A personal space for learning, exploration, and life.">学习、探索与生活的个人空间。</p>
+          <div class="footer-meta">
+            <span>© 2026 MID</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
