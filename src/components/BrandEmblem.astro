@@ -1,0 +1,225 @@
+---
+interface Props {
+  idPrefix: string;
+  labelLeft: string;
+  labelRight: string;
+}
+
+const { idPrefix, labelLeft, labelRight } = Astro.props;
+
+const auraId = `${idPrefix}-aura`;
+const midGradId = `${idPrefix}-mid-grad`;
+const accentGradId = `${idPrefix}-accent-grad`;
+const sheenGradId = `${idPrefix}-sheen-grad`;
+const waveAreaId = `${idPrefix}-wave-area`;
+const radarId = `${idPrefix}-radar`;
+const clipId = `${idPrefix}-mid-clip`;
+
+const miniTicks = Array.from({ length: 15 }, (_, i) => 96 + i * 12);
+const miniSpectrum = [
+  { x: 16, h: 12 },
+  { x: 22, h: 22 },
+  { x: 28, h: 36 },
+  { x: 34, h: 52, peak: true },
+  { x: 40, h: 32 },
+  { x: 46, h: 18 },
+];
+---
+
+<div class="brand-emblem" aria-hidden="true">
+  <svg class="brand-emblem-svg" viewBox="0 0 360 152" fill="none">
+    <defs>
+      <radialGradient id={auraId} cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="var(--canvas-aura-1)" />
+        <stop offset="58%" stop-color="var(--canvas-aura-2)" />
+        <stop offset="100%" stop-color="var(--wave-fill-2)" />
+      </radialGradient>
+
+      <linearGradient id={midGradId} x1="150" y1="36" x2="940" y2="246" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--mark-grad-1)" />
+        <stop offset="52%" stop-color="var(--mark-grad-2)" />
+        <stop offset="100%" stop-color="var(--mark-grad-3)" />
+      </linearGradient>
+
+      <linearGradient id={accentGradId} x1="510" y1="40" x2="980" y2="240" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--accent-grad-1)" />
+        <stop offset="100%" stop-color="var(--accent-grad-2)" />
+      </linearGradient>
+
+      <linearGradient id={sheenGradId} x1="68" y1="42" x2="225" y2="108" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--mark-sheen-1)" />
+        <stop offset="50%" stop-color="var(--mark-sheen-2)" />
+        <stop offset="100%" stop-color="var(--mark-sheen-2)" />
+      </linearGradient>
+
+      <linearGradient id={waveAreaId} x1="0" y1="54" x2="0" y2="104" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--wave-fill-1)" />
+        <stop offset="52%" stop-color="var(--wave-fill-2)" />
+        <stop offset="100%" stop-color="var(--wave-fill-1)" />
+      </linearGradient>
+
+      <linearGradient id={radarId} x1="322" y1="54" x2="346" y2="78" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--radar-sector)" />
+        <stop offset="100%" stop-color="var(--wave-fill-2)" />
+      </linearGradient>
+
+      <clipPath id={clipId}>
+        <g transform="translate(36 42) scale(0.242)">
+          <path
+            d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145Z"
+          />
+          <path d="M517 114H577L551 236H491L517 114Z" />
+          <path
+            fill-rule="evenodd"
+            d="M664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44ZM709 91L688 189H756C814 189 845 178 853 147C862 112 836 91 778 91H709Z"
+          />
+        </g>
+      </clipPath>
+    </defs>
+
+    <!-- Backdrop aura, calibration grid & micro-scale ticks -->
+    <ellipse cx="176" cy="76" rx="142" ry="62" fill={`url(#${auraId})`} />
+    <path
+      class="canvas-grid"
+      d="M0 38H360M0 76H360M0 114H360M60 0V152M120 0V152M180 0V152M240 0V152M300 0V152"
+    />
+    {
+      miniTicks.map((x, idx) => {
+        const isMajor = idx % 5 === 0;
+        return (
+          <>
+            <line
+              class={isMajor ? 'canvas-tick-major' : 'canvas-tick'}
+              x1={x}
+              y1="6"
+              x2={x}
+              y2={isMajor ? '12' : '9.5'}
+            />
+            <line
+              class={isMajor ? 'canvas-tick-major' : 'canvas-tick'}
+              x1={x}
+              y1={isMajor ? '140' : '142.5'}
+              x2={x}
+              y2="146"
+            />
+          </>
+        );
+      })
+    }
+    <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 134V146H18M342 146H354V134" />
+
+    <!-- Left miniature frequency-spectrum bars -->
+    <g>
+      {
+        miniSpectrum.map((bar) => (
+          <rect
+            class={bar.peak ? 'spectrum-bar-peak' : 'spectrum-bar'}
+            x={bar.x}
+            y={76 - bar.h / 2}
+            width="2.6"
+            height={bar.h}
+            rx="1.3"
+          />
+        ))
+      }
+      <line class="canvas-tick-major" x1="13" y1="76" x2="52" y2="76" />
+    </g>
+
+    <!-- Right miniature polar radar dial -->
+    <g>
+      <path d="M322 76L335.2 55.8A24 24 0 0 1 345.8 72.6Z" fill={`url(#${radarId})`} />
+      <circle class="canvas-orbit" cx="322" cy="76" r="24" />
+      <circle class="canvas-orbit" cx="322" cy="76" r="14.5" stroke-dasharray="3.5 3.5" />
+      <path class="canvas-detail" d="M294 76H350M322 48V104" />
+      <circle class="signal-node-ring" cx="322" cy="76" r="5" />
+      <circle class="signal-node" cx="322" cy="76" r="2.1" />
+    </g>
+
+    <!-- Dual oblique orbits -->
+    <ellipse class="canvas-orbit" cx="174" cy="76" rx="124" ry="44" transform="rotate(-7.5 174 76)" />
+    <ellipse
+      class="canvas-orbit"
+      cx="174"
+      cy="76"
+      rx="96"
+      ry="31"
+      transform="rotate(5.5 174 76)"
+      stroke-dasharray="4 5"
+    />
+
+    <!-- Miniature wave envelope & ghost wave -->
+    <path
+      fill={`url(#${waveAreaId})`}
+      d="M104 77C114 77 118 71 124 71C130 71 134 86 140 86C146 86 150 62 156 62C162 62 167 96 173 96C179 96 184 52 191 52C198 52 203 100 210 100C216 100 221 68 228 68C234 68 239 82 246 82C252 82 256 77 264 77H104Z"
+    />
+    <path
+      class="signal-ghost"
+      d="M0 82H92C108 82 116 70 128 70C140 70 148 92 160 92C172 92 180 58 192 58C204 58 212 96 224 96C236 96 244 74 256 74C266 74 274 82 288 82H360"
+    />
+
+    <!-- Drop shadow + blueprint echo + sculpted MID -->
+    <g class="mark-shadow" transform="translate(33.5 44.5) scale(0.242)">
+      <path
+        d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145Z"
+      />
+      <path d="M532 44H592L581 96H521L532 44ZM517 114H577L551 236H491L517 114Z" />
+      <path
+        fill-rule="evenodd"
+        d="M664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44ZM709 91L688 189H756C814 189 845 178 853 147C862 112 836 91 778 91H709Z"
+      />
+      <path d="M936 196H980L971.5 236H927.5L936 196Z" />
+    </g>
+
+    <g class="mark-echo" transform="translate(39.5 39) scale(0.242)">
+      <path
+        d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145Z"
+      />
+      <path d="M532 44H592L581 96H521L532 44ZM517 114H577L551 236H491L517 114Z" />
+      <path
+        fill-rule="evenodd"
+        d="M664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44ZM709 91L688 189H756C814 189 845 178 853 147C862 112 836 91 778 91H709Z"
+      />
+    </g>
+
+    <g transform="translate(36 42) scale(0.242)">
+      <path
+        d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145Z"
+        fill={`url(#${midGradId})`}
+      />
+      <path d="M532 44H592L581 96H521L532 44Z" fill={`url(#${accentGradId})`} />
+      <path d="M517 114H577L551 236H491L517 114Z" fill={`url(#${midGradId})`} />
+      <path
+        fill-rule="evenodd"
+        d="M664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44ZM709 91L688 189H756C814 189 845 178 853 147C862 112 836 91 778 91H709Z"
+        fill={`url(#${midGradId})`}
+      />
+      <path d="M936 196H980L971.5 236H927.5L936 196Z" fill={`url(#${accentGradId})`} />
+    </g>
+
+    <g clip-path={`url(#${clipId})`}>
+      <polygon points="62,48 232,48 192,106 54,106" fill={`url(#${sheenGradId})`} />
+    </g>
+
+    <!-- Miniature modulated chirp waveform + inverted pass-through -->
+    <path
+      class="emblem-signal-back"
+      d="M0 77H104C114 77 118 71 124 71C130 71 134 86 140 86C146 86 150 62 156 62C162 62 167 96 173 96C179 96 184 52 191 52C198 52 203 100 210 100C216 100 221 68 228 68C234 68 239 82 246 82C252 82 256 77 264 77H360"
+    />
+    <g clip-path={`url(#${clipId})`}>
+      <path
+        class="emblem-signal-front"
+        d="M0 77H104C114 77 118 71 124 71C130 71 134 86 140 86C146 86 150 62 156 62C162 62 167 96 173 96C179 96 184 52 191 52C198 52 203 100 210 100C216 100 221 68 228 68C234 68 239 82 246 82C252 82 256 77 264 77H360"
+      />
+    </g>
+
+    <!-- Key signal peak lock nodes -->
+    <circle class="signal-node-ring" cx="191" cy="52" r="5.5" />
+    <circle class="signal-node" cx="191" cy="52" r="2.2" />
+    <circle class="signal-node" cx="156" cy="62" r="1.8" />
+  </svg>
+
+  <div class="brand-emblem-meta">
+    <span>{labelLeft}</span>
+    <span>{labelRight}</span>
+  </div>
+</div>

@@ -14,7 +14,7 @@
   --surface: #111b24;
   --surface-elevated: #162431;
   --surface-hover: #1b2c3b;
-  --canvas-bg: linear-gradient(145deg, rgba(19, 32, 44, 0.88) 0%, rgba(12, 20, 28, 0.94) 100%);
+  --canvas-bg: linear-gradient(145deg, rgba(19, 32, 44, 0.9) 0%, rgba(11, 19, 27, 0.96) 100%);
   --text: #eef4f9;
   --muted: #9eb3c6;
   --faint: #778fa3;
@@ -25,17 +25,28 @@
   --line-soft: #1b2b38;
 
   /* Brand Artwork & Signal Layers */
+  --canvas-aura-1: rgba(107, 196, 240, 0.18);
+  --canvas-aura-2: rgba(185, 226, 247, 0.07);
   --grid-line: rgba(154, 196, 224, 0.09);
-  --orbit-line: rgba(132, 192, 228, 0.22);
-  --echo-stroke: rgba(107, 196, 240, 0.26);
-  --curve: rgba(114, 178, 214, 0.62);
-  --curve-ghost: rgba(107, 196, 240, 0.26);
-  --on-mark: #0c263b;
-  --mark-grad-1: #dceefa;
-  --mark-grad-2: #8ec6e6;
-  --mark-edge: rgba(255, 255, 255, 0.28);
-  --accent-grad-1: #96dcff;
-  --accent-grad-2: #4eb2e6;
+  --ruler-tick: rgba(154, 196, 224, 0.25);
+  --orbit-line: rgba(132, 192, 228, 0.26);
+  --radar-sector: rgba(107, 196, 240, 0.17);
+  --spectrum-bar: rgba(107, 196, 240, 0.34);
+  --echo-stroke: rgba(107, 196, 240, 0.3);
+  --curve: rgba(120, 188, 226, 0.72);
+  --curve-ghost: rgba(107, 196, 240, 0.28);
+  --wave-fill-1: rgba(107, 196, 240, 0.22);
+  --wave-fill-2: rgba(107, 196, 240, 0);
+  --on-mark: #0b2438;
+  --mark-shadow: rgba(4, 10, 16, 0.56);
+  --mark-grad-1: #f2faff;
+  --mark-grad-2: #bce4fa;
+  --mark-grad-3: #7ec0e5;
+  --mark-sheen-1: rgba(255, 255, 255, 0.36);
+  --mark-sheen-2: rgba(255, 255, 255, 0);
+  --mark-edge: rgba(255, 255, 255, 0.32);
+  --accent-grad-1: #9fe0ff;
+  --accent-grad-2: #4ab2e8;
 
   /* Interactive Controls & Chips */
   --control-bg: rgba(185, 226, 247, 0.065);
@@ -73,7 +84,7 @@
   --surface: #eaf1f6;
   --surface-elevated: #ffffff;
   --surface-hover: #e2edf5;
-  --canvas-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 241, 248, 0.94) 100%);
+  --canvas-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(231, 241, 249, 0.94) 100%);
   --text: #10202d;
   --muted: #465d6f;
   --faint: #5b7386;
@@ -84,17 +95,28 @@
   --line-soft: #d9e4ec;
 
   /* Brand Artwork & Signal Layers */
-  --grid-line: rgba(19, 59, 89, 0.075);
-  --orbit-line: rgba(19, 105, 173, 0.2);
-  --echo-stroke: rgba(19, 105, 173, 0.24);
-  --curve: rgba(24, 96, 152, 0.45);
-  --curve-ghost: rgba(19, 105, 173, 0.2);
+  --canvas-aura-1: rgba(29, 132, 209, 0.13);
+  --canvas-aura-2: rgba(19, 59, 89, 0.06);
+  --grid-line: rgba(19, 59, 89, 0.08);
+  --ruler-tick: rgba(19, 59, 89, 0.24);
+  --orbit-line: rgba(19, 105, 173, 0.25);
+  --radar-sector: rgba(19, 105, 173, 0.12);
+  --spectrum-bar: rgba(19, 105, 173, 0.3);
+  --echo-stroke: rgba(19, 105, 173, 0.28);
+  --curve: rgba(20, 94, 152, 0.54);
+  --curve-ghost: rgba(19, 105, 173, 0.24);
+  --wave-fill-1: rgba(19, 105, 173, 0.15);
+  --wave-fill-2: rgba(19, 105, 173, 0);
   --on-mark: #f4f8fb;
-  --mark-grad-1: #164163;
-  --mark-grad-2: #0f2940;
-  --mark-edge: rgba(255, 255, 255, 0.16);
-  --accent-grad-1: #1d84d1;
-  --accent-grad-2: #125c98;
+  --mark-shadow: rgba(14, 42, 66, 0.13);
+  --mark-grad-1: #1c517a;
+  --mark-grad-2: #123654;
+  --mark-grad-3: #0a2236;
+  --mark-sheen-1: rgba(164, 224, 255, 0.28);
+  --mark-sheen-2: rgba(255, 255, 255, 0);
+  --mark-edge: rgba(255, 255, 255, 0.22);
+  --accent-grad-1: #248ee0;
+  --accent-grad-2: #115c99;
 
   /* Interactive Controls & Chips */
   --control-bg: rgba(19, 59, 89, 0.045);

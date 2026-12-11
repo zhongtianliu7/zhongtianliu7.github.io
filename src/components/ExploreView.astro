@@ -1,4 +1,5 @@
 ---
+import BrandEmblem from './BrandEmblem.astro';
 import ExploreSymbol from './ExploreSymbol.astro';
 import PageJumpBar from './PageJumpBar.astro';
 import { profile } from '../data/profile';
@@ -14,16 +15,20 @@ const dict = getDictionary(locale);
 ---
 
 <BaseLayout locale={locale} page="explore">
-  <section class="subpage-stage intro-motion" aria-labelledby="explore-title">
+  <section class="subpage-stage subpage-stage-compact intro-motion" aria-labelledby="explore-title">
     <div class="page-kicker">
       <span class="section-tick" aria-hidden="true"></span>
       <span>{dict.explore.kicker}</span>
       <span class="caption-en">{dict.explore.captionEn}</span>
     </div>
 
-    <div class="subpage-head">
-      <h1 class="page-title" id="explore-title">{dict.explore.title}</h1>
-      <p class="subpage-subtitle">{dict.explore.subtitle}</p>
+    <div class="subpage-hero-panel">
+      <BrandEmblem idPrefix="explore" labelLeft="MID // EXPLORE" labelRight="NODE · 03" />
+      <div class="subpage-hero-copy">
+        <h1 class="about-title" id="explore-title">{dict.explore.title}</h1>
+        <span class="about-rule" aria-hidden="true"></span>
+        <p class="subpage-subtitle">{dict.explore.subtitle}</p>
+      </div>
     </div>
 
     <div class="exploration-list intro-motion-delay">

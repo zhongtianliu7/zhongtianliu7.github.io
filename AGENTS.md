@@ -70,7 +70,7 @@
 │   └── images/                 # 预留未来图片静态资源目录
 ├── src/
 │   ├── assets/fonts/           # 本地自托管 Sora & Manrope WOFF2 字体及 OFL 许可
-│   ├── components/             # BrandMark / SiteHeader / SiteFooter / HeroArtwork /
+│   ├── components/             # BrandMark / BrandEmblem / SiteHeader / SiteFooter / HeroArtwork /
 │   │                           # PortalGrid / InterestIcon / ExploreSymbol / PageJumpBar /
 │   │                           # HomeView / AboutView / InterestsView / ExploreView
 │   ├── data/
