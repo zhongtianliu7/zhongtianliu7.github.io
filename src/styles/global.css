@@ -85,7 +85,13 @@ p {
   border: 0;
 }
 
-/* Coordinated Theme Switch Transition */
+/* Synchronized Theme Switch Crossfade (View Transitions + Fallback) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-theme);
+  animation-timing-function: var(--ease-out);
+}
+
 html.is-theme-switching,
 html.is-theme-switching * {
   transition:
@@ -97,11 +103,11 @@ html.is-theme-switching * {
     stroke var(--duration-theme) var(--ease-out) !important;
 }
 
-/* Subtle Page Entrance Motion */
+/* Nimble Page Entrance Motion (content immediately readable from frame 0) */
 @keyframes arrive {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    opacity: 0.35;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -110,11 +116,11 @@ html.is-theme-switching * {
 }
 
 .intro-motion {
-  animation: arrive 0.36s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: arrive 0.24s var(--ease-out) both;
 }
 
 .intro-motion-delay {
-  animation: arrive 0.44s 0.05s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: arrive 0.28s 0.03s var(--ease-out) both;
 }
 
 /* Shell & Skip Link */
@@ -456,7 +462,8 @@ main {
   padding: 18px 26px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  background: var(--canvas-bg);
+  background-color: var(--canvas-surface);
+  background-image: var(--canvas-sheen);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   overflow: hidden;
 }
@@ -810,7 +817,8 @@ main {
   align-items: center;
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  background: var(--canvas-bg);
+  background-color: var(--canvas-surface);
+  background-image: var(--canvas-sheen);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
@@ -891,7 +899,7 @@ main {
 .about-rule {
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, var(--line) 0%, var(--line-soft) 68%, transparent 100%);
+  background: linear-gradient(90deg, var(--line) 0%, var(--line) 38%, var(--line-soft) 74%, transparent 100%);
 }
 
 .lead-copy {
@@ -1084,7 +1092,7 @@ html[lang="zh-CN"] .lead-copy {
 
 .exploration-row {
   display: grid;
-  grid-template-columns: 62px 72px 1fr 1.18fr;
+  grid-template-columns: 56px 68px 0.92fr 1.32fr;
   align-items: center;
   gap: 24px;
   padding: 16px 10px;
@@ -1309,6 +1317,157 @@ html[lang="en"] .page-nav {
   letter-spacing: 0;
 }
 
+/* Compact Laptop Viewport Calibration (e.g. 1280x800, 1366x768) */
+@media (max-height: 840px) and (min-width: 960px) {
+  .site-header {
+    height: 66px;
+  }
+
+  main {
+    padding: 12px 0;
+  }
+
+  .home-stage {
+    gap: 16px;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .hero-lead {
+    margin-top: 5px;
+    font-size: 17.5px;
+  }
+
+  .brand-canvas {
+    padding: 13px 22px 11px;
+  }
+
+  .hero-mark {
+    max-height: 222px;
+  }
+
+  .portal-link {
+    padding: 14px 20px 15px;
+    gap: 5px;
+  }
+
+  .portal-title {
+    font-size: 21px;
+  }
+
+  .subpage-stage {
+    gap: 18px;
+  }
+
+  .subpage-stage-compact {
+    gap: 14px;
+  }
+
+  .page-kicker {
+    margin-bottom: 2px;
+  }
+
+  .about-panel {
+    grid-template-columns: 256px 1fr;
+    gap: 30px;
+    padding: 18px 26px;
+  }
+
+  .subpage-hero-panel {
+    grid-template-columns: 236px 1fr;
+    gap: 28px;
+    padding: 13px 24px;
+  }
+
+  .subpage-hero-copy {
+    gap: 9px;
+  }
+
+  .about-title {
+    font-size: clamp(28px, 2.5vw, 35px);
+  }
+
+  .subpage-subtitle {
+    font-size: 17px;
+    line-height: 1.62;
+  }
+
+  .about-narrative {
+    gap: 13px;
+  }
+
+  .lead-copy {
+    font-size: 20px;
+    line-height: 1.64;
+  }
+
+  .secondary-copy {
+    font-size: 17px;
+    line-height: 1.72;
+  }
+
+  .fact-cell {
+    padding: 14px 18px 15px;
+    gap: 9px;
+  }
+
+  .interests-grid {
+    gap: 14px;
+  }
+
+  .interest-card {
+    padding: 14px 20px 15px;
+    gap: 10px;
+  }
+
+  .interest-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .interest-title {
+    font-size: 22.5px;
+  }
+
+  .exploration-row {
+    padding: 12px 10px;
+    gap: 20px;
+  }
+
+  .exploration-name h2 {
+    font-size: 23px;
+  }
+
+  .exploration-description > p {
+    font-size: 17px;
+    line-height: 1.56;
+  }
+
+  .topic-tags {
+    margin-top: 8px;
+  }
+
+  .topic-tags > span {
+    padding: 4px 13px;
+    font-size: 14px;
+  }
+
+  .page-jump-bar {
+    padding-top: 12px;
+  }
+
+  .jump-link {
+    padding: 9px 18px;
+    font-size: 15px;
+  }
+
+  .site-footer {
+    padding: 12px 0 13px;
+  }
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1080px) {
   .site-shell {
@@ -1340,7 +1499,7 @@ html[lang="en"] .page-nav {
   }
 
   .exploration-row {
-    grid-template-columns: 44px 54px 1fr 1.18fr;
+    grid-template-columns: 44px 52px 0.92fr 1.32fr;
     gap: 18px;
   }
 }
@@ -1427,8 +1586,20 @@ html[lang="en"] .page-nav {
   }
 
   .portal-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
+  }
+
+  .portal-link {
+    padding: 16px 16px 18px;
+  }
+
+  .portal-title {
+    font-size: 20px;
+  }
+
+  .portal-desc {
+    font-size: 14.5px;
   }
 
   .subpage-head {
@@ -1440,7 +1611,7 @@ html[lang="en"] .page-nav {
   .about-head {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
   }
 
   .personal-traits {
@@ -1449,22 +1620,22 @@ html[lang="en"] .page-nav {
 
   .about-panel,
   .subpage-hero-panel {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 20px 18px;
-  }
-
-  .about-narrative,
-  .subpage-hero-copy {
-    order: -1;
-  }
-
-  .brand-emblem {
-    max-width: 300px;
+    grid-template-columns: 218px 1fr;
+    gap: 24px;
+    padding: 20px 22px;
   }
 
   .facts-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .fact-cell {
+    padding: 15px 16px 16px;
+  }
+
+  .fact-value {
+    font-size: 16px;
   }
 
   .interests-grid {
@@ -1513,6 +1684,31 @@ html[lang="en"] .page-nav {
   }
 }
 
+@media (max-width: 680px) {
+  .portal-grid,
+  .facts-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .about-panel,
+  .subpage-hero-panel {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 18px;
+  }
+
+  .about-narrative,
+  .subpage-hero-copy {
+    order: -1;
+  }
+
+  .brand-emblem {
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 520px) {
   .site-shell {
     width: calc(100% - 32px);
@@ -1542,12 +1738,41 @@ html[lang="en"] .page-nav {
     gap: 4px;
   }
 
+  .page-kicker {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    gap: 8px;
+  }
+
+  .caption-en {
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .trait-chip {
+    padding: 7px 14px;
+    font-size: 14.5px;
+    gap: 8px;
+  }
+
+  .canvas-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 11.5px;
+  }
+
+  .canvas-caption > span:last-child {
+    font-size: 13px;
+  }
+
   .page-title {
-    font-size: 36px;
+    font-size: 34px;
   }
 
   .about-title {
-    font-size: 30px;
+    font-size: 29px;
   }
 
   .lead-copy {
@@ -1563,7 +1788,15 @@ html[lang="en"] .page-nav {
   }
 
   .interest-card {
-    padding: 20px;
+    padding: 18px 20px;
+  }
+
+  .exploration-name h2 {
+    font-size: 22px;
+  }
+
+  .exploration-description > p {
+    font-size: 16.5px;
   }
 
   .jump-link {
@@ -1579,7 +1812,9 @@ html[lang="en"] .page-nav {
 
   *,
   *::before,
-  *::after {
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
     transition: none !important;
     animation: none !important;
   }

@@ -97,16 +97,29 @@ const lightColor = siteConfig.themeColors.light;
         if (themeButton) {
           themeButton.addEventListener('click', () => {
             const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
-            root.classList.add('is-theme-switching');
-            clearTimeout(switchTimer);
-            switchTimer = window.setTimeout(() => {
-              root.classList.remove('is-theme-switching');
-            }, 300);
+            const applyTheme = () => {
+              syncThemeUI(nextTheme);
+              try {
+                localStorage.setItem(themeStorageKey, nextTheme);
+              } catch {}
+            };
 
-            syncThemeUI(nextTheme);
-            try {
-              localStorage.setItem(themeStorageKey, nextTheme);
-            } catch {}
+            const prefersReduced =
+              window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!prefersReduced && typeof document.startViewTransition === 'function') {
+              document.startViewTransition(applyTheme);
+              return;
+            }
+
+            if (!prefersReduced) {
+              root.classList.add('is-theme-switching');
+              clearTimeout(switchTimer);
+              switchTimer = window.setTimeout(() => {
+                root.classList.remove('is-theme-switching');
+              }, 240);
+            }
+            applyTheme();
           });
         }
 
