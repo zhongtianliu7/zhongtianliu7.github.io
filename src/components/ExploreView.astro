@@ -31,10 +31,10 @@ const dict = getDictionary(locale);
       </div>
     </div>
 
-    <div class="exploration-list intro-motion-delay">
+    <div class="exploration-list">
       {
-        profile.explorations.map((item) => (
-          <article class="exploration-row">
+        profile.explorations.map((item, idx) => (
+          <article class="exploration-row stagger-row" style={`--stagger: ${idx};`}>
             <span class="row-index">{item.index}</span>
             <div class="exploration-symbol" aria-hidden="true">
               <ExploreSymbol id={item.id} />

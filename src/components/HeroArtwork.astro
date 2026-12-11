@@ -236,23 +236,25 @@ const rulerPositions = Array.from({ length: 35 }, (_, i) => 260 + i * 20);
 
     <!-- Diagonal studio specular sheen clipped cleanly across sculpted MID faces -->
     <g clip-path="url(#hero-mid-clip)">
-      <polygon points="140,36 790,36 650,248 110,248" fill="url(#hero-sheen-grad)" />
+      <polygon class="sheen-sweep" points="140,36 790,36 650,248 110,248" fill="url(#hero-sheen-grad)" />
     </g>
 
     <!-- Layer 5: Primary modulated chirp pulse ribbon + crisp inverted pass-through -->
     <path
-      class="signal-back"
+      class="signal-back signal-trace"
+      pathLength="100"
       d="M0 150H286C318 150 328 134 346 134C365 134 378 178 396 178C414 178 426 108 446 108C466 108 480 208 500 208C520 208 536 78 558 78C578 78 594 218 616 218C636 218 650 124 670 124C690 124 706 166 728 166C748 166 760 150 786 150H1200"
     />
     <g clip-path="url(#hero-mid-clip)">
       <path
-        class="signal-front"
+        class="signal-front signal-trace"
+        pathLength="100"
         d="M0 150H286C318 150 328 134 346 134C365 134 378 178 396 178C414 178 426 108 446 108C466 108 480 208 500 208C520 208 536 78 558 78C578 78 594 218 616 218C636 218 650 124 670 124C690 124 706 166 728 166C748 166 760 150 786 150H1200"
       />
     </g>
 
     <!-- Precision signal intersection & peak lock nodes -->
-    <circle class="signal-node-ring" cx="558" cy="78" r="10.5" />
+    <circle class="signal-node-ring signal-pulse-ring" cx="558" cy="78" r="10.5" />
     <circle class="signal-node" cx="558" cy="78" r="3.8" />
     <circle class="signal-node-ring" cx="446" cy="108" r="7" />
     <circle class="signal-node" cx="446" cy="108" r="2.8" />

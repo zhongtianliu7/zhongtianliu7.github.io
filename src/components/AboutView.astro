@@ -24,7 +24,13 @@ const dict = getDictionary(locale);
     <div class="about-head">
       <h1 class="about-title" id="about-title">{dict.about.title}</h1>
       <div class="personal-traits" aria-label={dict.traitsAria}>
-        {profile.traits.map((trait) => <span class="trait-chip">{trait.label[locale]}</span>)}
+        {
+          profile.traits.map((trait, idx) => (
+            <span class="trait-chip stagger-chip" style={`--stagger: ${idx};`}>
+              {trait.label[locale]}
+            </span>
+          ))
+        }
       </div>
     </div>
 
@@ -38,10 +44,10 @@ const dict = getDictionary(locale);
       </div>
     </article>
 
-    <div class="facts-strip intro-motion-delay">
+    <div class="facts-strip">
       {
-        profile.aboutFacts.map((fact) => (
-          <div class="fact-cell">
+        profile.aboutFacts.map((fact, idx) => (
+          <div class="fact-cell stagger-card" style={`--stagger: ${idx};`}>
             <div class="fact-top">
               <span class="fact-icon" aria-hidden="true">
                 {fact.id === 'focus' && (

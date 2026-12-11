@@ -191,23 +191,25 @@ const miniTicks = Array.from({ length: 15 }, (_, i) => 96 + i * 12);
     </g>
 
     <g clip-path={`url(#${clipId})`}>
-      <polygon points="62,48 232,48 192,106 54,106" fill={`url(#${sheenGradId})`} />
+      <polygon class="sheen-sweep" points="62,48 232,48 192,106 54,106" fill={`url(#${sheenGradId})`} />
     </g>
 
     <!-- Miniature modulated chirp waveform + inverted pass-through -->
     <path
-      class="emblem-signal-back"
+      class="emblem-signal-back signal-trace"
+      pathLength="100"
       d="M0 77H104C114 77 118 71 124 71C130 71 134 86 140 86C146 86 150 62 156 62C162 62 167 96 173 96C179 96 184 52 191 52C198 52 203 100 210 100C216 100 221 68 228 68C234 68 239 82 246 82C252 82 256 77 264 77H360"
     />
     <g clip-path={`url(#${clipId})`}>
       <path
-        class="emblem-signal-front"
+        class="emblem-signal-front signal-trace"
+        pathLength="100"
         d="M0 77H104C114 77 118 71 124 71C130 71 134 86 140 86C146 86 150 62 156 62C162 62 167 96 173 96C179 96 184 52 191 52C198 52 203 100 210 100C216 100 221 68 228 68C234 68 239 82 246 82C252 82 256 77 264 77H360"
       />
     </g>
 
     <!-- Key signal peak lock nodes -->
-    <circle class="signal-node-ring" cx="191" cy="52" r="5.5" />
+    <circle class="signal-node-ring signal-pulse-ring" cx="191" cy="52" r="5.5" />
     <circle class="signal-node" cx="191" cy="52" r="2.2" />
     <circle class="signal-node" cx="156" cy="62" r="1.8" />
   </svg>

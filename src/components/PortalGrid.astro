@@ -10,10 +10,10 @@ const { locale } = Astro.props;
 const dict = getDictionary(locale);
 ---
 
-<nav class="portal-grid intro-motion-delay" aria-label={dict.portalAria}>
+<nav class="portal-grid" aria-label={dict.portalAria}>
   {
-    dict.home.portals.map((item) => (
-      <a class="portal-link" href={getPagePath(item.page, locale)}>
+    dict.home.portals.map((item, idx) => (
+      <a class="portal-link stagger-card" style={`--stagger: ${idx};`} href={getPagePath(item.page, locale)}>
         <div class="portal-top">
           <span class="portal-index">{item.index}</span>
           <svg

@@ -26,7 +26,13 @@ const dict = getDictionary(locale);
       </div>
 
       <div class="hero-traits" aria-label={dict.traitsAria}>
-        {profile.traits.map((trait) => <span class="trait-chip">{trait.label[locale]}</span>)}
+        {
+          profile.traits.map((trait, idx) => (
+            <span class="trait-chip stagger-chip" style={`--stagger: ${idx};`}>
+              {trait.label[locale]}
+            </span>
+          ))
+        }
       </div>
     </div>
 

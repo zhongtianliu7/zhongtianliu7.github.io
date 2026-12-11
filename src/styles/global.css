@@ -103,11 +103,133 @@ html.is-theme-switching * {
     stroke var(--duration-theme) var(--ease-out) !important;
 }
 
-/* Nimble Page Entrance Motion (content immediately readable from frame 0) */
-@keyframes arrive {
+/* ==========================================================================
+   Frequency Tech Motion System (Restrained, GPU-Composited, Reduced-Motion Safe)
+   ========================================================================== */
+
+/* 1. Opening Signal-Calibration Curtain (fresh open / reload only) */
+.boot-curtain {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  place-items: center;
+  background-color: var(--bg);
+  background-image: var(--bg-glow);
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.36s var(--ease-out),
+    transform 0.36s var(--ease-out);
+}
+
+html[data-boot="pending"] .boot-curtain,
+html[data-boot="leaving"] .boot-curtain {
+  display: grid;
+}
+
+html[data-boot="leaving"] .boot-curtain {
+  opacity: 0;
+  transform: scale(1.018);
+  pointer-events: none;
+}
+
+/* Hold page choreography until opening curtain parts */
+html[data-boot="pending"] .intro-motion,
+html[data-boot="pending"] .intro-motion-delay,
+html[data-boot="pending"] .stagger-card,
+html[data-boot="pending"] .stagger-row,
+html[data-boot="pending"] .stagger-chip,
+html[data-boot="pending"] .jump-motion,
+html[data-boot="pending"] .signal-trace,
+html[data-boot="pending"] .symbol-draw,
+html[data-boot="pending"] .sheen-sweep,
+html[data-boot="pending"] .small-rule,
+html[data-boot="pending"] .about-rule,
+html[data-boot="pending"] .sport-motif {
+  animation-play-state: paused !important;
+}
+
+.boot-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+}
+
+.boot-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  color: var(--faint);
+  animation: bootFadeIn 0.32s var(--ease-out) both;
+}
+
+.boot-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.boot-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.boot-logo {
+  width: 138px;
+  height: 44px;
+  animation: bootLogoIn 0.38s var(--ease-out) both;
+}
+
+.boot-wave {
+  width: 248px;
+  height: 30px;
+  overflow: visible;
+}
+
+.boot-wave-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: signalTrace 0.48s 0.06s var(--ease-out) forwards;
+}
+
+.boot-rail {
+  width: 216px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--line-soft);
+  overflow: hidden;
+}
+
+.boot-rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--brand) 100%);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: ruleDraw 0.5s 0.04s var(--ease-out) forwards;
+}
+
+/* 2. Keyframe Primitives */
+@keyframes bootFadeIn {
   from {
-    opacity: 0.35;
-    transform: translateY(6px);
+    opacity: 0;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -115,12 +237,163 @@ html.is-theme-switching * {
   }
 }
 
+@keyframes bootLogoIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0.25;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(11px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rowGlide {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes chipPop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ruleDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes signalTrace {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sheenPass {
+  0% {
+    opacity: 0.12;
+    transform: translateX(-24px);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.92;
+    transform: translateX(0);
+  }
+}
+
+@keyframes motifSettle {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.58;
+  }
+  50% {
+    transform: scale(1.34);
+    opacity: 0.16;
+  }
+}
+
+/* 3. Per-Page Choreographed Classes */
 .intro-motion {
-  animation: arrive 0.24s var(--ease-out) both;
+  animation: arrive 0.3s var(--ease-out) backwards;
 }
 
 .intro-motion-delay {
-  animation: arrive 0.28s 0.03s var(--ease-out) both;
+  animation: arrive 0.36s 0.05s var(--ease-out) backwards;
+}
+
+.stagger-chip {
+  animation: chipPop 0.34s calc(0.1s + var(--stagger, 0) * 55ms) var(--ease-out) backwards;
+}
+
+.stagger-card {
+  animation: cardRise 0.38s calc(0.09s + var(--stagger, 0) * 52ms) var(--ease-out) backwards;
+}
+
+.stagger-row {
+  animation: rowGlide 0.4s calc(0.09s + var(--stagger, 0) * 75ms) var(--ease-out) backwards;
+}
+
+.jump-motion {
+  animation: arrive 0.34s 0.22s var(--ease-out) backwards;
+}
+
+.signal-trace {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: signalTrace 0.82s 0.14s var(--ease-out) backwards;
+}
+
+.symbol-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: signalTrace 0.6s calc(0.18s + var(--stagger, 0) * 80ms) var(--ease-out) backwards;
+}
+
+.sheen-sweep {
+  animation: sheenPass 0.9s 0.22s var(--ease-out) backwards;
+}
+
+.sport-motif {
+  animation: motifSettle 0.48s 0.24s var(--ease-out) backwards;
+}
+
+.signal-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 4.2s 1s ease-in-out infinite;
 }
 
 /* Shell & Skip Link */
@@ -383,6 +656,8 @@ main {
   height: 2px;
   background: var(--accent);
   flex-shrink: 0;
+  transform-origin: left;
+  animation: ruleDraw 0.44s 0.08s var(--ease-out) both;
 }
 
 .page-kicker {
@@ -466,6 +741,11 @@ main {
   background-image: var(--canvas-sheen);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   overflow: hidden;
+  transition: border-color var(--duration-base) ease;
+}
+
+.brand-canvas:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
 }
 
 :root[data-theme="light"] .brand-canvas {
@@ -650,6 +930,7 @@ main {
 
 .portal-link {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -662,6 +943,27 @@ main {
     border-color var(--duration-base) ease,
     background-color var(--duration-base) ease,
     box-shadow var(--duration-base) ease;
+}
+
+.portal-link::before,
+.fact-cell::before,
+.interest-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, transparent 92%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease-out);
+}
+
+.portal-link:hover::before,
+.fact-cell:hover::before,
+.interest-card:hover::before {
+  transform: scaleX(1);
 }
 
 .portal-link:hover {
@@ -900,6 +1202,8 @@ main {
   width: 100%;
   height: 1px;
   background: linear-gradient(90deg, var(--line) 0%, var(--line) 38%, var(--line-soft) 74%, transparent 100%);
+  transform-origin: left;
+  animation: ruleDraw 0.5s 0.12s var(--ease-out) both;
 }
 
 .lead-copy {
@@ -931,6 +1235,8 @@ html[lang="zh-CN"] .lead-copy {
 }
 
 .fact-cell {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -948,6 +1254,10 @@ html[lang="zh-CN"] .lead-copy {
   border-color: var(--accent);
   background: var(--surface-elevated);
   transform: translateY(-2px);
+}
+
+.fact-cell:hover .fact-icon {
+  transform: translateY(-1px) scale(1.06);
 }
 
 :root[data-theme="light"] .fact-cell {
@@ -970,6 +1280,7 @@ html[lang="zh-CN"] .lead-copy {
   background: var(--accent-soft);
   color: var(--accent);
   flex-shrink: 0;
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
 .fact-icon svg {
@@ -1004,6 +1315,8 @@ html[lang="zh-CN"] .lead-copy {
 }
 
 .interest-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1021,6 +1334,10 @@ html[lang="zh-CN"] .lead-copy {
   border-color: var(--accent);
   background: var(--surface-elevated);
   transform: translateY(-2px);
+}
+
+.interest-card:hover .interest-icon {
+  transform: translateY(-1px) scale(1.06);
 }
 
 :root[data-theme="light"] .interest-card {
@@ -1043,6 +1360,7 @@ html[lang="zh-CN"] .lead-copy {
   border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent);
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
 .interest-icon svg {
@@ -1091,6 +1409,7 @@ html[lang="zh-CN"] .lead-copy {
 }
 
 .exploration-row {
+  position: relative;
   display: grid;
   grid-template-columns: 56px 68px 0.92fr 1.32fr;
   align-items: center;
@@ -1100,8 +1419,31 @@ html[lang="zh-CN"] .lead-copy {
   transition: background-color 0.2s ease;
 }
 
+.exploration-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2.5px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.26s var(--ease-out);
+}
+
 .exploration-row:hover {
   background: var(--control-bg);
+}
+
+.exploration-row:hover::before {
+  transform: scaleY(1);
+}
+
+.exploration-row:hover .exploration-symbol {
+  color: var(--accent);
+  transform: translateX(3px);
 }
 
 .row-index {
@@ -1115,6 +1457,7 @@ html[lang="zh-CN"] .lead-copy {
 .exploration-symbol {
   width: 58px;
   color: var(--brand);
+  transition: color var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
 }
 
 .exploration-symbol svg {
@@ -1808,6 +2151,16 @@ html[lang="en"] .page-nav {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .boot-curtain {
+    display: none !important;
+  }
+
+  .signal-trace,
+  .symbol-draw {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
   }
 
   *,

@@ -52,6 +52,17 @@ const lightColor = siteConfig.themeColors.light;
           document.documentElement.dataset.theme = theme;
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', theme === 'light' ? lightColor : darkColor);
+
+          const prefersReduced =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const navEntry =
+            performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          const navType = navEntry && 'type' in navEntry ? navEntry.type : '';
+          const sameOriginRef =
+            Boolean(document.referrer) && document.referrer.indexOf(location.origin) === 0;
+          if (!prefersReduced && (!sameOriginRef || navType === 'reload')) {
+            document.documentElement.dataset.boot = 'pending';
+          }
         } catch {
           document.documentElement.dataset.theme = 'dark';
         }
@@ -59,6 +70,55 @@ const lightColor = siteConfig.themeColors.light;
     </script>
   </head>
   <body>
+    <!-- Restrained Frequency Opening Curtain (fresh visit / reload only) -->
+    <div class="boot-curtain" aria-hidden="true">
+      <div class="boot-stage">
+        <div class="boot-kicker">
+          <span class="boot-dot"></span>
+          <span>MID // FREQUENCY</span>
+        </div>
+
+        <div class="boot-visual">
+          <svg class="boot-logo" viewBox="0 0 132 42" fill="none">
+            <defs>
+              <linearGradient id="boot-mid-grad" x1="8" y1="6" x2="118" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--mark-grad-1)" />
+                <stop offset="100%" stop-color="var(--mark-grad-2)" />
+              </linearGradient>
+              <linearGradient id="boot-accent-grad" x1="58" y1="7" x2="126" y2="35" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="var(--accent-grad-1)" />
+                <stop offset="100%" stop-color="var(--accent-grad-2)" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M6 35L11.5 7H20.5L27.5 22L39.5 7H48.5L43 35H35.5L39.2 16.2L27.2 31.5H23.2L17.4 16.2L13.7 35H6Z"
+              fill="url(#boot-mid-grad)"
+            />
+            <path d="M59.8 7H67.8L66.3 14.2H58.3L59.8 7Z" fill="url(#boot-accent-grad)" />
+            <path d="M57.5 18.2H65.5L62.2 35H54.2L57.5 18.2Z" fill="url(#boot-mid-grad)" />
+            <path
+              fill-rule="evenodd"
+              d="M77.5 7H95C108.5 7 114.5 13 112.4 21.8C110.5 29.8 103 35 89.5 35H72L77.5 7ZM83.6 13.8L80.8 28.2H90.5C98.5 28.2 102.7 26.2 103.8 21.6C105 16.8 101.5 13.8 93.5 13.8H83.6Z"
+              fill="url(#boot-mid-grad)"
+            />
+            <path d="M117.5 28.4H124L122.7 35H116.2L117.5 28.4Z" fill="url(#boot-accent-grad)" />
+          </svg>
+
+          <svg class="boot-wave" viewBox="0 0 280 34" fill="none">
+            <path
+              class="boot-wave-path"
+              pathLength="100"
+              d="M0 17H78C92 17 98 11 106 11C114 11 120 25 128 25C136 25 142 5 150 5C158 5 164 29 172 29C180 29 186 12 194 12C202 12 208 17 220 17H280"
+            />
+          </svg>
+        </div>
+
+        <div class="boot-rail">
+          <span class="boot-rail-fill"></span>
+        </div>
+      </div>
+    </div>
+
     <a class="skip-link" href="#main">{dict.skipToContent}</a>
 
     <div class="site-shell">
@@ -75,6 +135,15 @@ const lightColor = siteConfig.themeColors.light;
         const themeButton = document.querySelector('[data-theme-toggle]');
         const themeColorMeta = document.querySelector('meta[name="theme-color"]');
         let switchTimer;
+
+        if (root.dataset.boot === 'pending') {
+          window.setTimeout(() => {
+            root.dataset.boot = 'leaving';
+          }, 540);
+          window.setTimeout(() => {
+            delete root.dataset.boot;
+          }, 920);
+        }
 
         const syncThemeUI = (theme) => {
           root.dataset.theme = theme;

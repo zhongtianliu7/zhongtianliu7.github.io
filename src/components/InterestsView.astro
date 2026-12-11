@@ -31,10 +31,10 @@ const dict = getDictionary(locale);
       </div>
     </div>
 
-    <div class="interests-grid intro-motion-delay" aria-label={dict.interestsListAria}>
+    <div class="interests-grid" aria-label={dict.interestsListAria}>
       {
-        profile.interests.map((item) => (
-          <article class="interest-card">
+        profile.interests.map((item, idx) => (
+          <article class="interest-card stagger-card" style={`--stagger: ${idx};`}>
             <div class="interest-card-top">
               <div class="interest-icon" aria-hidden="true">
                 <InterestIcon id={item.id} />

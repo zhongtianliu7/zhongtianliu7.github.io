@@ -14,7 +14,7 @@ const { locale, prevPage, prevLabel, nextPage, nextLabel } = Astro.props;
 const dict = getDictionary(locale);
 ---
 
-<nav class="page-jump-bar" aria-label={dict.pageNavAria}>
+<nav class="page-jump-bar jump-motion" aria-label={dict.pageNavAria}>
   <a class="jump-link prev-link" href={getPagePath(prevPage, locale)}>
     <svg
       viewBox="0 0 24 24"
