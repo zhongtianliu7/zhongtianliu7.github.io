@@ -30,8 +30,9 @@
   --grid-line: rgba(154, 196, 224, 0.09);
   --ruler-tick: rgba(154, 196, 224, 0.25);
   --orbit-line: rgba(132, 192, 228, 0.26);
-  --radar-sector: rgba(107, 196, 240, 0.17);
-  --spectrum-bar: rgba(107, 196, 240, 0.34);
+  --sport-line: rgba(132, 196, 232, 0.38);
+  --sport-fill: rgba(107, 196, 240, 0.11);
+  --sport-trail: rgba(107, 196, 240, 0.26);
   --echo-stroke: rgba(107, 196, 240, 0.3);
   --curve: rgba(120, 188, 226, 0.72);
   --curve-ghost: rgba(107, 196, 240, 0.28);
@@ -100,8 +101,9 @@
   --grid-line: rgba(19, 59, 89, 0.08);
   --ruler-tick: rgba(19, 59, 89, 0.24);
   --orbit-line: rgba(19, 105, 173, 0.25);
-  --radar-sector: rgba(19, 105, 173, 0.12);
-  --spectrum-bar: rgba(19, 105, 173, 0.3);
+  --sport-line: rgba(19, 105, 173, 0.36);
+  --sport-fill: rgba(19, 105, 173, 0.085);
+  --sport-trail: rgba(19, 105, 173, 0.24);
   --echo-stroke: rgba(19, 105, 173, 0.28);
   --curve: rgba(20, 94, 152, 0.54);
   --curve-ghost: rgba(19, 105, 173, 0.24);

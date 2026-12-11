@@ -12,18 +12,9 @@ const midGradId = `${idPrefix}-mid-grad`;
 const accentGradId = `${idPrefix}-accent-grad`;
 const sheenGradId = `${idPrefix}-sheen-grad`;
 const waveAreaId = `${idPrefix}-wave-area`;
-const radarId = `${idPrefix}-radar`;
 const clipId = `${idPrefix}-mid-clip`;
 
 const miniTicks = Array.from({ length: 15 }, (_, i) => 96 + i * 12);
-const miniSpectrum = [
-  { x: 16, h: 12 },
-  { x: 22, h: 22 },
-  { x: 28, h: 36 },
-  { x: 34, h: 52, peak: true },
-  { x: 40, h: 32 },
-  { x: 46, h: 18 },
-];
 ---
 
 <div class="brand-emblem" aria-hidden="true">
@@ -56,11 +47,6 @@ const miniSpectrum = [
         <stop offset="0%" stop-color="var(--wave-fill-1)" />
         <stop offset="52%" stop-color="var(--wave-fill-2)" />
         <stop offset="100%" stop-color="var(--wave-fill-1)" />
-      </linearGradient>
-
-      <linearGradient id={radarId} x1="322" y1="54" x2="346" y2="78" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--radar-sector)" />
-        <stop offset="100%" stop-color="var(--wave-fill-2)" />
       </linearGradient>
 
       <clipPath id={clipId}>
@@ -108,31 +94,39 @@ const miniSpectrum = [
     }
     <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 134V146H18M342 146H354V134" />
 
-    <!-- Left miniature frequency-spectrum bars -->
+    <!-- Miniature architectural sports motifs: Football (lower-left), Badminton (upper-right), Billiards (lower-right) -->
+    <!-- Football -->
     <g>
-      {
-        miniSpectrum.map((bar) => (
-          <rect
-            class={bar.peak ? 'spectrum-bar-peak' : 'spectrum-bar'}
-            x={bar.x}
-            y={76 - bar.h / 2}
-            width="2.6"
-            height={bar.h}
-            rx="1.3"
-          />
-        ))
-      }
-      <line class="canvas-tick-major" x1="13" y1="76" x2="52" y2="76" />
+      <path class="emblem-sport-trail" d="M12 132Q22 122 30 113" />
+      <g transform="translate(34 110) rotate(-14)">
+        <circle class="emblem-sport-line" cx="0" cy="0" r="14.5" />
+        <polygon class="sport-fill emblem-sport-line" points="0,-5.3 5,-1.6 3.1,4.3 -3.1,4.3 -5,-1.6" />
+        <path
+          class="emblem-sport-line"
+          d="M0,-5.3V-14M5,-1.6L13.5,-4.4M3.1,4.3L8.2,11.6M-3.1,4.3L-8.2,11.6M-5,-1.6L-13.5,-4.4"
+        />
+      </g>
     </g>
 
-    <!-- Right miniature polar radar dial -->
+    <!-- Badminton -->
     <g>
-      <path d="M322 76L335.2 55.8A24 24 0 0 1 345.8 72.6Z" fill={`url(#${radarId})`} />
-      <circle class="canvas-orbit" cx="322" cy="76" r="24" />
-      <circle class="canvas-orbit" cx="322" cy="76" r="14.5" stroke-dasharray="3.5 3.5" />
-      <path class="canvas-detail" d="M294 76H350M322 48V104" />
-      <circle class="signal-node-ring" cx="322" cy="76" r="5" />
-      <circle class="signal-node" cx="322" cy="76" r="2.1" />
+      <path class="emblem-sport-trail" d="M292 56Q306 50 315 45" />
+      <g transform="translate(326 40) rotate(-26) scale(-1 1)">
+        <path class="sport-fill emblem-sport-line" d="M-8,-3.2A3.3,3.3 0 1,0 -8,3.2Z" />
+        <path class="emblem-sport-line" d="M-6,-3.2L10,-8M-6,3.2L10,8M-6,0L11,0M10,-8Q12.5,0 10,8" />
+        <path class="emblem-sport-line" d="M2.5,-5.8Q4,0 2.5,5.8" />
+      </g>
+    </g>
+
+    <!-- Billiards -->
+    <g>
+      <path class="emblem-sport-trail" d="M308 117L324 106L348 124" />
+      <path class="emblem-sport-line" d="M286 130L299 122" />
+      <circle class="emblem-sport-line" cx="304.5" cy="119" r="4.2" />
+      <g transform="translate(326 106)">
+        <circle class="sport-fill emblem-sport-line" cx="0" cy="0" r="8.2" />
+        <circle class="emblem-sport-line" cx="0" cy="0" r="3.6" />
+      </g>
     </g>
 
     <!-- Dual oblique orbits -->

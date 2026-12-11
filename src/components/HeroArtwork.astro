@@ -6,17 +6,6 @@ interface Props {
 const { hint } = Astro.props;
 
 const rulerPositions = Array.from({ length: 35 }, (_, i) => 260 + i * 20);
-const spectrumBars = [
-  { x: 30, h: 18 },
-  { x: 39, h: 32 },
-  { x: 48, h: 52 },
-  { x: 57, h: 78 },
-  { x: 66, h: 108, peak: true },
-  { x: 75, h: 72 },
-  { x: 84, h: 46 },
-  { x: 93, h: 28 },
-  { x: 102, h: 16 },
-];
 ---
 
 <div class="brand-canvas intro-motion-delay" aria-hidden="true">
@@ -54,12 +43,6 @@ const spectrumBars = [
         <stop offset="0%" stop-color="var(--wave-fill-1)" />
         <stop offset="52%" stop-color="var(--wave-fill-2)" />
         <stop offset="100%" stop-color="var(--wave-fill-1)" />
-      </linearGradient>
-
-      <!-- Radar phase sector wedge -->
-      <linearGradient id="hero-radar-sector" x1="1096" y1="88" x2="1154" y2="146" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="var(--radar-sector)" />
-        <stop offset="100%" stop-color="var(--wave-fill-2)" />
       </linearGradient>
 
       <!-- Exact clipPath of the sculpted MID letters (translated by 12, 6) -->
@@ -119,33 +102,66 @@ const spectrumBars = [
     <text class="canvas-meta" x="28" y="28">MID // IDENTITY SYSTEM</text>
     <text class="canvas-meta" x="1084" y="28">FREQ · 01</text>
 
-    <!-- Layer 2: Left frequency-spectrum bar cluster & right precision polar radar dial -->
-    <g class="spectrum-cluster">
-      {
-        spectrumBars.map((bar) => (
-          <rect
-            class={bar.peak ? 'spectrum-bar-peak' : 'spectrum-bar'}
-            x={bar.x}
-            y={146 - bar.h / 2}
-            width="4"
-            height={bar.h}
-            rx="2"
-          />
-        ))
-      }
-      <line class="canvas-tick-major" x1="26" y1="146" x2="112" y2="146" />
+    <!-- Layer 2: Subtle architectural blueprint sports motifs (Football / Badminton / Billiards) -->
+    <!-- 2A: Football — lower-left geodesic wireframe + subtle curved trajectory arc -->
+    <g class="sport-motif">
+      <path class="sport-trail" d="M30 238Q56 218 76 196" />
+      <path class="sport-trail" d="M112 174Q128 164 146 158" />
+      <g transform="translate(82 194) rotate(-14)">
+        <circle class="sport-line" cx="0" cy="0" r="32" />
+        <polygon class="sport-fill sport-line" points="0,-11.5 10.9,-3.5 6.8,9.3 -6.8,9.3 -10.9,-3.5" />
+        <path
+          class="sport-line"
+          d="M0,-11.5V-23.5M10.9,-3.5L22.3,-7.2M6.8,9.3L13.8,19M-6.8,9.3L-13.8,19M-10.9,-3.5L-22.3,-7.2"
+        />
+        <path
+          class="sport-line-soft"
+          d="M-11,-30L0,-23.5L11,-30M25.5,-19.2L22.3,-7.2L31.8,3.4M26.5,17.8L13.8,19L5.5,31.5M-5.5,31.5L-13.8,19L-26.5,17.8M-31.8,3.4L-22.3,-7.2L-25.5,-19.2"
+        />
+      </g>
     </g>
 
-    <g class="radar-dial">
-      <path d="M1096 146L1127.8 97.5A58 58 0 0 1 1153.4 137.9Z" fill="url(#hero-radar-sector)" />
-      <circle class="canvas-orbit" cx="1096" cy="146" r="58" />
-      <circle class="canvas-orbit" cx="1096" cy="146" r="38" stroke-dasharray="5 5" />
-      <circle class="canvas-detail" cx="1096" cy="146" r="18" />
-      <path class="canvas-detail" d="M1028 146H1164M1096 78V214" />
-      <path class="canvas-tick-major" d="M1096 82V90M1096 202V210M1032 146H1040M1152 146H1160" />
-      <circle class="signal-node-ring" cx="1096" cy="146" r="8.5" />
-      <circle class="signal-node" cx="1096" cy="146" r="3.5" />
-      <circle class="signal-node" cx="1128" cy="98" r="2.6" />
+    <!-- 2B: Badminton — upper-right aerodynamic shuttlecock wireframe (cork-first) + parabolic flight trail -->
+    <g class="sport-motif">
+      <path class="sport-trail" d="M998 128Q1036 112 1068 98" />
+      <g transform="translate(1096 86) rotate(-26) scale(-1 1)">
+        <!-- Cork dome -->
+        <path class="sport-fill sport-line" d="M-16,-6.2A6.5,6.5 0 1,0 -16,6.2Z" />
+        <line class="sport-line" x1="-12.5" y1="-6.4" x2="-12.5" y2="6.4" />
+        <!-- Feather skirt contour & ribs -->
+        <path class="sport-line" d="M-12.5,-6.2L19,-15.5M-12.5,6.2L19,15.5" />
+        <path
+          class="sport-line-soft"
+          d="M-12.5,-3L20.5,-7.6M-12.5,0L21,0M-12.5,3L20.5,7.6"
+        />
+        <!-- Cross-stitch binding arcs -->
+        <path class="sport-line-soft" d="M-2,-9.2Q0.5,0 -2,9.2M8.5,-12.2Q11.5,0 8.5,12.2" />
+        <!-- Delicate scalloped feather crown tips -->
+        <path
+          class="sport-line"
+          d="M19,-15.5Q23.5,-11.5 20.5,-7.6Q24.5,-3.8 21,0Q24.5,3.8 20.5,7.6Q23.5,11.5 19,15.5"
+        />
+      </g>
+      <circle class="signal-node" cx="1116" cy="76" r="2.2" />
+    </g>
+
+    <!-- 2C: Billiards — lower-right cue, cue-ball & 8-ball bank-shot reflection geometry -->
+    <g class="sport-motif">
+      <!-- Subtle cushion-pocket arc & reflection trajectory -->
+      <path class="sport-trail" d="M1066 205L1094 188L1154 232" />
+      <path class="sport-line-soft" d="M1146 242A12 12 0 0 1 1164 224" />
+      <!-- Minimalist tapered cue stick line -->
+      <path class="sport-line" d="M1014 238L1044 219" />
+      <circle class="signal-node" cx="1044.5" cy="218.7" r="1.9" />
+      <!-- Cue ball -->
+      <circle class="sport-line" cx="1057" cy="211" r="9" />
+      <!-- Target 8-ball with geometric inner badge -->
+      <g transform="translate(1105 186)">
+        <circle class="sport-fill sport-line" cx="0" cy="0" r="16.5" />
+        <circle class="sport-line" cx="0" cy="0" r="7.4" />
+        <circle class="sport-line" cx="0" cy="-2.2" r="2.05" />
+        <circle class="sport-line" cx="0" cy="2.35" r="2.45" />
+      </g>
     </g>
 
     <!-- Layer 3: Dual-plane oblique orbital rings & signal harmonic envelope -->
