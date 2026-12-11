@@ -1,0 +1,37 @@
+---
+import { getPagePath } from '../data/site';
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<nav class="portal-grid intro-motion-delay" aria-label={dict.portalAria}>
+  {
+    dict.home.portals.map((item) => (
+      <a class="portal-link" href={getPagePath(item.page, locale)}>
+        <div class="portal-top">
+          <span class="portal-index">{item.index}</span>
+          <svg
+            class="portal-arrow"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </div>
+        <h2 class="portal-title">{item.title}</h2>
+        <p class="portal-desc">{item.description}</p>
+      </a>
+    ))
+  }
+</nav>

@@ -1,0 +1,60 @@
+---
+import ExploreSymbol from './ExploreSymbol.astro';
+import PageJumpBar from './PageJumpBar.astro';
+import { profile } from '../data/profile';
+import { getDictionary, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<BaseLayout locale={locale} page="explore">
+  <section class="subpage-stage intro-motion" aria-labelledby="explore-title">
+    <div class="page-kicker">
+      <span class="section-tick" aria-hidden="true"></span>
+      <span>{dict.explore.kicker}</span>
+      <span class="caption-en">{dict.explore.captionEn}</span>
+    </div>
+
+    <div class="subpage-head">
+      <h1 class="page-title" id="explore-title">{dict.explore.title}</h1>
+      <p class="subpage-subtitle">{dict.explore.subtitle}</p>
+    </div>
+
+    <div class="exploration-list intro-motion-delay">
+      {
+        profile.explorations.map((item) => (
+          <article class="exploration-row">
+            <span class="row-index">{item.index}</span>
+            <div class="exploration-symbol" aria-hidden="true">
+              <ExploreSymbol id={item.id} />
+            </div>
+            <div class="exploration-name">
+              <h2>{item.title[locale]}</h2>
+              <span>{item.captionEn}</span>
+            </div>
+            <div class="exploration-description">
+              <p>{item.description[locale]}</p>
+              <div class="topic-tags">
+                {item.tags.map((tag) => <span>{tag[locale]}</span>)}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <PageJumpBar
+      locale={locale}
+      prevPage="interests"
+      prevLabel={dict.explore.prevLabel}
+      nextPage="home"
+      nextLabel={dict.explore.nextLabel}
+    />
+  </section>
+</BaseLayout>

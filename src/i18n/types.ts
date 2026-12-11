@@ -1,0 +1,84 @@
+export type Locale = 'zh' | 'en';
+
+export type PageKey = 'home' | 'about' | 'interests' | 'explore';
+
+export type LocalizedText = Record<Locale, string>;
+
+export type InterestIconId =
+  | 'football'
+  | 'billiards'
+  | 'badminton'
+  | 'fitness'
+  | 'calligraphy'
+  | 'travel';
+
+export type ExploreSymbolId = 'signal' | 'code' | 'ai';
+
+export interface PageMeta {
+  title: string;
+  description: string;
+}
+
+export interface SiteDictionary {
+  htmlLang: string;
+  skipToContent: string;
+  brandHomeAria: string;
+  navAria: string;
+  pageNavAria: string;
+  traitsAria: string;
+  portalAria: string;
+  interestsListAria: string;
+  nav: Record<PageKey, string>;
+  languageSwitch: {
+    ariaLabel: string;
+    title: string;
+  };
+  themeToggle: {
+    toLightLabel: string;
+    toDarkLabel: string;
+    toLightAria: string;
+    toDarkAria: string;
+  };
+  meta: Record<PageKey, PageMeta>;
+  home: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    canvasHint: string;
+    portals: Array<{
+      page: Exclude<PageKey, 'home'>;
+      index: string;
+      title: string;
+      description: string;
+    }>;
+  };
+  about: {
+    kicker: string;
+    captionEn: string;
+    titleLine1: string;
+    titleLine2: string;
+    leadCopy: string;
+    secondaryCopy: string;
+    prevLabel: string;
+    nextLabel: string;
+  };
+  interests: {
+    kicker: string;
+    captionEn: string;
+    title: string;
+    subtitle: string;
+    prevLabel: string;
+    nextLabel: string;
+  };
+  explore: {
+    kicker: string;
+    captionEn: string;
+    title: string;
+    subtitle: string;
+    prevLabel: string;
+    nextLabel: string;
+  };
+  footer: {
+    tagline: string;
+  };
+}

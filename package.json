@@ -1,9 +1,21 @@
 {
-  "name": "mid-design-prototypes",
-  "version": "0.0.0",
+  "name": "mid-personal-site",
+  "version": "1.0.0",
   "private": true,
-  "description": "MID 阶段二视觉原型，仅用于设计评审。",
+  "type": "module",
+  "description": "MID — 综合型长期个人数字空间（Astro + TypeScript + 原生 CSS）",
   "scripts": {
-    "preview": "node preview-server.mjs"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "preview:prototypes": "node preview-server.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

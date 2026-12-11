@@ -1,0 +1,52 @@
+---
+interface Props {
+  variant?: 'header' | 'footer';
+}
+
+const { variant = 'header' } = Astro.props;
+const isHeader = variant === 'header';
+---
+
+{
+  isHeader ? (
+    <svg class="brand-art" viewBox="0 0 132 42" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="nav-mid-grad" x1="8" y1="6" x2="118" y2="36" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="var(--mark-grad-1)" />
+          <stop offset="100%" stop-color="var(--mark-grad-2)" />
+        </linearGradient>
+        <linearGradient id="nav-accent-grad" x1="58" y1="7" x2="126" y2="35" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="var(--accent-grad-1)" />
+          <stop offset="100%" stop-color="var(--accent-grad-2)" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M6 35L11.5 7H20.5L27.5 22L39.5 7H48.5L43 35H35.5L39.2 16.2L27.2 31.5H23.2L17.4 16.2L13.7 35H6Z"
+        fill="url(#nav-mid-grad)"
+      />
+      <path d="M59.8 7H67.8L66.3 14.2H58.3L59.8 7Z" fill="url(#nav-accent-grad)" />
+      <path d="M57.5 18.2H65.5L62.2 35H54.2L57.5 18.2Z" fill="url(#nav-mid-grad)" />
+      <path
+        fill-rule="evenodd"
+        d="M77.5 7H95C108.5 7 114.5 13 112.4 21.8C110.5 29.8 103 35 89.5 35H72L77.5 7ZM83.6 13.8L80.8 28.2H90.5C98.5 28.2 102.7 26.2 103.8 21.6C105 16.8 101.5 13.8 93.5 13.8H83.6Z"
+        fill="url(#nav-mid-grad)"
+      />
+      <path d="M117.5 28.4H124L122.7 35H116.2L117.5 28.4Z" fill="url(#nav-accent-grad)" />
+    </svg>
+  ) : (
+    <svg class="footer-brand-art" viewBox="0 0 132 42" fill="none" aria-hidden="true">
+      <path
+        d="M6 35L11.5 7H20.5L27.5 22L39.5 7H48.5L43 35H35.5L39.2 16.2L27.2 31.5H23.2L17.4 16.2L13.7 35H6Z"
+        fill="var(--text)"
+      />
+      <path d="M59.8 7H67.8L66.3 14.2H58.3L59.8 7Z" fill="var(--accent)" />
+      <path d="M57.5 18.2H65.5L62.2 35H54.2L57.5 18.2Z" fill="var(--text)" />
+      <path
+        fill-rule="evenodd"
+        d="M77.5 7H95C108.5 7 114.5 13 112.4 21.8C110.5 29.8 103 35 89.5 35H72L77.5 7ZM83.6 13.8L80.8 28.2H90.5C98.5 28.2 102.7 26.2 103.8 21.6C105 16.8 101.5 13.8 93.5 13.8H83.6Z"
+        fill="var(--text)"
+      />
+      <path d="M117.5 28.4H124L122.7 35H116.2L117.5 28.4Z" fill="var(--accent)" />
+    </svg>
+  )
+}

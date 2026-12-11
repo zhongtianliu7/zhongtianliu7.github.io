@@ -1,0 +1,47 @@
+---
+import { getPagePath } from '../data/site';
+import { getDictionary, type Locale, type PageKey } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  prevPage: PageKey;
+  prevLabel: string;
+  nextPage: PageKey;
+  nextLabel: string;
+}
+
+const { locale, prevPage, prevLabel, nextPage, nextLabel } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<nav class="page-jump-bar" aria-label={dict.pageNavAria}>
+  <a class="jump-link prev-link" href={getPagePath(prevPage, locale)}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M19 12H5m6-6-6 6 6 6" />
+    </svg>
+    <span>{prevLabel}</span>
+  </a>
+
+  <a class="jump-link next-link" href={getPagePath(nextPage, locale)}>
+    <span>{nextLabel}</span>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14m-6-6 6 6-6 6" />
+    </svg>
+  </a>
+</nav>

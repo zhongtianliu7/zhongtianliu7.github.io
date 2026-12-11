@@ -1,0 +1,36 @@
+---
+import HeroArtwork from './HeroArtwork.astro';
+import PortalGrid from './PortalGrid.astro';
+import { profile } from '../data/profile';
+import { getDictionary, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<BaseLayout locale={locale} page="home">
+  <section class="home-stage" aria-labelledby="hero-title">
+    <div class="hero-intro intro-motion">
+      <div class="hero-summary">
+        <p class="eyebrow">
+          <span class="small-rule" aria-hidden="true"></span>
+          <span>{dict.home.eyebrow}</span>
+        </p>
+        <h1 class="hero-identity" id="hero-title">{dict.home.title}</h1>
+        <p class="hero-lead">{dict.home.lead}</p>
+      </div>
+
+      <div class="hero-traits" aria-label={dict.traitsAria}>
+        {profile.traits.map((trait) => <span class="trait-chip">{trait.label[locale]}</span>)}
+      </div>
+    </div>
+
+    <HeroArtwork hint={dict.home.canvasHint} />
+    <PortalGrid locale={locale} />
+  </section>
+</BaseLayout>

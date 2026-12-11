@@ -1,0 +1,56 @@
+---
+import type { InterestIconId } from '../i18n/types';
+
+interface Props {
+  id: InterestIconId;
+}
+
+const { id } = Astro.props;
+---
+
+{
+  id === 'football' && (
+    <svg viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="10.5" />
+      <path d="m14 8.5 4.8 3.6-1.8 5.6h-6l-1.8-5.6L14 8.5ZM14 8.5V3.5m4.8 8.6 4.7-1.6m-6.5 7.2 2.9 4.5m-8.9-4.5-2.9 4.5m1.1-10.1-4.7-1.6" />
+    </svg>
+  )
+}
+{
+  id === 'billiards' && (
+    <svg viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="10.5" />
+      <circle cx="14" cy="11.5" r="2.1" />
+      <circle cx="14" cy="16.4" r="2.6" />
+    </svg>
+  )
+}
+{
+  id === 'badminton' && (
+    <svg viewBox="0 0 28 28" fill="none">
+      <path d="m11 21-4-7L4 4l9 2 10 6-7 5-5 4Zm-4-7 13-5M11 21 9 6M7 14l9 2m-5 5 2 2.5a2.8 2.8 0 0 0 3.8-3.8L16 17" />
+    </svg>
+  )
+}
+{
+  id === 'fitness' && (
+    <svg viewBox="0 0 28 28" fill="none">
+      <path d="M8 14h12M5.5 9v10M8.5 6v16M19.5 6v16M22.5 9v10M3 11.5v5M25 11.5v5" />
+    </svg>
+  )
+}
+{
+  id === 'calligraphy' && (
+    <svg viewBox="0 0 28 28" fill="none">
+      <path d="m8.5 20.5 2.8-6.5L21.5 3.8l2.7 2.7-10.2 10.2-5.5 3.8ZM11.3 14l2.7 2.7M4.5 24.5c6.5-2.6 9.5 2.2 16-1" />
+    </svg>
+  )
+}
+{
+  id === 'travel' && (
+    <svg viewBox="0 0 28 28" fill="none">
+      <path d="m3.5 23.5 7.5-14 4.8 9 3-5.5 5.7 10.5h-21ZM8.3 14.8l2.7 1.8 2.8-1.8" />
+      <circle cx="20.5" cy="7" r="2.6" />
+    </svg>
+  )
+}

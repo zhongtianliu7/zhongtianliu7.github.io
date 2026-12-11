@@ -1,0 +1,90 @@
+---
+import { getAlternateLocale, getPagePath, NAV_ORDER } from '../data/site';
+import { getDictionary, type Locale, type PageKey } from '../i18n';
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+  locale: Locale;
+  currentPage: PageKey;
+}
+
+const { locale, currentPage } = Astro.props;
+const dict = getDictionary(locale);
+const otherLocale = getAlternateLocale(locale);
+const switchHref = getPagePath(currentPage, otherLocale);
+const homeHref = getPagePath('home', locale);
+---
+
+<header class="site-header">
+  <a class="brand" href={homeHref} aria-label={dict.brandHomeAria}>
+    <BrandMark variant="header" />
+  </a>
+
+  <div class="header-right">
+    <nav class="page-nav" aria-label={dict.navAria}>
+      {
+        NAV_ORDER.map((page) => (
+          <a
+            href={getPagePath(page, locale)}
+            aria-current={page === currentPage ? 'page' : undefined}
+          >
+            {dict.nav[page]}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-controls">
+      <a
+        class="language-button"
+        href={switchHref}
+        hreflang={otherLocale === 'zh' ? 'zh-CN' : 'en'}
+        aria-label={dict.languageSwitch.ariaLabel}
+        title={dict.languageSwitch.title}
+      >
+        <span data-lang-opt="zh" data-active={locale === 'zh' ? 'true' : 'false'}>中</span>
+        <span data-lang-opt="en" data-active={locale === 'en' ? 'true' : 'false'}>EN</span>
+      </a>
+
+      <button
+        type="button"
+        class="theme-button"
+        data-theme-toggle
+        data-aria-to-light={dict.themeToggle.toLightAria}
+        data-aria-to-dark={dict.themeToggle.toDarkAria}
+        aria-label={dict.themeToggle.toLightAria}
+        title={dict.themeToggle.toLightAria}
+      >
+        <span class="theme-icon-wrap" aria-hidden="true">
+          <svg
+            class="theme-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20.5 14A8.7 8.7 0 0 1 10 3.5 8.7 8.7 0 1 0 20.5 14Z" />
+          </svg>
+          <svg
+            class="theme-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+            />
+          </svg>
+        </span>
+        <span class="theme-label theme-label-to-light">{dict.themeToggle.toLightLabel}</span>
+        <span class="theme-label theme-label-to-dark">{dict.themeToggle.toDarkLabel}</span>
+      </button>
+    </div>
+  </div>
+</header>

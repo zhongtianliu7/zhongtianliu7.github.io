@@ -1,0 +1,104 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   MID Design System Tokens — Scheme B (频域 / Frequency)
+   Centralized color, typography, layout, radius & motion tokens.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Dark Theme Surface & Ink Palette */
+  --bg: #0b1117;
+  --bg-glow: radial-gradient(74% 56% at 50% 0%, rgba(107, 196, 240, 0.095), transparent 72%);
+  --surface: #111b24;
+  --surface-elevated: #162431;
+  --surface-hover: #1b2c3b;
+  --canvas-bg: linear-gradient(145deg, rgba(19, 32, 44, 0.88) 0%, rgba(12, 20, 28, 0.94) 100%);
+  --text: #eef4f9;
+  --muted: #9eb3c6;
+  --faint: #778fa3;
+  --brand: #b9e2f7;
+  --accent: #6bc4f0;
+  --accent-soft: rgba(107, 196, 240, 0.14);
+  --line: #273a4a;
+  --line-soft: #1b2b38;
+
+  /* Brand Artwork & Signal Layers */
+  --grid-line: rgba(154, 196, 224, 0.09);
+  --orbit-line: rgba(132, 192, 228, 0.22);
+  --echo-stroke: rgba(107, 196, 240, 0.26);
+  --curve: rgba(114, 178, 214, 0.62);
+  --curve-ghost: rgba(107, 196, 240, 0.26);
+  --on-mark: #0c263b;
+  --mark-grad-1: #dceefa;
+  --mark-grad-2: #8ec6e6;
+  --mark-edge: rgba(255, 255, 255, 0.28);
+  --accent-grad-1: #96dcff;
+  --accent-grad-2: #4eb2e6;
+
+  /* Interactive Controls & Chips */
+  --control-bg: rgba(185, 226, 247, 0.065);
+  --control-active-bg: rgba(107, 196, 240, 0.22);
+  --control-border: #2a3f50;
+  --tag-bg: rgba(185, 226, 247, 0.065);
+
+  /* Typography */
+  --font-display: "Sora", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-sans: "Manrope", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", "Consolas", monospace;
+
+  /* Layout & Geometry */
+  --container-max: 1180px;
+  --header-height: 78px;
+  --radius-sm: 7px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 220ms;
+  --duration-theme: 280ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Light Theme Surface & Ink Palette */
+  --bg: #f4f8fb;
+  --bg-glow: radial-gradient(74% 56% at 50% 0%, rgba(19, 105, 173, 0.075), transparent 72%);
+  --surface: #eaf1f6;
+  --surface-elevated: #ffffff;
+  --surface-hover: #e2edf5;
+  --canvas-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 241, 248, 0.94) 100%);
+  --text: #10202d;
+  --muted: #465d6f;
+  --faint: #5b7386;
+  --brand: #133b59;
+  --accent: #1369ad;
+  --accent-soft: rgba(19, 105, 173, 0.1);
+  --line: #c4d4e0;
+  --line-soft: #d9e4ec;
+
+  /* Brand Artwork & Signal Layers */
+  --grid-line: rgba(19, 59, 89, 0.075);
+  --orbit-line: rgba(19, 105, 173, 0.2);
+  --echo-stroke: rgba(19, 105, 173, 0.24);
+  --curve: rgba(24, 96, 152, 0.45);
+  --curve-ghost: rgba(19, 105, 173, 0.2);
+  --on-mark: #f4f8fb;
+  --mark-grad-1: #164163;
+  --mark-grad-2: #0f2940;
+  --mark-edge: rgba(255, 255, 255, 0.16);
+  --accent-grad-1: #1d84d1;
+  --accent-grad-2: #125c98;
+
+  /* Interactive Controls & Chips */
+  --control-bg: rgba(19, 59, 89, 0.045);
+  --control-active-bg: rgba(19, 105, 173, 0.14);
+  --control-border: #bfd0de;
+  --tag-bg: rgba(19, 59, 89, 0.05);
+}

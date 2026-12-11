@@ -1,0 +1,129 @@
+---
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { getPagePath, siteConfig, withBase } from '../data/site';
+import { getDictionary, type Locale, type PageKey } from '../i18n';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+}
+
+const { locale, page } = Astro.props;
+const dict = getDictionary(locale);
+const meta = dict.meta[page];
+const zhPath = getPagePath(page, 'zh');
+const enPath = getPagePath(page, 'en');
+const faviconHref = withBase('/favicon.svg');
+const themeStorageKey = siteConfig.themeStorageKey;
+const darkColor = siteConfig.themeColors.dark;
+const lightColor = siteConfig.themeColors.light;
+---
+
+<!doctype html>
+<html lang={dict.htmlLang} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="theme-color" content={darkColor} data-dark={darkColor} data-light={lightColor} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <link rel="alternate" hreflang="zh-CN" href={zhPath} />
+    <link rel="alternate" hreflang="en" href={enPath} />
+    <link rel="alternate" hreflang="x-default" href={zhPath} />
+    <script is:inline define:vars={{ themeStorageKey, darkColor, lightColor }}>
+      (() => {
+        try {
+          const saved = localStorage.getItem(themeStorageKey);
+          const prefersLight =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          const theme =
+            saved === 'light' || saved === 'dark' ? saved : prefersLight ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? lightColor : darkColor);
+        } catch {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{dict.skipToContent}</a>
+
+    <div class="site-shell">
+      <SiteHeader locale={locale} currentPage={page} />
+      <main id="main">
+        <slot />
+      </main>
+      <SiteFooter locale={locale} />
+    </div>
+
+    <script is:inline define:vars={{ themeStorageKey, darkColor, lightColor }}>
+      (() => {
+        const root = document.documentElement;
+        const themeButton = document.querySelector('[data-theme-toggle]');
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+        let switchTimer;
+
+        const syncThemeUI = (theme) => {
+          root.dataset.theme = theme;
+          if (themeColorMeta) {
+            themeColorMeta.setAttribute('content', theme === 'light' ? lightColor : darkColor);
+          }
+          if (themeButton instanceof HTMLElement) {
+            const label =
+              theme === 'dark'
+                ? themeButton.dataset.ariaToLight || 'Switch to light mode'
+                : themeButton.dataset.ariaToDark || 'Switch to dark mode';
+            themeButton.setAttribute('aria-label', label);
+            themeButton.setAttribute('title', label);
+          }
+        };
+
+        const currentTheme = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
+        syncThemeUI(currentTheme());
+
+        if (themeButton) {
+          themeButton.addEventListener('click', () => {
+            const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+            root.classList.add('is-theme-switching');
+            clearTimeout(switchTimer);
+            switchTimer = window.setTimeout(() => {
+              root.classList.remove('is-theme-switching');
+            }, 300);
+
+            syncThemeUI(nextTheme);
+            try {
+              localStorage.setItem(themeStorageKey, nextTheme);
+            } catch {}
+          });
+        }
+
+        if (window.matchMedia) {
+          const media = window.matchMedia('(prefers-color-scheme: light)');
+          const handleSystemChange = (event) => {
+            try {
+              const saved = localStorage.getItem(themeStorageKey);
+              if (saved === 'light' || saved === 'dark') return;
+            } catch {}
+            syncThemeUI(event.matches ? 'light' : 'dark');
+          };
+          if (typeof media.addEventListener === 'function') {
+            media.addEventListener('change', handleSystemChange);
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

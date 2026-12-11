@@ -1,0 +1,115 @@
+---
+interface Props {
+  hint: string;
+}
+
+const { hint } = Astro.props;
+---
+
+<div class="brand-canvas intro-motion-delay" aria-hidden="true">
+  <svg class="hero-mark" viewBox="0 0 1200 280" fill="none">
+    <defs>
+      <linearGradient id="hero-mid-grad" x1="150" y1="36" x2="940" y2="246" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--mark-grad-1)" />
+        <stop offset="100%" stop-color="var(--mark-grad-2)" />
+      </linearGradient>
+      <linearGradient id="hero-accent-grad" x1="510" y1="40" x2="980" y2="240" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="var(--accent-grad-1)" />
+        <stop offset="100%" stop-color="var(--accent-grad-2)" />
+      </linearGradient>
+      <clipPath id="hero-mid-clip">
+        <path
+          d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145Z"
+        />
+        <path d="M517 114H577L551 236H491L517 114Z" />
+        <path
+          fill-rule="evenodd"
+          d="M664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44ZM709 91L688 189H756C814 189 845 178 853 147C862 112 836 91 778 91H709Z"
+        />
+      </clipPath>
+    </defs>
+
+    <!-- Layer 1: Architectural calibration grid & orbital radar rings -->
+    <path
+      class="canvas-grid"
+      d="M0 70H1200M0 140H1200M0 210H1200M120 0V280M360 0V280M600 0V280M840 0V280M1080 0V280"
+    />
+    <ellipse class="canvas-orbit" cx="556" cy="142" rx="468" ry="102" transform="rotate(-8 556 142)" />
+    <ellipse
+      class="canvas-orbit"
+      cx="556"
+      cy="142"
+      rx="350"
+      ry="70"
+      transform="rotate(6 556 142)"
+      stroke-dasharray="6 7"
+    />
+    <circle class="canvas-orbit" cx="1074" cy="116" r="52" />
+    <circle class="canvas-orbit" cx="1074" cy="116" r="24" stroke-dasharray="4 4" />
+    <path class="canvas-detail" d="M1012 116H1136M1074 54V178" />
+    <path class="canvas-corner" d="M6 26V6H26M1174 6H1194V26M6 254V274H26M1174 274H1194V254" />
+    <text class="canvas-meta" x="28" y="30">MID // IDENTITY SYSTEM</text>
+    <text class="canvas-meta" x="1032" y="30">FREQ · 01</text>
+
+    <!-- Layer 2: Offset wireframe blueprint echo -->
+    <g class="mark-echo" transform="translate(12 -10)">
+      <path
+        d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145Z"
+      />
+      <path d="M532 44H592L581 96H521L532 44ZM517 114H577L551 236H491L517 114Z" />
+      <path
+        fill-rule="evenodd"
+        d="M664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44ZM709 91L688 189H756C814 189 845 178 853 147C862 112 836 91 778 91H709Z"
+      />
+    </g>
+
+    <!-- Layer 3: Ghost harmonic echo wave -->
+    <path
+      class="signal-ghost"
+      d="M0 156H250C294 156 312 128 344 128C376 128 394 180 426 180C458 180 478 90 510 90C544 90 562 204 596 204C628 204 650 112 686 112C718 112 738 156 780 156H1200"
+    />
+
+    <!-- Layer 4: Sculpted artistic MID monumental letterforms -->
+    <path
+      d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145Z"
+      fill="url(#hero-mid-grad)"
+    />
+    <path d="M532 44H592L581 96H521L532 44Z" fill="url(#hero-accent-grad)" />
+    <path d="M517 114H577L551 236H491L517 114Z" fill="url(#hero-mid-grad)" />
+    <path
+      fill-rule="evenodd"
+      d="M664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44ZM709 91L688 189H756C814 189 845 178 853 147C862 112 836 91 778 91H709Z"
+      fill="url(#hero-mid-grad)"
+    />
+    <path d="M936 196H980L971.5 236H927.5L936 196Z" fill="url(#hero-accent-grad)" />
+
+    <!-- Precision sheen edge strokes -->
+    <path
+      class="mark-edge"
+      d="M145 236L186 44H254L308 152L392 44H460L419 236H361L388 108L304 212H274L229 108L203 236H145ZM517 114H577L551 236H491L517 114ZM664 44H790C888 44 934 86 918 148C903 206 846 236 746 236H623L664 44Z"
+    />
+
+    <!-- Layer 5: Modulated chirp signal ribbon + inverted pass-through -->
+    <path
+      class="signal-back"
+      d="M0 144H286C318 144 328 128 346 128C365 128 378 172 396 172C414 172 426 102 446 102C466 102 480 202 500 202C520 202 536 72 558 72C578 72 594 212 616 212C636 212 650 118 670 118C690 118 706 160 728 160C748 160 760 144 786 144H1200"
+    />
+    <g clip-path="url(#hero-mid-clip)">
+      <path
+        class="signal-front"
+        d="M0 144H286C318 144 328 128 346 128C365 128 378 172 396 172C414 172 426 102 446 102C466 102 480 202 500 202C520 202 536 72 558 72C578 72 594 212 616 212C636 212 650 118 670 118C690 118 706 160 728 160C748 160 760 144 786 144H1200"
+      />
+    </g>
+
+    <!-- Signal intersection nodes -->
+    <circle class="signal-node-ring" cx="558" cy="72" r="10" />
+    <circle class="signal-node" cx="558" cy="72" r="3.8" />
+    <circle class="signal-node" cx="446" cy="102" r="3" />
+    <circle class="signal-node" cx="1074" cy="116" r="3.5" />
+  </svg>
+
+  <div class="canvas-caption">
+    <span>SIGNAL · FORM · MOTION</span>
+    <span>{hint}</span>
+  </div>
+</div>

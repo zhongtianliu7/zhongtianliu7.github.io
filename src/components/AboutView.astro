@@ -1,0 +1,59 @@
+---
+import PageJumpBar from './PageJumpBar.astro';
+import { profile } from '../data/profile';
+import { getDictionary, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<BaseLayout locale={locale} page="about">
+  <section class="subpage-stage intro-motion" aria-labelledby="about-title">
+    <div class="page-kicker">
+      <span class="section-tick" aria-hidden="true"></span>
+      <span>{dict.about.kicker}</span>
+      <span class="caption-en">{dict.about.captionEn}</span>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-left">
+        <h1 class="page-title" id="about-title">
+          <span>{dict.about.titleLine1}</span><br />
+          <span class="muted-title">{dict.about.titleLine2}</span>
+        </h1>
+        <div class="personal-traits" aria-label={dict.traitsAria}>
+          {profile.traits.map((trait) => <span class="trait-chip">{trait.label[locale]}</span>)}
+        </div>
+      </div>
+
+      <div class="about-right">
+        <p class="lead-copy">{dict.about.leadCopy}</p>
+        <p class="secondary-copy">{dict.about.secondaryCopy}</p>
+      </div>
+    </div>
+
+    <div class="facts-strip intro-motion-delay">
+      {
+        profile.aboutFacts.map((fact) => (
+          <div class="fact-cell">
+            <span class="fact-label">{fact.label[locale]}</span>
+            <span class="fact-value">{fact.value[locale]}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <PageJumpBar
+      locale={locale}
+      prevPage="home"
+      prevLabel={dict.about.prevLabel}
+      nextPage="interests"
+      nextLabel={dict.about.nextLabel}
+    />
+  </section>
+</BaseLayout>

@@ -16,93 +16,88 @@
 
 ## 2. 已确定的视觉风格
 
-> **当前状态（2026-12-10）**：**最终视觉方案尚未由用户确认。**
-> 阶段二已产出 A、B、C 三套可预览静态原型（此前 Codex 推荐方案 C），在用户明确选定或提出组合修改意见前，**禁止**擅自认定某一方案为最终定稿，也**禁止**擅自改写现有原型风格。
+> **当前状态（2026-12-11 已由用户最终确认）**：正式定稿采用 **方案 B「频域」（Frequency）** —— 冷静现代科技感 + 信号秩序感 + 轻量化 4 页超链接一屏呈现结构。未经用户明确要求，**禁止**擅自更改整体视觉方向、色彩体系或页面结构。
 
-### 三套候选方案摘要（阶段二视觉原型）
+### 正式视觉设计规范（方案 B · 频域）
 
-| 方案 | 名称与定位 | 浅色核心配色 | 深色核心配色 | 英文字体 |
-| --- | --- | --- | --- | --- |
-| **A** | **静序**（自然极简 / 编辑手册感） | 背景 `#F6F3EB` / 主色 `#244B3F` / 强调 `#A75238` | 背景 `#14201B` / 主色 `#B9CDBF` / 强调 `#E5AA8E` | Manrope |
-| **B** | **频域**（冷静现代科技 / 信号秩序感，当前用户偏向方向） | 背景 `#F4F8FB` / 主色 `#133B59` / 强调 `#1369AD` | 背景 `#0B1117` / 主色 `#B5DFF4` / 强调 `#6BC4F0` | Sora + Manrope |
-| **C** | **行迹**（综合个人品牌 / 科技+运动+生活） | 背景 `#F4F2EA` / 主色 `#203D46` / 强调 `#C6DA78` | 背景 `#111C1F` / 主色 `#DCE8DF` / 强调 `#C6DA78` | Sora |
+| 维度 | 深色模式（Dark） | 浅色模式（Light） |
+| --- | --- | --- |
+| **背景色 `--bg`** | `#0B1117` | `#F4F8FB` |
+| **卡片/容器面 `--surface` / `--surface-elevated`** | `#111B24` / `#162431` | `#EAF1F6` / `#FFFFFF` |
+| **主文字 `--text`** | `#EEF4F9` | `#10202D` |
+| **次要文字 `--muted` / `--faint`** | `#9EB3C6` / `#778FA3` | `#465D6F` / `#5B7386` |
+| **品牌主色 `--brand`** | `#B9E2F7` | `#133B59` |
+| **强调色 `--accent`** | `#6BC4F0` | `#1369AD` |
+| **线条边框 `--line` / `--line-soft`** | `#273A4A` / `#1B2B38` | `#C4D4E0` / `#D9E4EC` |
 
-*(待用户确认最终方案后，应第一时间将选定方案的完整设计 Token 与品牌规范固化至本节。)*
+- **字体方案**：展示与标题采用本地自托管 `Sora`（`src/assets/fonts/sora-latin.woff2`），正文与 UI 采用本地自托管 `Manrope`（`src/assets/fonts/manrope-latin.woff2`），编号与微标签采用等宽 `Cascadia Mono`，中文优先系统可变黑体栈（`"PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif`）。
+- **品牌视觉**：左上角与页脚采用单一动感倾斜艺术字矢量 `MID.` 标识（`BrandMark.astro`）；首页中央为五层架构式科技画布主视觉（`HeroArtwork.astro`）；网站图标为 `public/favicon.svg`（深蓝圆角矩形 + 动感倾斜 `M.` 标志）。
+- **文案与标题偏好**：全站 4 页主标题末尾**不加句号**；首页与「关于我」页均弱化学生身份标签，采用长期通用的个人空间与专注方向表达。
+- **完整 Token 定义**：集中维护于 `src/styles/tokens.css`。
 
 ---
 
 ## 3. 技术架构
 
-### 3.1 阶段一已确认的正式网站技术栈（用于阶段三及以后）
+### 3.1 正式网站技术栈（已于阶段三落地）
 
-- **前端框架**：Astro（静态站点输出，零不必要客户端包袱）
-- **语言与类型**：TypeScript（集中约束个人信息、站点配置与双语字典）
-- **样式方案**：原生 CSS + CSS 自定义属性（Design Tokens），不使用臃肿的 UI 组件库或动画框架
-- **交互脚本**：少量原生 JavaScript（主题切换与必要微交互）
-- **包管理器**：pnpm（待阶段三开始前确认本机 Node.js / pnpm 环境）
-- **国际化策略**：中文默认（`/`），英文独立静态路由（`/en/`），不按浏览器语言自动跳转，共用组件与布局
-- **主题策略**：支持浅色与深色模式；首次跟随系统（`prefers-color-scheme`），手动切换后持久化记忆，且在首屏渲染前消除主题闪烁
-- **部署方案**：Git + GitHub Pages + GitHub Actions（兼容用户站点、子路径部署及未来绑定独立域名）
+- **前端框架**：Astro 7（`output: 'static'` 纯静态输出，零前端框架客户端运行时）
+- **语言与类型**：TypeScript 6（`astro/tsconfigs/strict` 严格模式，配合 `@astrojs/check` 类型校验）
+- **样式方案**：原生 CSS + CSS 自定义属性（`src/styles/tokens.css`、`src/styles/fonts.css`、`src/styles/global.css`），不使用臃肿 UI 库或动画框架
+- **交互脚本**：极少量原生内联 JavaScript（仅用于首屏无闪烁主题初始化与深浅色切换持久化）
+- **运行环境与包管理器**：Node.js LTS（v26.15.0）+ pnpm（12.29.0）
+- **国际化策略**：中文默认（`/`、`/about/`、`/interests/`、`/explore/`），英文独立静态路由（`/en/`、`/en/about/`、`/en/interests/`、`/en/explore/`），不按浏览器语言自动跳转，全站共用同一套布局、视图组件与数据模型
+- **主题策略**：支持浅色与深色模式；首次跟随系统（`prefers-color-scheme`），手动切换后写入 `localStorage`（`mid-site-theme`）持久化记忆，首屏 `<head>` 同步初始化消除主题闪烁，并带 `280ms` 全局平滑色彩过渡
+- **路径与部署兼容**：所有内部链接与资源均通过 `withBase()` 与 Vite 静态资源处理自动适配 `BASE_PATH`，天然兼容 GitHub Pages 用户站点、子路径仓库部署及独立域名绑定
 - **未来扩展**：待有真实文章或作品后，再按需引入 Astro Markdown / Content Collections
-
-### 3.2 当前阶段（阶段二）实际产物栈
-
-- 纯静态 HTML + CSS + 少量原生 JS + 本地自托管 WOFF2 字体（`Manrope`、`Space Grotesk`、`Sora`，附 OFL 许可）
-- 零第三方 npm 依赖，通过静态 HTTP 服务本地预览（当前仅用于视觉设计评审，不作为正式网站工程框架）
 
 ---
 
 ## 4. 项目目录结构
-
-### 4.1 当前目录结构（阶段二：视觉原型）
 
 ```text
 .
 ├── AGENTS.md                   # AI 编程助手协作与开发规范（本文件）
 ├── PROGRESS.md                 # 当前阶段、已完成事项、待确认决策与下一步计划
 ├── PROJECT_REQUIREMENTS.md     # 完整原始 V1.0 需求与规范提示词存档
-├── package.json                # 阶段二原型元数据与本地预览脚本声明
-├── preview-server.mjs          # Node 静态原型预览服务器（127.0.0.1:4173）
-├── prototype-qa.cjs            # 阶段二临时自动化截图与布局检查脚本（依赖原 Codex 环境路径）
-└── prototypes/                 # 阶段二三套视觉原型（仅评审用）
-    ├── index.html              # 三方案对比总览页
-    ├── gallery.css / gallery.js
-    ├── a/                      # 方案 A：静序（index.html, style.css）
-    ├── b/                      # 方案 B：频域（index.html, style.css）
-    ├── c/                      # 方案 C：行迹（index.html, style.css）
-    ├── shared/                 # 共享字体、OFL 许可、favicon.svg、preview.css/js
-    └── screenshots/            # 桌面/手机/深浅色/英文 QA 截图与 qa-report.json
-```
-
-### 4.2 正式网站规划目录结构（阶段三启用）
-
-```text
-public/
-  favicon.svg
-  images/
-src/
-  components/       # 品牌、导航、页脚及首页模块化组件
-  layouts/          # 公共页面布局
-  data/
-    profile.ts      # 集中管理的公开个人信息
-    site.ts         # 网站配置、元数据与导航定义
-  i18n/
-    zh.ts           # 中文文案
-    en.ts           # 英文文案
-  pages/
-    index.astro     # 中文首页（默认）
-    about.astro     # 中文关于我
-    interests.astro # 中文兴趣爱好
-    explore.astro   # 中文当前探索
-    en/
-      index.astro     # 英文首页
-      about.astro     # 英文关于我
-      interests.astro # 英文兴趣爱好
-      explore.astro   # 英文当前探索
-  styles/
-    tokens.css      # 配色、字体、字号与间距 Token
-    global.css      # 全局基础样式与响应式基础
-astro.config.mjs
+├── astro.config.mjs            # Astro 静态构建配置（支持 SITE_URL / BASE_PATH）
+├── package.json                # 正式站依赖与 dev / build / preview / check 脚本
+├── pnpm-lock.yaml              # pnpm 锁文件
+├── tsconfig.json               # TypeScript 严格配置
+├── .gitignore                  # Git 忽略规则（dist / .astro / node_modules 等）
+├── public/
+│   ├── favicon.svg             # 方案 B 定制动感 M. 矢量图标
+│   └── images/                 # 预留未来图片静态资源目录
+├── src/
+│   ├── assets/fonts/           # 本地自托管 Sora & Manrope WOFF2 字体及 OFL 许可
+│   ├── components/             # BrandMark / SiteHeader / SiteFooter / HeroArtwork /
+│   │                           # PortalGrid / InterestIcon / ExploreSymbol / PageJumpBar /
+│   │                           # HomeView / AboutView / InterestsView / ExploreView
+│   ├── data/
+│   │   ├── profile.ts          # 集中管理的公开个人信息（特点、方向、兴趣、探索、未来联系方式）
+│   │   └── site.ts             # 网站配置、导航顺序、主题色与 BASE_URL 路径工具
+│   ├── i18n/
+│   │   ├── types.ts            # 双语字典与路由严格类型定义
+│   │   ├── zh.ts               # 中文文案（默认）
+│   │   ├── en.ts               # 英文文案
+│   │   └── index.ts            # 字典读取入口
+│   ├── layouts/
+│   │   └── BaseLayout.astro    # 公共页面壳、SEO/hreflang、无闪烁主题初始化与切换脚本
+│   ├── pages/
+│   │   ├── index.astro         # 中文首页（/）
+│   │   ├── about.astro         # 中文关于我（/about/）
+│   │   ├── interests.astro     # 中文兴趣爱好（/interests/）
+│   │   ├── explore.astro       # 中文当前探索（/explore/）
+│   │   └── en/
+│   │       ├── index.astro     # 英文首页（/en/）
+│   │       ├── about.astro     # 英文关于我（/en/about/）
+│   │       ├── interests.astro # 英文兴趣爱好（/en/interests/）
+│   │       └── explore.astro   # 英文当前探索（/en/explore/）
+│   └── styles/
+│       ├── fonts.css           # 本地 WOFF2 @font-face 声明
+│       ├── tokens.css          # 浅/深色配色、字体、圆角与动效 Token
+│       └── global.css          # 全局基础样式、页面布局与响应式样式
+└── prototypes/                 # 阶段二临时视觉原型存档（不参与 dist 构建，待阶段五确认清理）
 ```
 
 ---
@@ -177,8 +172,8 @@ astro.config.mjs
 
 1. **严格遵守六阶段流程**：
    - 阶段一：需求分析与设计规划（已完成并确认）
-   - 阶段二：视觉原型设计（原型已产出，等待用户确认视觉方案）
-   - 阶段三：正式网站开发
+   - 阶段二：视觉原型设计（已完成并确认，定稿方案 B「频域」）
+   - 阶段三：正式网站开发（已完成，等待用户确认）
    - 阶段四：视觉优化与细节打磨
    - 阶段五：测试与工程优化
    - 阶段六：部署准备与项目交付
@@ -192,23 +187,23 @@ astro.config.mjs
 
 ## 10. 本地开发与构建命令
 
-### 当前阶段（阶段二：视觉原型本地预览）
+### 正式网站开发与构建（Astro + TypeScript + pnpm）
 
-- 若系统已配置 Node.js：
-  ```bash
-  node preview-server.mjs
-  # 或 npm run preview
-  ```
-- 若当前 Windows 宿主环境未全局配置 Node.js，可使用已安装的 Python 3.12（via `uv`）直接预览 `prototypes/`：
-  ```powershell
-  & "C:\Users\MID\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe" -m http.server 4173 --bind 127.0.0.1 --directory "d:\personal\personal website\prototypes"
-  ```
-- 本地预览地址：
-  - 三方案总览：`http://127.0.0.1:4173/`
-  - 方案 A（静序）：`http://127.0.0.1:4173/a/`
-  - 方案 B（频域）：`http://127.0.0.1:4173/b/`
-  - 方案 C（行迹）：`http://127.0.0.1:4173/c/`
+```powershell
+# 启动本地开发服务器（热更新，默认 http://localhost:4321/）
+pnpm dev
 
-### 正式开发阶段（阶段三及以后，待 Astro 初始化后生效）
+# TypeScript 与 Astro 模板严格类型检查
+pnpm run check
 
-*(待阶段三初始化 Astro + TypeScript + pnpm 项目后，补充实际可用的 `pnpm dev`、`pnpm build`、`pnpm preview`、`pnpm astro check` 等命令。)*
+# 静态站点生产构建（输出至 dist/）
+pnpm build
+
+# 预览 dist/ 静态构建产物（默认 http://localhost:4321/）
+pnpm preview -- --host 127.0.0.1 --port 4321
+```
+
+- 正式网站本地预览地址：
+  - 中文版：`http://127.0.0.1:4321/`、`/about/`、`/interests/`、`/explore/`
+  - 英文版：`http://127.0.0.1:4321/en/`、`/en/about/`、`/en/interests/`、`/en/explore/`
+- 如需查看历史阶段二原型（待阶段五清理前保留）：`pnpm run preview:prototypes`（`http://127.0.0.1:4173/`）。

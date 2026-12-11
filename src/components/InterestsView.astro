@@ -1,0 +1,56 @@
+---
+import InterestIcon from './InterestIcon.astro';
+import PageJumpBar from './PageJumpBar.astro';
+import { profile } from '../data/profile';
+import { getDictionary, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<BaseLayout locale={locale} page="interests">
+  <section class="subpage-stage intro-motion" aria-labelledby="interests-title">
+    <div class="page-kicker">
+      <span class="section-tick" aria-hidden="true"></span>
+      <span>{dict.interests.kicker}</span>
+      <span class="caption-en">{dict.interests.captionEn}</span>
+    </div>
+
+    <div class="subpage-head">
+      <h1 class="page-title" id="interests-title">{dict.interests.title}</h1>
+      <p class="subpage-subtitle">{dict.interests.subtitle}</p>
+    </div>
+
+    <div class="interests-grid intro-motion-delay" aria-label={dict.interestsListAria}>
+      {
+        profile.interests.map((item) => (
+          <article class="interest-card">
+            <div class="interest-card-top">
+              <div class="interest-icon" aria-hidden="true">
+                <InterestIcon id={item.id} />
+              </div>
+              <span class="interest-tag">{item.category[locale]}</span>
+            </div>
+            <div class="interest-body">
+              <h2 class="interest-title">{item.title[locale]}</h2>
+              {locale === 'zh' && <span class="interest-sub">{item.subtitleEn}</span>}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <PageJumpBar
+      locale={locale}
+      prevPage="about"
+      prevLabel={dict.interests.prevLabel}
+      nextPage="explore"
+      nextLabel={dict.interests.nextLabel}
+    />
+  </section>
+</BaseLayout>
