@@ -98,7 +98,6 @@
 │       ├── fonts.css           # 本地 WOFF2 @font-face 声明
 │       ├── tokens.css          # 浅/深色配色、字体、圆角与动效 Token
 │       └── global.css          # 全局基础样式、页面布局与响应式样式
-└── prototypes/                 # 阶段二临时视觉原型存档（不参与 dist 构建，待阶段五确认清理）
 ```
 
 ---
@@ -207,4 +206,3 @@ pnpm preview -- --host 127.0.0.1 --port 4321
 - 正式网站本地预览地址：
   - 中文版：`http://127.0.0.1:4321/`、`/about/`、`/interests/`、`/explore/`
   - 英文版：`http://127.0.0.1:4321/en/`、`/en/about/`、`/en/interests/`、`/en/explore/`
-- 如需查看历史阶段二原型（待阶段五清理前保留）：`pnpm run preview:prototypes`（`http://127.0.0.1:4173/`）。
