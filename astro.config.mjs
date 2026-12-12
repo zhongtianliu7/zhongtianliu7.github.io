@@ -1,7 +1,10 @@
 import { defineConfig } from 'astro/config';
 
-const site = process.env.SITE_URL || 'https://example.github.io';
-const base = process.env.BASE_PATH || '/';
+const rawSite = process.env.SITE_URL?.trim();
+const rawBase = process.env.BASE_PATH?.trim();
+
+const site = rawSite && rawSite.length > 0 ? rawSite : 'https://example.github.io';
+const base = rawBase && rawBase.length > 0 ? rawBase : '/';
 
 export default defineConfig({
   site,
