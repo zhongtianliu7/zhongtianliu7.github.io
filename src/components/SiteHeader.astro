@@ -5,13 +5,13 @@ import BrandMark from './BrandMark.astro';
 
 interface Props {
   locale: Locale;
-  currentPage: PageKey;
+  currentPage?: PageKey;
 }
 
 const { locale, currentPage } = Astro.props;
 const dict = getDictionary(locale);
 const otherLocale = getAlternateLocale(locale);
-const switchHref = getPagePath(currentPage, otherLocale);
+const switchHref = getPagePath(currentPage ?? 'home', otherLocale);
 const homeHref = getPagePath('home', locale);
 ---
 

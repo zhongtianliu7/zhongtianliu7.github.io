@@ -1,0 +1,209 @@
+---
+import { getPagePath } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const homeZh = getPagePath('home', 'zh');
+const aboutZh = getPagePath('about', 'zh');
+const interestsZh = getPagePath('interests', 'zh');
+const exploreZh = getPagePath('explore', 'zh');
+
+const homeEn = getPagePath('home', 'en');
+const aboutEn = getPagePath('about', 'en');
+const interestsEn = getPagePath('interests', 'en');
+const exploreEn = getPagePath('explore', 'en');
+
+const ticks = Array.from({ length: 19 }, (_, i) => 60 + i * 16);
+---
+
+<BaseLayout
+  locale="zh"
+  isNotFound={true}
+  customTitle="404 · 页面未找到 — MID"
+  customDescription="当前访问的页面不存在，可一键返回 MID 个人网站首页。"
+>
+  <section class="subpage-stage not-found-stage intro-motion" aria-labelledby="not-found-title">
+    <div class="page-kicker">
+      <span class="section-tick" aria-hidden="true"></span>
+      <span data-nf-kicker>404 · 信号未命中</span>
+      <span class="caption-en">ROUTE / NOT FOUND</span>
+    </div>
+
+    <div class="not-found-panel">
+      <div class="not-found-visual" aria-hidden="true">
+        <svg class="not-found-svg" viewBox="0 0 420 186" fill="none">
+          <defs>
+            <radialGradient id="nf-aura" cx="50%" cy="50%" r="48%">
+              <stop offset="0%" stop-color="var(--canvas-aura-1)" />
+              <stop offset="56%" stop-color="var(--canvas-aura-2)" />
+              <stop offset="100%" stop-color="var(--wave-fill-2)" />
+            </radialGradient>
+            <linearGradient id="nf-grad" x1="76" y1="42" x2="344" y2="144" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--mark-grad-1)" />
+              <stop offset="52%" stop-color="var(--mark-grad-2)" />
+              <stop offset="100%" stop-color="var(--mark-grad-3)" />
+            </linearGradient>
+            <linearGradient id="nf-accent" x1="170" y1="44" x2="352" y2="144" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--accent-grad-1)" />
+              <stop offset="100%" stop-color="var(--accent-grad-2)" />
+            </linearGradient>
+          </defs>
+
+          <!-- Backdrop aura, calibration grid & instrument scale -->
+          <ellipse cx="210" cy="93" rx="168" ry="72" fill="url(#nf-aura)" />
+          <path
+            class="canvas-grid"
+            d="M0 46H420M0 93H420M0 140H420M70 0V186M140 0V186M210 0V186M280 0V186M350 0V186"
+          />
+          {
+            ticks.map((x, idx) => {
+              const major = idx % 6 === 0;
+              return (
+                <>
+                  <line class={major ? 'canvas-tick-major' : 'canvas-tick'} x1={x} y1="8" x2={x} y2={major ? '16' : '12.5'} />
+                  <line class={major ? 'canvas-tick-major' : 'canvas-tick'} x1={x} y1={major ? '170' : '173.5'} x2={x} y2="178" />
+                </>
+              );
+            })
+          }
+          <path class="canvas-corner" d="M8 22V8H22M398 8H412V22M8 164V178H22M398 178H412V164" />
+          <ellipse class="canvas-orbit" cx="210" cy="93" rx="160" ry="52" transform="rotate(-7 210 93)" />
+          <ellipse
+            class="canvas-orbit"
+            cx="210"
+            cy="93"
+            rx="124"
+            ry="38"
+            transform="rotate(5 210 93)"
+            stroke-dasharray="5 6"
+          />
+
+          <!-- Disconnected signal wave (left pulse -> broken dashed center -> right flatline) -->
+          <path
+            class="emblem-signal-back signal-trace"
+            pathLength="100"
+            d="M0 93H62C72 93 78 82 86 82C94 82 100 105 108 105C116 105 122 93 132 93H148"
+          />
+          <line class="signal-ghost" x1="154" y1="93" x2="266" y2="93" />
+          <path
+            class="emblem-signal-back signal-trace"
+            pathLength="100"
+            d="M272 93H298C308 93 314 86 322 86C330 86 336 93 348 93H420"
+          />
+
+          <!-- Kinetic oblique sculpted 404. typography matching MID. brand angle -->
+          <g transform="skewX(-12) translate(22 0)">
+            <!-- Blueprint wireframe echo -->
+            <text
+              class="nf-echo-text"
+              x="210"
+              y="124"
+              text-anchor="middle"
+              transform="translate(7 -6)"
+            >404</text>
+            <!-- Sculpted gradient 404 -->
+            <text class="nf-main-text" x="210" y="124" text-anchor="middle" fill="url(#nf-grad)">
+              4<tspan fill="url(#nf-accent)">0</tspan>4
+            </text>
+            <!-- Signature cyan square period -->
+            <rect x="307" y="109" width="14" height="15" fill="url(#nf-accent)" />
+          </g>
+
+          <!-- Signal break lock nodes -->
+          <circle class="signal-node-ring signal-pulse-ring" cx="148" cy="93" r="6.5" />
+          <circle class="signal-node" cx="148" cy="93" r="2.6" />
+          <circle class="signal-node" cx="272" cy="93" r="2.4" />
+        </svg>
+        <div class="brand-emblem-meta">
+          <span>MID // SIGNAL LOST</span>
+          <span>ERR · 404</span>
+        </div>
+      </div>
+
+      <div class="not-found-copy">
+        <h1 class="about-title" id="not-found-title" data-nf-title>当前页面不存在</h1>
+        <span class="about-rule" aria-hidden="true"></span>
+        <p class="not-found-desc" data-nf-desc>
+          你访问的地址可能输入有误，或该页面已经移动。可以一键返回首页，或直接前往下方常用板块。
+        </p>
+
+        <div class="not-found-path" data-nf-path-wrap hidden>
+          <span class="not-found-path-label">PATH</span>
+          <code data-nf-path></code>
+        </div>
+
+        <div class="not-found-actions">
+          <a class="jump-link next-link" href={homeZh} data-nf-home>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 12H5m6-6-6 6 6 6" />
+            </svg>
+            <span data-nf-home-label>返回首页</span>
+          </a>
+
+          <div class="not-found-quick-links" aria-label="快捷页面入口" data-nf-quick-aria>
+            <a href={aboutZh} data-nf-about>关于我</a>
+            <a href={interestsZh} data-nf-interests>兴趣爱好</a>
+            <a href={exploreZh} data-nf-explore>当前探索</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script
+    is:inline
+    define:vars={{ homeEn, aboutEn, interestsEn, exploreEn }}
+  >
+    (() => {
+      try {
+        const path = window.location.pathname || '/';
+        const pathWrap = document.querySelector('[data-nf-path-wrap]');
+        const pathCode = document.querySelector('[data-nf-path]');
+        if (pathWrap instanceof HTMLElement && pathCode && path && path !== '/404.html' && path !== '/404/') {
+          pathCode.textContent = path;
+          pathWrap.hidden = false;
+        }
+
+        const isEn = /(?:^|\/)en(?:\/|$)/.test(path);
+        if (!isEn) return;
+
+        document.documentElement.lang = 'en';
+        document.title = '404 · Page Not Found — MID';
+
+        const setText = (sel, text) => {
+          const el = document.querySelector(sel);
+          if (el) el.textContent = text;
+        };
+        const setHref = (sel, href, text) => {
+          const el = document.querySelector(sel);
+          if (el instanceof HTMLAnchorElement) {
+            el.href = href;
+            if (text) el.textContent = text;
+          }
+        };
+
+        setText('[data-nf-kicker]', '404 · Signal Not Found');
+        setText('[data-nf-title]', 'Page not found');
+        setText(
+          '[data-nf-desc]',
+          'The address you entered does not exist or may have moved. Head back home or jump directly to one of the sections below.',
+        );
+        setText('[data-nf-home-label]', 'Back to Home');
+        setHref('[data-nf-home]', homeEn);
+        setHref('[data-nf-about]', aboutEn, 'About');
+        setHref('[data-nf-interests]', interestsEn, 'Interests');
+        setHref('[data-nf-explore]', exploreEn, 'Explorations');
+
+        const quickWrap = document.querySelector('[data-nf-quick-aria]');
+        if (quickWrap) quickWrap.setAttribute('aria-label', 'Quick section links');
+      } catch {}
+    })();
+  </script>
+</BaseLayout>

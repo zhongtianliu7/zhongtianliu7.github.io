@@ -11,15 +11,23 @@ import '../styles/global.css';
 
 interface Props {
   locale: Locale;
-  page: PageKey;
+  page?: PageKey;
+  isNotFound?: boolean;
+  customTitle?: string;
+  customDescription?: string;
 }
 
-const { locale, page } = Astro.props;
+const { locale, page, isNotFound = false, customTitle, customDescription } = Astro.props;
 const dict = getDictionary(locale);
-const meta = dict.meta[page];
-const currentPath = getPagePath(page, locale);
-const zhPath = getPagePath(page, 'zh');
-const enPath = getPagePath(page, 'en');
+const meta = page
+  ? dict.meta[page]
+  : {
+      title: customTitle ?? '404 — MID',
+      description: customDescription ?? dict.meta.home.description,
+    };
+const currentPath = page ? getPagePath(page, locale) : withBase('/');
+const zhPath = page ? getPagePath(page, 'zh') : withBase('/');
+const enPath = page ? getPagePath(page, 'en') : withBase('/en/');
 const toAbsoluteUrl = (path: string) =>
   Astro.site ? new URL(path, Astro.site).toString() : path;
 const canonicalUrl = toAbsoluteUrl(currentPath);
@@ -29,6 +37,7 @@ const faviconHref = withBase('/favicon.svg');
 const themeStorageKey = siteConfig.themeStorageKey;
 const darkColor = siteConfig.themeColors.dark;
 const lightColor = siteConfig.themeColors.light;
+const enableBoot = !isNotFound;
 ---
 
 <!doctype html>
@@ -39,10 +48,11 @@ const lightColor = siteConfig.themeColors.light;
     <meta name="color-scheme" content="dark light" />
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
+    {isNotFound && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content={darkColor} data-dark={darkColor} data-light={lightColor} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.brandName} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!isNotFound && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={meta.title} />
     <meta property="og:description" content={meta.description} />
     <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
@@ -51,13 +61,13 @@ const lightColor = siteConfig.themeColors.light;
     <meta name="twitter:title" content={meta.title} />
     <meta name="twitter:description" content={meta.description} />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+    {!isNotFound && <link rel="canonical" href={canonicalUrl} />}
+    {!isNotFound && <link rel="alternate" hreflang="zh-CN" href={zhUrl} />}
+    {!isNotFound && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {!isNotFound && <link rel="alternate" hreflang="x-default" href={zhUrl} />}
     <link rel="preload" href={soraFontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={manropeFontUrl} as="font" type="font/woff2" crossorigin />
-    <script is:inline define:vars={{ themeStorageKey, darkColor, lightColor }}>
+    <script is:inline define:vars={{ themeStorageKey, darkColor, lightColor, enableBoot }}>
       (() => {
         try {
           const saved = localStorage.getItem(themeStorageKey);
@@ -69,15 +79,17 @@ const lightColor = siteConfig.themeColors.light;
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', theme === 'light' ? lightColor : darkColor);
 
-          const prefersReduced =
-            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          const navEntry =
-            performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-          const navType = navEntry && 'type' in navEntry ? navEntry.type : '';
-          const sameOriginRef =
-            Boolean(document.referrer) && document.referrer.indexOf(location.origin) === 0;
-          if (!prefersReduced && (!sameOriginRef || navType === 'reload')) {
-            document.documentElement.dataset.boot = 'pending';
+          if (enableBoot) {
+            const prefersReduced =
+              window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const navEntry =
+              performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            const navType = navEntry && 'type' in navEntry ? navEntry.type : '';
+            const sameOriginRef =
+              Boolean(document.referrer) && document.referrer.indexOf(location.origin) === 0;
+            if (!prefersReduced && (!sameOriginRef || navType === 'reload')) {
+              document.documentElement.dataset.boot = 'pending';
+            }
           }
         } catch {
           document.documentElement.dataset.theme = 'dark';

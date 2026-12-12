@@ -262,3 +262,4 @@
 | 2026-12-12 | 阶段六（部署准备与项目交付） | 配置 `.github/workflows/deploy.yml` 与 `public/.nojekyll`，锁定 `packageManager` 与 Node 引擎版本，模拟通过 `<用户名>.github.io` CI 构建路径校验；创建 `README.md` 与 `MAINTENANCE.md` 并定稿 `AGENTS.md`、`PROGRESS.md`，完成 V1.0 全部交付准备（未自动建仓或推送上线）。 |
 | 2026-12-12 | V1.0 正式上线 | 用户新建 `zhongtianliu7.github.io` 主站仓库并推送 `main`，GitHub Actions 首次 `37s` 自动构建部署成功，线上站点 `https://zhongtianliu7.github.io/` 正式生效。 |
 | 2026-12-12 | V1.1 任务 1（公开联系方式） | 依用户确认在 `src/data/profile.ts` 与 `src/components/SiteFooter.astro` 中补充全站页脚 GitHub（`https://github.com/zhongtianliu7`）与邮箱（`zhongtianliu7@gmail.com`）入口，配统一线性图标与窄屏自适应，完成 `1440×900`/`1280×800`/`360×780` 实机核验。 |
+| 2026-12-12 | V1.1 任务 2（定制 404 页面） | 新增 `src/pages/404.astro`（构建生成 `dist/404.html`）：复用方案 B 频域体系与倾斜 `404.` 断波视觉，自动识别 `/en/` 路径切换英文文案与跳转链接，跳过开屏遮罩并添加 `noindex`，完成中英文、深浅色与 `1440×900`/`1280×800`/`360×780` 实机核验。 |

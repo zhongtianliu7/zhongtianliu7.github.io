@@ -90,6 +90,7 @@
 │   ├── layouts/
 │   │   └── BaseLayout.astro    # 公共页面壳、SEO/hreflang、无闪烁主题初始化与切换脚本
 │   ├── pages/
+│   │   ├── 404.astro           # 方案 B 风格定制 404 页面（生成 dist/404.html，自动适配 /en/ 路径）
 │   │   ├── index.astro         # 中文首页（/）
 │   │   ├── about.astro         # 中文关于我（/about/）
 │   │   ├── interests.astro     # 中文兴趣爱好（/interests/）
