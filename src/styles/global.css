@@ -57,6 +57,10 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
+main:focus {
+  outline: none;
+}
+
 ::selection {
   background: var(--brand);
   color: var(--bg);
@@ -1033,27 +1037,6 @@ main {
   gap: 28px;
 }
 
-.page-title {
-  font-family: var(--font-display);
-  font-size: clamp(40px, 3.9vw, 54px);
-  font-weight: 700;
-  line-height: 1.26;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.muted-title {
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.subpage-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-}
-
 .subpage-subtitle {
   font-size: 18.5px;
   line-height: 1.75;
@@ -1643,7 +1626,6 @@ html[lang="en"] .hero-identity {
   line-height: 1.26;
 }
 
-html[lang="en"] .page-title,
 html[lang="en"] .about-title {
   letter-spacing: -0.028em;
   line-height: 1.2;
@@ -1945,12 +1927,6 @@ html[lang="en"] .page-nav {
     font-size: 14.5px;
   }
 
-  .subpage-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
   .about-head {
     flex-direction: column;
     align-items: flex-start;
@@ -2108,10 +2084,6 @@ html[lang="en"] .page-nav {
 
   .canvas-caption > span:last-child {
     font-size: 13px;
-  }
-
-  .page-title {
-    font-size: 34px;
   }
 
   .about-title {

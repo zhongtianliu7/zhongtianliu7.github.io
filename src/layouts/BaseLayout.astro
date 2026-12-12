@@ -1,6 +1,8 @@
 ---
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import manropeFontUrl from '../assets/fonts/manrope-latin.woff2?url';
+import soraFontUrl from '../assets/fonts/sora-latin.woff2?url';
 import { getPagePath, siteConfig, withBase } from '../data/site';
 import { getDictionary, type Locale, type PageKey } from '../i18n';
 import '../styles/fonts.css';
@@ -15,8 +17,14 @@ interface Props {
 const { locale, page } = Astro.props;
 const dict = getDictionary(locale);
 const meta = dict.meta[page];
+const currentPath = getPagePath(page, locale);
 const zhPath = getPagePath(page, 'zh');
 const enPath = getPagePath(page, 'en');
+const toAbsoluteUrl = (path: string) =>
+  Astro.site ? new URL(path, Astro.site).toString() : path;
+const canonicalUrl = toAbsoluteUrl(currentPath);
+const zhUrl = toAbsoluteUrl(zhPath);
+const enUrl = toAbsoluteUrl(enPath);
 const faviconHref = withBase('/favicon.svg');
 const themeStorageKey = siteConfig.themeStorageKey;
 const darkColor = siteConfig.themeColors.dark;
@@ -34,13 +42,21 @@ const lightColor = siteConfig.themeColors.light;
     <meta name="theme-color" content={darkColor} data-dark={darkColor} data-light={lightColor} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={meta.title} />
     <meta property="og:description" content={meta.description} />
     <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'zh' ? 'en_US' : 'zh_CN'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
-    <link rel="alternate" hreflang="zh-CN" href={zhPath} />
-    <link rel="alternate" hreflang="en" href={enPath} />
-    <link rel="alternate" hreflang="x-default" href={zhPath} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+    <link rel="preload" href={soraFontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manropeFontUrl} as="font" type="font/woff2" crossorigin />
     <script is:inline define:vars={{ themeStorageKey, darkColor, lightColor }}>
       (() => {
         try {
@@ -123,7 +139,7 @@ const lightColor = siteConfig.themeColors.light;
 
     <div class="site-shell">
       <SiteHeader locale={locale} currentPage={page} />
-      <main id="main">
+      <main id="main" tabindex="-1">
         <slot />
       </main>
       <SiteFooter locale={locale} />
