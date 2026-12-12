@@ -27,10 +27,15 @@ export interface ExplorationItem {
   tags: LocalizedText[];
 }
 
+export type ContactIconId = 'github' | 'email';
+
 export interface ContactLink {
   id: string;
+  icon: ContactIconId;
   label: LocalizedText;
+  ariaLabel: LocalizedText;
   href: string;
+  external?: boolean;
 }
 
 export interface ProfileData {
@@ -166,5 +171,25 @@ export const profile: ProfileData = {
       ],
     },
   ],
-  contacts: [],
+  contacts: [
+    {
+      id: 'github',
+      icon: 'github',
+      label: { zh: 'GitHub', en: 'GitHub' },
+      ariaLabel: { zh: '访问 MID 的 GitHub 主页', en: 'Visit MID on GitHub' },
+      href: 'https://github.com/zhongtianliu7',
+      external: true,
+    },
+    {
+      id: 'email',
+      icon: 'email',
+      label: { zh: 'zhongtianliu7@gmail.com', en: 'zhongtianliu7@gmail.com' },
+      ariaLabel: {
+        zh: '发送邮件至 zhongtianliu7@gmail.com',
+        en: 'Send an email to zhongtianliu7@gmail.com',
+      },
+      href: 'mailto:zhongtianliu7@gmail.com',
+      external: false,
+    },
+  ],
 };

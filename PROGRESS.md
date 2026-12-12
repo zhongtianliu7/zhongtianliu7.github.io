@@ -260,3 +260,5 @@
 | 2026-12-12 | 阶段五（测试与工程优化） | 清理 3 组冗余 CSS，补齐绝对路径 `canonical`/`hreflang`/`og:url`/Twitter SEO 与 `robots.txt`，接入双 WOFF2 字体预加载与 `<main tabindex="-1">` 跳过导航焦点；完成类型检查、根路径与子路径构建、106 链接核验、隐私扫描与浏览器无障碍实机测试。 |
 | 2026-12-12 | 阶段五（临时文件清理） | 经用户同意清理 `prototypes/`、`preview-server.mjs`、`prototype-qa.cjs` 及 `preview:prototypes` 脚本（历史保留于 Git `8ee4fcb`），重新执行类型检查、生产构建与全仓隐私扫描均 0 错误、0 泄露。 |
 | 2026-12-12 | 阶段六（部署准备与项目交付） | 配置 `.github/workflows/deploy.yml` 与 `public/.nojekyll`，锁定 `packageManager` 与 Node 引擎版本，模拟通过 `<用户名>.github.io` CI 构建路径校验；创建 `README.md` 与 `MAINTENANCE.md` 并定稿 `AGENTS.md`、`PROGRESS.md`，完成 V1.0 全部交付准备（未自动建仓或推送上线）。 |
+| 2026-12-12 | V1.0 正式上线 | 用户新建 `zhongtianliu7.github.io` 主站仓库并推送 `main`，GitHub Actions 首次 `37s` 自动构建部署成功，线上站点 `https://zhongtianliu7.github.io/` 正式生效。 |
+| 2026-12-12 | V1.1 任务 1（公开联系方式） | 依用户确认在 `src/data/profile.ts` 与 `src/components/SiteFooter.astro` 中补充全站页脚 GitHub（`https://github.com/zhongtianliu7`）与邮箱（`zhongtianliu7@gmail.com`）入口，配统一线性图标与窄屏自适应，完成 `1440×900`/`1280×800`/`360×780` 实机核验。 |

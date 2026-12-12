@@ -154,6 +154,7 @@
 - **兴趣爱好**：足球（Football）、台球（Billiards）、羽毛球（Badminton）、书法（Calligraphy）、旅游（Travel）、健身（Fitness）
 - **当前研究与学习方向**：雷达通信一体化（ISAC）、AFDM、MIMO、雷达与无线通信信号处理、MATLAB 与 Python 科研编程、AI 工具与技术探索
 - **网站定位说明（非座右铭）**：如“学习、探索与生活的个人空间”
+- **已确认公开联系方式（仅展示于全站页脚）**：GitHub（`https://github.com/zhongtianliu7`）、邮箱（`zhongtianliu7@gmail.com`）
 
 ### 7.2 绝对红线（严格禁止）
 
