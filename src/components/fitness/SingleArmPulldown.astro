@@ -1,0 +1,270 @@
+---
+import { PULLDOWN_ARM } from '../../data/fitness';
+import type { Locale } from '../../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const cameras = [
+  { view: 'side', tower: 83, post: 151, grip: 185, brace: 'M230 119L184 110L151 77' },
+  { view: 'front', tower: 64, post: 128, grip: 188, brace: 'M191 118L151 110L128 77' },
+  { view: 'rear', tower: 275, post: 227, grip: 150, brace: 'M207 119L231 108L227 77' },
+] as const;
+---
+
+<div class="arm-picker" role="radiogroup" aria-label={PULLDOWN_ARM.label[locale]}>
+  <span>{PULLDOWN_ARM.label[locale]}</span>
+  {(['left', 'right'] as const).map(arm => (
+    <label>
+      <input type="radio" name="pulldown-arm" value={arm} checked={arm === 'left'} />
+      {PULLDOWN_ARM[arm][locale]}
+    </label>
+  ))}
+</div>
+
+{cameras.map(({ view, tower, post, grip, brace }) => (
+  <svg class:list={['exercise-svg', 'single-pull', { 'is-active-view': view === 'side' }]}
+    data-view-panel={view} viewBox="0 0 360 220" fill="none" aria-hidden="true"
+    style={`--hand-x:${grip}`}>
+    <defs>
+      <linearGradient id={`single-lat-${view}`} x1="0" y1="0" x2=".6" y2="1">
+        <stop stop-color="var(--ex-muscle-core-1)" />
+        <stop offset="1" stop-color="var(--ex-muscle-core-2)" />
+      </linearGradient>
+    </defs>
+    <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
+    <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+    <path class="ex-floor" d="M22 205H338" />
+
+    {/* Only the selected plates rise. The cable runs over the two fixed pulleys. */}
+    <g transform={`translate(${tower} 0) scale(${view === 'rear' ? -1 : 1} 1)`}>
+      <path class="ex-equip-frame" d="M-31 204V16Q-31 6 -21 6H20Q30 6 30 16V204H22V23H-23V204Z" />
+      <path class="ex-equip-line" d="M-12 23V195M12 23V195M-38 204H38" />
+      <rect class="ex-equip-frame" x="-23" y="194" width="45" height="10" rx="2" />
+      {[0,1,2,3,4].map(i => <rect class="ex-equip-frame" x="-19" y={154 + i * 8} width="38" height="7" rx="1.5" />)}
+      <path class="ex-cable return" d="M0 16V122" />
+      <g class="stack">
+        {[0,1,2,3].map(i => <rect class="ex-plate" x="-19" y={122 + i * 8} width="38" height="7" rx="1.5" />)}
+        <circle class="ex-joint" cy="150" r="2" />
+      </g>
+      <path class="ex-cue-guide" d="M-43 137V80" />
+      <path class="arrow" d="M-47 86L-43 80L-39 86" />
+    </g>
+    <g transform={`translate(${post} 0)`}>
+      <rect class="ex-equip-frame" x="-5" y="15" width="10" height="189" rx="2" />
+      {Array.from({length: 17}, (_,i) => <circle cx="0" cy={26 + i*10} r="1.6" fill="var(--ex-equip-stroke)" />)}
+      <path class="ex-equip-line" d="M-12 204H12" />
+    </g>
+    <g transform={`translate(${tower} 0) scale(${view === 'rear' ? -1 : 1} 1)`}>
+      <rect class="ex-equip-frame" x="-15" y="6" width={Math.abs(grip-tower)+20} height="10" rx="3" />
+      {[6, Math.abs(grip-tower)-6].map(x => (
+        <g transform={`translate(${x} 16)`}>
+          <circle class="ex-equip-frame solid" r="6" />
+          <circle class="ex-joint" r="2" />
+        </g>
+      ))}
+      <path class="ex-cable" d={`M0 16A6 6 0 0 1 6 10H${Math.abs(grip-tower)-6}a6 6 0 0 1 6 6`} />
+    </g>
+
+    {/* The opposite hand braces on the upright for the entire set. */}
+    <g class="support">
+      <path class="support-outline" d={brace} />
+      <path class="support-arm" d={brace} />
+      <g transform={`translate(${post} 77)`}>
+        <rect class="ex-body solid" x="-6" y="-7" width="12" height="14" rx="4" />
+        <path class="finger" d="M-5 -3H3M-5 0H3M-5 3H3" />
+      </g>
+    </g>
+
+    {view === 'side' && (
+      <>
+        <g class="legs">
+          <path class="ex-body" d="M210 183L160 130Q151 122 145 134L113 187H125L155 149L193 194Z" opacity=".57" />
+          <path class="ex-body" d="M110 184L126 184L125 196H95Q94 191 99 190Z" />
+          <path class="ex-body solid" d="M151 142Q155 133 167 137L169 148L134 197H119Q125 168 151 142Z" />
+          <path class="ex-body solid" d="M121 190L135 194L134 205H99Q97 199 103 198Z" />
+          <path class="ex-body solid" d="M225 183Q231 202 214 205H199Q187 199 154 150Q149 135 161 134Q170 133 205 168Z" />
+          <path class="ex-equip-line" d="M155 144Q155 138 162 139M104 202H132" />
+        </g>
+        <path class="ex-body solid" d="M230 98H245L242 116H228Z" />
+        <path class="ex-body solid" d="M253 87Q253 73 239 73Q225 73 225 87L222 92L225 94Q225 105 235 104Q251 103 253 87Z" />
+        <path class="ex-body solid" d="M249 123Q248 109 232 109Q214 110 209 129Q207 151 195 173Q198 187 226 190Q228 168 239 155Q249 137 249 123Z" />
+        <path class="ex-cue-guide" d="M170 50V115" />
+        <path class="arrow" d="M166 109L170 115L174 109" />
+      </>
+    )}
+
+    {view === 'front' && (
+      <>
+        <g class="legs">
+          <path class="ex-body" d="M198 182L159 129Q153 121 145 131L127 185H141L154 149L178 197Z" />
+          <path class="ex-body" d="M127 180L141 182V193H114Q111 188 121 185Z" />
+          <path class="ex-body solid" d="M226 178Q232 202 216 205H192L169 159L146 200H131L156 145Q164 134 175 142L199 165Z" />
+          <path class="ex-body solid" d="M132 194L147 196L146 205H113Q112 199 121 198Z" />
+          <path class="ex-equip-line" d="M165 145Q170 142 173 147L192 178" />
+        </g>
+        <path class="ex-body solid" d="M207 96H222L219 116H204Z" />
+        <path class="ex-body solid" d="M200 86Q201 72 215 72Q230 73 229 88Q227 105 212 105Q201 104 200 86Z" />
+        <path class="ex-body solid" d="M183 117Q193 108 204 109L219 111Q240 112 241 129Q238 157 224 185Q206 191 189 171Q193 148 183 117Z" />
+        <path class="ex-equip-line" d="M187 127Q199 132 203 127Q211 134 225 130M202 135L198 157" />
+        <path class="ex-cue-guide" d="M97 77H115" />
+        <path class="arrow" d="M110 73L115 77L110 81" />
+      </>
+    )}
+
+    {view === 'rear' && (
+      <>
+        <g class="legs">
+          {[-1,1].map(sign => (
+            <g transform={`translate(180 0) scale(${sign} 1)`}>
+              <path class="ex-body" d="M13 188L27 138Q31 129 39 139L42 181L25 200Z" />
+              <path class="ex-body" d="M20 181L39 182L42 193H27Z" />
+            </g>
+          ))}
+          <path class="ex-body solid" d="M158 174H202Q214 195 203 203Q180 207 157 203Q147 195 158 174Z" />
+        </g>
+        <rect class="ex-body solid" x="173" y="98" width="14" height="17" rx="4" />
+        <ellipse class="ex-body solid" cx="180" cy="89" rx="14" ry="16" />
+        <path class="ex-body solid" d="M151 122Q154 112 174 109H186Q206 112 209 122Q210 139 200 160L202 183Q180 192 158 183L160 160Q150 139 151 122Z" />
+        <path class="ex-spine" d="M180 113V180" />
+        <path class="ex-equip-line" d="M156 124L174 132L166 144M204 124L186 132L194 144M204 132Q190 139 184 138V176Q202 162 204 132Z" />
+        <path class="ex-cue-guide" d="M118 78Q109 123 128 158" />
+        <path class="arrow" d="M121 155L128 158L129 151" />
+      </>
+    )}
+
+    <g class="lat">
+      <path class="ex-muscle-core" fill={`url(#single-lat-${view})`}
+        style="filter:drop-shadow(0 0 3px var(--ex-muscle-aura))"
+        d={view === 'side' ? 'M245 128Q233 133 223 147L222 178Q243 153 245 128Z' :
+          view === 'rear' ? 'M155 132Q166 137 176 138V176Q158 162 155 132Z' :
+          'M238 133Q231 136 224 145L222 174Q235 158 238 133Z'} />
+      <path class="ex-muscle-fiber" d={view === 'side' ? 'M239 138L226 150M235 149L226 157M231 159L225 166' :
+        view === 'rear' ? 'M159 138L173 145M161 147L173 154M166 158L173 165' :
+        'M233 141L226 149M231 150L225 157'} />
+    </g>
+
+    <g transform={`translate(${grip} 0)`}>
+      <path class="ex-cable line" d="M0 16V23" />
+      <g class="sling">
+        <rect class="ex-equip-frame solid" x="-2" y="-22" width="4" height="5" rx="1.8" />
+        <path class="clip" d="M0 -18Q-2 -18 -2 -13Q0 -10 2 -13Q2 -18 0 -18Z" />
+        <path class="strap" d="M-10 0L0 -12L10 0" />
+        <path class="ex-bar-shaft" d="M-10 0H10" />
+        {[-10,10].map(x => <rect class="cap" x={x-1.6} y="-3.5" width="3.2" height="7" rx="1.5" />)}
+      </g>
+    </g>
+    <path class="ex-body upper" d="M-2 -7Q12 -9 44 -5V5Q12 9 -2 7Q-10 0 -2 -7Z" />
+    <path class="ex-body fore" d="M0 -5Q12 -7 46 -3.5V3.5Q12 7 0 5Z" />
+    <circle class="ex-joint shoulder" r="2.6" />
+    <g class="elbow">
+      <circle class="ex-body solid" r="5" />
+      <circle class="ex-joint" r="2" />
+    </g>
+    <g class="hand">
+      <rect class="ex-body solid" x="-6" y="-4" width="12" height="10" rx="3" />
+      <path class="finger" d="M-3 -3V1M0 -3V1M3 -3V1M-5 3Q-3 2 0 3" />
+    </g>
+  </svg>
+))}
+
+<style>
+  .arm-picker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 3px 0 8px;
+  }
+  .arm-picker span { margin-inline-end: 4px; }
+  .arm-picker label {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    padding: 3px 14px;
+    cursor: pointer;
+  }
+  .arm-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+  .arm-picker label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .arm-picker label:has(:checked) { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  /* Only the user can change the working arm. Auto-cycle changes the camera. */
+  .arm-picker:has([value="right"]:checked) ~ .single-pull { transform: scaleX(-1); }
+
+  @property --mid-single-pull {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+  @keyframes single-arm-pull {
+    0%, 6%, 96%, 100% { --mid-single-pull: 0; }
+    42%, 54% { --mid-single-pull: 1; }
+  }
+  :global([data-anim="single-arm-cable-pulldown"] .exercise-svg-frame) {
+    animation: single-arm-pull 3.4s ease-in-out infinite;
+  }
+  .single-pull {
+    --t: var(--mid-single-pull, 1);
+    --travel: calc(73 * var(--t));
+    --sy: calc(119 + 3 * var(--t));
+    --wy: calc(43 + var(--travel));
+    /* Shoulder (231,sy,27), wrist (185,wy,30). Project the lateral
+       displacement out of the bones before solving for the working elbow. */
+    --ez: calc(30 + 5 * var(--t) + 8 * sin(180deg * var(--t)));
+    --uz: calc(var(--ez) - 27);
+    --fz: calc(var(--ez) - 30);
+    --u: sqrt(44 * 44 - var(--uz) * var(--uz));
+    --f2: calc(46 * 46 - var(--fz) * var(--fz));
+    --dy: calc(var(--wy) - var(--sy));
+    --d: hypot(46, var(--dy));
+    --angle: calc(atan2(var(--dy), -46) - acos(
+      (var(--d) * var(--d) + var(--u) * var(--u) - var(--f2)) / (2 * var(--d) * var(--u))
+    ));
+    --ex: calc(231 + var(--u) * cos(var(--angle)));
+    --ey: calc(var(--sy) + var(--u) * sin(var(--angle)));
+    --sx: 231;
+    --elbow-x: var(--ex);
+    --ux: calc(var(--elbow-x) - var(--sx));
+    --uy: calc(var(--ey) - var(--sy));
+    --fx: calc(var(--hand-x) - var(--elbow-x));
+    --fy: calc(var(--wy) - var(--ey));
+    --shoulder: translate(calc(1px * var(--sx)), calc(1px * var(--sy)));
+    --elbow: translate(calc(1px * var(--elbow-x)), calc(1px * var(--ey)));
+  }
+  [data-view-panel="front"] {
+    --sx: 225;
+    --elbow-x: calc(188 + .84 * (var(--ex) - 185) + .54 * (var(--ez) - 30));
+  }
+  [data-view-panel="rear"] {
+    --sx: 153;
+    --elbow-x: calc(180 - var(--ez));
+  }
+  .upper {
+    transform: var(--shoulder) rotate(atan2(var(--uy), var(--ux)))
+      scaleX(calc(hypot(var(--ux), var(--uy)) / 44));
+  }
+  .fore {
+    transform: var(--elbow) rotate(atan2(var(--fy), var(--fx)))
+      scaleX(calc(hypot(var(--fx), var(--fy)) / 46));
+  }
+  .shoulder { transform: var(--shoulder); }
+  .elbow { transform: var(--elbow); }
+  .hand { transform: translate(calc(1px * var(--hand-x)), calc(1px * var(--wy))); }
+  .sling { transform: translateY(calc(1px * var(--wy))); }
+  .line { transform-origin: 0 16px; transform: scaleY(calc(1 + var(--travel) / 7)); stroke-linecap: butt; }
+  .return { transform-origin: 0 16px; transform: scaleY(calc(1 - var(--travel) / 106)); }
+  .stack { transform: translateY(calc(-1px * var(--travel))); }
+  .lat { opacity: calc(.24 + .76 * var(--t)); }
+  .solid { fill: var(--surface-elevated); }
+  .support-arm, .support-outline, .arrow, .finger, .strap {
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .support-outline { stroke: var(--ex-body-stroke); stroke-width: 12; }
+  .support-arm { stroke: var(--surface-elevated); stroke-width: 9; }
+  .finger { stroke: var(--ex-body-stroke); stroke-width: .95; }
+  .arrow { stroke: var(--accent); stroke-width: 1.5; }
+  .clip { stroke: var(--ex-bar-stroke); stroke-width: 1.25; }
+  .strap { stroke: var(--ex-plate-stroke); stroke-width: 2.5; }
+  .cap { fill: var(--ex-muscle-dot); }
+</style>

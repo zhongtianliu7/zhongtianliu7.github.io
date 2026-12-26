@@ -1,4 +1,4 @@
-import type { Locale, PageKey } from '../i18n/types';
+import type { Locale, NavKey, PageKey } from '../i18n/types';
 
 export const siteConfig = {
   brandName: 'MID',
@@ -16,9 +16,10 @@ export const PAGE_SLUGS: Record<PageKey, string> = {
   about: 'about/',
   interests: 'interests/',
   explore: 'explore/',
+  fitness: 'interests/fitness/',
 };
 
-export const NAV_ORDER: PageKey[] = ['home', 'about', 'interests', 'explore'];
+export const NAV_ORDER: NavKey[] = ['home', 'about', 'interests', 'explore'];
 
 /**
  * Joins an internal path cleanly onto Astro's configured BASE_URL,

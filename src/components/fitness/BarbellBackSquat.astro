@@ -1,0 +1,331 @@
+---
+const sides = [1, -1];
+---
+
+{/* VIEW 1: Side View (Unchanged — Straight Vertical Bar Path Over Mid-Foot) */}
+<svg
+  class="exercise-svg bbs-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="bbs-side-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="bbs-side-grad" x1="140" y1="100" x2="180" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <path class="ex-equip-line" d="M98 20V202M262 20V202M98 28H262" opacity="0.35" />
+  <path class="ex-equip-frame" d="M98 156H142" stroke-width="3" opacity="0.5" />
+
+  <line class="ex-cue-guide" x1="176" y1="36" x2="176" y2="196" />
+  <text class="ex-svg-tag" x="28" y="34" text-anchor="start">BAR OVER MID-FOOT</text>
+
+  <path class="ex-body" d="M164 192H180L196 196C198 197 198 200 195 200H162Z" />
+
+  <g class="bbs-side-rig">
+    <path class="ex-body bbs-side-shin" d="M-6 0H6V46H-6Z" />
+    <path class="ex-body bbs-side-thigh" d="M-7 0H7V46H-7Z" />
+    <path class="ex-body bbs-side-torso" d="M-9 0H9V52H-9Z" />
+    <g class="bbs-muscle-glow">
+      <circle class="ex-muscle-aura" filter="url(#bbs-side-glow)" cx="0" cy="0" r="10" />
+      <circle class="ex-muscle-core" fill="url(#bbs-side-grad)" cx="0" cy="0" r="9" />
+    </g>
+    <circle class="ex-body bbs-side-head" cx="0" cy="0" r="10" />
+    <g class="bbs-side-bar">
+      <circle class="ex-plate" cx="0" cy="0" r="16" />
+      <circle class="ex-joint" cx="0" cy="0" r="3" />
+    </g>
+  </g>
+
+  <text class="ex-svg-tag" x="332" y="182" text-anchor="end">QUADS &amp; GLUTES ↑</text>
+</svg>
+
+{/* VIEW 2: Rear View (Rebuilt: Articulated Connected Hip -> Knee -> Ankle Kinematics) */}
+<svg
+  class="exercise-svg bbs-svg"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="bbs-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="bbs-rear-grad" x1="152" y1="118" x2="208" y2="158" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Power Rack Cage Uprights & Wooden Platform */}
+  <path class="ex-equip-frame" d="M96 18V200M264 18V200M96 24H264" stroke-width="3.5" opacity="0.4" />
+  <rect class="ex-equip-frame" x="118" y="194" width="124" height="6" rx="2" opacity="0.45" />
+
+  {/* Static Planted Feet (Shoulder Width, Toes Out 15 deg) */}
+  <path class="ex-body" d="M140 190H162L164 198H136Z" />
+  <path class="ex-body" d="M198 190H220L224 198H196Z" />
+
+  {/* Articulated Bilateral Legs (Hip -> Knee Flare -> Ankle, 0.00px Connected!) */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="bbs-bilat-leg">
+          <path class="ex-body bbs-bi-shin" d="M-6 0H6V42H-6Z" />
+          <path class="ex-body bbs-bi-thigh" d="M-8 0H8V42H-8Z" />
+          <circle class="ex-body bbs-bi-knee" cx="0" cy="0" r="6" />
+          <circle class="ex-joint bbs-bi-knee" cx="0" cy="0" r="2.2" />
+        </g>
+      </g>
+    ))
+  }
+
+  {/* Moving Pelvis, Torso, High-Bar Arms & Barbell */}
+  <g class="bbs-bi-body">
+    <path class="ex-body" d="M154 114H206L210 132H150Z" />
+    <g class="bbs-muscle-glow">
+      <circle class="ex-muscle-aura" filter="url(#bbs-rear-glow)" cx="166" cy="124" r="10" />
+      <circle class="ex-muscle-aura" filter="url(#bbs-rear-glow)" cx="194" cy="124" r="10" />
+      <circle class="ex-muscle-core" fill="url(#bbs-rear-grad)" cx="166" cy="124" r="8.5" />
+      <circle class="ex-muscle-core" fill="url(#bbs-rear-grad)" cx="194" cy="124" r="8.5" />
+    </g>
+    <path class="ex-body" d="M148 70C160 62 200 62 212 70L206 118H154Z" />
+    <line class="ex-spine" x1="180" y1="68" x2="180" y2="112" />
+    <circle class="ex-body" cx="180" cy="52" r="11" />
+    {
+      sides.map((s) => (
+        <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+          <path class="ex-body" d="M148 70L128 86L118 70L126 64L132 76L144 66Z" />
+          <circle class="ex-body" cx="118" cy="64" r="4.5" />
+        </g>
+      ))
+    }
+    <path class="ex-bar-shaft" d="M58 64H302" />
+    <rect class="ex-plate" x="74" y="42" width="12" height="44" rx="3" />
+    <rect class="ex-plate" x="274" y="42" width="12" height="44" rx="3" />
+  </g>
+
+  <text class="ex-svg-tag" x="180" y="20" text-anchor="middle">HIGH-BAR SQUAT · BRACED CORE</text>
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">SHOULDER-WIDTH</text>
+  <text class="ex-svg-tag" x="332" y="182" text-anchor="end">TOES OUT 15°</text>
+</svg>
+
+{/* VIEW 3: Front View (Rebuilt: Articulated Knees Tracking Outward Over Toes + Glowing Quads) */}
+<svg
+  class="exercise-svg bbs-svg"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="bbs-front-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Outward Knee Tracking Arrows */}
+  <path class="ex-cue-guide" d="M132 150H116M228 150H244" />
+  <path class="bbs-arrow" d="M122 146L116 150L122 154M238 146L244 150L238 154" />
+
+  {/* Static Planted Feet */}
+  <path class="ex-body" d="M140 190H162L164 198H136Z" />
+  <path class="ex-body" d="M198 190H220L224 198H196Z" />
+
+  {/* Articulated Bilateral Legs With Solid Quad Glow */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="bbs-bilat-leg">
+          <path class="ex-body bbs-bi-shin" d="M-6 0H6V42H-6Z" />
+          <path class="ex-body bbs-bi-thigh" d="M-8 0H8V42H-8Z" />
+          <g class="bbs-bi-quad-glow bbs-muscle-glow">
+            <rect class="ex-muscle-aura" filter="url(#bbs-front-glow)" x="-6" y="8" width="12" height="24" rx="5" />
+            <rect class="ex-muscle-core" fill="var(--ex-muscle-core-1)" x="-5" y="10" width="10" height="20" rx="4" />
+          </g>
+          <circle class="ex-body bbs-bi-knee" cx="0" cy="0" r="6" />
+          <circle class="ex-joint bbs-bi-knee" cx="0" cy="0" r="2.2" />
+        </g>
+      </g>
+    ))
+  }
+
+  <g class="bbs-bi-body">
+    <path class="ex-body" d="M154 114H206L210 132H150Z" />
+    <path class="ex-body" d="M148 70C160 62 200 62 212 70L206 118H154Z" />
+    <circle class="ex-body" cx="180" cy="52" r="11" />
+    {
+      sides.map((s) => (
+        <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+          <path class="ex-body" d="M148 70L128 86L118 70L126 64L132 76L144 66Z" />
+          <circle class="ex-body" cx="118" cy="64" r="4.5" />
+        </g>
+      ))
+    }
+    <path class="ex-bar-shaft" d="M58 64H302" />
+    <rect class="ex-plate" x="74" y="42" width="12" height="44" rx="3" />
+    <rect class="ex-plate" x="274" y="42" width="12" height="44" rx="3" />
+  </g>
+
+  <text class="ex-svg-tag" x="180" y="20" text-anchor="middle">KNEES TRACK OVER TOES · NO CAVE</text>
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">KNEES OUT</text>
+  <text class="ex-svg-tag" x="332" y="182" text-anchor="end">QUADS &amp; GLUTES</text>
+</svg>
+
+<style>
+  @property --mid-bbs {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes bbs-rep {
+    0%, 6%, 96%, 100% { --mid-bbs: 0; }
+    42%, 54% { --mid-bbs: 1; }
+  }
+
+  :global([data-anim="barbell-back-squat"] .exercise-svg-frame) {
+    animation: bbs-rep 3.8s ease-in-out infinite;
+  }
+
+  .bbs-svg {
+    --sq: var(--mid-bbs, 1);
+  }
+
+  .bbs-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .bbs-muscle-glow {
+    opacity: calc(0.25 + 0.75 * var(--sq));
+  }
+
+  /* View 1 (Side): Ankle=(174,192) */
+  .bbs-side-rig {
+    --kx: calc(192 - 16 * var(--sq));
+    --ky: calc(150 - 6 * var(--sq));
+    --hx: calc(144 + 28 * var(--sq));
+    --hy: calc(150 - 50 * var(--sq));
+    --sx: calc(174 + 2 * var(--sq));
+    --sy: calc(96 - 48 * var(--sq));
+    --s1x: calc(var(--kx) - 174);
+    --s1y: calc(var(--ky) - 192);
+    --t1x: calc(var(--hx) - var(--kx));
+    --t1y: calc(var(--hy) - var(--ky));
+    --tr1x: calc(var(--sx) - var(--hx));
+    --tr1y: calc(var(--sy) - var(--hy));
+  }
+
+  .bbs-side-shin {
+    transform: translate(174px, 192px) rotate(calc(atan2(var(--s1y), var(--s1x)) - 90deg))
+      scaleY(calc(hypot(var(--s1x), var(--s1y)) / 46));
+  }
+
+  .bbs-side-thigh {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)))
+      rotate(calc(atan2(var(--t1y), var(--t1x)) - 90deg))
+      scaleY(calc(hypot(var(--t1x), var(--t1y)) / 46));
+  }
+
+  .bbs-side-torso {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)))
+      rotate(calc(atan2(var(--tr1y), var(--tr1x)) - 90deg))
+      scaleY(calc(hypot(var(--tr1x), var(--tr1y)) / 52));
+  }
+
+  .bbs-side-rig .bbs-muscle-glow {
+    transform: translate(calc(1px * ((var(--kx) + var(--hx)) / 2)), calc(1px * ((var(--ky) + var(--hy)) / 2)));
+  }
+
+  .bbs-side-head {
+    transform: translate(calc(1px * (var(--sx) + 4)), calc(1px * (var(--sy) - 14)));
+  }
+
+  .bbs-side-bar {
+    transform: translate(calc(1px * var(--sx)), calc(1px * (var(--sy) + 2)));
+  }
+
+  /* Views 2 & 3 (Rear / Front): Articulated Hip -> Outward Knee -> Static Ankle (150,192) */
+  .bbs-bi-body {
+    transform: translateY(calc(34px * (1 - var(--sq))));
+  }
+
+  .bbs-bilat-leg {
+    --ax: 150;
+    --ay: 192;
+    --kx: calc(130 + 22 * var(--sq));
+    --ky: calc(154 + 2 * var(--sq));
+    --hx: calc(160 + 2 * var(--sq));
+    --hy: calc(154 - 34 * var(--sq));
+    --s1x: calc(var(--kx) - var(--ax));
+    --s1y: calc(var(--ky) - var(--ay));
+    --t1x: calc(var(--hx) - var(--kx));
+    --t1y: calc(var(--hy) - var(--ky));
+  }
+
+  .bbs-bi-shin {
+    transform: translate(calc(1px * var(--ax)), calc(1px * var(--ay)))
+      rotate(calc(atan2(var(--s1y), var(--s1x)) - 90deg))
+      scaleY(calc(hypot(var(--s1x), var(--s1y)) / 42));
+  }
+
+  .bbs-bi-thigh,
+  .bbs-bi-quad-glow {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)))
+      rotate(calc(atan2(var(--t1y), var(--t1x)) - 90deg))
+      scaleY(calc(hypot(var(--t1x), var(--t1y)) / 42));
+  }
+
+  .bbs-bi-knee {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="barbell-back-squat"] .exercise-svg-frame) {
+      animation: none;
+      --mid-bbs: 1;
+    }
+  }
+</style>

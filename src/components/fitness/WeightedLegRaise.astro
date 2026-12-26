@@ -1,0 +1,396 @@
+{/* VIEW 1: Side View (Pivoting 10kg Plate-Loaded Leg Raise Lever, Pelvic Curl & Lower Abs) */}
+<svg
+  class="exercise-svg wlr-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="wlr-side-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="wlr-side-grad" x1="146" y1="84" x2="168" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Plate-Loaded Vertical Leg Raise Station Frame */}
+  <path class="ex-equip-frame" d="M84 192H260V200H84Z" opacity="0.52" />
+  <path class="ex-equip-line" d="M124 64V192M166 192L182 78" stroke-width="2.4" opacity="0.6" />
+  <rect class="ex-equip-frame" x="128" y="64" width="12" height="58" rx="4" />
+  <rect class="ex-equip-frame" x="176" y="70" width="12" height="14" rx="4" />
+
+  {/* Curved Arc Guide Arrow */}
+  <path class="ex-cue-guide" d="M180 182A68 68 0 0 0 226 118" />
+  <path class="wlr-arrow" d="M220 124L226 118L230 125" />
+  <text class="ex-svg-tag" x="28" y="34" text-anchor="start">CURL PELVIS · LOWER ABS ↑</text>
+
+  {/* Supported Upper Body & Bracing Arm Holding Elevated Handle */}
+  <path class="ex-body" d="M140 66H166L164 118H140Z" />
+  <path class="ex-body" d="M148 56H158V66H148Z" />
+  <circle class="ex-body" cx="154" cy="46" r="10.5" />
+  <path class="ex-body" d="M150 70L182 72L182 80L150 78Z" />
+  <circle class="ex-body" cx="182" cy="76" r="4.6" />
+
+  {/* TARGET GLOWING MUSCLE: Segmented Rectus Abdominis (Lower-to-Mid Abs) */}
+  <g class="wlr-muscle-glow">
+    <rect
+      class="ex-muscle-aura"
+      filter="url(#wlr-side-glow)"
+      x="152"
+      y="84"
+      width="11"
+      height="32"
+      rx="5"
+    />
+    <rect
+      class="ex-muscle-core"
+      fill="url(#wlr-side-grad)"
+      x="152"
+      y="84"
+      width="11"
+      height="32"
+      rx="5"
+    />
+    <path class="ex-muscle-fiber" d="M152 94H163M152 104H163" />
+  </g>
+  <circle class="ex-flash-ring wlr-flash-ring" cx="158" cy="102" r="11" />
+
+  {/* Rotating Hip-Pivoted Lever Arm + 10kg Plate + Locked Legs */}
+  <g class="wlr-pivot-group">
+    {/* Machine Pivot Arm Running Down Behind/Between Legs */}
+    <path class="ex-lever" d="M148 118L154 118L158 176L150 176Z" />
+    {/* Legs Hooked Firmly Over Chrome Ankle Bar */}
+    <path class="ex-body" d="M142 116C150 112 162 116 164 124L168 156L150 158Z" />
+    <path class="ex-body" d="M150 152L168 152L162 180L148 180Z" />
+    <path class="ex-body" d="M148 176H164L174 182L146 184Z" />
+    {/* Chrome Foot Roller Bar & 10kg Barbell Plate */}
+    <circle class="ex-plate" cx="164" cy="176" r="15" />
+    <circle class="ex-joint" cx="164" cy="176" r="3" />
+    <circle class="ex-equip-frame" cx="158" cy="176" r="4.5" />
+  </g>
+
+  {/* Hip Pivot Marker */}
+  <circle class="ex-joint" cx="152" cy="118" r="3.2" />
+
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">10KG PLATE LEVER</text>
+</svg>
+
+{/* VIEW 2: Front View (Matches All 3 User Photos: Twin Uprights, Central Plate Between Ankles) */}
+<svg
+  class="exercise-svg wlr-svg"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="wlr-front-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="wlr-front-grad" x1="168" y1="84" x2="192" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* H-Frame Upright Base & Curved Side Handles */}
+  <path class="ex-equip-frame" d="M116 190H244V198H116Z" opacity="0.52" />
+  <path class="ex-equip-line" d="M126 92V190M234 92V190M180 112V190" stroke-width="2.6" opacity="0.58" />
+  <path class="ex-equip-frame" d="M126 92L116 74H126L134 92Z" />
+  <path class="ex-equip-frame" d="M234 92L244 74H234L226 92Z" />
+
+  {/* Torso, Arms Gripping Side Handles & Head Looking Slightly Down */}
+  <path class="ex-body" d="M150 68L120 74L122 82L152 78Z" />
+  <path class="ex-body" d="M210 68L240 74L238 82L208 78Z" />
+  <circle class="ex-body" cx="120" cy="76" r="4.5" />
+  <circle class="ex-body" cx="240" cy="76" r="4.5" />
+  <path
+    class="ex-body"
+    d="M152 64C162 58 198 58 208 64L202 118H158Z"
+  />
+  <circle class="ex-body" cx="180" cy="48" r="11" />
+
+  {/* TARGET GLOWING MUSCLE: Bilateral Rectus Abdominis (6-Pack Core) */}
+  <g class="wlr-muscle-glow">
+    <rect
+      class="ex-muscle-aura"
+      filter="url(#wlr-front-glow)"
+      x="167"
+      y="82"
+      width="26"
+      height="32"
+      rx="6"
+    />
+    <rect
+      class="ex-muscle-core"
+      fill="url(#wlr-front-grad)"
+      x="167"
+      y="82"
+      width="26"
+      height="32"
+      rx="6"
+    />
+    <path class="ex-muscle-fiber" d="M180 83V113M168 92H192M168 103H192" />
+  </g>
+  <circle class="ex-flash-ring wlr-flash-ring" cx="180" cy="100" r="13" />
+
+  {/* Animated Legs + Central Horizontal Chrome Foot Bar + Vertical 10kg Plate */}
+  <g class="wlr-front-legs">
+    <path class="ex-body" d="M156 116H176L173 178H155Z" />
+    <path class="ex-body" d="M184 116H204L205 178H187Z" />
+    {/* Shoes */}
+    <rect class="ex-body" x="152" y="176" width="22" height="12" rx="4" />
+    <rect class="ex-body" x="186" y="176" width="22" height="12" rx="4" />
+    {/* Chrome Horizontal Foot Bar & Edge-On 10kg Barbell Plate */}
+    <path class="ex-bar-shaft" d="M148 168H212" />
+    <rect class="ex-plate" x="174" y="146" width="12" height="44" rx="3" />
+    <circle class="ex-joint" cx="180" cy="168" r="2.2" />
+  </g>
+
+  <text class="ex-svg-tag" x="180" y="26" text-anchor="middle">KNEES TUCKED · CENTER PLATE</text>
+  <text class="ex-svg-tag" x="28" y="176" text-anchor="start">NO SWING</text>
+  <text class="ex-svg-tag" x="332" y="176" text-anchor="end">CORE LOCKED</text>
+</svg>
+
+{/* VIEW 3: Pelvic Tilt Cue Detail (Explains Correct Lower-Ab Curl vs Hip Swing) */}
+<svg
+  class="exercise-svg wlr-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="wlr-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="wlr-core-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
+    </linearGradient>
+    <filter id="wlr-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#wlr-grip-window)">
+    {/* Backrest pad with leather stitching seam & mounting brackets */}
+    <rect class="wlr-pad" x="108" y="42" width="22" height="126" rx="6" />
+    <path class="wlr-seam" d="M124 49V161" />
+    <rect class="ex-equip-frame" x="98" y="64" width="10" height="12" rx="2" />
+    <rect class="ex-equip-frame" x="98" y="136" width="10" height="12" rx="2" />
+    <circle class="ex-joint" cx="103" cy="70" r="1.5" />
+    <circle class="ex-joint" cx="103" cy="142" r="1.5" />
+
+    {/* Vertical reference line indicating fixed upper back (no swing) */}
+    <path class="wlr-ref-line" d="M135 42V168" />
+    <text class="ex-svg-tag" x="92" y="108" text-anchor="end">NO SWING</text>
+
+    <g class="wlr-pelvis-tilt">
+      {/* Lower torso, pelvis & upper thigh silhouette curling upward */}
+      <path
+        class="wlr-torso"
+        d="M142 54H186Q194 74 191 102Q191 124 202 142L196 154Q178 148 164 146Q144 144 139 128Q136 106 142 54Z"
+      />
+      {/* Iliac pelvic crest arc & hip joint marker */}
+      <path class="wlr-crest" d="M150 116Q166 112 184 124" />
+      <circle class="ex-joint" cx="174" cy="134" r="2.6" />
+      <circle class="wlr-crest-ring" cx="174" cy="134" r="6" />
+
+      {/* Segmented lumbar & sacral spine vertebrae */}
+      <path class="wlr-spine-line" d="M152 56Q147 92 156 130" />
+      <rect class="wlr-vertebra" x="147" y="58" width="9" height="7" rx="2" />
+      <rect class="wlr-vertebra" x="146" y="70" width="9" height="7" rx="2" />
+      <rect class="wlr-vertebra" x="145" y="82" width="9" height="7" rx="2" />
+      <rect class="wlr-vertebra" x="146" y="94" width="9" height="7" rx="2" />
+      <rect class="wlr-vertebra" x="148" y="106" width="9" height="7" rx="2" />
+      <path class="wlr-vertebra" d="M150 118H160L158 131Q154 134 151 130Z" />
+
+      {/* 3 sculpted rectus abdominis muscle segments curling upward */}
+      <g class="wlr-muscle-glow">
+        <path
+          class="ex-muscle-core"
+          fill="url(#wlr-core-grad)"
+          filter="url(#wlr-cue-glow)"
+          d="M168 62H183Q186 62 186 66L185 75Q185 78 181 78H169Q166 78 166 74V66Q166 62 168 62Z"
+        />
+        <path
+          class="ex-muscle-core"
+          fill="url(#wlr-core-grad)"
+          filter="url(#wlr-cue-glow)"
+          d="M168 81H183Q186 81 186 85L186 95Q186 98 182 98H169Q166 98 166 94V85Q166 81 168 81Z"
+        />
+        <path
+          class="ex-muscle-core"
+          fill="url(#wlr-core-grad)"
+          filter="url(#wlr-cue-glow)"
+          d="M169 101H184Q187 101 188 106L189 120Q189 124 184 124H172Q168 124 168 119V106Q168 101 169 101Z"
+        />
+        <path class="ex-muscle-fiber" d="M169 70H182M169 90H183M171 112H185" />
+      </g>
+      <circle class="ex-flash-ring wlr-flash-ring" cx="178" cy="112" r="14" />
+    </g>
+
+    {/* Upward curling arrow + pelvic curl cue */}
+    <path class="ex-cue-guide" d="M222 134A44 44 0 0 0 226 76" />
+    <path class="wlr-arrow" d="M220 82L226 76L230 83" />
+    <text class="ex-svg-tag" x="248" y="108" text-anchor="start">CURL PELVIS</text>
+
+    <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">POSTERIOR PELVIC TILT · CURL UP ↺</text>
+    <text class="ex-svg-tag" x="180" y="192" text-anchor="middle">TUCK TAILBONE TO ACTIVATE LOWER ABS</text>
+  </g>
+</svg>
+
+<style>
+  @property --mid-wlr {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes wlr-rep {
+    0%, 6%, 96%, 100% { --mid-wlr: 0; }
+    42%, 54% { --mid-wlr: 1; }
+  }
+
+  :global([data-anim="plate-loaded-leg-raise"] .exercise-svg-frame) {
+    animation: wlr-rep 3.5s ease-in-out infinite;
+  }
+
+  .wlr-svg {
+    --lift: var(--mid-wlr, 1);
+  }
+
+  .wlr-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wlr-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--lift));
+  }
+
+  .wlr-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--lift)));
+    transform: scale(calc(0.76 + 0.52 * var(--lift)));
+  }
+
+  /* View 1 (Side): Rotate lever + plate + legs up 90 deg around hip pivot (152, 118) */
+  .wlr-pivot-group {
+    transform-origin: 152px 118px;
+    transform: rotate(calc(-92deg * var(--lift)));
+  }
+
+  /* View 2 (Front): Lift knees & center 10kg plate up cleanly toward abdomen */
+  .wlr-front-legs {
+    transform-origin: 180px 116px;
+    transform: translateY(calc(-20px * var(--lift))) scaleY(calc(1 - 0.36 * var(--lift)));
+  }
+
+  /* View 3 (Pelvic Tilt): Subtle posterior curl rotation */
+  .wlr-pelvis-tilt {
+    transform-origin: 152px 68px;
+    transform: rotate(calc(-12deg * var(--lift)));
+  }
+
+  .wlr-pad {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.6;
+  }
+
+  .wlr-seam {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-dasharray: 4 3;
+    opacity: 0.7;
+  }
+
+  .wlr-ref-line {
+    stroke: var(--accent);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 3;
+    opacity: 0.75;
+  }
+
+  .wlr-torso {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+
+  .wlr-spine-line {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-dasharray: 2 2;
+    opacity: 0.55;
+  }
+
+  .wlr-vertebra {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+  }
+
+  .wlr-crest {
+    stroke: var(--accent);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: 0.85;
+  }
+
+  .wlr-crest-ring {
+    stroke: var(--accent);
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="plate-loaded-leg-raise"] .exercise-svg-frame) {
+      animation: none;
+      --mid-wlr: 1;
+    }
+    .wlr-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

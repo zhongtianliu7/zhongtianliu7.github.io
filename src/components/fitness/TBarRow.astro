@@ -1,0 +1,465 @@
+---
+const sides = [1, -1];
+---
+
+{/* VIEW 1: Side Profile (42 deg Incline Chest Pad, Pivoting Lever + 20kg Plate, Mid/Lower Traps Glow) */}
+<svg
+  class="exercise-svg tbar is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="tb-side-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="tb-side-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Nautilus Chest-Supported T-Bar Frame, Footrest Platform & 40 deg Chest Pad */}
+  <path class="ex-equip-frame" d="M84 194H262L268 202H78Z" />
+  <path class="ex-equip-frame" d="M72 181L106 172L109 181L75 190Z" />
+  <path class="ex-equip-line" d="M92 185V194M146 123V194M184 94L174 194" />
+  <path class="ex-equip-frame" d="M136 118L184 82L190 90L142 126Z" />
+
+  {/* Arc Pull Guide */}
+  <path class="ex-cue-guide" d="M236 138A80 80 0 0 0 214 96" />
+  <path class="tb-arrow" d="M220 98L214 96L215 103" />
+  <text class="ex-svg-tag" x="246" y="84" text-anchor="start">ELBOWS OUT · TRAPS ↑</text>
+
+  {/* Prone Athlete on 40 deg Chest Pad (Continuous Hip-Thigh-Knee-Foot Alignment) */}
+  <path class="ex-body" d="M88 168L99 170L101 173.5L78 179.3C76 178 77 174 80 172Z" />
+  <path class="ex-body" d="M102 140C106 136 113 138 114 144L98 172C94 175 88 173 88 168Z" />
+  <path
+    class="ex-body"
+    d="M124 102C120 112 111 126 102 138C99 143 108 150 114 146C123 135 131 126 136 118C134 111 129 105 124 102Z"
+  />
+  <path
+    class="ex-body"
+    d="M124 102C136 86 156 74 175 72C184 72 189 78 184 84L136 118C128 117 122 110 124 102Z"
+  />
+  <path class="ex-body" d="M178 72L188 66L194 75L183 80Z" />
+  <circle class="ex-body" cx="194" cy="62" r="11" />
+
+  {/* TARGET GLOWING MUSCLE: Mid & Lower Trapezius + Rhomboids (Upper-Mid Back Strip) */}
+  <g class="tb-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#tb-side-glow)"
+      d="M131 101C142 86 160 76 173 75C177 80 172 90 160 99C149 107 136 108 131 101Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#tb-side-grad)"
+      d="M131 101C142 86 160 76 173 75C177 80 172 90 160 99C149 107 136 108 131 101Z"
+    />
+    <path class="ex-muscle-fiber" d="M167 80L151 91M161 87L144 98M154 94L139 103" />
+  </g>
+  <circle class="ex-flash-ring tb-flash-ring" cx="153" cy="90" r="12" />
+
+  {/* Pivoting Front Lever Arm + 20kg Plate Horn (P=(152,158), R=80) */}
+  <g transform="translate(152 158)">
+    <g class="tb-side-lever">
+      <path class="ex-lever-beam" d="M0 0L96 0" />
+      <g transform="translate(94 0)">
+        <circle class="ex-plate" cx="0" cy="0" r="19" />
+        <circle class="canvas-orbit" cx="0" cy="0" r="11.5" stroke-dasharray="4 4" />
+        <circle class="ex-equip-frame" cx="0" cy="0" r="4.5" />
+      </g>
+      <path class="ex-bar-shaft" d="M80 -6V4" />
+    </g>
+    <circle class="ex-equip-frame" cx="0" cy="0" r="5.5" />
+    <circle class="ex-joint" cx="0" cy="0" r="2" />
+  </g>
+
+  {/* Exact Pure-CSS 2-Link IK Wide-Flared Rowing Arm (S=(176,86), L1=L2=40, 0.00px Handle Lock) */}
+  <g class="tb-side-arm">
+    <path
+      class="ex-body tb-side-upper"
+      d="M-3 -5.5C10 -6.2 28 -5 40 -4.2C42.5 -2 42.5 2 40 4.2C28 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+    />
+    <path
+      class="ex-body tb-side-fore"
+      d="M-2.5 -4.4C10 -5 28 -3.6 39 -2.8C41 -1 41 1 39 2.8C28 3.6 10 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+    />
+    <g class="tb-side-elbow">
+      <circle class="ex-body" cx="0" cy="0" r="4.5" />
+      <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+    </g>
+    <g class="tb-side-hand">
+      <circle class="ex-body" cx="0" cy="0" r="4.8" />
+      <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+    </g>
+  </g>
+  <circle class="ex-joint" cx="176" cy="86" r="2.4" />
+</svg>
+
+{/* VIEW 2: Front View (Exact Silhouette of User Photo: Nautilus Wide Base, Chest Pad, 20kg Blue Plate Horn & Wide Overhand Handles) */}
+<svg
+  class="exercise-svg tbar"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="tb-front-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="tb-front-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Nautilus Wide Floor Rails & Center Crossbar */}
+  <path class="ex-equip-frame" d="M132 194H228V202H132Z" />
+  <path class="ex-equip-frame" d="M136 160H148L142 202H130Z" />
+  <path class="ex-equip-frame" d="M212 160H224L230 202H218Z" />
+  <text class="ex-svg-tag" x="180" y="21" text-anchor="middle">WIDE PRONATED · HIGH ROW</text>
+
+  {/* Leaning Athlete Behind Chest Pad */}
+  <path class="ex-body" d="M156 124H204L208 188H190L184 146H176L170 188H152Z" />
+  <path
+    class="ex-body"
+    d="M150 66C160 58 200 58 210 66C215 78 210 100 203 116H157C150 100 145 78 150 66Z"
+  />
+  <rect class="ex-body" x="174" y="50" width="12" height="10" rx="3" />
+  <circle class="ex-body" cx="180" cy="40" r="11.5" />
+
+  {/* Centered Inclined Chest Pad Supporting Torso */}
+  <path class="ex-equip-frame" d="M162 84Q180 79 198 84L194 134Q180 139 166 134Z" />
+
+  {/* Twin Wide Arms + TARGET GLOWING MUSCLES: Upper/Mid Traps & Rear Delts */}
+  {sides.map((sign) => (
+    <g transform={`translate(180 0) scale(${sign} 1)`}>
+      <g class="tb-fr-arm">
+        <path
+          class="ex-body tb-fr-upper"
+          d="M-3 -5.5C10 -6.2 26 -5 36 -4.2C38.5 -2 38.5 2 36 4.2C26 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+        />
+        <path
+          class="ex-body tb-fr-fore"
+          d="M-2.5 -4.4C8 -5 22 -3.6 31 -2.8C33 -1 33 1 31 2.8C22 3.6 8 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+        />
+        <g class="tb-fr-elbow">
+          <circle class="ex-body" cx="0" cy="0" r="4.6" />
+          <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+        </g>
+        <g class="tb-fr-hand">
+          <circle class="ex-body" cx="0" cy="0" r="4.8" />
+          <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+        </g>
+      </g>
+
+      {/* Traps / Upper-Back Collar Highlight Visible Over Shoulders */}
+      <g class="tb-muscle-glow">
+        <path
+          class="ex-muscle-aura"
+          filter="url(#tb-front-glow)"
+          d="M6 56Q18 57 30 66Q26 75 16 74Q8 69 6 56Z"
+        />
+        <path
+          class="ex-muscle-core"
+          fill="url(#tb-front-grad)"
+          d="M6 56Q18 57 30 66Q26 75 16 74Q8 69 6 56Z"
+        />
+      </g>
+      <circle class="ex-flash-ring tb-flash-ring" cx="18" cy="66" r="10" />
+      <circle class="ex-joint" cx="27" cy="68" r="2.4" />
+    </g>
+  ))}
+
+  {/* Front Rising T-Bar Handle Assembly + Center 20kg Weight Plate (Exact Match to Photo!) */}
+  <g class="tb-front-bar">
+    <path class="ex-bar-shaft" d="M122 0H150L156 16H204L210 0H238" />
+    {/* Signature Red Collar Caps on Outer Wide Handles */}
+    <circle cx="122" cy="0" r="2.5" fill="var(--ex-muscle-dot)" />
+    <circle cx="238" cy="0" r="2.5" fill="var(--ex-muscle-dot)" />
+    {/* Centered Front-Mounted 20kg Plate + Horn */}
+    <circle class="ex-plate" cx="180" cy="24" r="23" />
+    <circle class="ex-equip-line" cx="180" cy="24" r="16" stroke-dasharray="4 4" />
+    <circle class="ex-equip-frame" cx="180" cy="24" r="5" />
+    <circle class="ex-joint" cx="180" cy="24" r="2" />
+  </g>
+</svg>
+
+{/* VIEW 3: Rear-Overhead View (Crystal-Clear Mid/Lower Trapezius & Rhomboids Diamond Glow + Scapular Retraction!) */}
+<svg
+  class="exercise-svg tbar"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="tb-rear-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="tb-rear-grad" x1="180" y1="54" x2="180" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Nautilus Base & Chest Pad Silhouette Behind Athlete */}
+  <rect class="ex-equip-frame" x="150" y="34" width="60" height="72" rx="8" opacity="0.5" />
+  <path class="ex-equip-frame" d="M126 178H234L244 202H116Z" opacity="0.55" />
+  <text class="ex-svg-tag" x="180" y="21" text-anchor="middle">MID/LOWER TRAPS · RETRACT</text>
+
+  {/* Wide T-Bar Handles Pulling Back Behind Torso Level */}
+  <g class="tb-rear-bar">
+    <line class="ex-bar-shaft" x1="112" y1="0" x2="248" y2="0" />
+    <circle cx="112" cy="0" r="2.5" fill="var(--ex-muscle-dot)" />
+    <circle cx="248" cy="0" r="2.5" fill="var(--ex-muscle-dot)" />
+  </g>
+
+  {/* Rear Athlete Silhouette */}
+  <path class="ex-body" d="M158 134H202L206 190H188L182 152H178L172 190H154Z" />
+  <path
+    class="ex-body"
+    d="M148 70C160 62 200 62 212 70C216 86 208 116 201 136H159C152 116 144 86 148 70Z"
+  />
+  <path class="ex-spine" d="M180 72V132" />
+  <rect class="ex-body" x="174" y="54" width="12" height="10" rx="3" />
+  <circle class="ex-body" cx="180" cy="43" r="11.5" />
+
+  {/* TARGET GLOWING MUSCLES: Classic Kite-Shaped Mid & Lower Trapezius + Rhomboids! */}
+  <g class="tb-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#tb-rear-glow)"
+      d="M180 64L204 82L192 104L180 124L168 104L156 82Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#tb-rear-grad)"
+      d="M180 64L204 82L192 104L180 124L168 104L156 82Z"
+    />
+    <path
+      class="ex-muscle-fiber"
+      d="M177 78L161 83M183 78L199 83M177 90L165 93M183 90L195 93M178 102L171 106M182 102L189 106"
+    />
+  </g>
+  <circle class="ex-flash-ring tb-flash-ring" cx="180" cy="92" r="15" />
+
+  {/* Scapula Retraction Arrows (→ ←) & Mirrored Wide-Flared Rowing Arms */}
+  {sides.map((sign) => (
+    <g transform={`translate(180 0) scale(${sign} 1)`}>
+      <path class="ex-synergist tb-blade" d="M11 77L26 79L21 90L11 91Z" />
+      <path class="ex-cue-guide" d="M38 86H18" />
+      <path class="tb-arrow" d="M23 82L18 86L23 90" />
+
+      <g class="tb-rear-arm">
+        <path
+          class="ex-body tb-rear-upper"
+          d="M-3 -5.5C10 -6.2 26 -5 36 -4.2C38.5 -2 38.5 2 36 4.2C26 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+        />
+        <path
+          class="ex-body tb-rear-fore"
+          d="M-2.5 -4.4C8 -5 22 -3.6 31 -2.8C33 -1 33 1 31 2.8C22 3.6 8 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+        />
+        <g class="tb-rear-elbow">
+          <circle class="ex-body" cx="0" cy="0" r="4.6" />
+          <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+        </g>
+        <g class="tb-rear-hand">
+          <circle class="ex-body" cx="0" cy="0" r="4.8" />
+          <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+        </g>
+      </g>
+      <circle class="ex-joint" cx="30" cy="72" r="2.4" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  @property --mid-tbar {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes tbar-row-rep {
+    0%, 6%, 96%, 100% { --mid-tbar: 0; }
+    42%, 54% { --mid-tbar: 1; }
+  }
+
+  :global([data-anim="tbar-wide-row"] .exercise-svg-frame) {
+    animation: tbar-row-rep 3.4s ease-in-out infinite;
+  }
+
+  .tbar {
+    --pull: var(--mid-tbar, 1);
+  }
+
+  .tb-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tb-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--pull));
+  }
+
+  .tb-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--pull)));
+    transform: scale(calc(0.76 + 0.52 * var(--pull)));
+  }
+
+  .tb-blade {
+    transform: translateX(calc(-4px * var(--pull)));
+  }
+
+  /* View 1 (Side): Pivot P=(152,158), R=80, ang=-14 deg -> -44 deg; S=(176,86), L1=L2=40 */
+  .tb-side-lever {
+    transform-origin: 0px 0px;
+    transform: rotate(calc(-14deg - 30deg * var(--pull)));
+  }
+
+  .tb-side-arm {
+    --la: calc(-14deg - 30deg * var(--pull));
+    --hx: calc(152 + 80 * cos(var(--la)));
+    --hy: calc(158 + 80 * sin(var(--la)));
+    --dx: calc(var(--hx) - 176);
+    --dy: calc(var(--hy) - 86);
+    --d: hypot(var(--dx), var(--dy));
+    --th1: calc(atan2(var(--dy), var(--dx)) - acos(var(--d) / 80));
+    --ex: calc(176 + 40 * cos(var(--th1)));
+    --ey: calc(86 + 40 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), var(--hx) - var(--ex));
+  }
+
+  .tb-side-upper {
+    transform: translate(176px, 86px) rotate(var(--th1));
+  }
+
+  .tb-side-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .tb-side-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .tb-side-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Front): Wide hands H=(50->46, 114->84), Wide flared elbows E=(48->64, 96->74) */
+  .tb-front-bar {
+    transform: translateY(calc(114px - 30px * var(--pull)));
+  }
+
+  .tb-fr-arm {
+    --hx: calc(50 - 4 * var(--pull));
+    --hy: calc(114 - 30 * var(--pull));
+    --ex: calc(48 + 16 * var(--pull));
+    --ey: calc(96 - 22 * var(--pull));
+    --u1x: calc(var(--ex) - 27);
+    --u1y: calc(var(--ey) - 68);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .tb-fr-upper {
+    transform: translate(27px, 68px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 36));
+  }
+
+  .tb-fr-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 31));
+  }
+
+  .tb-fr-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .tb-fr-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 3 (Rear): S=(30,72), E=(52->66, 86->96), H=(56->56, 74->106) */
+  .tb-rear-bar {
+    transform: translateY(calc(74px + 32px * var(--pull)));
+  }
+
+  .tb-rear-arm {
+    --hx: 56;
+    --hy: calc(74 + 32 * var(--pull));
+    --ex: calc(52 + 14 * var(--pull));
+    --ey: calc(86 + 10 * var(--pull));
+    --u1x: calc(var(--ex) - 30);
+    --u1y: calc(var(--ey) - 72);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .tb-rear-upper {
+    transform: translate(30px, 72px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 36));
+  }
+
+  .tb-rear-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 31));
+  }
+
+  .tb-rear-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .tb-rear-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="tbar-wide-row"] .exercise-svg-frame) {
+      animation: none;
+      --mid-tbar: 1;
+    }
+    .tb-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

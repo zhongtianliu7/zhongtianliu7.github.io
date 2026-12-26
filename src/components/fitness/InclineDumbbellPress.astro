@@ -1,0 +1,420 @@
+---
+const sides = [1, -1];
+---
+
+{/* VIEW 1: Side View (30 deg Incline Bench, Vertical Press Line, Upper Chest Focus) */}
+<svg
+  class="exercise-svg idbp-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="idbp-side-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="idbp-side-grad" x1="112" y1="98" x2="142" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Adjustable 30 deg Incline Bench Frame */}
+  <path class="ex-equip-frame" d="M72 192H264V200H72Z" opacity="0.55" />
+  <path class="ex-equip-line" d="M126 130V192M190 154V192" />
+  <path class="ex-equip-frame" d="M96 118L154 150L159 142L101 110Z" />
+  <path class="ex-equip-frame" d="M154 146H202L200 154H152Z" />
+
+  {/* Vertical Pressing Guide Arrow */}
+  <path class="ex-cue-guide" d="M152 96V42" />
+  <path class="idbp-arrow" d="M148 48L152 42L156 48" />
+  <text class="ex-svg-tag" x="208" y="34" text-anchor="start">30° INCLINE · UPPER PEC ↑</text>
+
+  {/* Athlete Braced on 30 deg Bench (Feet Planted Flat) */}
+  <path class="ex-body" d="M226 192H242L256 196C258 197 258 200 255 200H224Z" />
+  <path class="ex-body" d="M226 192L240 192L246 150C242 146 234 147 232 152Z" />
+  <path class="ex-body" d="M162 138L240 144C246 146 246 153 239 154L162 148Z" />
+  <path
+    class="ex-body"
+    d="M102 115C106 104 114 98 122 100L162 132L152 146L102 115Z"
+  />
+  <path class="ex-body" d="M102 104L110 98L116 107L108 112Z" />
+  <circle class="ex-body" cx="96" cy="96" r="10.5" />
+
+  {/* TARGET GLOWING MUSCLE: Upper Pectoralis Major (Clavicular Head) */}
+  <g class="idbp-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#idbp-side-glow)"
+      d="M114 101C122 98 134 104 139 113C133 119 122 116 114 108Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#idbp-side-grad)"
+      d="M114 101C122 98 134 104 139 113C133 119 122 116 114 108Z"
+    />
+    <path class="ex-muscle-fiber" d="M118 105L133 113" />
+  </g>
+  <circle class="ex-flash-ring idbp-flash-ring" cx="126" cy="109" r="11" />
+
+  {/* Pressing Arm + Hex Dumbbell */}
+  <g class="idbp-side-arm">
+    <path class="ex-body idbp-side-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+    <path class="ex-body idbp-side-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+    <circle class="ex-joint idbp-side-elbow" cx="0" cy="0" r="3.2" />
+    <g class="idbp-side-hand">
+      {/* Side-View Hex Dumbbell Plate */}
+      <polygon
+        class="ex-plate"
+        points="-6,-10 6,-10 11,-4 11,4 6,10 -6,10 -11,4 -11,-4"
+      />
+      <circle class="ex-joint" cx="0" cy="0" r="2.2" />
+    </g>
+  </g>
+  <circle class="ex-joint" cx="122" cy="114" r="2.6" />
+
+  <text class="ex-svg-tag" x="34" y="176" text-anchor="start">FEET PLANTED · ARCH</text>
+</svg>
+
+{/* VIEW 2: Head-End View (Matches User Photos 1 & 2 Directly: Hex Dumbbells Converging Overhead) */}
+<svg
+  class="exercise-svg idbp-svg"
+  data-view-panel="head"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="idbp-head-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="idbp-head-grad" x1="142" y1="100" x2="218" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Incline Bench Backrest Seen From Head End */}
+  <rect class="ex-equip-frame" x="134" y="124" width="92" height="58" rx="8" opacity="0.4" />
+  <path class="ex-equip-line" d="M148 182V200M212 182V200M138 200H222" />
+
+  {/* Wide Planted Shoes Outside Bench */}
+  <path class="ex-body" d="M108 190H132V200H104Z" />
+  <path class="ex-body" d="M228 190H252V200H226Z" />
+
+  {/* Shoulders & Chest Torso Seen From Behind Head */}
+  <path
+    class="ex-body"
+    d="M126 122C142 108 160 104 180 104C200 104 218 108 234 122L224 146H136Z"
+  />
+
+  {/* Bilateral Upper Pec Glow */}
+  <g class="idbp-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#idbp-head-glow)"
+      d="M142 110C152 102 168 101 177 107C172 117 156 121 142 116Z"
+    />
+    <path
+      class="ex-muscle-aura"
+      filter="url(#idbp-head-glow)"
+      d="M218 110C208 102 192 101 183 107C188 117 204 121 218 116Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#idbp-head-grad)"
+      d="M142 110C152 102 168 101 177 107C172 117 156 121 142 116Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#idbp-head-grad)"
+      d="M218 110C208 102 192 101 183 107C188 117 204 121 218 116Z"
+    />
+  </g>
+  <circle class="ex-flash-ring idbp-flash-ring" cx="160" cy="110" r="10" />
+  <circle class="ex-flash-ring idbp-flash-ring" cx="200" cy="110" r="10" />
+
+  {/* Head Resting Centered on Incline Pad */}
+  <circle class="ex-body" cx="180" cy="142" r="16" />
+
+  {/* Converging Arc Guides */}
+  <path class="ex-cue-guide" d="M100 66Q122 36 144 36" />
+  <path class="ex-cue-guide" d="M260 66Q238 36 216 36" />
+
+  {/* Symmetrical Pressing Arms & Hex Dumbbells */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="idbp-head-arm">
+          <path class="ex-body idbp-head-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+          <path class="ex-body idbp-head-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+          <circle class="ex-joint idbp-head-elbow" cx="0" cy="0" r="3.2" />
+          <g class="idbp-head-hand">
+            {/* Iconic Hex Dumbbell Horizontal Bar + Twin Hex Ends */}
+            <path class="ex-bar-shaft" d="M-16 0H16" />
+            <rect class="ex-plate" x="-26" y="-12" width="12" height="24" rx="3" />
+            <rect class="ex-plate" x="14" y="-12" width="12" height="24" rx="3" />
+            <circle class="ex-body" cx="0" cy="0" r="4.5" />
+          </g>
+        </g>
+        <circle class="ex-joint" cx="132" cy="122" r="2.6" />
+      </g>
+    ))
+  }
+
+  <text class="ex-svg-tag" x="180" y="18" text-anchor="middle">CONVERGE OVER UPPER CHEST</text>
+  <text class="ex-svg-tag" x="28" y="176" text-anchor="start">VERTICAL FOREARMS</text>
+  <text class="ex-svg-tag" x="332" y="176" text-anchor="end">WIDE STANCE</text>
+</svg>
+
+{/* VIEW 3: Top Overhead View (45-60 deg Elbow Tuck & Converging Arc) */}
+<svg
+  class="exercise-svg idbp-svg"
+  data-view-panel="top"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="idbp-top-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="idbp-top-grad" x1="142" y1="84" x2="218" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  {/* Top-Down Incline Bench Pad */}
+  <rect class="ex-equip-frame" x="148" y="34" width="64" height="148" rx="8" opacity="0.38" />
+
+  {/* Athlete Torso & Head */}
+  <path class="ex-body" d="M138 86C150 76 210 76 222 86L212 138H148Z" />
+
+  {/* Bilateral Glowing Upper Pecs */}
+  <g class="idbp-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#idbp-top-glow)"
+      d="M148 84C158 80 172 82 177 92C172 104 156 106 147 98Z"
+    />
+    <path
+      class="ex-muscle-aura"
+      filter="url(#idbp-top-glow)"
+      d="M212 84C202 80 188 82 183 92C188 104 204 106 213 98Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#idbp-top-grad)"
+      d="M148 84C158 80 172 82 177 92C172 104 156 106 147 98Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#idbp-top-grad)"
+      d="M212 84C202 80 188 82 183 92C188 104 204 106 213 98Z"
+    />
+  </g>
+  <circle class="ex-flash-ring idbp-flash-ring" cx="162" cy="93" r="10" />
+  <circle class="ex-flash-ring idbp-flash-ring" cx="198" cy="93" r="10" />
+
+  <circle class="ex-body" cx="180" cy="64" r="12" />
+
+  {/* 45-60 deg Elbow Tuck Guide Lines */}
+  <line class="ex-cue-guide" x1="140" y1="90" x2="106" y2="118" />
+  <line class="ex-cue-guide" x1="220" y1="90" x2="254" y2="118" />
+
+  {/* Overhead Symmetrical Arms & Slightly Angled Hex Dumbbells */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="idbp-top-arm">
+          <path class="ex-body idbp-top-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+          <path class="ex-body idbp-top-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+          <circle class="ex-joint idbp-top-elbow" cx="0" cy="0" r="3" />
+          <g class="idbp-top-hand">
+            <g transform="rotate(-18)">
+              <path class="ex-bar-shaft" d="M-14 0H14" />
+              <rect class="ex-plate" x="-21" y="-8" width="9" height="16" rx="2" />
+              <rect class="ex-plate" x="12" y="-8" width="9" height="16" rx="2" />
+            </g>
+            <circle class="ex-body" cx="0" cy="0" r="4.2" />
+          </g>
+        </g>
+        <circle class="ex-joint" cx="140" cy="90" r="2.6" />
+      </g>
+    ))
+  }
+
+  <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">45°–60° ELBOW TUCK · SLIGHT V-ANGLE</text>
+  <text class="ex-svg-tag" x="180" y="198" text-anchor="middle">PROTECT SHOULDERS · FULL UPPER PEC SQUEEZE</text>
+</svg>
+
+<style>
+  @property --mid-idbp {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes idbp-rep {
+    0%, 6%, 96%, 100% { --mid-idbp: 0; }
+    42%, 54% { --mid-idbp: 1; }
+  }
+
+  :global([data-anim="incline-dumbbell-bench-press"] .exercise-svg-frame) {
+    animation: idbp-rep 3.5s ease-in-out infinite;
+  }
+
+  .idbp-svg {
+    --press: var(--mid-idbp, 1);
+  }
+
+  .idbp-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .idbp-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--press));
+  }
+
+  .idbp-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--press)));
+    transform: scale(calc(0.76 + 0.52 * var(--press)));
+  }
+
+  /* View 1 (Side): S=(122,114), H=(130->122, 96->42) */
+  .idbp-side-arm {
+    --hx: calc(130 - 8 * var(--press));
+    --hy: calc(96 - 54 * var(--press));
+    --ex: calc(114 + 8 * var(--press));
+    --ey: calc(126 - 48 * var(--press));
+    --u1x: calc(var(--ex) - 122);
+    --u1y: calc(var(--ey) - 114);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .idbp-side-upper {
+    transform: translate(122px, 114px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .idbp-side-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .idbp-side-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .idbp-side-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Head): S=(132,122), H=(102->148, 82->38), vertical forearms */
+  .idbp-head-arm {
+    --hx: calc(102 + 46 * var(--press));
+    --hy: calc(82 - 44 * var(--press));
+    --ex: calc(92 + 46 * var(--press));
+    --ey: calc(118 - 44 * var(--press));
+    --u1x: calc(var(--ex) - 132);
+    --u1y: calc(var(--ey) - 122);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .idbp-head-upper {
+    transform: translate(132px, 122px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .idbp-head-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .idbp-head-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .idbp-head-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 3 (Top): S=(140,90), 45-60 deg elbow tuck converging inward */
+  .idbp-top-arm {
+    --ex: calc(108 + 38 * var(--press));
+    --ey: calc(116 - 24 * var(--press));
+    --hx: calc(104 + 46 * var(--press));
+    --hy: calc(88 + 0 * var(--press));
+    --u1x: calc(var(--ex) - 140);
+    --u1y: calc(var(--ey) - 90);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .idbp-top-upper {
+    transform: translate(140px, 90px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .idbp-top-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .idbp-top-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .idbp-top-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="incline-dumbbell-bench-press"] .exercise-svg-frame) {
+      animation: none;
+      --mid-idbp: 1;
+    }
+    .idbp-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

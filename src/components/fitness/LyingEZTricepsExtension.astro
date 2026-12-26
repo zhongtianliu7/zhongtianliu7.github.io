@@ -1,0 +1,224 @@
+---
+const sides = [-1, 1];
+---
+
+{(['side', 'top'] as const).map(view => (
+  <svg class:list={['exercise-svg', 'ez-extension', { 'is-active-view': view === 'side' }]}
+    data-view-panel={view} viewBox="0 0 360 220" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id={`ez-triceps-${view}`} x1="0" y1="0" x2=".5" y2="1">
+        <stop stop-color="var(--ex-muscle-core-1)" />
+        <stop offset="1" stop-color="var(--ex-muscle-core-2)" />
+      </linearGradient>
+    </defs>
+    <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
+    <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+    {view === 'side' ? (
+      <>
+        <path class="ex-floor" d="M35 202H325" />
+        <path class="ex-equip-frame" d="M95 142H251V151H95ZM116 151L109 198H116L126 151ZM219 151L231 198H239L230 151Z" />
+        <path class="ex-equip-line" d="M99 200H136M216 200H254M123 174H226" />
+        <path class="ex-body" d="M223 131L248 134Q255 134 264 155L282 185L273 193L251 163L236 152L216 148Z" />
+        <path class="ex-body" d="M273 188L283 183L289 191L302 194Q306 199 300 202H273Z" />
+        <path class="ex-body" d="M158 114Q171 108 197 120L225 126Q238 135 227 143L169 141L150 133Z" />
+        <path class="ex-body" d="M134 115L155 115L158 130H136Z" />
+        <path class="ex-body" d="M109 119Q103 104 118 101Q133 98 137 113L140 116L137 119Q137 131 125 134Q111 135 109 119Z" />
+        <path class="ex-equip-line" d="M112 141H146" />
+        <path class="ex-body upper" d="M0 -7Q18 -9 44 -5V5Q18 9 0 7Q-9 0 0 -7Z" />
+        <g class="triceps">
+          <path class="ex-muscle-core upper" fill="url(#ez-triceps-side)" d="M6 2Q23 3 38 1L39 5Q24 9 7 6Z" />
+          <path class="ex-muscle-fiber upper" d="M10 5L34 4" />
+        </g>
+        <path class="ex-body fore" d="M0 -5Q14 -7 40 -3.5V3.5Q14 7 0 5Z" />
+        <circle class="ex-joint" cx="158" cy="123" r="2.7" />
+        <circle class="ex-body" cx="148" cy="80" r="4.7" />
+        <circle class="ex-joint" cx="148" cy="80" r="2" />
+        <g class="side-bar">
+          <path class="ex-bar-shaft" d="M-11 -3L13 3" />
+          <ellipse class="ex-plate plate" cx="-7" cy="-2" rx="8" ry="11" />
+          <ellipse class="ex-equip-line" cx="-7" cy="-2" rx="5.2" ry="8" />
+          <circle class="ex-joint" cx="-7" cy="-2" r="2" />
+          <rect class="ex-body" x="-4" y="-5" width="10" height="10" rx="3" />
+          <path class="finger" d="M-1 -3V2M1 -3V2M3 -2V2" />
+        </g>
+        <path class="ex-cue-guide" d="M94 88Q75 58 111 35" />
+        <path class="arrow" d="M103 34L111 35L108 43" />
+        <text class="ex-svg-tag" x="182" y="42">UPPER ARM STEADY</text>
+        <text class="ex-svg-tag" x="39" y="181">FLAT BENCH</text>
+      </>
+    ) : (
+      <>
+        <rect class="ex-equip-frame" x="156" y="51" width="48" height="147" rx="9" />
+        <path class="ex-equip-line" d="M140 191H220M147 63H213" />
+        {sides.map(sign => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            <path class="ex-body" d="M1 157L17 155L29 179L36 192L27 198L12 182L2 177Z" />
+            <path class="ex-body" d="M27 194L37 188L43 201L40 205H26Z" />
+          </g>
+        ))}
+        <path class="ex-body" d="M156 107Q180 99 204 107L198 135L202 160Q180 169 158 160L162 135Z" />
+        <path class="ex-body" d="M172 92H188V108H172Z" />
+        <ellipse class="ex-body" cx="180" cy="82.5" rx="14" ry="15" />
+        <path class="ex-equip-line" d="M174 82Q180 78 186 82M178 88H182" />
+        {sides.map(sign => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            <path class="ex-body" d="M24 114L21 104.5" stroke-width="13" />
+            <g class="triceps">
+              <path class="ex-muscle-core" fill="url(#ez-triceps-top)" d="M26 113L25 103L19 101L20 114Z" />
+              <path class="ex-muscle-fiber" d="M22 111L22 105" />
+            </g>
+            <path class="ex-body top-fore" d="M0 -4Q10 -6 40 -3V3Q12 6 0 4Z" />
+            <circle class="ex-joint" cx="21" cy="104.5" r="2.4" />
+          </g>
+        ))}
+        <g class="top-bar">
+          <path class="bar-shadow" d="M-95 0H-60L-42 7L-15 0L0 4L15 0L42 7L60 0H95" />
+          <path class="ex-bar-shaft" d="M-95 0H-60L-42 7L-15 0L0 4L15 0L42 7L60 0H95" />
+          {sides.map(sign => (
+            <g transform={`scale(${sign} 1)`}>
+              <rect class="ex-plate plate" x="76" y="-16" width="15" height="32" rx="4" />
+              <path class="ex-equip-line" d="M81 -14V14M86 -14V14" />
+              <rect class="ex-equip-frame" x="70" y="-5" width="5" height="10" rx="1" />
+              <rect class="ex-body" x="9" y="-5" width="12" height="10" rx="3" />
+              <path class="finger" d="M12 -3V2M15 -3V2M18 -2V2" />
+            </g>
+          ))}
+        </g>
+        <text class="ex-svg-tag" x="22" y="30">ELBOWS FORWARD</text>
+        <text class="ex-svg-tag" x="338" y="30" text-anchor="end">NARROW GRIP</text>
+      </>
+    )}
+  </svg>
+))}
+
+<svg class="exercise-svg ez-grip" data-view-panel="grip" viewBox="0 0 360 220" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="ez-grip-hand" x1="0" y1="0" x2="1" y2=".3">
+      <stop stop-color="var(--surface-elevated)" />
+      <stop offset=".55" stop-color="var(--surface-elevated)" />
+      <stop offset="1" stop-color="var(--surface)" />
+    </linearGradient>
+    <linearGradient id="ez-grip-steel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="var(--ex-equip-stroke)" />
+      <stop offset=".3" stop-color="var(--ex-bar-stroke)" />
+      <stop offset=".5" stop-color="var(--surface-elevated)" />
+      <stop offset=".7" stop-color="var(--ex-body-stroke)" />
+      <stop offset="1" stop-color="var(--ex-equip-stroke)" />
+    </linearGradient>
+    <pattern id="ez-grip-knurl" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M-1 1L1 -1M0 4L4 0M3 5L5 3M-1 3L1 5M0 0L4 4M3 -1L5 1" />
+    </pattern>
+  </defs>
+  <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <text class="ex-svg-tag" x="180" y="29" text-anchor="middle">LYING FIRST-PERSON VIEW</text>
+  {/* Seen from beneath the bar. The palm supports the shaft, the curled
+      fingers cover its near face, and the thumb closes on the inner side.
+      Both hands use the exact 15:44 slope of the EZ bar's inner grips. */}
+  {sides.map(sign => (
+    <g transform={`translate(180 0) scale(${sign} 1)`}>
+      <g transform="translate(52 98.5) rotate(18.82471002)">
+        <path class="grip-skin" d="M-13 32Q-8 58 14 85H59Q34 53 14 32Z" />
+        <path class="grip-contour" d="M-8 42Q1 45 11 41M-9 47Q1 50 12 46" />
+        <path class="grip-contour subtle" d="M0 55L23 79M24 53L49 79" />
+        <path class="grip-skin" d="M-21 -4Q-18 -13 -7 -13L12 -11Q24 -9 24 5L22 18Q20 29 13 36Q0 40 -13 35Q-21 29 -23 17Z" />
+        <path class="grip-contour" d="M-15 12Q-5 5 13 10M-13 18Q1 22 16 15M-8 28Q2 24 11 28" />
+        <path class="grip-contour subtle" d="M-12 3Q-18 11 -13 23M18 19Q14 27 10 31" />
+      </g>
+    </g>
+  ))}
+  <path class="grip-shaft-outline" d="M20 92H69Q78 92 87 98L106 106L150 91L174 100Q180 103 186 100L210 91L254 106L273 98Q282 92 291 92H340" />
+  <path class="grip-shaft" d="M20 92H69Q78 92 87 98L106 106L150 91L174 100Q180 103 186 100L210 91L254 106L273 98Q282 92 291 92H340" />
+  <path class="grip-reflection" d="M20 89H69Q78 89 87 95L106 103L150 88L174 97Q180 100 186 97L210 88L254 103L273 95Q282 89 291 89H340" />
+  {sides.map(sign => (
+    <g transform={`translate(180 0) scale(${sign} 1)`}>
+      <rect class="ex-plate plate" x="133" y="64" width="19" height="56" rx="5" />
+      <path class="ex-equip-line" d="M139 68V116M147 69V115" />
+      <rect class="ex-equip-frame" x="122" y="86" width="7" height="12" rx="2" />
+      <path class="grip-reflection" d="M124 87V96" />
+      <g class="grip-hand" transform="translate(52 98.5) rotate(18.82471002)">
+        <rect class="grip-metal" x="-25" y="-4.5" width="50" height="9" rx="1" />
+        <rect x="-25" y="-4.5" width="50" height="9" fill="url(#ez-grip-knurl)" />
+        {[
+          { x: -18, top: -14.5, bottom: 5.5 },
+          { x: -8, top: -17, bottom: 7 },
+          { x: 2, top: -16, bottom: 7.5 },
+          { x: 12, top: -12.5, bottom: 6 },
+        ].map(({x, top, bottom}) => (
+          <g>
+            <path class="grip-skin" d={`M${x - 4.5} -4Q${x - 5.5} ${top} ${x} ${top}Q${x + 5} ${top} ${x + 4.5} -4V${bottom - 3}Q${x + 4} ${bottom + 1} ${x} ${bottom + 1}Q${x - 4.5} ${bottom + 1} ${x - 4.5} ${bottom - 3}Z`} />
+            <path class="grip-contour" d={`M${x - 2.7} -5.5Q${x} -7 ${x + 2.7} -5.5M${x - 2.5} -.5Q${x} -2 ${x + 2.5} -.5`} />
+            <path class="grip-nail" d={`M${x - 2.4} ${bottom - 2}Q${x} ${bottom - 3} ${x + 2.4} ${bottom - 2}V${bottom - .5}Q${x} ${bottom + 1} ${x - 2.4} ${bottom - .5}Z`} />
+          </g>
+        ))}
+        <path class="grip-skin" d="M-16 27Q-25 23 -27 14Q-30 6 -27 0Q-24 -6 -19 -2L-11 4Q-6 8 -9 12Q-12 16 -17 12L-19 10Q-20 15 -12 19Z" />
+        <path class="grip-nail" d="M-22 1Q-20 0 -18 3L-14 6Q-13 8 -15 9L-21 6Z" />
+        <path class="grip-contour" d="M-22 12L-19 15M-19 20Q-16 21 -14 24" />
+      </g>
+    </g>
+  ))}
+  <text class="ex-svg-tag" x="180" y="207" text-anchor="middle">WRAP THUMBS · NEUTRAL WRISTS</text>
+</svg>
+
+<style>
+  @property --mid-ez-extension {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+  @keyframes ez-extension {
+    0%, 6%, 96%, 100% { --mid-ez-extension: 0; }
+    42%, 54% { --mid-ez-extension: 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-anim="lying-ez-bar-triceps-extension"] .exercise-svg-frame) {
+      animation: ez-extension 3.4s ease-in-out infinite;
+    }
+  }
+  .ez-extension {
+    --t: var(--mid-ez-extension, 1);
+    --angle: calc(-205deg + 108deg * var(--t));
+    --hx: calc(148 + 40 * cos(var(--angle)));
+    --hy: calc(80 + 40 * sin(var(--angle)));
+    --top-y: calc(114 + (var(--hx) - 158) * .95);
+  }
+  .upper { transform: translate(158px, 123px) rotate(atan2(-43, -10)) scaleX(calc(hypot(43, 10) / 44)); }
+  .fore { transform: translate(148px, 80px) rotate(var(--angle)); }
+  .side-bar { transform: translate(calc(var(--hx) * 1px), calc(var(--hy) * 1px)); }
+  .top-fore {
+    transform: translate(21px, 104.5px) rotate(atan2(var(--top-y) - 104.5, -6))
+      scaleX(calc(hypot(6, var(--top-y) - 104.5) / 40));
+  }
+  .top-bar { transform: translate(180px, calc(var(--top-y) * 1px)); }
+  .triceps { opacity: calc(.3 + .7 * var(--t)); filter: drop-shadow(0 0 3px var(--ex-muscle-aura)); }
+  .plate { fill: var(--surface-elevated); }
+  .bar-shadow { stroke: var(--ex-equip-stroke); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+  .finger { stroke: var(--ex-body-stroke); stroke-width: .9; stroke-linecap: round; fill: none; }
+  .arrow { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .grip-skin {
+    fill: url(#ez-grip-hand);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .grip-contour, .grip-nail {
+    stroke: var(--ex-body-stroke);
+    stroke-width: .65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  .grip-nail { fill: var(--surface-elevated); stroke-width: .55; }
+  .subtle { opacity: .5; }
+  .grip-shaft-outline, .grip-shaft, .grip-reflection {
+    stroke: var(--ex-equip-stroke);
+    stroke-width: 11;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .grip-shaft { stroke: var(--ex-bar-stroke); stroke-width: 8.5; }
+  .grip-reflection { stroke: var(--surface-elevated); stroke-width: 1.1; }
+  .grip-metal { fill: url(#ez-grip-steel); }
+  #ez-grip-knurl path { stroke: var(--ex-equip-stroke); stroke-width: .4; opacity: .75; }
+</style>

@@ -1,0 +1,218 @@
+---
+// A side elevation shows only the near arm, angled slightly toward the viewer.
+const cameras = [
+  { view: 'front', label: 'HIGH TO LOW', sides: [-1, 1] },
+  { view: 'rear', label: 'ELBOWS WIDE', sides: [-1, 1] },
+  { view: 'side', label: 'STEADY TORSO', sides: [1] },
+] as const;
+---
+
+{cameras.map(({ view, label, sides }) => (
+  <svg
+    class:list={['exercise-svg', 'fly', { 'is-active-view': view === 'front' }]}
+    data-view-panel={view}
+    viewBox="0 0 360 220"
+    fill="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id={`fly-chest-${view}`} x1="0" y1="0" x2="0.25" y2="1">
+        <stop stop-color="var(--ex-muscle-core-1)" />
+        <stop offset="1" stop-color="var(--ex-muscle-core-2)" />
+      </linearGradient>
+    </defs>
+    <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
+    <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+    <path class="ex-floor" d="M18 203H342" />
+
+    {sides.map(sign => (
+      <g transform={view === 'side' ? 'translate(126 0) scale(-1 1)' : `translate(${180 + sign * 122} 0) scale(${sign} 1)`}>
+        <path class="ex-equip-frame" d="M5 202V28Q5 13 16 13H34Q44 13 44 25V202H38V26Q38 20 32 20H18Q11 20 11 28V202Z" />
+        <path class="ex-equip-line" d="M0 203H49M18 23V194M31 23V194" />
+        <path class="ex-equip-frame" d="M-2 16H26L31 23H-4Z" />
+        <g class="ex-equip-line">
+          <circle cy="22" r="6" />
+          <circle cx="20" cy="22" r="5" />
+        </g>
+        <circle class="ex-joint" cy="22" r="2" />
+        <circle class="ex-joint" cx="20" cy="22" r="1.7" />
+        <path class="ex-cable" d="M0 22Q0 17 5 17H20Q25 17 25 22" />
+        <path class="ex-cable return" d="M25 22V134" />
+        <rect class="ex-equip-frame" x="11" y="194" width="27" height="8" rx="2" />
+        {Array.from({ length: 6 }, (_, i) => (
+          <rect class="ex-equip-frame" x="12" y={158 + i * 6} width="25" height="5.5" rx="1" />
+        ))}
+        <g class="stack">
+          {[0, 1, 2, 3].map(i => (
+            <rect class="ex-plate" x="12" y={134 + i * 6} width="25" height="5.5" rx="1" />
+          ))}
+          <circle class="ex-joint" cx="25" cy="149" r="1.6" />
+        </g>
+      </g>
+    ))}
+
+    {view === 'side' ? (
+      <>
+        <path class="ex-body" d="M174 111Q163 119 172 137L181 159L175 193H187L195 159L193 117Z" />
+        <path class="ex-body" d="M175 190H186Q188 195 197 197Q200 198 199 203H173Z" />
+        <path class="ex-body" d="M183 41L180 55H195L196 42Z" />
+        <path class="ex-body" d="M180 37Q177 19 193 19Q205 19 205 33L208 38L205 39Q205 50 195 48Q183 47 180 37Z" />
+        <path class="ex-body" d="M189 30Q184 28 187 36L190 37" />
+        <path class="ex-body" d="M174 64Q179 48 192 52Q211 57 204 79L198 93L196 115Q183 120 169 112Q178 89 174 77Z" />
+        <path class="ex-equip-line" d="M172 113L195 115M178 156L189 156M178 200H197" />
+        <g class="pec">
+          <path class="ex-muscle-core" fill="url(#fly-chest-side)" d="M186 61Q204 53 205 72Q201 83 191 77Z" />
+          <path class="ex-muscle-fiber" d="M190 64L201 64M190 67L202 72M191 70L198 76" />
+        </g>
+        <path class="ex-cue-guide" d="M220 79Q238 92 231 114" />
+        <path class="arrow" d="M227 108L231 114L237 110" />
+        <text class="ex-svg-tag" x="224" y="37">{label}</text>
+        <text class="ex-svg-tag" x="222" y="134">FORWARD + DOWN</text>
+      </>
+    ) : (
+      <>
+        <text class="ex-svg-tag" x="72" y="23">{label}</text>
+        <path class="ex-body" d="M172 39L171 55H189L188 39Z" />
+        <path class="ex-body" d="M168 34Q166 18 180 18Q194 18 192 34Q190 47 180 47Q170 47 168 34Z" />
+        {[-1, 1].map(sign => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            <path class="ex-body" d="M0 114H17Q21 126 16 143L14 158Q17 168 11 192H2L1 160Z" />
+            <path class="ex-body" d="M2 191L11 190L15 198Q16 203 12 203H2Q0 203 0 200Z" />
+            <path class="ex-equip-line" d="M4 156Q8 159 12 156M3 199H12" />
+            <path class="ex-cue-guide" d={view === 'front' ? 'M87 86Q76 118 39 123' : 'M39 123Q76 118 87 86'} />
+            <path class="arrow" d={view === 'front' ? 'M44 117L39 123L46 127' : 'M80 89L87 86L89 93'} />
+          </g>
+        ))}
+        <path class="ex-body" d="M163 109Q180 113 197 109L198 125L182 128L180 124L178 128L162 125Z" />
+        {view === 'front' && (
+          <>
+            <path class="ex-body" d="M151 62Q151 53 169 50L180 53L191 50Q209 53 209 62L197 97V111Q180 115 163 111V97Z" />
+            <path class="ex-spine" d="M180 56V100" />
+            {[-1, 1].map(sign => (
+              <g class="pec" transform={`translate(180 0) scale(${sign} 1)`}>
+                <path class="ex-muscle-core" fill="url(#fly-chest-front)" d="M2 59Q12 54 23 59L21 70Q16 81 2 77Q0 69 2 59Z" />
+                <path class="ex-muscle-fiber" d="M4 63L17 61M4 68L18 64M4 73Q13 72 18 67" />
+              </g>
+            ))}
+            <path class="ex-equip-line" d="M167 82L174 85M193 82L186 85M169 89L174 91M191 89L186 91" />
+          </>
+        )}
+      </>
+    )}
+
+    {/* The handle, sling and moving cable all share the same hand position. */}
+    {sides.map(sign => (
+      <g transform={`translate(${view === 'side' ? 185 : 180} 0) scale(${sign} 1)`}>
+        <path class="ex-body upper" d="M0 -7Q13 -8 33 -4V4Q15 8 0 7Q-10 0 0 -7Z" />
+        <path class="ex-body fore" d="M0 -4Q8 -7 32 -3V3Q8 7 0 4Z" />
+        <circle class="ex-joint shoulder" r="2.4" />
+        <g class="elbow">
+          <circle class="ex-body" r="4.4" />
+          <circle class="ex-joint" r="1.9" />
+        </g>
+        <g class="hand">
+          <g class="sling">
+            <path class="ex-cable lead" d="M0 0H100" />
+            <rect class="clip" x="12" y="-1.8" width="7" height="3.6" rx="1.8" />
+            <path class="strap" d="M0 -7L12 0L0 7" />
+            <path class="ex-bar-shaft" d="M0 -7V7" />
+            <path class="caps" d="M-1.5 -7H1.5M-1.5 7H1.5" />
+            <rect class="ex-body" x="-4" y="-5" width="8" height="10" rx="2.6" />
+            <path class="fingers" d="M0 -2H3M0 0H3M0 2H3M-3 -4L-1 -1" />
+          </g>
+        </g>
+      </g>
+    ))}
+
+    {/* The hands pass in front of the waist, so the back hides them on closure. */}
+    {view === 'rear' && (
+      <>
+        <path class="ex-body back" d="M157 55L171 49Q180 52 189 49L203 55L201 76L196 97L197 111Q180 115 163 111L164 97L159 76Z" />
+        <circle class="ex-joint" cx="157" cy="60" r="2.4" />
+        <circle class="ex-joint" cx="203" cy="60" r="2.4" />
+        <path class="ex-spine" d="M180 53V107" />
+        <path class="ex-equip-line" d="M161 61L175 68L171 78M199 61L185 68L189 78M164 81L174 96M196 81L186 96" />
+      </>
+    )}
+  </svg>
+))}
+
+<style>
+  @property --mid-cable-fly {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+  @keyframes fly-rep {
+    0%, 6%, 96%, 100% { --mid-cable-fly: 0; }
+    42%, 54% { --mid-cable-fly: 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-anim="high-to-low-cable-fly"] .exercise-svg-frame) {
+      animation: fly-rep 3.4s ease-in-out infinite;
+    }
+  }
+
+  .fly {
+    /* Shoulder-relative 3D coordinates: out, down, forward. Keep both bones
+       at fixed lengths (33 and 32) before projecting into the chosen view. */
+    --t: var(--mid-cable-fly, 1);
+    --angle: calc(-2deg + 74deg * var(--t));
+    --uz: calc(-6 + 15 * var(--t) * var(--t));
+    --radius: sqrt(1089 - var(--uz) * var(--uz));
+    --out: calc(var(--radius) * cos(var(--angle)));
+    --uy: calc(var(--radius) * sin(var(--angle)));
+    --forearm-x: calc(12.5 - 37.5 * var(--t));
+    --fy: calc(21.6 - 8 * var(--t));
+    --fz: sqrt(1024 - var(--forearm-x) * var(--forearm-x) - var(--fy) * var(--fy));
+    --sx: 23;
+    --ux: var(--out);
+    --fx: var(--forearm-x);
+    --pulley: 122;
+    --ex: calc(var(--sx) + var(--ux));
+    --ey: calc(60 + var(--uy));
+    --hx: calc(var(--ex) + var(--fx));
+    --hy: calc(var(--ey) + var(--fy));
+    --dx: calc(var(--pulley) - var(--hx));
+    --dy: calc(22 - var(--hy));
+    --span: hypot(var(--dx), var(--dy));
+    /* Cable travel at a 2:1 pulley, identical across all three views. */
+    --length: hypot(99 - var(--out) - var(--forearm-x), var(--dy), 30 + var(--uz) + var(--fz));
+    --lift: calc((var(--length) - 91) / 2);
+  }
+  .fly[data-view-panel="side"] {
+    --sx: 0;
+    --ux: calc(var(--uz) * cos(15deg) - var(--out) * sin(15deg));
+    --fx: calc(var(--fz) * cos(15deg) - var(--forearm-x) * sin(15deg));
+    --pulley: -59;
+  }
+  .upper {
+    transform: translate(calc(var(--sx) * 1px), 60px) rotate(atan2(var(--uy), var(--ux)))
+      scaleX(calc(hypot(var(--ux), var(--uy)) / 33));
+  }
+  .shoulder { transform: translate(calc(var(--sx) * 1px), 60px); }
+  .elbow { transform: translate(calc(var(--ex) * 1px), calc(var(--ey) * 1px)); }
+  .fore {
+    transform: translate(calc(var(--ex) * 1px), calc(var(--ey) * 1px))
+      rotate(atan2(var(--fy), var(--fx))) scaleX(calc(hypot(var(--fx), var(--fy)) / 32));
+  }
+  .hand { transform: translate(calc(var(--hx) * 1px), calc(var(--hy) * 1px)); }
+  .sling { transform: rotate(atan2(var(--dy), var(--dx))); }
+  .lead { transform: translateX(19px) scaleX(calc((var(--span) - 19) / 100)); }
+  .stack { transform: translateY(calc(-1px * var(--lift))); }
+  .return { transform-origin: 25px 22px; transform: scaleY(calc(1 - var(--lift) / 112)); }
+  .pec {
+    opacity: calc(.27 + .73 * var(--t));
+    filter: drop-shadow(0 0 3px var(--ex-muscle-aura));
+  }
+  .back { fill: var(--surface-elevated); }
+  .arrow, .strap, .caps, .fingers, .clip {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke: var(--ex-bar-stroke);
+  }
+  .arrow { stroke: var(--accent); stroke-width: 1.6; }
+  .caps { stroke: var(--ex-muscle-dot); stroke-width: 2.4; }
+  .strap { stroke-width: 2.2; }
+  .fingers { stroke-width: .8; }
+</style>

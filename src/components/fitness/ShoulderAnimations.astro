@@ -1,0 +1,1250 @@
+---
+import type { ExerciseAnimationId } from '../../data/fitness';
+import CableRearDeltRow from './CableRearDeltRow.astro';
+import ConvergingShoulderPress from './ConvergingShoulderPress.astro';
+import ReversePecDeck from './ReversePecDeck.astro';
+import SingleArmRearDelt from './SingleArmRearDelt.astro';
+import SingleArmUnderhandFly from './SingleArmUnderhandFly.astro';
+import StandingLateralRaise from './StandingLateralRaise.astro';
+
+interface Props {
+  id: ExerciseAnimationId;
+}
+
+const { id } = Astro.props;
+const sides = [1, -1];
+---
+
+{id === 'standing-machine-lateral-raise' && <StandingLateralRaise />}
+{id === 'selectorized-shoulder-press' && <ConvergingShoulderPress />}
+{id === 'cable-rear-delt-row' && <CableRearDeltRow />}
+{id === 'reverse-pec-deck-fly' && <ReversePecDeck />}
+{id === 'single-arm-cable-rear-delt' && <SingleArmRearDelt />}
+{id === 'single-arm-underhand-cable-raise' && <SingleArmUnderhandFly />}
+
+{
+  id === 'dumbbell-lateral-raise' && (
+    <>
+      {/* VIEW 1: Front View (Standing Abduction to ~85 deg Shoulder Level + Bilateral Lateral Delt Glow) */}
+      <svg
+        class="exercise-svg lat-raise is-active-view"
+        data-view-panel="front"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="dlr-front-glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="4.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="dlr-front-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+        {/* Shoulder-Level Abduction Arc Guides */}
+        <line class="ex-guide-path" x1="94" y1="74" x2="266" y2="74" />
+        <path class="ex-cue-guide" d="M222 142A72 72 0 0 0 274 82" />
+        <path class="ex-cue-guide" d="M138 142A72 72 0 0 1 86 82" />
+        <path class="dlr-arrow" d="M269 87L274 82L277 88M91 87L86 82L83 88" />
+        <text class="ex-svg-tag" x="180" y="23" text-anchor="middle">~85° · SHOULDER LEVEL</text>
+
+        {/* Standing Athletic Lifter (Stable Core, Soft Knees, Shoulder-Width Stance) */}
+        <path class="ex-body" d="M161 128H199L203 144H157Z" />
+        <path class="ex-body" d="M158 143H175L172 194H157Z" />
+        <path class="ex-body" d="M185 143H202L203 194H188Z" />
+        <path class="ex-body" d="M154 194H174V201H151C151 197 152 194 154 194Z" />
+        <path class="ex-body" d="M186 194H206C208 194 209 197 209 201H186Z" />
+
+        {/* Upright Tapered Torso, Neck & Head */}
+        <path
+          class="ex-body"
+          d="M154 72C163 65 197 65 206 72C210 86 205 110 199 130H161C155 110 150 86 154 72Z"
+        />
+        <rect class="ex-body" x="174" y="55" width="12" height="11" rx="3" />
+        <circle class="ex-body" cx="180" cy="44" r="11.5" />
+
+        {/* Mirrored Arms, Dumbbells & TARGET GLOWING MUSCLES: Lateral Deltoid Caps */}
+        {sides.map((sign) => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            {/* Pure Rigid 2-Link Abducting Arm + Dumbbell Locked 0.00px in Hand */}
+            <g transform="translate(26 73)">
+              <g class="dlr-front-upper">
+                <path
+                  class="ex-body"
+                  d="M-3 -5.5C9 -6.2 26 -5 36 -4.2C38.5 -2 38.5 2 36 4.2C26 5 9 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+                />
+                <g transform="translate(36 0)">
+                  <g class="dlr-front-fore">
+                    <path
+                      class="ex-body"
+                      d="M-2.5 -4.4C8 -5 24 -3.6 33 -2.8C35 -1 35 1 33 2.8C24 3.6 8 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+                    />
+                    <circle class="ex-joint" cx="0" cy="0" r="2.2" />
+                    {/* Dumbbell Held Horizontally in Neutral Grip */}
+                    <g transform="translate(34 0)">
+                      <line class="ex-bar-shaft" x1="-9" y1="0" x2="9" y2="0" />
+                      <rect class="ex-plate" x="-13" y="-6.5" width="5.5" height="13" rx="2" />
+                      <rect class="ex-plate" x="7.5" y="-6.5" width="5.5" height="13" rx="2" />
+                      <circle class="ex-body" cx="0" cy="0" r="4.6" />
+                      <circle class="ex-joint" cx="0" cy="0" r="1.7" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            {/* TARGET GLOWING MUSCLE: Lateral Deltoid Cap */}
+            <g class="dlr-muscle-glow">
+              <path
+                class="ex-muscle-aura"
+                filter="url(#dlr-front-glow)"
+                d="M20 66C29 65 35 72 34 83C31 89 24 90 21 84C20 78 19 71 20 66Z"
+              />
+              <path
+                class="ex-muscle-core"
+                fill="url(#dlr-front-grad)"
+                d="M20 66C29 65 35 72 34 83C31 89 24 90 21 84C20 78 19 71 20 66Z"
+              />
+              <path class="ex-muscle-fiber" d="M23 70Q28 73 30 79M22 76Q26 80 27 85" />
+            </g>
+            <circle class="ex-flash-ring dlr-flash-ring" cx="27" cy="76" r="11" />
+            <circle class="ex-joint" cx="26" cy="73" r="2.4" />
+          </g>
+        ))}
+      </svg>
+
+      {/* VIEW 2: Top-Down Overhead View (25-30 deg Scapular Plane Abduction!) */}
+      <svg
+        class="exercise-svg lat-raise"
+        data-view-panel="top"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="dlr-top-glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="4.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="dlr-top-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+        {/* Coronal 0 deg Reference & 28 deg Scapular Plane Guides */}
+        <line class="ex-guide-path" x1="72" y1="96" x2="288" y2="96" />
+        <text class="ex-svg-tag" x="180" y="25" text-anchor="middle">25°–30° SCAPULAR PLANE</text>
+        <text class="ex-svg-tag" x="280" y="160" text-anchor="middle">28° FORWARD</text>
+
+        {/* Overhead Athlete Facing Down (+Y) */}
+        <path
+          class="ex-body"
+          d="M150 86C162 79 198 79 210 86C215 95 212 108 202 114H158C148 108 145 95 150 86Z"
+        />
+        <circle class="ex-body" cx="180" cy="96" r="13.5" />
+
+        {sides.map((sign) => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            {/* Scapular Plane Line & Angle Arc */}
+            <path class="ex-cue-guide" d="M28 96L104 136" />
+            <path class="ex-cue-guide" d="M64 96A36 36 0 0 1 60 113" />
+
+            {/* Overhead Projected Arm Extending Along 28 deg Forward Scapular Plane */}
+            <g transform="translate(28 96) rotate(28)">
+              <g class="dlr-top-arm">
+                <path
+                  class="ex-body"
+                  d="M-2 -5.2C14 -5.8 48 -4.4 64 -3.4C66 -1.5 66 1.5 64 3.4C48 4.4 14 5.8 -2 5.2Z"
+                />
+              </g>
+              <g class="dlr-top-hand">
+                {/* Dumbbell Held Along Forearm Axis in Overhead View */}
+                <line class="ex-bar-shaft" x1="0" y1="-11" x2="0" y2="11" />
+                <rect class="ex-plate" x="-5.5" y="-15" width="11" height="5.5" rx="2" />
+                <rect class="ex-plate" x="-5.5" y="9.5" width="11" height="5.5" rx="2" />
+                <circle class="ex-body" cx="0" cy="0" r="4.8" />
+                <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+              </g>
+            </g>
+
+            {/* TARGET GLOWING MUSCLE: Lateral Deltoid Cap */}
+            <g class="dlr-muscle-glow">
+              <path
+                class="ex-muscle-aura"
+                filter="url(#dlr-top-glow)"
+                d="M20 84C31 84 37 91 36 101C33 108 24 109 20 104C19 97 19 90 20 84Z"
+              />
+              <path
+                class="ex-muscle-core"
+                fill="url(#dlr-top-grad)"
+                d="M20 84C31 84 37 91 36 101C33 108 24 109 20 104C19 97 19 90 20 84Z"
+              />
+              <path class="ex-muscle-fiber" d="M23 90Q29 92 33 96M23 98Q28 100 31 102" />
+            </g>
+            <circle class="ex-flash-ring dlr-flash-ring" cx="28" cy="96" r="11" />
+            <circle class="ex-joint" cx="28" cy="96" r="2.4" />
+          </g>
+        ))}
+      </svg>
+
+      {/* VIEW 3: Side Profile (8 deg Slight Forward Lean, Neutral Spine, Controlled Raise to Shoulder Height) */}
+      <svg
+        class="exercise-svg lat-raise"
+        data-view-panel="side"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="dlr-side-glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="4.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="dlr-side-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+        {/* Reference Vertical Spine & Shoulder-Height Guides */}
+        <line class="ex-guide-path" x1="168" y1="36" x2="168" y2="196" />
+        <line class="ex-guide-path" x1="154" y1="74" x2="236" y2="74" />
+        <path class="ex-cue-guide" d="M188 136Q206 108 210 79" />
+        <path class="dlr-arrow" d="M206 84L210 79L214 85" />
+        <text class="ex-svg-tag" x="234" y="54" text-anchor="start">8° LEAN · NO SWING</text>
+
+        {/* Side-Profile Athlete (Soft Knees, 8 deg Slight Forward Lean, Facing Right) */}
+        <path class="ex-body" d="M161 130L178 130L183 164L168 166Z" />
+        <path class="ex-body" d="M168 164L182 163L176 195H164Z" />
+        <path class="ex-body" d="M163 194H178L189 197C191 198 191 200 189 201H162Z" />
+
+        {/* Slightly Forward-Leaning Torso, Neutral Neck & Head */}
+        <path
+          class="ex-body"
+          d="M166 68C178 66 190 73 191 86C191 102 184 118 179 134H159C159 114 160 88 166 68Z"
+        />
+        <path class="ex-body" d="M170 57L180 58L178 69H168Z" />
+        <circle class="ex-body" cx="179" cy="48" r="11.5" />
+
+        {/* TARGET GLOWING MUSCLE: Lateral Deltoid Cap (Side Profile) */}
+        <g class="dlr-muscle-glow">
+          <path
+            class="ex-muscle-aura"
+            filter="url(#dlr-side-glow)"
+            d="M165 68C177 67 185 74 184 85C182 93 173 95 167 89C163 83 163 74 165 68Z"
+          />
+          <path
+            class="ex-muscle-core"
+            fill="url(#dlr-side-grad)"
+            d="M165 68C177 67 185 74 184 85C182 93 173 95 167 89C163 83 163 74 165 68Z"
+          />
+          <path class="ex-muscle-fiber" d="M170 72Q174 78 175 86M176 74Q179 79 180 85" />
+        </g>
+        <circle class="ex-flash-ring dlr-flash-ring" cx="175" cy="79" r="12" />
+
+        {/* Side-Projected Arm Raising Slightly Forward Along 28 deg Scapular Plane */}
+        <g transform="translate(175 76)">
+          <g class="dlr-side-arm">
+            <path
+              class="ex-body"
+              d="M-4 -5.5C12 -6.2 44 -4.6 60 -3.4C62 -1.5 62 1.5 60 3.4C44 4.6 12 6.2 -4 5.5C-6 3 -6 -3 -4 -5.5Z"
+            />
+          </g>
+          <g class="dlr-side-hand">
+            {/* Dumbbell End-On Profile */}
+            <circle class="ex-plate" cx="0" cy="0" r="8.5" />
+            <circle class="ex-equip-frame" cx="0" cy="0" r="4.5" />
+            <circle class="ex-joint" cx="0" cy="0" r="1.9" />
+          </g>
+          <circle class="ex-joint" cx="0" cy="0" r="2.5" />
+        </g>
+      </svg>
+    </>
+  )
+}
+
+{
+  id === 'smith-shoulder-press' && (
+    <>
+      {/* VIEW 1: Front View (Smith Machine Gantry, Sawtooth Racks, Wide Stance & Guided Vertical Press) */}
+      <svg
+        class="exercise-svg smith-press is-active-view"
+        data-view-panel="front"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="sp-front-glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="4.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="sp-front-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+        {/* Smith Machine Gantry Frame, Top Arch Bar, Sawtooth Safety Racks & Adjustable Bench */}
+        <path class="ex-equip-frame" d="M84 18Q84 12 92 12H268Q276 12 276 18V24H84Z" />
+        {sides.map((sign) => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            <rect class="ex-equip-frame" x="84" y="24" width="10" height="178" rx="2" />
+            <line class="ex-equip-line" x1="77" y1="24" x2="77" y2="202" stroke-width="1.8" />
+            {/* Sawtooth safety rack hooks along inner upright */}
+            <path class="ex-equip-line" d="M84 44H79M84 64H79M84 84H79M84 104H79M84 124H79M84 144H79M84 164H79" opacity="0.7" />
+            <path class="ex-cue-guide" d="M52 84V36" />
+            <path class="sp-arrow" d="M48 42L52 36L56 42" />
+          </g>
+        ))}
+        <rect class="ex-equip-frame" x="158" y="88" width="44" height="62" rx="6" />
+        <rect class="ex-equip-frame" x="154" y="150" width="52" height="11" rx="4" />
+        <path class="ex-equip-line" d="M180 161V202M164 202H196" />
+        <text class="ex-svg-tag" x="180" y="21" text-anchor="middle">GUIDED PRESS ↑</text>
+
+        {/* Seated Lifter Facing Forward (Wide Stable Stance on Floor) */}
+        <path class="ex-body" d="M156 144H204L214 158H146Z" />
+        <path class="ex-body" d="M140 156C134 168 134 182 138 194H153C154 182 156 168 160 158Z" />
+        <path class="ex-body" d="M220 156C226 168 226 182 222 194H207C206 182 204 168 200 158Z" />
+        <path class="ex-body" d="M132 194H154V201H129C129 197 130 194 132 194Z" />
+        <path class="ex-body" d="M206 194H228C230 194 231 197 231 201H206Z" />
+
+        {/* Upright Torso, Neck & Head */}
+        <path
+          class="ex-body"
+          d="M154 100C163 93 197 93 206 100C210 112 206 132 200 146H160C154 132 150 112 154 100Z"
+        />
+        <rect class="ex-body" x="174" y="84" width="12" height="11" rx="3" />
+        <circle class="ex-body" cx="180" cy="73" r="11.5" />
+
+        {/* Guided Smith Barbell + Outer Bumper Plates (Travels Cleanly Along Guide Rails) */}
+        <g class="sp-front-bar">
+          <line class="ex-bar-shaft" x1="56" y1="0" x2="304" y2="0" />
+          {/* Left & Right Rail Linear Bearings + Outer 20KG Plates */}
+          <rect class="ex-equip-frame" x="98" y="-5" width="9" height="10" rx="2" />
+          <rect class="ex-equip-frame" x="253" y="-5" width="9" height="10" rx="2" />
+          <rect class="ex-plate" x="64" y="-17" width="8.5" height="34" rx="2.5" />
+          <rect class="ex-plate" x="74" y="-13" width="6.5" height="26" rx="2" />
+          <rect class="ex-plate" x="287.5" y="-17" width="8.5" height="34" rx="2.5" />
+          <rect class="ex-plate" x="279.5" y="-13" width="6.5" height="26" rx="2" />
+        </g>
+
+        {/* Mirrored Pure-CSS 2-Link IK Arms + TARGET GLOWING MUSCLES: Anterior & Lateral Deltoids */}
+        {sides.map((sign) => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            <g class="sp-fr-arm">
+              <path
+                class="ex-body sp-fr-upper"
+                d="M-3 -5.5C10 -6.2 27 -5 38 -4.2C40.5 -2 40.5 2 38 4.2C27 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+              />
+              <path
+                class="ex-body sp-fr-fore"
+                d="M-2.5 -4.4C9 -5 27 -3.6 37 -2.8C39 -1 39 1 37 2.8C27 3.6 9 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+              />
+              <g class="sp-fr-elbow">
+                <circle class="ex-body" cx="0" cy="0" r="4.5" />
+                <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+              </g>
+              <g class="sp-fr-hand">
+                <circle class="ex-body" cx="0" cy="0" r="4.8" />
+                <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+              </g>
+            </g>
+
+            {/* TARGET GLOWING MUSCLE: Anterior & Lateral Deltoid Cap */}
+            <g class="sp-muscle-glow">
+              <path
+                class="ex-muscle-aura"
+                filter="url(#sp-front-glow)"
+                d="M19 95C29 94 35 101 34 112C31 118 23 119 19 113C18 107 18 100 19 95Z"
+              />
+              <path
+                class="ex-muscle-core"
+                fill="url(#sp-front-grad)"
+                d="M19 95C29 94 35 101 34 112C31 118 23 119 19 113C18 107 18 100 19 95Z"
+              />
+              <path class="ex-muscle-fiber" d="M22 99Q27 102 29 108M21 105Q25 109 26 114" />
+            </g>
+            <circle class="ex-flash-ring sp-flash-ring" cx="26" cy="105" r="11" />
+            <circle class="ex-joint" cx="25" cy="102" r="2.4" />
+          </g>
+        ))}
+      </svg>
+
+      {/* VIEW 2: Side Profile (78 deg Upright Bench, Slight 7 deg Guided Smith Rail, Chin to Overhead) */}
+      <svg
+        class="exercise-svg smith-press"
+        data-view-panel="side"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="sp-side-glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="4.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="sp-side-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+        {/* Smith Machine Side Frame, Guided ~7 deg Rail & Sawtooth Hook Rack */}
+        <path class="ex-equip-frame" d="M168 16H179L197 202H186Z" />
+        <line class="ex-equip-line" x1="168" y1="16" x2="188" y2="202" stroke-width="2" />
+        <path class="ex-equip-line" d="M126 202H236M178 44H186M180 68H188M183 92H191M185 116H193" opacity="0.65" />
+
+        {/* Adjustable 78 deg Upright Bench */}
+        <path class="ex-equip-frame" d="M120 78L131 76L145 150L134 152Z" />
+        <rect class="ex-equip-frame" x="136" y="150" width="46" height="10" rx="4" />
+        <path class="ex-equip-line" d="M148 160V202M174 160V202M138 202H184" />
+
+        {/* Guided Travel Cue */}
+        <path class="ex-cue-guide" d="M214 86L208 38" />
+        <path class="sp-arrow" d="M204 44L208 38L213 43" />
+        <text class="ex-svg-tag" x="224" y="62" text-anchor="start">78° BENCH · RAIL ↑</text>
+
+        {/* Seated Lifter Facing Right */}
+        <path
+          class="ex-body"
+          d="M144 142C166 141 188 144 206 150C211 152 210 160 202 161C182 160 160 156 142 152Z"
+        />
+        <path
+          class="ex-body"
+          d="M206 152C210 166 213 180 215 194L205 195C202 181 198 167 196 156Z"
+        />
+        <path class="ex-body" d="M204 194H218L229 197C231 198 231 200 229 201H203Z" />
+
+        <path
+          class="ex-body"
+          d="M136 92C148 89 162 95 166 108C169 120 165 138 162 152H140C137 134 135 112 136 92Z"
+        />
+        <path class="ex-body" d="M142 80L152 81L152 92H142Z" />
+        <circle class="ex-body" cx="149" cy="71" r="11.5" />
+
+        {/* TARGET GLOWING MUSCLE: Anterior & Lateral Deltoid (Side Profile) */}
+        <g class="sp-muscle-glow">
+          <path
+            class="ex-muscle-aura"
+            filter="url(#sp-side-glow)"
+            d="M147 95C159 94 167 101 166 112C164 120 155 122 149 116C145 110 145 101 147 95Z"
+          />
+          <path
+            class="ex-muscle-core"
+            fill="url(#sp-side-grad)"
+            d="M147 95C159 94 167 101 166 112C164 120 155 122 149 116C145 110 145 101 147 95Z"
+          />
+          <path class="ex-muscle-fiber" d="M152 99Q156 105 157 113M158 101Q161 106 162 112" />
+        </g>
+        <circle class="ex-flash-ring sp-flash-ring" cx="156" cy="106" r="12" />
+
+        {/* Pure-CSS 2-Link IK Lifter Arm (S=(156,104), L1=L2=36) */}
+        <g class="sp-side-arm">
+          <path
+            class="ex-body sp-side-upper"
+            d="M-3 -5.5C9 -6.2 26 -5 36 -4.2C38.5 -2 38.5 2 36 4.2C26 5 9 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+          />
+          <path
+            class="ex-body sp-side-fore"
+            d="M-2.5 -4.4C8 -5 25 -3.6 35 -2.8C37 -1 37 1 35 2.8C25 3.6 8 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+          />
+          <g class="sp-side-elbow">
+            <circle class="ex-body" cx="0" cy="0" r="4.5" />
+            <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+          </g>
+          {/* Guided Barbell End-On Plate Gliding Along Slight 7 deg Rail */}
+          <g class="sp-side-bar">
+            <circle class="ex-plate" cx="0" cy="0" r="17" />
+            <circle class="canvas-orbit" cx="0" cy="0" r="10.5" stroke-dasharray="4 4" />
+            <circle class="ex-body" cx="0" cy="0" r="4.8" />
+            <circle class="ex-joint" cx="0" cy="0" r="1.9" />
+          </g>
+        </g>
+        <circle class="ex-joint" cx="156" cy="104" r="2.4" />
+      </svg>
+
+      {/* VIEW 3: Rear View (Matches User Photo 2: Inside Smith Gantry Behind Upright Bench!) */}
+      <svg
+        class="exercise-svg smith-press"
+        data-view-panel="rear"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="sp-rear-glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="4.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="sp-rear-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+        {/* Smith Machine Gantry From Behind */}
+        <path class="ex-equip-frame" d="M84 18Q84 12 92 12H268Q276 12 276 18V24H84Z" />
+        {sides.map((sign) => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            <rect class="ex-equip-frame" x="84" y="24" width="10" height="178" rx="2" />
+            <line class="ex-equip-line" x1="77" y1="24" x2="77" y2="202" stroke-width="1.8" />
+            <path class="ex-equip-line" d="M84 44H79M84 64H79M84 84H79M84 104H79M84 124H79M84 144H79M84 164H79" opacity="0.7" />
+          </g>
+        ))}
+        <text class="ex-svg-tag" x="180" y="21" text-anchor="middle">SYMMETRIC PRESS ↑</text>
+
+        {/* Guided Smith Barbell (Behind Athlete's Head/Shoulders From Rear View = In Front of Face) */}
+        <g class="sp-front-bar">
+          <line class="ex-bar-shaft" x1="56" y1="0" x2="304" y2="0" />
+          <rect class="ex-equip-frame" x="98" y="-5" width="9" height="10" rx="2" />
+          <rect class="ex-equip-frame" x="253" y="-5" width="9" height="10" rx="2" />
+          <rect class="ex-plate" x="64" y="-17" width="8.5" height="34" rx="2.5" />
+          <rect class="ex-plate" x="74" y="-13" width="6.5" height="26" rx="2" />
+          <rect class="ex-plate" x="287.5" y="-17" width="8.5" height="34" rx="2.5" />
+          <rect class="ex-plate" x="279.5" y="-13" width="6.5" height="26" rx="2" />
+        </g>
+
+        {/* Seated Athlete Viewed From Behind */}
+        <path class="ex-body" d="M156 144H204L214 158H146Z" />
+        <path class="ex-body" d="M140 156C134 168 134 182 138 194H153C154 182 156 168 160 158Z" />
+        <path class="ex-body" d="M220 156C226 168 226 182 222 194H207C206 182 204 168 200 158Z" />
+        <path class="ex-body" d="M132 194H154V201H129C129 197 130 194 132 194Z" />
+        <path class="ex-body" d="M206 194H228C230 194 231 197 231 201H206Z" />
+
+        <path
+          class="ex-body"
+          d="M154 100C163 93 197 93 206 100C210 112 206 132 200 146H160C154 132 150 112 154 100Z"
+        />
+        <rect class="ex-body" x="174" y="84" width="12" height="11" rx="3" />
+        <circle class="ex-body" cx="180" cy="73" r="11.5" />
+
+        {/* Upright Bench Backrest Visible Directly Behind Spine (Signature Photo 2 Silhouette!) */}
+        <rect class="ex-equip-frame" x="161" y="96" width="38" height="62" rx="6" />
+        <rect class="ex-equip-frame" x="175" y="158" width="10" height="44" rx="2" />
+        <path class="ex-equip-line" d="M164 202H196M166 158H194" />
+
+        {/* Mirrored Pure-CSS 2-Link IK Arms + TARGET GLOWING DELTOIDS */}
+        {sides.map((sign) => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            <g class="sp-fr-arm">
+              <path
+                class="ex-body sp-fr-upper"
+                d="M-3 -5.5C10 -6.2 27 -5 38 -4.2C40.5 -2 40.5 2 38 4.2C27 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+              />
+              <path
+                class="ex-body sp-fr-fore"
+                d="M-2.5 -4.4C9 -5 27 -3.6 37 -2.8C39 -1 39 1 37 2.8C27 3.6 9 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+              />
+              <g class="sp-fr-elbow">
+                <circle class="ex-body" cx="0" cy="0" r="4.5" />
+                <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+              </g>
+              <g class="sp-fr-hand">
+                <circle class="ex-body" cx="0" cy="0" r="4.8" />
+                <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+              </g>
+            </g>
+
+            <g class="sp-muscle-glow">
+              <path
+                class="ex-muscle-aura"
+                filter="url(#sp-rear-glow)"
+                d="M19 95C29 94 35 101 34 112C31 118 23 119 19 113C18 107 18 100 19 95Z"
+              />
+              <path
+                class="ex-muscle-core"
+                fill="url(#sp-rear-grad)"
+                d="M19 95C29 94 35 101 34 112C31 118 23 119 19 113C18 107 18 100 19 95Z"
+              />
+              <path class="ex-muscle-fiber" d="M22 99Q27 102 29 108M21 105Q25 109 26 114" />
+            </g>
+            <circle class="ex-flash-ring sp-flash-ring" cx="26" cy="105" r="11" />
+            <circle class="ex-joint" cx="25" cy="102" r="2.4" />
+          </g>
+        ))}
+      </svg>
+    </>
+  )
+}
+
+{
+  id === 'ez-bar-upright-row' && (
+    <>
+      {/* VIEW 1: Front View (W-Shaped EZ-Bar, High Wide Elbows Above Wrists, Matches User Photos 1 & 2) */}
+      <svg
+        class="exercise-svg upright-row is-active-view"
+        data-view-panel="front"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="ur-front-glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="4.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="ur-front-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+        {/* Vertical Pull Guides & High-Elbow Level Cue */}
+        <line class="ex-guide-path" x1="106" y1="74" x2="254" y2="74" />
+        <path class="ex-cue-guide" d="M248 136V88M112 136V88" />
+        <path class="ur-arrow" d="M244 94L248 88L252 94M108 94L112 88L116 94" />
+        <text class="ex-svg-tag" x="180" y="23" text-anchor="middle">ELBOWS LEAD HIGH ↑</text>
+
+        {/* Standing Athletic Lifter Facing Forward */}
+        <path class="ex-body" d="M160 126H200L205 142H155Z" />
+        <path class="ex-body" d="M156 141H174L171 194H156Z" />
+        <path class="ex-body" d="M186 141H204L204 194H189Z" />
+        <path class="ex-body" d="M153 194H173V201H150C150 197 151 194 153 194Z" />
+        <path class="ex-body" d="M187 194H207C209 194 210 197 210 201H187Z" />
+
+        {/* Upright Torso, Neck & Head */}
+        <path
+          class="ex-body"
+          d="M154 70C163 63 197 63 206 70C210 84 205 108 199 128H161C155 108 150 84 154 70Z"
+        />
+        <rect class="ex-body" x="174" y="53" width="12" height="11" rx="3" />
+        <circle class="ex-body" cx="180" cy="42" r="11.5" />
+
+        {/* W-Shaped EZ-Bar (曲杆杠铃) + Fixed Rubber Weight Heads Moving Vertically */}
+        <g class="ur-front-bar">
+          {/* Iconic W-shaped EZ-bar shaft */}
+          <path
+            class="ex-bar-shaft"
+            d="M108 2H132L144 6L158 -1L170 4L180 7L190 4L202 -1L216 6L228 2H252"
+          />
+          <rect class="ex-plate" x="98" y="-11" width="11" height="26" rx="3" />
+          <rect class="ex-plate" x="251" y="-11" width="11" height="26" rx="3" />
+        </g>
+
+        {/* Mirrored Pure-CSS 2-Link IK Arms (S=(26,70), H=(21, 138->90), L1=33, L2=41 -> High Wide Elbows!) */}
+        {sides.map((sign) => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            <g class="ur-fr-arm">
+              <path
+                class="ex-body ur-fr-upper"
+                d="M-3 -5.5C8 -6.2 23 -5 33 -4.2C35.5 -2 35.5 2 33 4.2C23 5 8 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+              />
+              <path
+                class="ex-body ur-fr-fore"
+                d="M-2.5 -4.4C10 -5 29 -3.6 40 -2.8C42 -1 42 1 40 2.8C29 3.6 10 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+              />
+              <g class="ur-fr-elbow">
+                <circle class="ex-body" cx="0" cy="0" r="4.6" />
+                <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+              </g>
+              <g class="ur-fr-hand">
+                <circle class="ex-body" cx="0" cy="0" r="4.8" />
+                <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+              </g>
+            </g>
+
+            {/* TARGET GLOWING MUSCLE: Lateral & Anterior Deltoid Cap */}
+            <g class="ur-muscle-glow">
+              <path
+                class="ex-muscle-aura"
+                filter="url(#ur-front-glow)"
+                d="M20 64C29 63 35 70 34 81C31 87 24 88 21 82C20 76 19 69 20 64Z"
+              />
+              <path
+                class="ex-muscle-core"
+                fill="url(#ur-front-grad)"
+                d="M20 64C29 63 35 70 34 81C31 87 24 88 21 82C20 76 19 69 20 64Z"
+              />
+              <path class="ex-muscle-fiber" d="M23 68Q28 71 30 77M22 74Q26 78 27 83" />
+            </g>
+            <circle class="ex-flash-ring ur-flash-ring" cx="27" cy="74" r="11" />
+            <circle class="ex-joint" cx="26" cy="70" r="2.4" />
+          </g>
+        ))}
+      </svg>
+
+      {/* VIEW 2: Side Profile (EZ-Bar Stays Close to Torso, High Elbow, Zero Lower-Back Sway) */}
+      <svg
+        class="exercise-svg upright-row"
+        data-view-panel="side"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="ur-side-glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="4.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="ur-side-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+        {/* Vertical Close-to-Body Pull Track */}
+        <line class="ex-guide-path" x1="196" y1="84" x2="196" y2="144" />
+        <path class="ex-cue-guide" d="M220 136V90" />
+        <path class="ur-arrow" d="M216 96L220 90L224 96" />
+        <text class="ex-svg-tag" x="230" y="114" text-anchor="start">CLOSE TO BODY ↑</text>
+
+        {/* Upright Standing Athlete (Facing Right, Stable Neutral Spine) */}
+        <path class="ex-body" d="M164 130H182L185 164L170 166Z" />
+        <path class="ex-body" d="M170 164L184 163L178 195H166Z" />
+        <path class="ex-body" d="M165 194H180L191 197C193 198 193 200 191 201H164Z" />
+
+        <path
+          class="ex-body"
+          d="M165 68C177 66 189 72 190 86C190 102 185 118 182 132H162C161 114 161 88 165 68Z"
+        />
+        <path class="ex-body" d="M169 56L179 57L178 68H168Z" />
+        <circle class="ex-body" cx="176" cy="46" r="11.5" />
+
+        {/* TARGET GLOWING MUSCLE: Lateral & Anterior Deltoid */}
+        <g class="ur-muscle-glow">
+          <path
+            class="ex-muscle-aura"
+            filter="url(#ur-side-glow)"
+            d="M166 67C178 66 186 73 185 84C183 92 174 94 168 88C164 82 164 73 166 67Z"
+          />
+          <path
+            class="ex-muscle-core"
+            fill="url(#ur-side-grad)"
+            d="M166 67C178 66 186 73 185 84C183 92 174 94 168 88C164 82 164 73 166 67Z"
+          />
+          <path class="ex-muscle-fiber" d="M171 71Q175 77 176 85M177 73Q180 78 181 84" />
+        </g>
+        <circle class="ex-flash-ring ur-flash-ring" cx="176" cy="78" r="12" />
+
+        {/* Side-Projected High-Elbow Arm + Close-to-Body EZ-Bar Weight Head */}
+        <g class="ur-side-arm">
+          <path
+            class="ex-body ur-side-upper"
+            d="M-3 -5.5C9 -6.2 26 -5 36 -4.2C38.5 -2 38.5 2 36 4.2C26 5 9 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+          />
+          <path
+            class="ex-body ur-side-fore"
+            d="M-2.5 -4.4C8 -5 24 -3.6 33 -2.8C35 -1 35 1 33 2.8C24 3.6 8 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+          />
+          <g class="ur-side-elbow">
+            <circle class="ex-body" cx="0" cy="0" r="4.6" />
+            <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+          </g>
+          <g class="ur-side-bar">
+            <circle class="ex-plate" cx="0" cy="0" r="11" />
+            <circle class="ex-body" cx="0" cy="0" r="4.8" />
+            <circle class="ex-joint" cx="0" cy="0" r="1.9" />
+          </g>
+        </g>
+        <circle class="ex-joint" cx="176" cy="74" r="2.4" />
+      </svg>
+
+      {/* VIEW 3: Overhand EZ-Bar Grip Close-Up (W-Curve Angled Inner Bends, Neutral Wrist Alignment) */}
+      <svg
+        class="exercise-svg upright-row"
+        data-view-panel="grip"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id="ur-ez-window">
+            <rect x="12" y="12" width="336" height="196" rx="6" />
+          </clipPath>
+        </defs>
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+        <g clip-path="url(#ur-ez-window)">
+          <path class="ex-cue-guide" d="M180 152V84" />
+          <path class="ur-arrow" d="M175 90L180 84L185 90" />
+
+          <g class="ur-grip-stage">
+            {/* W-Shaped EZ-Bar Close-Up + Outer Fixed Rubber Heads & Beveled Collars */}
+            <path
+              class="ur-ez-bar"
+              d="M40 0H86L114 12L148 -8L180 8L212 -8L246 12L274 0H320"
+            />
+            <path
+              class="ur-ez-shine"
+              d="M44 -3H85L114 9L148 -11L180 5L212 -11L246 9L275 -3H316"
+            />
+            {/* Diagonal knurling ticks along inner grip bends & outer sleeve */}
+            <path
+              class="ur-knurl"
+              d="M66 -4V4M72 -4V4M78 -4V4M154 -5L158 1M162 -2L166 4M194 4L198 -2M202 1L206 -5M282 -4V4M288 -4V4M294 -4V4"
+            />
+            {/* Inner collars + outer fixed rubber plates */}
+            <rect class="ur-collar" x="44" y="-11" width="6" height="22" rx="1.5" />
+            <rect class="ur-collar" x="310" y="-11" width="6" height="22" rx="1.5" />
+            <rect class="ex-plate" x="24" y="-24" width="20" height="48" rx="5" />
+            <rect class="ex-plate" x="316" y="-24" width="20" height="48" rx="5" />
+            <path class="ur-ez-shine" d="M29 -18V18M321 -18V18" />
+
+            {/* Mirrored Sculpted Overhand Hands Gripping the Inner Angled Bends of the EZ-Bar */}
+            {sides.map((sign) => (
+              <g transform={`translate(180 0) scale(${sign} 1)`}>
+                <g transform="translate(46 -2) rotate(16)">
+                  {/* Forearm extending outward-upward as elbows lead high */}
+                  <path class="ex-body ur-skin" d="M-14 -16L-24 -120H22L14 -16Z" />
+                  <path class="ur-crease" d="M-6 -30L-10 -78M6 -30L9 -76" />
+                  <path class="ur-accent" d="M-13 -22Q0 -27 13 -22" />
+                  <path class="ur-crease" d="M-10 -29Q0 -33 10 -29" />
+
+                  {/* Back of hand & sculpted dorsal contour facing viewer (overhand grip) */}
+                  <path
+                    class="ex-body ur-skin"
+                    d="M-21 -14Q-22 -22 -14 -22H14Q22 -22 21 -14L20 3Q18 11 0 12Q-18 11 -20 3Z"
+                  />
+                  {/* Dorsal tendon lines & knuckle arches */}
+                  <path class="ur-crease" d="M-13 -16L-14 -3M-4 -17L-4 -2M5 -17L5 -2M13 -16L14 -3" />
+                  <path class="ur-accent" d="M-18 -2Q-14 -5 -10 -2M-8 -2Q-4 -5 0 -2M1 -2Q5 -5 9 -2M11 -2Q14 -5 18 -2" />
+
+                  {/* Four individually proportioned rounded curled fingers wrapping under bar */}
+                  <path class="ex-body ur-skin" d="M-19 2V9Q-19 15 -14 15Q-9 15 -9 9V2Z" />
+                  <path class="ex-body ur-skin" d="M-9 2V10Q-9 16 -3 16Q2 16 2 10V2Z" />
+                  <path class="ex-body ur-skin" d="M2 2V10Q2 16 7 16Q12 16 12 10V2Z" />
+                  <path class="ex-body ur-skin" d="M12 2V8Q12 13 17 13Q21 13 21 8V2Z" />
+                  <path class="ur-crease" d="M-16 8H-12M-6 9H-1M4 9H9M14 7H19" />
+
+                  {/* Sculpted thumb wrapping inward around the inner EZ-bar curve */}
+                  <path
+                    class="ex-body ur-skin"
+                    d="M-18 -6Q-29 -4 -31 5Q-31 11 -24 11Q-19 11 -14 5L-13 -2Z"
+                  />
+                  <path class="ur-crease" d="M-21 4Q-24 2 -23 -1" />
+                </g>
+              </g>
+            ))}
+          </g>
+          <text class="ex-svg-tag" x="180" y="200" text-anchor="middle">EZ-BAR OVERHAND · WRIST-FRIENDLY</text>
+        </g>
+      </svg>
+    </>
+  )
+}
+
+<style>
+  @property --mid-lat-raise {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes lateral-raise-rep {
+    0%, 6%, 96%, 100% { --mid-lat-raise: 0; }
+    42%, 54% { --mid-lat-raise: 1; }
+  }
+
+  :global([data-anim="dumbbell-lateral-raise"] .exercise-svg-frame) {
+    animation: lateral-raise-rep 3.4s ease-in-out infinite;
+  }
+
+  .lat-raise {
+    --raise: var(--mid-lat-raise, 1);
+  }
+
+  .dlr-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .dlr-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--raise));
+  }
+
+  .dlr-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--raise)));
+    transform: scale(calc(0.76 + 0.52 * var(--raise)));
+  }
+
+  /* View 1: Front pure-rigid 2-link arm abduction (78 deg -> 6 deg = ~84 deg shoulder-level) */
+  .dlr-front-upper {
+    transform-origin: 0px 0px;
+    transform: rotate(calc(78deg - 72deg * var(--raise)));
+  }
+
+  .dlr-front-fore {
+    transform-origin: 0px 0px;
+    transform: rotate(calc(12deg + 5deg * var(--raise)));
+  }
+
+  /* View 2: Top overhead scapular-plane extension (28 deg forward of coronal line) */
+  .dlr-top-arm {
+    transform-origin: 0px 0px;
+    transform: scaleX(calc(0.28 + 0.72 * var(--raise)));
+  }
+
+  .dlr-top-hand {
+    transform: translateX(calc(18px + 46px * var(--raise)));
+  }
+
+  /* View 3: Side profile projected along 28 deg scapular plane (starts at +79 deg, raises to +6 deg with natural 3D foreshortening) */
+  .dlr-side-arm {
+    transform-origin: 0px 0px;
+    transform: rotate(calc(79deg - 73deg * var(--raise))) scaleX(calc(1 - 0.42 * var(--raise)));
+  }
+
+  .dlr-side-hand {
+    --s-ang: calc(79deg - 73deg * var(--raise));
+    --s-len: calc(60 * (1 - 0.42 * var(--raise)));
+    transform: translate(calc(1px * var(--s-len) * cos(var(--s-ang))), calc(1px * var(--s-len) * sin(var(--s-ang))));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="dumbbell-lateral-raise"] .exercise-svg-frame) {
+      animation: none;
+      --mid-lat-raise: 1;
+    }
+    :global([data-anim="smith-shoulder-press"] .exercise-svg-frame) {
+      animation: none;
+      --mid-smith-press: 1;
+    }
+    :global([data-anim="ez-bar-upright-row"] .exercise-svg-frame) {
+      animation: none;
+      --mid-upright-row: 1;
+    }
+    .dlr-flash-ring,
+    .sp-flash-ring,
+    .ur-flash-ring {
+      opacity: 0;
+    }
+  }
+
+  /* ========================================================================
+     EZ-Bar Upright Row — High-Elbow Pure CSS 2-Link IK (0.00px Lock)
+     ======================================================================== */
+  @property --mid-upright-row {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes upright-row-rep {
+    0%, 6%, 96%, 100% { --mid-upright-row: 0; }
+    42%, 54% { --mid-upright-row: 1; }
+  }
+
+  :global([data-anim="ez-bar-upright-row"] .exercise-svg-frame) {
+    animation: upright-row-rep 3.4s ease-in-out infinite;
+  }
+
+  .upright-row {
+    --row: var(--mid-upright-row, 1);
+  }
+
+  .ur-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ur-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--row));
+  }
+
+  .ur-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--row)));
+    transform: scale(calc(0.76 + 0.52 * var(--row)));
+  }
+
+  /* Front View: S=(26,70), H=(21, 138 -> 90), L1=33, L2=41 -> High Wide Elbows (y=74 at peak!) */
+  .ur-front-bar {
+    transform: translateY(calc(138px - 48px * var(--row)));
+  }
+
+  .ur-fr-arm {
+    --hy: calc(138 - 48 * var(--row));
+    --dx: -5;
+    --dy: calc(var(--hy) - 70);
+    --d: hypot(var(--dx), var(--dy));
+    --cosA: calc((33 * 33 + var(--d) * var(--d) - 41 * 41) / (66 * var(--d)));
+    --th1: calc(atan2(var(--dy), var(--dx)) - acos(var(--cosA)));
+    --ex: calc(26 + 33 * cos(var(--th1)));
+    --ey: calc(70 + 33 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), 21 - var(--ex));
+  }
+
+  .ur-fr-upper {
+    transform: translate(26px, 70px) rotate(var(--th1));
+  }
+
+  .ur-fr-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .ur-fr-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .ur-fr-hand {
+    transform: translate(21px, calc(1px * var(--hy)));
+  }
+
+  /* Side Profile: Elbow lifts high & slightly back (176,74) -> E(172->166, 108->78), H(194->196, 138->90) */
+  .ur-side-arm {
+    --ex: calc(174 - 8 * var(--row));
+    --ey: calc(108 - 30 * var(--row));
+    --hx: calc(194 + 2 * var(--row));
+    --hy: calc(138 - 48 * var(--row));
+    --u1x: calc(var(--ex) - 176);
+    --u1y: calc(var(--ey) - 74);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .ur-side-upper {
+    transform: translate(176px, 74px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 36));
+  }
+
+  .ur-side-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 33));
+  }
+
+  .ur-side-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .ur-side-bar {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* EZ-Bar Overhand Grip Close-Up */
+  .ur-grip-stage {
+    transform: translateY(calc(148px - 52px * var(--row)));
+  }
+
+  .ur-ez-bar {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ur-ez-shine {
+    stroke: var(--surface-elevated);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.65;
+  }
+
+  .ur-skin {
+    fill: var(--surface-elevated);
+  }
+
+  .ur-collar {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.5;
+  }
+
+  .ur-knurl {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1;
+    opacity: 0.55;
+  }
+
+  .ur-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .ur-accent {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  /* ========================================================================
+     Smith Machine Seated Shoulder Press — Pure CSS 2-Link IK (0.00px Lock)
+     ======================================================================== */
+  @property --mid-smith-press {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes smith-press-rep {
+    0%, 6%, 96%, 100% { --mid-smith-press: 0; }
+    42%, 54% { --mid-smith-press: 1; }
+  }
+
+  :global([data-anim="smith-shoulder-press"] .exercise-svg-frame) {
+    animation: smith-press-rep 3.4s ease-in-out infinite;
+  }
+
+  .smith-press {
+    --press: var(--mid-smith-press, 1);
+  }
+
+  .sp-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sp-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--press));
+  }
+
+  .sp-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--press)));
+    transform: scale(calc(0.76 + 0.52 * var(--press)));
+  }
+
+  /* Front & Rear Views: S=(25,102), H=(52, 84 -> 36), L1=L2=38 */
+  .sp-front-bar {
+    transform: translateY(calc(84px - 48px * var(--press)));
+  }
+
+  .sp-fr-arm {
+    --hy: calc(84 - 48 * var(--press));
+    --dx: 27;
+    --dy: calc(var(--hy) - 102);
+    --d: hypot(var(--dx), var(--dy));
+    --th1: calc(atan2(var(--dy), var(--dx)) + acos(var(--d) / 76));
+    --ex: calc(25 + 38 * cos(var(--th1)));
+    --ey: calc(102 + 38 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), 52 - var(--ex));
+  }
+
+  .sp-fr-upper {
+    transform: translate(25px, 102px) rotate(var(--th1));
+  }
+
+  .sp-fr-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .sp-fr-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .sp-fr-hand {
+    transform: translate(52px, calc(1px * var(--hy)));
+  }
+
+  /* Side Profile: S=(156,104), H=(178 -> 172, 86 -> 38), L1=L2=36 */
+  .sp-side-arm {
+    --hx: calc(178 - 6 * var(--press));
+    --hy: calc(86 - 48 * var(--press));
+    --dx: calc(var(--hx) - 156);
+    --dy: calc(var(--hy) - 104);
+    --d: hypot(var(--dx), var(--dy));
+    --th1: calc(atan2(var(--dy), var(--dx)) + acos(var(--d) / 72));
+    --ex: calc(156 + 36 * cos(var(--th1)));
+    --ey: calc(104 + 36 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), var(--hx) - var(--ex));
+  }
+
+  .sp-side-upper {
+    transform: translate(156px, 104px) rotate(var(--th1));
+  }
+
+  .sp-side-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .sp-side-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .sp-side-bar {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+</style>

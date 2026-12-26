@@ -1,0 +1,417 @@
+{/* VIEW 1: Front View (Matches Photos 1 & 2: Mid-Low Waist Pulley, Diagonal Upward Underhand Sweep) */}
+<svg
+  class="exercise-svg sauf-svg is-active-view"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="sauf-front-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="sauf-front-grad" x1="125" y1="84" x2="150" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <clipPath id="sauf-stack-clip">
+      <rect x="262" y="54" width="32" height="138" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Right Cable Tower & Waist-Height Pulley Wheel */}
+  <path class="ex-equip-frame" d="M254 18H302V200H254Z" opacity="0.4" />
+  <path class="ex-equip-line" d="M254 18V200M302 18V200M242 200H314" />
+  <rect class="ex-equip-frame" x="262" y="158" width="32" height="34" rx="2" opacity="0.45" />
+  <g clip-path="url(#sauf-stack-clip)">
+    <g class="sauf-stack">
+      <line class="ex-cable" x1="278" y1="54" x2="278" y2="122" />
+      <rect class="ex-plate" x="262" y="122" width="32" height="26" rx="2.5" />
+      <path class="ex-equip-line" d="M262 131H294M262 140H294" />
+      <circle class="ex-joint" cx="278" cy="135" r="2" />
+    </g>
+  </g>
+  {/* Mid-Low Waist-Height Pulley Wheel */}
+  <circle class="ex-equip-frame" cx="248" cy="128" r="8" />
+  <circle class="ex-joint" cx="248" cy="128" r="2.3" />
+  <circle cx="254" cy="128" r="2.8" fill="var(--ex-muscle-dot)" />
+
+  {/* Diagonal Upward Sweep Cue Arrow */}
+  <path class="ex-cue-guide" d="M114 114Q82 104 66 80" />
+  <path class="sauf-arrow" d="M64 88L66 80L74 83" />
+
+  {/* Standing Athlete Facing Camera (Bracing Hand on Upright Rail) */}
+  <path class="ex-body" d="M138 140H188L192 152H134Z" />
+  <path class="ex-body" d="M142 150H160L158 194H144Z" />
+  <path class="ex-body" d="M166 150H184L182 194H168Z" />
+  <path class="ex-body" d="M141 194H159L161 200H137C137 196 139 194 141 194Z" />
+  <path class="ex-body" d="M167 194H185C187 194 189 196 189 200H165Z" />
+
+  {/* Bracing Arm Locked Solidly Onto Rail (252,96) */}
+  <path class="ex-body" d="M190 90L222 95L221 103L189 98Z" />
+  <path class="ex-body" d="M220 94L252 92L252 100L220 103Z" />
+  <circle class="ex-joint" cx="221" cy="98" r="2.6" />
+  <circle class="ex-body" cx="252" cy="96" r="4.6" />
+
+  {/* Torso & Head */}
+  <path
+    class="ex-body"
+    d="M132 90C143 82 153 80 163 80C173 80 183 82 194 90C199 102 193 122 185 142H141C133 122 127 102 132 90Z"
+  />
+  <circle class="ex-body" cx="163" cy="67" r="11" />
+
+  {/* TARGET GLOWING MUSCLE: Lateral & Rear Deltoid Cap */}
+  <g class="sauf-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#sauf-front-glow)"
+      d="M127 86C135 81 145 84 147 93C145 102 136 105 128 99C124 94 124 89 127 86Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#sauf-front-grad)"
+      d="M127 86C135 81 145 84 147 93C145 102 136 105 128 99C124 94 124 89 127 86Z"
+    />
+    <path class="ex-muscle-fiber" d="M129 91H143M130 96H141" />
+  </g>
+  <circle class="ex-flash-ring sauf-flash-ring" cx="136" cy="93" r="12" />
+
+  {/* Taut Cable Running Diagonally Across Chest (Front View!) */}
+  <path class="ex-cable sauf-cable" d="M0 0H100" />
+
+  {/* Working Arm Sweeping Underhand From Waist -> Above Shoulder */}
+  <g class="sauf-arm">
+    <path class="ex-body sauf-upper" d="M-3 -5L31 -4V4L-3 5Z" />
+    <path class="ex-body sauf-fore" d="M-2.5 -4L31 -3V3L-2.5 4Z" />
+    <circle class="ex-joint sauf-elbow" cx="0" cy="0" r="3" />
+    <g class="sauf-hand">
+      <circle class="ex-equip-frame" cx="0" cy="0" r="4.8" />
+      <circle class="ex-body" cx="0" cy="0" r="3.4" />
+    </g>
+  </g>
+  <circle class="ex-joint" cx="134" cy="92" r="2.6" />
+
+  <text class="ex-svg-tag" x="28" y="34" text-anchor="start">MID-LOW PULLEY · UNDERHAND</text>
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">REAR / MID DELT</text>
+  <text class="ex-svg-tag" x="248" y="182" text-anchor="end">BRACE RAIL</text>
+</svg>
+
+{/* VIEW 2: Rear View (Matches Photo 3 Directly: Working Rear Deltoid Contraction) */}
+<svg
+  class="exercise-svg sauf-svg"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="sauf-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="sauf-rear-grad" x1="125" y1="84" x2="152" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <clipPath id="sauf-rear-stack-clip">
+      <rect x="262" y="54" width="32" height="138" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <path class="ex-equip-frame" d="M254 18H302V200H254Z" opacity="0.4" />
+  <path class="ex-equip-line" d="M254 18V200M302 18V200M242 200H314" />
+  <rect class="ex-equip-frame" x="262" y="158" width="32" height="34" rx="2" opacity="0.45" />
+  <g clip-path="url(#sauf-rear-stack-clip)">
+    <g class="sauf-stack">
+      <line class="ex-cable" x1="278" y1="54" x2="278" y2="122" />
+      <rect class="ex-plate" x="262" y="122" width="32" height="26" rx="2.5" />
+      <path class="ex-equip-line" d="M262 131H294M262 140H294" />
+      <circle class="ex-joint" cx="278" cy="135" r="2" />
+    </g>
+  </g>
+  <circle class="ex-equip-frame" cx="248" cy="128" r="8" />
+  <circle class="ex-joint" cx="248" cy="128" r="2.3" />
+  <circle cx="254" cy="128" r="2.8" fill="var(--ex-muscle-dot)" />
+
+  {/* Cable Behind Athlete (Crossing in Front of Chest From Rear View) */}
+  <path class="ex-cable sauf-cable" d="M0 0H100" />
+
+  <path class="ex-body" d="M138 140H188L192 152H134Z" />
+  <path class="ex-body" d="M142 150H160L158 194H144Z" />
+  <path class="ex-body" d="M166 150H184L182 194H168Z" />
+  <path class="ex-body" d="M141 194H159L161 200H137C137 196 139 194 141 194Z" />
+  <path class="ex-body" d="M167 194H185C187 194 189 196 189 200H165Z" />
+
+  <path class="ex-body" d="M190 90L222 95L221 103L189 98Z" />
+  <path class="ex-body" d="M220 94L252 92L252 100L220 103Z" />
+  <circle class="ex-joint" cx="221" cy="98" r="2.6" />
+  <circle class="ex-body" cx="252" cy="96" r="4.6" />
+
+  <path
+    class="ex-body"
+    d="M132 90C143 82 153 80 163 80C173 80 183 82 194 90C199 102 193 122 185 142H141C133 122 127 102 132 90Z"
+  />
+  <line class="ex-spine" x1="163" y1="84" x2="163" y2="138" />
+  <path class="ex-synergist" d="M150 88L161 94L160 110L148 104Z" />
+  <circle class="ex-body" cx="163" cy="67" r="11" />
+
+  <g class="sauf-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#sauf-rear-glow)"
+      d="M127 86C135 81 145 84 147 93C145 102 136 105 128 99C124 94 124 89 127 86Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#sauf-rear-grad)"
+      d="M127 86C135 81 145 84 147 93C145 102 136 105 128 99C124 94 124 89 127 86Z"
+    />
+    <path class="ex-muscle-fiber" d="M129 91H143M130 96H141" />
+  </g>
+  <circle class="ex-flash-ring sauf-flash-ring" cx="136" cy="93" r="12" />
+
+  <g class="sauf-arm">
+    <path class="ex-body sauf-upper" d="M-3 -5L31 -4V4L-3 5Z" />
+    <path class="ex-body sauf-fore" d="M-2.5 -4L31 -3V3L-2.5 4Z" />
+    <circle class="ex-joint sauf-elbow" cx="0" cy="0" r="3" />
+    <g class="sauf-hand">
+      <circle class="ex-equip-frame" cx="0" cy="0" r="4.8" />
+      <circle class="ex-body" cx="0" cy="0" r="3.4" />
+    </g>
+  </g>
+  <circle class="ex-joint" cx="134" cy="92" r="2.6" />
+
+  <text class="ex-svg-tag" x="28" y="34" text-anchor="start">REAR VIEW · CONSTANT TENSION</text>
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">REAR DELT</text>
+  <text class="ex-svg-tag" x="248" y="182" text-anchor="end">BRACE RAIL</text>
+</svg>
+
+{/* VIEW 3: Grip Detail (Sculpted Supinated Underhand Palm-Up Hand Holding Cable Stopper/Handle) */}
+<svg
+  class="exercise-svg sauf-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="sauf-grip-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="sauf-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#sauf-grip-window)">
+    {/* Upward-Outward Pull Arrow */}
+    <path class="ex-cue-guide" d="M142 62L88 44" />
+    <path class="sauf-arrow" d="M96 42L88 44L93 51" />
+
+    <g class="sauf-grip-unit">
+      {/* Taut Diagonal Cable Pulling Down-Right Toward Waist Pulley */}
+      <line class="ex-cable" x1="208" y1="108" x2="322" y2="152" />
+      <rect class="ex-equip-frame" x="196" y="98" width="14" height="14" rx="4" transform="rotate(20 203 105)" />
+      {/* Iconic Round Rubber Cable Stopper Ball + Eyelet Sleeve */}
+      <circle class="sauf-rubber" cx="192" cy="103" r="8" />
+      <circle class="ex-joint" cx="192" cy="103" r="2.4" />
+      <rect class="sauf-rubber" x="136" y="95" width="52" height="16" rx="5" />
+      <path class="sauf-shine" d="M142 99H182M142 107H182" />
+
+      {/* Forearm Entering From Lower-Left Into Open Palm-Up Wrist */}
+      <path class="ex-body sauf-palm" d="M40 132L134 102L144 128L56 158Z" />
+      <path class="sauf-accent" d="M114 109Q119 121 123 132M121 107Q126 119 130 130" />
+
+      {/* Sculpted Open Palm Facing UP Toward Ceiling (Supinated!) */}
+      <path
+        class="ex-body sauf-palm"
+        d="M134 102Q132 118 144 126Q164 134 186 124Q196 114 192 100L184 96H140Z"
+      />
+      <path class="sauf-crease" d="M148 118Q162 113 178 119M154 124Q164 120 174 124" />
+
+      {/* Four Individual Rounded Fingers Curled UP Over Top of Stopper/Handle */}
+      {[144, 158, 172, 184].map((x, i) => (
+        <g transform={`translate(${x} ${[93, 91, 91, 94][i]})`}>
+          <path class="ex-body sauf-palm" d="M-5.5 6V-4Q-5.5 -10 0 -10Q5.5 -10 5.5 -4V6Z" />
+          <path class="sauf-crease" d="M-3 -3Q0 -1 3 -3" />
+        </g>
+      ))}
+
+      {/* Sculpted Outer Thumb Wrapping Up Outside */}
+      <path class="ex-body sauf-palm" d="M138 116Q126 116 124 106Q122 96 132 94L140 100Z" />
+      <path class="sauf-crease" d="M129 102Q130 107 135 108" />
+
+      {/* Warm Coral Palm-Up Contact Highlight */}
+      <g class="sauf-muscle-glow">
+        <rect
+          class="ex-muscle-core"
+          fill="var(--ex-muscle-core-1)"
+          filter="url(#sauf-grip-glow)"
+          x="140"
+          y="113"
+          width="46"
+          height="9"
+          rx="4.5"
+          opacity="0.76"
+        />
+      </g>
+    </g>
+  </g>
+
+  <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">SUPINATED UNDERHAND · PALM UP</text>
+  <text class="ex-svg-tag" x="180" y="192" text-anchor="middle">NEUTRAL WRIST · DIAGONAL SWEEP ↖</text>
+</svg>
+
+<style>
+  @property --mid-sauf {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes sauf-rep {
+    0%, 6%, 96%, 100% { --mid-sauf: 0; }
+    42%, 54% { --mid-sauf: 1; }
+  }
+
+  :global([data-anim="single-arm-underhand-cable-raise"] .exercise-svg-frame) {
+    animation: sauf-rep 3.5s ease-in-out infinite;
+  }
+
+  .sauf-svg {
+    --pull: var(--mid-sauf, 1);
+  }
+
+  .sauf-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sauf-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--pull));
+  }
+
+  .sauf-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--pull)));
+    transform: scale(calc(0.76 + 0.52 * var(--pull)));
+  }
+
+  .sauf-stack {
+    transform: translateY(calc(-22px * var(--pull)));
+  }
+
+  /* Shared Front & Rear Views: Pulley=(248,128), S=(134,92), H=(202->64, 126->72) */
+  .sauf-arm {
+    --hx: calc(202 - 138 * var(--pull));
+    --hy: calc(126 - 54 * var(--pull));
+    --ex: calc(164 - 66 * var(--pull));
+    --ey: calc(122 - 36 * var(--pull));
+    --u1x: calc(var(--ex) - 134);
+    --u1y: calc(var(--ey) - 92);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .sauf-cable {
+    --hx: calc(202 - 138 * var(--pull));
+    --hy: calc(126 - 54 * var(--pull));
+    --cdx: calc(var(--hx) - 248);
+    --cdy: calc(var(--hy) - 128);
+    transform: translate(248px, 128px) rotate(atan2(var(--cdy), var(--cdx)))
+      scaleX(calc(hypot(var(--cdx), var(--cdy)) / 100));
+  }
+
+  .sauf-upper {
+    transform: translate(134px, 92px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 31));
+  }
+
+  .sauf-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 31));
+  }
+
+  .sauf-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .sauf-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  .sauf-grip-unit {
+    transform: translate(calc(-14px * var(--pull)), calc(-8px * var(--pull)));
+  }
+
+  .sauf-palm {
+    fill: var(--surface-elevated);
+  }
+
+  .sauf-rubber {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .sauf-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.2;
+    opacity: 0.65;
+    stroke-linecap: round;
+  }
+
+  .sauf-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .sauf-accent {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="single-arm-underhand-cable-raise"] .exercise-svg-frame) {
+      animation: none;
+      --mid-sauf: 1;
+    }
+    .sauf-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

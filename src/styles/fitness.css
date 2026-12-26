@@ -1,0 +1,1970 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   MID Fitness Movement Guide Styles, Multi-Angle Views & Exact 2-Link IK
+   Loaded exclusively on /interests/fitness/ and /en/interests/fitness/
+   ========================================================================== */
+
+.fitness-stage {
+  gap: 16px;
+}
+
+.fitness-stage .subpage-hero-panel {
+  grid-template-columns: 236px 1fr;
+  gap: 28px;
+  padding: 14px 24px;
+}
+
+.fitness-stage .subpage-hero-copy {
+  gap: 9px;
+}
+
+.fitness-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.fitness-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fitness-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-pill);
+  background: var(--control-bg);
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.fitness-tab:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.fitness-tab[aria-pressed="true"] {
+  background: var(--control-active-bg);
+  border-color: var(--accent);
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.fitness-tab-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+.fitness-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.legend-pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ex-muscle-dot);
+  box-shadow: 0 0 10px var(--ex-muscle-dot);
+  animation: legendPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes legendPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* Exercise Grid */
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.exercise-card {
+  position: relative;
+  scroll-margin-top: 32px;
+  overflow: hidden;
+  contain: layout paint;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  transition:
+    border-color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease;
+}
+
+.exercise-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+:root[data-theme="light"] .exercise-card {
+  background: var(--surface-elevated);
+  box-shadow: 0 6px 20px rgba(16, 32, 45, 0.045);
+}
+
+:root[data-theme="light"] .exercise-card:hover {
+  box-shadow: 0 14px 30px rgba(19, 105, 173, 0.1);
+}
+
+.exercise-card[hidden] {
+  display: none !important;
+}
+
+/* Animation Stage */
+.exercise-stage {
+  position: relative;
+  padding: 13px 16px 11px;
+  border-bottom: 1px solid var(--line-soft);
+  background-color: var(--canvas-surface);
+  background-image: var(--canvas-sheen);
+}
+
+.exercise-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 6px;
+}
+
+.exercise-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+
+.exercise-live-dot {
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: 50%;
+  background: var(--ex-muscle-dot);
+  box-shadow: 0 0 9px var(--ex-muscle-dot);
+}
+
+.exercise-stage[data-anim="barbell-bench-press"] .exercise-live-dot,
+.exercise-stage[data-anim="plate-loaded-lying-chest-press"] .exercise-live-dot,
+.exercise-stage[data-anim="seated-chest-press"] .exercise-live-dot,
+.exercise-stage[data-anim="seated-plate-chest-press"] .exercise-live-dot {
+  animation: bp-dot 3.4s linear infinite;
+}
+
+.exercise-stage[data-anim="wide-grip-lat-pulldown"] .exercise-live-dot,
+.exercise-stage[data-anim="close-grip-lat-pulldown"] .exercise-live-dot,
+.exercise-stage[data-anim="plate-loaded-lat-pulldown"] .exercise-live-dot,
+.exercise-stage[data-anim="chest-supported-high-row"] .exercise-live-dot,
+.exercise-stage[data-anim="underhand-machine-row"] .exercise-live-dot,
+.exercise-stage[data-anim="single-arm-cable-pulldown"] .exercise-live-dot,
+.exercise-stage[data-anim="seated-cable-row"] .exercise-live-dot,
+.exercise-stage[data-anim="tbar-wide-row"] .exercise-live-dot,
+.exercise-stage[data-anim="dumbbell-lateral-raise"] .exercise-live-dot,
+.exercise-stage[data-anim="smith-shoulder-press"] .exercise-live-dot,
+.exercise-stage[data-anim="ez-bar-upright-row"] .exercise-live-dot,
+.exercise-stage[data-anim="standing-machine-lateral-raise"] .exercise-live-dot,
+.exercise-stage[data-anim="selectorized-shoulder-press"] .exercise-live-dot,
+.exercise-stage[data-anim="cable-rear-delt-row"] .exercise-live-dot,
+.exercise-stage[data-anim="seated-machine-arm-curl"] .exercise-live-dot {
+  animation: lp-dot 3.4s linear infinite;
+}
+
+.exercise-stage-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exercise-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 10px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-pill);
+  background: var(--control-bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.exercise-ctrl-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.exercise-auto-btn.is-active {
+  border-color: var(--accent);
+  background: var(--control-active-bg);
+  color: var(--brand);
+}
+
+.exercise-ctrl-btn svg {
+  width: 12.5px;
+  height: 12.5px;
+}
+
+.exercise-toggle-btn svg {
+  fill: currentColor;
+}
+
+.exercise-toggle-btn .icon-play {
+  display: none;
+}
+
+.exercise-stage[data-paused="true"] .exercise-toggle-btn .icon-pause {
+  display: none;
+}
+
+.exercise-stage[data-paused="true"] .exercise-toggle-btn .icon-play {
+  display: block;
+}
+
+.exercise-svg-frame {
+  position: relative;
+  contain: layout paint style;
+}
+
+.exercise-svg {
+  display: none;
+  width: 100%;
+  height: auto;
+  max-height: 286px;
+}
+
+.exercise-svg.is-active-view {
+  display: block;
+}
+
+/* Stage Footer: Multi-Angle Switcher Pills + View Telemetry */
+.exercise-stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.exercise-views {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.view-pill {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+}
+
+.view-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.view-pill.is-active {
+  border-color: var(--accent);
+  background: var(--control-active-bg);
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.exercise-view-caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+/* Exercise Info Body & Structured Coaching Cues */
+.exercise-body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 18px 20px 20px;
+  flex: 1;
+}
+
+.exercise-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.exercise-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.exercise-name-sub {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.exercise-muscles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.muscle-chip-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border: 1px solid var(--ex-muscle-chip-border);
+  border-radius: var(--radius-sm);
+  background: var(--ex-muscle-chip-bg);
+  color: var(--ex-muscle-chip-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.muscle-chip-primary::before {
+  content: "";
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: var(--ex-muscle-dot);
+  box-shadow: 0 0 7px var(--ex-muscle-dot);
+}
+
+.muscle-chip-synergist {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--tag-bg);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Structured 4-Point Coaching List */
+.exercise-cues-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.exercise-cues-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.cues-hint-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+}
+
+.exercise-cues {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cue-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: start;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+}
+
+.cue-row:hover {
+  background: var(--surface-hover);
+  border-color: var(--line);
+}
+
+.cue-row.is-matched {
+  background: var(--accent-soft);
+  border-color: var(--control-border);
+}
+
+.cue-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--accent);
+}
+
+.cue-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cue-title {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.cue-detail {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.cue-view-tag {
+  flex-shrink: 0;
+  margin-top: 2px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+.cue-row.is-matched .cue-view-tag,
+.cue-row:hover .cue-view-tag {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   SVG Anatomy, Equipment & Warm Coral-Orange Target Muscle Glow Tokens
+   ========================================================================== */
+
+:root {
+  --ex-equip-stroke: #466177;
+  --ex-equip-fill: rgba(24, 38, 52, 0.72);
+  --ex-body-fill: rgba(30, 48, 66, 0.88);
+  --ex-body-stroke: #9ab9d1;
+  --ex-joint-dot: #6bc4f0;
+  --ex-bar-stroke: #cfe7f7;
+  --ex-plate-fill: rgba(107, 196, 240, 0.14);
+  --ex-plate-stroke: rgba(164, 218, 248, 0.62);
+  --ex-cue-guide: rgba(107, 196, 240, 0.68);
+  /* Warm Coral-Orange Bioluminescent Target Muscle Glow (High-contrast vs cool blueprint) */
+  --ex-muscle-core-1: #ffe4cc;
+  --ex-muscle-core-2: #ff5b2e;
+  --ex-muscle-aura: rgba(255, 102, 54, 0.94);
+  --ex-muscle-fiber: rgba(255, 250, 242, 0.85);
+  --ex-muscle-dot: #ff7345;
+  --ex-muscle-chip-bg: rgba(255, 102, 54, 0.14);
+  --ex-muscle-chip-border: rgba(255, 122, 74, 0.56);
+  --ex-muscle-chip-text: #ffd6c4;
+  --ex-synergist-fill: rgba(107, 196, 240, 0.22);
+}
+
+:root[data-theme="light"] {
+  --ex-equip-stroke: #7b96ac;
+  --ex-equip-fill: rgba(212, 227, 239, 0.65);
+  --ex-body-fill: rgba(224, 236, 246, 0.92);
+  --ex-body-stroke: #1b4464;
+  --ex-joint-dot: #1369ad;
+  --ex-bar-stroke: #133b59;
+  --ex-plate-fill: rgba(19, 105, 173, 0.11);
+  --ex-plate-stroke: rgba(19, 86, 140, 0.56);
+  --ex-cue-guide: rgba(19, 105, 173, 0.66);
+  /* Calibrated Light-Mode Warm Coral-Orange Glow (WCAG AA readable & unmistakable contrast) */
+  --ex-muscle-core-1: #ffaa78;
+  --ex-muscle-core-2: #e33d17;
+  --ex-muscle-aura: rgba(242, 82, 36, 0.84);
+  --ex-muscle-fiber: rgba(255, 250, 245, 0.9);
+  --ex-muscle-dot: #e84b1e;
+  --ex-muscle-chip-bg: rgba(232, 75, 30, 0.1);
+  --ex-muscle-chip-border: rgba(224, 70, 26, 0.45);
+  --ex-muscle-chip-text: #a92e0d;
+  --ex-synergist-fill: rgba(19, 105, 173, 0.18);
+}
+
+.ex-floor {
+  stroke: var(--line);
+  stroke-width: 1.4;
+}
+
+.ex-guide-path {
+  stroke: var(--orbit-line);
+  stroke-width: 1.15;
+  stroke-dasharray: 3.5 4.5;
+  fill: none;
+}
+
+.ex-cue-guide {
+  stroke: var(--ex-cue-guide);
+  stroke-width: 1.3;
+  stroke-dasharray: 3 3.5;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ex-svg-tag {
+  fill: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.ex-equip-frame {
+  fill: var(--ex-equip-fill);
+  stroke: var(--ex-equip-stroke);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ex-equip-line {
+  fill: none;
+  stroke: var(--ex-equip-stroke);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ex-body {
+  fill: var(--ex-body-fill);
+  stroke: var(--ex-body-stroke);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ex-spine {
+  fill: none;
+  stroke: var(--orbit-line);
+  stroke-width: 1.1;
+  stroke-dasharray: 2.5 3.5;
+}
+
+.ex-joint {
+  fill: var(--ex-joint-dot);
+}
+
+.ex-plate {
+  fill: var(--ex-plate-fill);
+  stroke: var(--ex-plate-stroke);
+  stroke-width: 1.4;
+}
+
+.ex-bar-shaft {
+  stroke: var(--ex-bar-stroke);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.ex-lever-beam {
+  stroke: var(--ex-bar-stroke);
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  opacity: 0.92;
+}
+
+.ex-cable {
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.ex-synergist {
+  fill: var(--ex-synergist-fill);
+  stroke: none;
+}
+
+.ex-muscle-aura {
+  fill: var(--ex-muscle-aura);
+}
+
+.ex-muscle-core {
+  stroke: var(--ex-muscle-core-1);
+  stroke-width: 1.15;
+}
+
+.ex-muscle-fiber {
+  fill: none;
+  stroke: var(--ex-muscle-fiber);
+  stroke-width: 0.95;
+  stroke-linecap: round;
+}
+
+.ex-flash-ring {
+  fill: none;
+  stroke: var(--ex-muscle-dot);
+  stroke-width: 1.75;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Pause Control & Off-Screen GPU Saver */
+.exercise-stage[data-paused="true"] *,
+.exercise-stage[data-offscreen="true"] * {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   0. Plate-Loaded Lying Chest Press — 3 Synchronized Views (3.4s tempo, exact IK)
+   ========================================================================== */
+
+/* This press starts extended, lowers at 42–48%, then returns to the top. */
+[data-anim="plate-loaded-lying-chest-press"] .bp-muscle-glow {
+  animation-name: plcp-contraction;
+}
+
+@keyframes plcp-contraction {
+  0%, 86%, 100% { opacity: 0.95; }
+  35%, 48% { opacity: 0.35; }
+  67% { opacity: 1; }
+}
+
+/* 0A. Plate-Loaded Lying Chest Press — Overhead Converging View */
+.plcp-top-lever {
+  transform-origin: 0px 0px;
+  animation: plcp-top-lever 3.4s linear infinite;
+}
+
+.plcp-top-hand {
+  animation: plcp-top-hand 3.4s linear infinite;
+}
+
+.plcp-top-upper {
+  transform-origin: 0px 0px;
+  animation: plcp-top-upper 3.4s linear infinite;
+}
+
+.plcp-top-elbow {
+  animation: plcp-top-elbow 3.4s linear infinite;
+}
+
+.plcp-top-fore {
+  transform-origin: 0px 0px;
+  animation: plcp-top-fore 3.4s linear infinite;
+}
+
+@keyframes plcp-top-lever {
+  0% { transform: rotate(50.44deg) scale(0.635); }
+  7% { transform: rotate(49.28deg) scale(0.663); }
+  14% { transform: rotate(46.68deg) scale(0.738); }
+  21% { transform: rotate(44.48deg) scale(0.835); }
+  28% { transform: rotate(43.54deg) scale(0.919); }
+  35% { transform: rotate(43.31deg) scale(0.974); }
+  42% { transform: rotate(43.26deg) scale(0.993); }
+  48% { transform: rotate(43.26deg) scale(0.993); }
+  54% { transform: rotate(43.30deg) scale(0.976); }
+  60% { transform: rotate(43.49deg) scale(0.926); }
+  67% { transform: rotate(44.48deg) scale(0.835); }
+  74% { transform: rotate(46.97deg) scale(0.729); }
+  80% { transform: rotate(49.39deg) scale(0.660); }
+  86% { transform: rotate(50.44deg) scale(0.635); }
+  100% { transform: rotate(50.44deg) scale(0.635); }
+}
+
+@keyframes plcp-top-hand {
+  0% { transform: translate(226.00px, 82.00px); }
+  7% { transform: translate(228.64px, 83.21px); }
+  14% { transform: translate(235.62px, 86.50px); }
+  21% { transform: translate(244.00px, 91.00px); }
+  28% { transform: translate(250.62px, 95.50px); }
+  35% { transform: translate(254.62px, 98.79px); }
+  42% { transform: translate(256.00px, 100.00px); }
+  48% { transform: translate(256.00px, 100.00px); }
+  54% { transform: translate(254.76px, 98.92px); }
+  60% { transform: translate(251.16px, 95.92px); }
+  67% { transform: translate(244.00px, 91.00px); }
+  74% { transform: translate(234.76px, 86.08px); }
+  80% { transform: translate(228.37px, 83.08px); }
+  86% { transform: translate(226.00px, 82.00px); }
+  100% { transform: translate(226.00px, 82.00px); }
+}
+
+@keyframes plcp-top-upper {
+  0% { transform: rotate(-6.34deg) scaleX(0.252); }
+  7% { transform: rotate(6.04deg) scaleX(0.319); }
+  14% { transform: rotate(22.08deg) scaleX(0.536); }
+  21% { transform: rotate(31.29deg) scaleX(0.829); }
+  28% { transform: rotate(37.13deg) scaleX(1.093); }
+  35% { transform: rotate(40.55deg) scaleX(1.273); }
+  42% { transform: rotate(41.63deg) scaleX(1.338); }
+  48% { transform: rotate(41.63deg) scaleX(1.338); }
+  54% { transform: rotate(40.66deg) scaleX(1.279); }
+  60% { transform: rotate(37.60deg) scaleX(1.116); }
+  67% { transform: rotate(31.29deg) scaleX(0.829); }
+  74% { transform: rotate(20.77deg) scaleX(0.507); }
+  80% { transform: rotate(5.05deg) scaleX(0.312); }
+  86% { transform: rotate(-6.34deg) scaleX(0.252); }
+  100% { transform: rotate(-6.34deg) scaleX(0.252); }
+}
+
+@keyframes plcp-top-elbow {
+  0% { transform: translate(219.00px, 85.00px); }
+  7% { transform: translate(221.44px, 87.21px); }
+  14% { transform: translate(227.87px, 93.25px); }
+  21% { transform: translate(235.50px, 101.50px); }
+  28% { transform: translate(241.37px, 109.75px); }
+  35% { transform: translate(244.82px, 115.79px); }
+  42% { transform: translate(246.00px, 118.00px); }
+  48% { transform: translate(246.00px, 118.00px); }
+  54% { transform: translate(244.94px, 116.01px); }
+  60% { transform: translate(241.84px, 110.52px); }
+  67% { transform: translate(235.50px, 101.50px); }
+  74% { transform: translate(227.08px, 92.48px); }
+  80% { transform: translate(221.19px, 86.99px); }
+  86% { transform: translate(219.00px, 85.00px); }
+  100% { transform: translate(219.00px, 85.00px); }
+}
+
+@keyframes plcp-top-fore {
+  0% { transform: rotate(-23.20deg) scaleX(0.346); }
+  7% { transform: rotate(-29.08deg) scaleX(0.375); }
+  14% { transform: rotate(-41.05deg) scaleX(0.467); }
+  21% { transform: rotate(-51.01deg) scaleX(0.614); }
+  28% { transform: rotate(-57.01deg) scaleX(0.772); }
+  35% { transform: rotate(-60.03deg) scaleX(0.892); }
+  42% { transform: rotate(-60.95deg) scaleX(0.936); }
+  48% { transform: rotate(-60.95deg) scaleX(0.936); }
+  54% { transform: rotate(-60.13deg) scaleX(0.896); }
+  60% { transform: rotate(-57.45deg) scaleX(0.787); }
+  67% { transform: rotate(-51.01deg) scaleX(0.614); }
+  74% { transform: rotate(-39.80deg) scaleX(0.454); }
+  80% { transform: rotate(-28.53deg) scaleX(0.372); }
+  86% { transform: rotate(-23.20deg) scaleX(0.346); }
+  100% { transform: rotate(-23.20deg) scaleX(0.346); }
+}
+
+/* 0B. Plate-Loaded Lying Chest Press — Side Circular Lever Arc */
+.plcp-side-lever {
+  transform-origin: 0px 0px;
+  animation: plcp-side-lever 3.4s linear infinite;
+}
+
+.plcp-side-upper {
+  transform-origin: 0px 0px;
+  animation: plcp-side-upper 3.4s linear infinite;
+}
+
+.plcp-side-fore {
+  transform-origin: 0px 0px;
+  animation: plcp-side-fore 3.4s linear infinite;
+}
+
+@keyframes plcp-side-lever {
+  0%, 86%, 100% { transform: rotate(-36.00deg); }
+  7% { transform: rotate(-33.39deg); }
+  14% { transform: rotate(-26.25deg); }
+  21%, 67% { transform: rotate(-16.50deg); }
+  28% { transform: rotate(-6.75deg); }
+  35% { transform: rotate(0.39deg); }
+  42%, 48% { transform: rotate(3.00deg); }
+  54% { transform: rotate(0.65deg); }
+  60% { transform: rotate(-5.83deg); }
+  74% { transform: rotate(-27.17deg); }
+  80% { transform: rotate(-33.65deg); }
+}
+
+@keyframes plcp-side-upper {
+  0%, 86%, 100% { transform: rotate(-60.11deg); }
+  7% { transform: rotate(-51.83deg); }
+  14% { transform: rotate(-34.69deg); }
+  21%, 67% { transform: rotate(-14.68deg); }
+  28% { transform: rotate(4.63deg); }
+  35% { transform: rotate(19.13deg); }
+  42%, 48% { transform: rotate(24.62deg); }
+  54% { transform: rotate(19.68deg); }
+  60% { transform: rotate(6.46deg); }
+  74% { transform: rotate(-36.70deg); }
+  80% { transform: rotate(-52.57deg); }
+}
+
+@keyframes plcp-side-fore {
+  0%, 86%, 100% { transform: rotate(-23.02deg); }
+  7% { transform: rotate(-35.20deg); }
+  14% { transform: rotate(-56.94deg); }
+  21%, 67% { transform: rotate(-78.17deg); }
+  28% { transform: rotate(-95.23deg); }
+  35% { transform: rotate(-105.97deg); }
+  42%, 48% { transform: rotate(-109.56deg); }
+  54% { transform: rotate(-106.34deg); }
+  60% { transform: rotate(-96.69deg); }
+  74% { transform: rotate(-54.59deg); }
+  80% { transform: rotate(-34.16deg); }
+}
+
+/* 0C. Foot-end projection. The 80-unit beam reaches 17 units past
+   the wrist. Both arm segments are 42 units long in this view. */
+.plcp-head-grip {
+  transform-origin: 0 0;
+  animation: plcp-head-grip 3.4s linear infinite;
+}
+
+@keyframes plcp-head-grip {
+  0%, 86%, 100% { transform: translate(221.00px, 46.00px); }
+  7% { transform: translate(224.50px, 49.75px); }
+  14% { transform: translate(232.81px, 60.00px); }
+  21%, 67% { transform: translate(241.25px, 74.00px); }
+  28% { transform: translate(246.31px, 88.00px); }
+  35% { transform: translate(247.88px, 98.25px); }
+  42%, 48% { transform: translate(248.00px, 102.00px); }
+  54% { transform: translate(247.90px, 98.63px); }
+  60% { transform: translate(246.61px, 89.31px); }
+  74% { transform: translate(231.85px, 58.69px); }
+  80% { transform: translate(224.16px, 49.37px); }
+}
+
+.plcp-head-lever {
+  transform-origin: 0 0;
+  animation: plcp-head-lever 3.4s linear infinite;
+}
+
+@keyframes plcp-head-lever {
+  0%, 86%, 100% { transform: rotate(-24.94deg) scaleX(0.5928); }
+  7% { transform: rotate(-19.26deg) scaleX(0.6157); }
+  14% { transform: rotate(-6.25deg) scaleX(0.6892); }
+  21%, 67% { transform: rotate(7.21deg) scaleX(0.7969); }
+  28% { transform: rotate(17.85deg) scaleX(0.8971); }
+  35% { transform: rotate(24.77deg) scaleX(0.9620); }
+  42%, 48% { transform: rotate(27.22deg) scaleX(0.9839); }
+  54% { transform: rotate(25.02deg) scaleX(0.9643); }
+  60% { transform: rotate(18.77deg) scaleX(0.9058); }
+  74% { transform: rotate(-7.74deg) scaleX(0.6793); }
+  80% { transform: rotate(-19.81deg) scaleX(0.6132); }
+}
+
+.plcp-head-upper {
+  transform-origin: 0 0;
+  animation: plcp-head-upper 3.4s linear infinite;
+}
+
+@keyframes plcp-head-upper {
+  0%, 86%, 100% { transform: rotate(-72.40deg); }
+  7% { transform: rotate(-60.84deg); }
+  14% { transform: rotate(-40.09deg); }
+  21%, 67% { transform: rotate(-17.91deg); }
+  28% { transform: rotate(2.21deg); }
+  35% { transform: rotate(16.86deg); }
+  42%, 48% { transform: rotate(22.38deg); }
+  54% { transform: rotate(17.41deg); }
+  60% { transform: rotate(4.07deg); }
+  74% { transform: rotate(-42.41deg); }
+  80% { transform: rotate(-61.80deg); }
+}
+
+.plcp-head-fore {
+  transform-origin: 0 0;
+  animation: plcp-head-fore 3.4s linear infinite;
+}
+
+@keyframes plcp-head-fore {
+  0%, 86%, 100% { transform: rotate(-19.92deg); }
+  7% { transform: rotate(-37.34deg); }
+  14% { transform: rotate(-62.73deg); }
+  21%, 67% { transform: rotate(-84.07deg); }
+  28% { transform: rotate(-99.95deg); }
+  35% { transform: rotate(-110.02deg); }
+  42%, 48% { transform: rotate(-113.52deg); }
+  54% { transform: rotate(-110.38deg); }
+  60% { transform: rotate(-101.29deg); }
+  74% { transform: rotate(-60.19deg); }
+  80% { transform: rotate(-36.00deg); }
+}
+
+/* ==========================================================================
+   0D. Seated Converging Chest Press (Newtech Selectorized) — 3 Pure-Rigid IK Views
+   ========================================================================== */
+
+.scp-side-lever {
+  transform-origin: 0px 0px;
+  animation: scp-side-lever 3.4s linear infinite;
+}
+
+.scp-side-upper {
+  transform-origin: 0px 0px;
+  animation: scp-side-upper 3.4s linear infinite;
+}
+
+.scp-side-fore {
+  transform-origin: 0px 0px;
+  animation: scp-side-fore 3.4s linear infinite;
+}
+
+.scp-side-stack {
+  animation: scp-side-stack 3.4s linear infinite;
+}
+
+@keyframes scp-side-lever {
+  0% { transform: rotate(-68.00deg); }
+  7% { transform: rotate(-70.41deg); }
+  14% { transform: rotate(-77.00deg); }
+  21% { transform: rotate(-86.00deg); }
+  28% { transform: rotate(-95.00deg); }
+  35% { transform: rotate(-101.59deg); }
+  42% { transform: rotate(-104.00deg); }
+  48% { transform: rotate(-104.00deg); }
+  54% { transform: rotate(-101.83deg); }
+  60% { transform: rotate(-95.85deg); }
+  67% { transform: rotate(-86.00deg); }
+  74% { transform: rotate(-76.15deg); }
+  80% { transform: rotate(-70.17deg); }
+  86% { transform: rotate(-68.00deg); }
+  100% { transform: rotate(-68.00deg); }
+}
+
+@keyframes scp-side-upper {
+  0% { transform: rotate(28.24deg); }
+  7% { transform: rotate(32.14deg); }
+  14% { transform: rotate(40.65deg); }
+  21% { transform: rotate(50.33deg); }
+  28% { transform: rotate(60.08deg); }
+  35% { transform: rotate(68.76deg); }
+  42% { transform: rotate(72.69deg); }
+  48% { transform: rotate(72.69deg); }
+  54% { transform: rotate(69.13deg); }
+  60% { transform: rotate(61.08deg); }
+  67% { transform: rotate(50.33deg); }
+  74% { transform: rotate(39.67deg); }
+  80% { transform: rotate(31.78deg); }
+  86% { transform: rotate(28.24deg); }
+  100% { transform: rotate(28.24deg); }
+}
+
+@keyframes scp-side-fore {
+  0% { transform: rotate(-50.56deg); }
+  7% { transform: rotate(-59.99deg); }
+  14% { transform: rotate(-81.04deg); }
+  21% { transform: rotate(-104.48deg); }
+  28% { transform: rotate(-124.88deg); }
+  35% { transform: rotate(-138.57deg); }
+  42% { transform: rotate(-143.33deg); }
+  48% { transform: rotate(-143.33deg); }
+  54% { transform: rotate(-139.05deg); }
+  60% { transform: rotate(-126.69deg); }
+  67% { transform: rotate(-104.48deg); }
+  74% { transform: rotate(-78.59deg); }
+  80% { transform: rotate(-59.10deg); }
+  86% { transform: rotate(-50.56deg); }
+  100% { transform: rotate(-50.56deg); }
+}
+
+@keyframes scp-side-stack {
+  0% { transform: translateY(-24.00px); }
+  7% { transform: translateY(-22.39px); }
+  14% { transform: translateY(-18.00px); }
+  21% { transform: translateY(-12.00px); }
+  28% { transform: translateY(-6.00px); }
+  35% { transform: translateY(-1.61px); }
+  42% { transform: translateY(0.00px); }
+  48% { transform: translateY(0.00px); }
+  54% { transform: translateY(-1.45px); }
+  60% { transform: translateY(-5.44px); }
+  67% { transform: translateY(-12.00px); }
+  74% { transform: translateY(-18.56px); }
+  80% { transform: translateY(-22.55px); }
+  86% { transform: translateY(-24.00px); }
+  100% { transform: translateY(-24.00px); }
+}
+
+.scp-top-handle {
+  transform-origin: 0px 0px;
+  animation: scp-top-handle 3.4s linear infinite;
+}
+
+.scp-top-upper {
+  transform-origin: 0px 0px;
+  animation: scp-top-upper 3.4s linear infinite;
+}
+
+.scp-top-fore {
+  transform-origin: 0px 0px;
+  animation: scp-top-fore 3.4s linear infinite;
+}
+
+@keyframes scp-top-handle {
+  0% { transform: translate(-52.00px, 56.00px) rotate(14.00deg); }
+  7% { transform: translate(-46.27px, 53.00px) rotate(13.06deg); }
+  14% { transform: translate(-32.25px, 44.25px) rotate(10.50deg); }
+  21% { transform: translate(-17.00px, 31.00px) rotate(7.00deg); }
+  28% { transform: translate(-6.25px, 16.25px) rotate(3.50deg); }
+  35% { transform: translate(-1.23px, 4.50px) rotate(0.94deg); }
+  42% { transform: translate(0.00px, 0.00px) rotate(0.00deg); }
+  48% { transform: translate(0.00px, 0.00px) rotate(0.00deg); }
+  54% { transform: translate(-1.09px, 4.05px) rotate(0.84deg); }
+  60% { transform: translate(-5.47px, 14.79px) rotate(3.17deg); }
+  67% { transform: translate(-17.00px, 31.00px) rotate(7.00deg); }
+  74% { transform: translate(-33.91px, 45.42px) rotate(10.83deg); }
+  80% { transform: translate(-46.83px, 53.30px) rotate(13.16deg); }
+  86% { transform: translate(-52.00px, 56.00px) rotate(14.00deg); }
+  100% { transform: translate(-52.00px, 56.00px) rotate(14.00deg); }
+}
+
+@keyframes scp-top-upper {
+  0% { transform: rotate(75.33deg); }
+  7% { transform: rotate(65.19deg); }
+  14% { transform: rotate(43.50deg); }
+  21% { transform: rotate(19.32deg); }
+  28% { transform: rotate(-2.39deg); }
+  35% { transform: rotate(-17.95deg); }
+  42% { transform: rotate(-23.73deg); }
+  48% { transform: rotate(-23.73deg); }
+  54% { transform: rotate(-18.53deg); }
+  60% { transform: rotate(-4.38deg); }
+  67% { transform: rotate(19.32deg); }
+  74% { transform: rotate(46.01deg); }
+  80% { transform: rotate(66.12deg); }
+  86% { transform: rotate(75.33deg); }
+  100% { transform: rotate(75.33deg); }
+}
+
+@keyframes scp-top-fore {
+  0% { transform: rotate(35.06deg); }
+  7% { transform: rotate(47.05deg); }
+  14% { transform: rotate(67.01deg); }
+  21% { transform: rotate(82.54deg); }
+  28% { transform: rotate(92.68deg); }
+  35% { transform: rotate(98.62deg); }
+  42% { transform: rotate(100.58deg); }
+  48% { transform: rotate(100.58deg); }
+  54% { transform: rotate(98.82deg); }
+  60% { transform: rotate(93.49deg); }
+  67% { transform: rotate(82.54deg); }
+  74% { transform: rotate(65.03deg); }
+  80% { transform: rotate(46.03deg); }
+  86% { transform: rotate(35.06deg); }
+  100% { transform: rotate(35.06deg); }
+}
+
+.scp-front-lever {
+  transform-origin: 0px 0px;
+  animation: scp-front-lever 3.4s linear infinite;
+}
+
+.scp-front-grip {
+  transform-origin: 0px 0px;
+  animation: scp-front-grip 3.4s linear infinite;
+}
+
+.scp-front-upper {
+  transform-origin: 0px 0px;
+  animation: scp-front-upper 3.4s linear infinite;
+}
+
+.scp-front-elbow {
+  transform-origin: 0px 0px;
+  animation: scp-front-elbow 3.4s linear infinite;
+}
+
+.scp-front-fore {
+  transform-origin: 0px 0px;
+  animation: scp-front-fore 3.4s linear infinite;
+}
+
+.scp-front-hand {
+  transform-origin: 0px 0px;
+  animation: scp-front-hand 3.4s linear infinite;
+}
+
+@keyframes scp-front-lever {
+  0% { transform: rotate(-68.96deg) scaleX(0.7906); }
+  7% { transform: rotate(-68.26deg) scaleX(0.8040); }
+  14% { transform: rotate(-66.46deg) scaleX(0.8410); }
+  21% { transform: rotate(-64.25deg) scaleX(0.8928); }
+  28% { transform: rotate(-62.28deg) scaleX(0.9458); }
+  35% { transform: rotate(-60.98deg) scaleX(0.9852); }
+  42% { transform: rotate(-60.52deg) scaleX(0.9998); }
+  48% { transform: rotate(-60.52deg) scaleX(0.9998); }
+  54% { transform: rotate(-60.93deg) scaleX(0.9867); }
+  60% { transform: rotate(-62.11deg) scaleX(0.9508); }
+  67% { transform: rotate(-64.25deg) scaleX(0.8928); }
+  74% { transform: rotate(-66.68deg) scaleX(0.8362); }
+  80% { transform: rotate(-68.33deg) scaleX(0.8026); }
+  86% { transform: rotate(-68.96deg) scaleX(0.7906); }
+  100% { transform: rotate(-68.96deg) scaleX(0.7906); }
+}
+
+@keyframes scp-front-grip {
+  0% { transform: translate(262.00px, 108.00px) scale(1.185); }
+  7% { transform: translate(263.47px, 107.06px) scale(1.173); }
+  14% { transform: translate(267.50px, 104.50px) scale(1.139); }
+  21% { transform: translate(273.00px, 101.00px) scale(1.093); }
+  28% { transform: translate(278.50px, 97.50px) scale(1.046); }
+  35% { transform: translate(282.53px, 94.94px) scale(1.012); }
+  42% { transform: translate(284.00px, 94.00px) scale(1.000); }
+  48% { transform: translate(284.00px, 94.00px) scale(1.000); }
+  54% { transform: translate(282.67px, 94.84px) scale(1.011); }
+  60% { transform: translate(279.02px, 97.17px) scale(1.042); }
+  67% { transform: translate(273.00px, 101.00px) scale(1.093); }
+  74% { transform: translate(266.98px, 104.83px) scale(1.143); }
+  80% { transform: translate(263.33px, 107.16px) scale(1.174); }
+  86% { transform: translate(262.00px, 108.00px) scale(1.185); }
+  100% { transform: translate(262.00px, 108.00px) scale(1.185); }
+}
+
+@keyframes scp-front-upper {
+  0% { transform: rotate(65.56deg) scaleX(0.4475); }
+  7% { transform: rotate(61.16deg) scaleX(0.4764); }
+  14% { transform: rotate(51.63deg) scaleX(0.5669); }
+  21% { transform: rotate(42.88deg) scaleX(0.7076); }
+  28% { transform: rotate(37.12deg) scaleX(0.8593); }
+  35% { transform: rotate(34.06deg) scaleX(0.9743); }
+  42% { transform: rotate(33.11deg) scaleX(1.0170); }
+  48% { transform: rotate(33.11deg) scaleX(1.0170); }
+  54% { transform: rotate(33.96deg) scaleX(0.9786); }
+  60% { transform: rotate(36.68deg) scaleX(0.8739); }
+  67% { transform: rotate(42.88deg) scaleX(0.7076); }
+  74% { transform: rotate(52.68deg) scaleX(0.5545); }
+  80% { transform: rotate(61.57deg) scaleX(0.4734); }
+  86% { transform: rotate(65.56deg) scaleX(0.4475); }
+  100% { transform: rotate(65.56deg) scaleX(0.4475); }
+}
+
+@keyframes scp-front-elbow {
+  0% { transform: translate(218.00px, 92.00px); }
+  7% { transform: translate(220.41px, 92.54px); }
+  14% { transform: translate(227.00px, 94.00px); }
+  21% { transform: translate(236.00px, 96.00px); }
+  28% { transform: translate(245.00px, 98.00px); }
+  35% { transform: translate(251.59px, 99.46px); }
+  42% { transform: translate(254.00px, 100.00px); }
+  48% { transform: translate(254.00px, 100.00px); }
+  54% { transform: translate(251.83px, 99.52px); }
+  60% { transform: translate(245.85px, 98.19px); }
+  67% { transform: translate(236.00px, 96.00px); }
+  74% { transform: translate(226.15px, 93.81px); }
+  80% { transform: translate(220.17px, 92.48px); }
+  86% { transform: translate(218.00px, 92.00px); }
+  100% { transform: translate(218.00px, 92.00px); }
+}
+
+@keyframes scp-front-fore {
+  0% { transform: translate(218.00px, 92.00px) rotate(123.30deg) scaleX(0.9572); }
+  7% { transform: translate(220.41px, 92.54px) rotate(126.83deg) scaleX(0.9074); }
+  14% { transform: translate(227.00px, 94.00px) rotate(138.53deg) scaleX(0.7928); }
+  21% { transform: translate(236.00px, 96.00px) rotate(159.33deg) scaleX(0.7083); }
+  28% { transform: translate(245.00px, 98.00px) rotate(181.96deg) scaleX(0.7318); }
+  35% { transform: translate(251.59px, 99.46px) rotate(196.15deg) scaleX(0.8137); }
+  42% { transform: translate(254.00px, 100.00px) rotate(200.56deg) scaleX(0.8544); }
+  48% { transform: translate(254.00px, 100.00px) rotate(200.56deg) scaleX(0.8544); }
+  54% { transform: translate(251.83px, 99.52px) rotate(196.61deg) scaleX(0.8176); }
+  60% { transform: translate(245.85px, 98.19px) rotate(183.94deg) scaleX(0.7396); }
+  67% { transform: translate(236.00px, 96.00px) rotate(159.33deg) scaleX(0.7083); }
+  74% { transform: translate(226.15px, 93.81px) rotate(136.85deg) scaleX(0.8055); }
+  80% { transform: translate(220.17px, 92.48px) rotate(126.46deg) scaleX(0.9122); }
+  86% { transform: translate(218.00px, 92.00px) rotate(123.30deg) scaleX(0.9572); }
+  100% { transform: translate(218.00px, 92.00px) rotate(123.30deg) scaleX(0.9572); }
+}
+
+@keyframes scp-front-hand {
+  0% { transform: translate(207.49px, 108.00px) scale(1.185); }
+  7% { transform: translate(209.53px, 107.06px) scale(1.173); }
+  14% { transform: translate(215.12px, 104.50px) scale(1.139); }
+  21% { transform: translate(222.75px, 101.00px) scale(1.093); }
+  28% { transform: translate(230.37px, 97.50px) scale(1.046); }
+  35% { transform: translate(235.96px, 94.94px) scale(1.012); }
+  42% { transform: translate(238.00px, 94.00px) scale(1.000); }
+  48% { transform: translate(238.00px, 94.00px) scale(1.000); }
+  54% { transform: translate(236.16px, 94.84px) scale(1.011); }
+  60% { transform: translate(231.09px, 97.17px) scale(1.042); }
+  67% { transform: translate(222.75px, 101.00px) scale(1.093); }
+  74% { transform: translate(214.40px, 104.83px) scale(1.143); }
+  80% { transform: translate(209.33px, 107.16px) scale(1.174); }
+  86% { transform: translate(207.49px, 108.00px) scale(1.185); }
+  100% { transform: translate(207.49px, 108.00px) scale(1.185); }
+}
+
+/* ==========================================================================
+   0E. Plate-Loaded Seated Flat Chest Press — Synchronized Views
+   ========================================================================== */
+
+.dcp-front-lever {
+  transform-origin: 0px 0px;
+  animation: dcp-front-lever 3.4s linear infinite;
+}
+
+.dcp-front-plate {
+  transform-origin: 0px 0px;
+  animation: dcp-front-plate 3.4s linear infinite;
+}
+
+@keyframes dcp-front-lever {
+  0% { transform: rotate(-85.36deg) scaleX(0.8039); }
+  7% { transform: rotate(-84.30deg) scaleX(0.8155); }
+  14% { transform: rotate(-81.56deg) scaleX(0.8484); }
+  21% { transform: rotate(-78.15deg) scaleX(0.8962); }
+  28% { transform: rotate(-75.09deg) scaleX(0.9469); }
+  35% { transform: rotate(-73.05deg) scaleX(0.9855); }
+  42% { transform: rotate(-72.35deg) scaleX(1.0000); }
+  48% { transform: rotate(-72.35deg) scaleX(1.0000); }
+  54% { transform: rotate(-72.98deg) scaleX(0.9870); }
+  60% { transform: rotate(-74.82deg) scaleX(0.9518); }
+  67% { transform: rotate(-78.15deg) scaleX(0.8962); }
+  74% { transform: rotate(-81.90deg) scaleX(0.8441); }
+  80% { transform: rotate(-84.41deg) scaleX(0.8143); }
+  86% { transform: rotate(-85.36deg) scaleX(0.8039); }
+  100% { transform: rotate(-85.36deg) scaleX(0.8039); }
+}
+
+@keyframes dcp-front-plate {
+  0% { transform: translate(288.00px, 136.00px) scale(1.100); }
+  7% { transform: translate(288.54px, 136.80px) scale(1.093); }
+  14% { transform: translate(290.00px, 139.00px) scale(1.075); }
+  21% { transform: translate(292.00px, 142.00px) scale(1.050); }
+  28% { transform: translate(294.00px, 145.00px) scale(1.025); }
+  35% { transform: translate(295.46px, 147.20px) scale(1.007); }
+  42% { transform: translate(296.00px, 148.00px) scale(1.000); }
+  48% { transform: translate(296.00px, 148.00px) scale(1.000); }
+  54% { transform: translate(295.52px, 147.28px) scale(1.006); }
+  60% { transform: translate(294.19px, 145.28px) scale(1.023); }
+  67% { transform: translate(292.00px, 142.00px) scale(1.050); }
+  74% { transform: translate(289.81px, 138.72px) scale(1.077); }
+  80% { transform: translate(288.48px, 136.72px) scale(1.094); }
+  86% { transform: translate(288.00px, 136.00px) scale(1.100); }
+  100% { transform: translate(288.00px, 136.00px) scale(1.100); }
+}
+
+.dcp-side-lever {
+  transform-origin: 0px 0px;
+  animation: dcp-side-lever 3.4s linear infinite;
+}
+
+.dcp-side-upper {
+  transform-origin: 0px 0px;
+  animation: dcp-side-upper 3.4s linear infinite;
+}
+
+.dcp-side-fore {
+  transform-origin: 0px 0px;
+  animation: dcp-side-fore 3.4s linear infinite;
+}
+
+@keyframes dcp-side-lever {
+  0% { transform: rotate(-70.00deg); }
+  7% { transform: rotate(-72.14deg); }
+  14% { transform: rotate(-78.00deg); }
+  21% { transform: rotate(-86.00deg); }
+  28% { transform: rotate(-94.00deg); }
+  35% { transform: rotate(-99.86deg); }
+  42% { transform: rotate(-102.00deg); }
+  48% { transform: rotate(-102.00deg); }
+  54% { transform: rotate(-100.07deg); }
+  60% { transform: rotate(-94.75deg); }
+  67% { transform: rotate(-86.00deg); }
+  74% { transform: rotate(-77.25deg); }
+  80% { transform: rotate(-71.93deg); }
+  86% { transform: rotate(-70.00deg); }
+  100% { transform: rotate(-70.00deg); }
+}
+
+@keyframes dcp-side-upper {
+  0% { transform: rotate(26.11deg); }
+  7% { transform: rotate(30.39deg); }
+  14% { transform: rotate(39.48deg); }
+  21% { transform: rotate(49.64deg); }
+  28% { transform: rotate(59.57deg); }
+  35% { transform: rotate(67.78deg); }
+  42% { transform: rotate(71.20deg); }
+  48% { transform: rotate(71.20deg); }
+  54% { transform: rotate(68.11deg); }
+  60% { transform: rotate(60.56deg); }
+  67% { transform: rotate(49.64deg); }
+  74% { transform: rotate(38.43deg); }
+  80% { transform: rotate(30.00deg); }
+  86% { transform: rotate(26.11deg); }
+  100% { transform: rotate(26.11deg); }
+}
+
+@keyframes dcp-side-fore {
+  0% { transform: rotate(-42.60deg); }
+  7% { transform: rotate(-52.25deg); }
+  14% { transform: rotate(-72.94deg); }
+  21% { transform: rotate(-95.20deg); }
+  28% { transform: rotate(-114.08deg); }
+  35% { transform: rotate(-126.50deg); }
+  42% { transform: rotate(-130.77deg); }
+  48% { transform: rotate(-130.77deg); }
+  54% { transform: rotate(-126.94deg); }
+  60% { transform: rotate(-115.74deg); }
+  67% { transform: rotate(-95.20deg); }
+  74% { transform: rotate(-70.58deg); }
+  80% { transform: rotate(-51.36deg); }
+  86% { transform: rotate(-42.60deg); }
+  100% { transform: rotate(-42.60deg); }
+}
+
+/* ==========================================================================
+   1. Barbell Bench Press — 3 Synchronized Views (3.4s tempo, exact IK)
+   ========================================================================== */
+
+/* Shared Concentric Pec Glow & Flash Ring across all 3 Bench Press Views */
+.bp-muscle-glow {
+  animation: bp-muscle-glow 3.4s linear infinite;
+}
+
+.bp-flash-ring {
+  animation: bp-flash-ring 3.4s linear infinite;
+}
+
+/* 1A. Bench Press — Side Profile */
+.bp-upper {
+  transform-origin: 0px 0px;
+  animation: bp-upper 3.4s linear infinite;
+}
+
+.bp-fore {
+  transform-origin: 0px 0px;
+  animation: bp-fore 3.4s linear infinite;
+}
+
+.bp-bar {
+  animation: bp-bar 3.4s linear infinite;
+}
+
+@keyframes bp-upper {
+  0% { transform: rotate(-70.70deg); }
+  7% { transform: rotate(-58.72deg); }
+  14% { transform: rotate(-40.17deg); }
+  21% { transform: rotate(-20.17deg); }
+  28% { transform: rotate(-0.52deg); }
+  35% { transform: rotate(14.80deg); }
+  42% { transform: rotate(20.65deg); }
+  48% { transform: rotate(20.65deg); }
+  54% { transform: rotate(15.38deg); }
+  60% { transform: rotate(1.39deg); }
+  67% { transform: rotate(-20.17deg); }
+  74% { transform: rotate(-42.22deg); }
+  80% { transform: rotate(-59.62deg); }
+  86% { transform: rotate(-70.70deg); }
+  100% { transform: rotate(-70.70deg); }
+}
+
+@keyframes bp-fore {
+  0% { transform: rotate(-13.92deg); }
+  7% { transform: rotate(-35.34deg); }
+  14% { transform: rotate(-64.24deg); }
+  21% { transform: rotate(-89.26deg); }
+  28% { transform: rotate(-107.11deg); }
+  35% { transform: rotate(-116.53deg); }
+  42% { transform: rotate(-119.15deg); }
+  48% { transform: rotate(-119.15deg); }
+  54% { transform: rotate(-116.82deg); }
+  60% { transform: rotate(-108.50deg); }
+  67% { transform: rotate(-89.26deg); }
+  74% { transform: rotate(-61.31deg); }
+  80% { transform: rotate(-33.80deg); }
+  86% { transform: rotate(-13.92deg); }
+  100% { transform: rotate(-13.92deg); }
+}
+
+@keyframes bp-bar {
+  0% { transform: translate(0.00px, 0.00px); }
+  7% { transform: translate(0.80px, 2.88px); }
+  14% { transform: translate(3.00px, 10.75px); }
+  21% { transform: translate(6.00px, 21.50px); }
+  28% { transform: translate(9.00px, 32.25px); }
+  35% { transform: translate(11.20px, 40.12px); }
+  42% { transform: translate(12.00px, 43.00px); }
+  48% { transform: translate(12.00px, 43.00px); }
+  54% { transform: translate(11.28px, 40.41px); }
+  60% { transform: translate(9.28px, 33.26px); }
+  67% { transform: translate(6.00px, 21.50px); }
+  74% { transform: translate(2.72px, 9.74px); }
+  80% { transform: translate(0.72px, 2.59px); }
+  86% { transform: translate(0.00px, 0.00px); }
+  100% { transform: translate(0.00px, 0.00px); }
+}
+
+/* 1B. Bench Press — Top-Down Overhead View (45-60 deg Elbow Tuck) */
+.bp-top-upper {
+  transform-origin: 0px 0px;
+  animation: bp-top-upper 3.4s linear infinite;
+}
+
+.bp-top-elbow {
+  animation: bp-top-elbow 3.4s linear infinite;
+}
+
+.bp-top-fore {
+  transform-origin: 0px 0px;
+  animation: bp-top-fore 3.4s linear infinite;
+}
+
+.bp-top-bar {
+  animation: bp-top-bar 3.4s linear infinite;
+}
+
+@keyframes bp-top-upper {
+  0% { transform: rotate(3.37deg) scaleX(0.473); }
+  7% { transform: rotate(9.41deg) scaleX(0.523); }
+  14% { transform: rotate(21.15deg) scaleX(0.674); }
+  21% { transform: rotate(31.43deg) scaleX(0.879); }
+  28% { transform: rotate(39.31deg) scaleX(1.063); }
+  35% { transform: rotate(44.28deg) scaleX(1.191); }
+  42% { transform: rotate(45.91deg) scaleX(1.238); }
+  48% { transform: rotate(45.91deg) scaleX(1.238); }
+  54% { transform: rotate(44.45deg) scaleX(1.195); }
+  60% { transform: rotate(39.98deg) scaleX(1.080); }
+  67% { transform: rotate(31.43deg) scaleX(0.879); }
+  74% { transform: rotate(19.93deg) scaleX(0.654); }
+  80% { transform: rotate(8.86deg) scaleX(0.518); }
+  86% { transform: rotate(3.37deg) scaleX(0.473); }
+  100% { transform: rotate(3.37deg) scaleX(0.473); }
+}
+
+@keyframes bp-top-elbow {
+  0% { transform: translate(229.00px, 77.00px); }
+  7% { transform: translate(230.56px, 79.08px); }
+  14% { transform: translate(234.62px, 84.75px); }
+  21% { transform: translate(239.00px, 92.50px); }
+  28% { transform: translate(241.62px, 100.25px); }
+  35% { transform: translate(242.69px, 105.92px); }
+  42% { transform: translate(243.00px, 108.00px); }
+  48% { transform: translate(243.00px, 108.00px); }
+  54% { transform: translate(242.72px, 106.13px); }
+  60% { transform: translate(241.79px, 100.98px); }
+  67% { transform: translate(239.00px, 92.50px); }
+  74% { transform: translate(234.13px, 84.02px); }
+  80% { transform: translate(230.41px, 78.87px); }
+  86% { transform: translate(229.00px, 77.00px); }
+  100% { transform: translate(229.00px, 77.00px); }
+}
+
+@keyframes bp-top-fore {
+  0% { transform: rotate(3.37deg) scaleX(0.710); }
+  7% { transform: rotate(-0.02deg) scaleX(0.643); }
+  14% { transform: rotate(-13.59deg) scaleX(0.488); }
+  21% { transform: rotate(-42.88deg) scaleX(0.398); }
+  28% { transform: rotate(-66.87deg) scaleX(0.464); }
+  35% { transform: rotate(-75.71deg) scaleX(0.559); }
+  42% { transform: rotate(-77.91deg) scaleX(0.597); }
+  48% { transform: rotate(-77.91deg) scaleX(0.597); }
+  54% { transform: rotate(-75.94deg) scaleX(0.563); }
+  60% { transform: rotate(-68.33deg) scaleX(0.475); }
+  67% { transform: rotate(-42.88deg) scaleX(0.398); }
+  74% { transform: rotate(-11.42deg) scaleX(0.505); }
+  80% { transform: rotate(0.35deg) scaleX(0.650); }
+  86% { transform: rotate(3.37deg) scaleX(0.710); }
+  100% { transform: rotate(3.37deg) scaleX(0.710); }
+}
+
+@keyframes bp-top-bar {
+  0% { transform: translateY(0.00px); }
+  7% { transform: translateY(1.07px); }
+  14% { transform: translateY(4.00px); }
+  21% { transform: translateY(8.00px); }
+  28% { transform: translateY(12.00px); }
+  35% { transform: translateY(14.93px); }
+  42% { transform: translateY(16.00px); }
+  48% { transform: translateY(16.00px); }
+  54% { transform: translateY(15.04px); }
+  60% { transform: translateY(12.38px); }
+  67% { transform: translateY(8.00px); }
+  74% { transform: translateY(3.62px); }
+  80% { transform: translateY(0.96px); }
+  86% { transform: translateY(0.00px); }
+  100% { transform: translateY(0.00px); }
+}
+
+/* 1C. Bench Press — Head-End Front View (90 deg Vertical Forearms) */
+.bp-head-upper {
+  transform-origin: 0px 0px;
+  animation: bp-head-upper 3.4s linear infinite;
+}
+
+.bp-head-fore {
+  transform-origin: 0px 0px;
+  animation: bp-head-fore 3.4s linear infinite;
+}
+
+.bp-head-bar {
+  animation: bp-head-bar 3.4s linear infinite;
+}
+
+@keyframes bp-head-upper {
+  0% { transform: rotate(-38.45deg); }
+  7% { transform: rotate(-32.86deg); }
+  14% { transform: rotate(-19.69deg); }
+  21% { transform: rotate(-3.30deg); }
+  28% { transform: rotate(13.38deg); }
+  35% { transform: rotate(26.52deg); }
+  42% { transform: rotate(31.59deg); }
+  48% { transform: rotate(31.59deg); }
+  54% { transform: rotate(27.02deg); }
+  60% { transform: rotate(15.01deg); }
+  67% { transform: rotate(-3.30deg); }
+  74% { transform: rotate(-21.28deg); }
+  80% { transform: rotate(-33.40deg); }
+  86% { transform: rotate(-38.45deg); }
+  100% { transform: rotate(-38.45deg); }
+}
+
+@keyframes bp-head-fore {
+  0% { transform: rotate(-47.31deg); }
+  7% { transform: rotate(-56.15deg); }
+  14% { transform: rotate(-75.15deg); }
+  21% { transform: rotate(-94.81deg); }
+  28% { transform: rotate(-110.02deg); }
+  35% { transform: rotate(-118.68deg); }
+  42% { transform: rotate(-121.28deg); }
+  48% { transform: rotate(-121.28deg); }
+  54% { transform: rotate(-118.95deg); }
+  60% { transform: rotate(-111.25deg); }
+  67% { transform: rotate(-94.81deg); }
+  74% { transform: rotate(-73.00deg); }
+  80% { transform: rotate(-55.33deg); }
+  86% { transform: rotate(-47.31deg); }
+  100% { transform: rotate(-47.31deg); }
+}
+
+@keyframes bp-head-bar {
+  0% { transform: translateY(0.00px); }
+  7% { transform: translateY(3.22px); }
+  14% { transform: translateY(12.00px); }
+  21% { transform: translateY(24.00px); }
+  28% { transform: translateY(36.00px); }
+  35% { transform: translateY(44.78px); }
+  42% { transform: translateY(48.00px); }
+  48% { transform: translateY(48.00px); }
+  54% { transform: translateY(45.11px); }
+  60% { transform: translateY(37.13px); }
+  67% { transform: translateY(24.00px); }
+  74% { transform: translateY(10.87px); }
+  80% { transform: translateY(2.89px); }
+  86% { transform: translateY(0.00px); }
+  100% { transform: translateY(0.00px); }
+}
+
+/* Concentric press phase (48% -> 86%): Pecs blaze intensely warm coral-orange */
+@keyframes bp-muscle-glow {
+  0%, 28% { opacity: 0.2; }
+  42% { opacity: 0.45; }
+  50% { opacity: 0.94; }
+  65% { opacity: 1; }
+  78% { opacity: 0.96; }
+  88% { opacity: 0.38; }
+  100% { opacity: 0.2; }
+}
+
+@keyframes bp-flash-ring {
+  0%, 46% { opacity: 0; transform: scale(0.7); }
+  56% { opacity: 0.9; transform: scale(1.06); }
+  76% { opacity: 0.35; transform: scale(1.52); }
+  88%, 100% { opacity: 0; transform: scale(1.68); }
+}
+
+@keyframes bp-dot {
+  0%, 44% { opacity: 0.35; transform: scale(0.88); }
+  56%, 78% { opacity: 1; transform: scale(1.24); }
+  90%, 100% { opacity: 0.35; transform: scale(0.88); }
+}
+
+/* ==========================================================================
+   2. Wide-Grip Lat Pulldown — 2 Synchronized Views (3.4s tempo, exact IK)
+   ========================================================================== */
+
+.lp-muscle-glow {
+  animation: lp-muscle-glow 3.4s linear infinite;
+}
+
+.lp-flash-ring {
+  animation: lp-flash-ring 3.4s linear infinite;
+}
+
+/* 2A. Lat Pulldown — Rear View */
+.lp-upper {
+  transform-origin: 0px 0px;
+  animation: lp-upper 3.4s linear infinite;
+}
+
+.lp-fore {
+  transform-origin: 0px 0px;
+  animation: lp-fore 3.4s linear infinite;
+}
+
+.lp-bar {
+  animation: lp-bar 3.4s linear infinite;
+}
+
+@keyframes lp-upper {
+  0% { transform: rotate(-46.83deg); }
+  8% { transform: rotate(-46.83deg); }
+  14% { transform: rotate(-39.41deg); }
+  20% { transform: rotate(-23.98deg); }
+  26% { transform: rotate(-6.01deg); }
+  32% { transform: rotate(11.94deg); }
+  38% { transform: rotate(26.11deg); }
+  44% { transform: rotate(31.59deg); }
+  54% { transform: rotate(31.59deg); }
+  60% { transform: rotate(26.65deg); }
+  67% { transform: rotate(11.05deg); }
+  74% { transform: rotate(-8.91deg); }
+  80% { transform: rotate(-25.77deg); }
+  86% { transform: rotate(-40.08deg); }
+  92% { transform: rotate(-46.83deg); }
+  100% { transform: rotate(-46.83deg); }
+}
+
+@keyframes lp-fore {
+  0% { transform: rotate(-33.20deg); }
+  8% { transform: rotate(-33.20deg); }
+  14% { transform: rotate(-45.73deg); }
+  20% { transform: rotate(-69.27deg); }
+  26% { transform: rotate(-91.88deg); }
+  32% { transform: rotate(-108.90deg); }
+  38% { transform: rotate(-118.45deg); }
+  44% { transform: rotate(-121.28deg); }
+  54% { transform: rotate(-121.28deg); }
+  60% { transform: rotate(-118.75deg); }
+  67% { transform: rotate(-108.19deg); }
+  74% { transform: rotate(-88.60deg); }
+  80% { transform: rotate(-66.72deg); }
+  86% { transform: rotate(-44.63deg); }
+  92% { transform: rotate(-33.20deg); }
+  100% { transform: rotate(-33.20deg); }
+}
+
+@keyframes lp-bar {
+  0% { transform: translateY(0.00px); }
+  8% { transform: translateY(0.00px); }
+  14% { transform: translateY(3.48px); }
+  20% { transform: translateY(13.00px); }
+  26% { transform: translateY(26.00px); }
+  32% { transform: translateY(39.00px); }
+  38% { transform: translateY(48.52px); }
+  44% { transform: translateY(52.00px); }
+  54% { transform: translateY(52.00px); }
+  60% { transform: translateY(48.87px); }
+  67% { transform: translateY(38.37px); }
+  74% { transform: translateY(23.85px); }
+  80% { transform: translateY(11.78px); }
+  86% { transform: translateY(3.13px); }
+  92% { transform: translateY(0.00px); }
+  100% { transform: translateY(0.00px); }
+}
+
+/* 2B. Lat Pulldown — Side Profile (12 deg Lean & Front Clavicle Pull) */
+.lp-side-upper {
+  transform-origin: 0px 0px;
+  animation: lp-side-upper 3.4s linear infinite;
+}
+
+.lp-side-fore {
+  transform-origin: 0px 0px;
+  animation: lp-side-fore 3.4s linear infinite;
+}
+
+.lp-side-bar {
+  animation: lp-side-bar 3.4s linear infinite;
+}
+
+.lp-side-stack {
+  animation: lp-side-stack 3.4s linear infinite;
+}
+
+@keyframes lp-side-upper {
+  0% { transform: rotate(-35.14deg); }
+  8% { transform: rotate(-35.14deg); }
+  14% { transform: rotate(-28.79deg); }
+  20% { transform: rotate(-13.45deg); }
+  26% { transform: rotate(6.58deg); }
+  32% { transform: rotate(28.33deg); }
+  38% { transform: rotate(45.98deg); }
+  44% { transform: rotate(52.65deg); }
+  54% { transform: rotate(52.65deg); }
+  60% { transform: rotate(46.65deg); }
+  67% { transform: rotate(27.22deg); }
+  74% { transform: rotate(3.22deg); }
+  80% { transform: rotate(-15.33deg); }
+  86% { transform: rotate(-29.40deg); }
+  92% { transform: rotate(-35.14deg); }
+  100% { transform: rotate(-35.14deg); }
+}
+
+@keyframes lp-side-fore {
+  0% { transform: rotate(-53.02deg); }
+  8% { transform: rotate(-53.02deg); }
+  14% { transform: rotate(-62.73deg); }
+  20% { transform: rotate(-83.59deg); }
+  26% { transform: rotate(-104.83deg); }
+  32% { transform: rotate(-120.06deg); }
+  38% { transform: rotate(-127.06deg); }
+  44% { transform: rotate(-128.57deg); }
+  54% { transform: rotate(-128.57deg); }
+  60% { transform: rotate(-127.24deg); }
+  67% { transform: rotate(-119.47deg); }
+  74% { transform: rotate(-101.75deg); }
+  80% { transform: rotate(-81.24deg); }
+  86% { transform: rotate(-61.82deg); }
+  92% { transform: rotate(-53.02deg); }
+  100% { transform: rotate(-53.02deg); }
+}
+
+@keyframes lp-side-bar {
+  0% { transform: translateY(0.00px); }
+  8% { transform: translateY(0.00px); }
+  14% { transform: translateY(3.75px); }
+  20% { transform: translateY(14.00px); }
+  26% { transform: translateY(28.00px); }
+  32% { transform: translateY(42.00px); }
+  38% { transform: translateY(52.25px); }
+  44% { transform: translateY(56.00px); }
+  54% { transform: translateY(56.00px); }
+  60% { transform: translateY(52.63px); }
+  67% { transform: translateY(41.33px); }
+  74% { transform: translateY(25.69px); }
+  80% { transform: translateY(12.69px); }
+  86% { transform: translateY(3.37px); }
+  92% { transform: translateY(0.00px); }
+  100% { transform: translateY(0.00px); }
+}
+
+@keyframes lp-side-stack {
+  0% { transform: translateY(0.00px); }
+  8% { transform: translateY(0.00px); }
+  14% { transform: translateY(-1.74px); }
+  20% { transform: translateY(-6.50px); }
+  26% { transform: translateY(-13.00px); }
+  32% { transform: translateY(-19.50px); }
+  38% { transform: translateY(-24.26px); }
+  44% { transform: translateY(-26.00px); }
+  54% { transform: translateY(-26.00px); }
+  60% { transform: translateY(-24.43px); }
+  67% { transform: translateY(-19.19px); }
+  74% { transform: translateY(-11.93px); }
+  80% { transform: translateY(-5.89px); }
+  86% { transform: translateY(-1.57px); }
+  92% { transform: translateY(0.00px); }
+  100% { transform: translateY(0.00px); }
+}
+
+/* Concentric pull & peak squeeze (16% -> 58%): Lats blaze warm coral-orange */
+@keyframes lp-muscle-glow {
+  0%, 10% { opacity: 0.2; }
+  24% { opacity: 0.74; }
+  38% { opacity: 0.96; }
+  48% { opacity: 1; }
+  56% { opacity: 0.94; }
+  74% { opacity: 0.38; }
+  92%, 100% { opacity: 0.2; }
+}
+
+@keyframes lp-flash-ring {
+  0%, 26% { opacity: 0; transform: scale(0.72); }
+  42% { opacity: 0.9; transform: scale(1.06); }
+  56% { opacity: 0.35; transform: scale(1.48); }
+  68%, 100% { opacity: 0; transform: scale(1.66); }
+}
+
+@keyframes lp-dot {
+  0%, 12% { opacity: 0.35; transform: scale(0.88); }
+  28%, 56% { opacity: 1; transform: scale(1.24); }
+  74%, 100% { opacity: 0.35; transform: scale(0.88); }
+}
+
+/* Responsive */
+@media (min-width: 961px) {
+  /* In a two-column grid, give an unpaired visible exercise the full row. */
+  .exercise-card:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .exercise-stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 0;
+      border-inline-end: 1px solid var(--line-soft);
+    }
+
+    .exercise-svg { max-height: 322px; }
+  }
+}
+
+@media (max-width: 960px) {
+  .exercise-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .fitness-stage .subpage-hero-panel {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .fitness-stage .page-kicker {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .fitness-stage .page-kicker > span:nth-child(2) {
+    white-space: nowrap;
+  }
+
+  .exercise-stage {
+    padding: 12px 12px 10px;
+  }
+
+  .exercise-body {
+    padding: 16px 15px 18px;
+  }
+
+  .exercise-name {
+    font-size: clamp(18px, 5.65vw, 20px);
+  }
+
+  .cue-row {
+    grid-template-columns: 22px 1fr;
+  }
+
+  .cue-view-tag {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 3px;
+  }
+}
+
+/* Reduced Motion Accessibility: clear static peak-contraction frame across all views */
+@media (prefers-reduced-motion: reduce) {
+  .plcp-top-lever { transform: rotate(43.26deg) scale(0.993); }
+  .plcp-top-hand { transform: translate(256.00px, 100.00px); }
+  .plcp-top-upper { transform: rotate(41.63deg) scaleX(1.338); }
+  .plcp-top-elbow { transform: translate(246.00px, 118.00px); }
+  .plcp-top-fore { transform: rotate(-60.95deg) scaleX(0.936); }
+
+  .plcp-side-lever { transform: rotate(-5.83deg); }
+  .plcp-side-upper { transform: rotate(6.46deg); }
+  .plcp-side-fore { transform: rotate(-96.69deg); }
+
+  .plcp-head-grip { transform: translate(246.61px, 89.31px); }
+  .plcp-head-lever { transform: rotate(18.77deg) scaleX(0.9058); }
+  .plcp-head-upper { transform: rotate(4.07deg); }
+  .plcp-head-fore { transform: rotate(-101.29deg); }
+
+  .scp-side-lever { transform: rotate(-76.15deg); }
+  .scp-side-upper { transform: rotate(39.67deg); }
+  .scp-side-fore { transform: rotate(-78.59deg); }
+  .scp-side-stack { transform: translateY(-18.56px); }
+
+  .scp-top-handle { transform: translate(-33.91px, 45.42px) rotate(10.83deg); }
+  .scp-top-upper { transform: rotate(46.01deg); }
+  .scp-top-fore { transform: rotate(65.03deg); }
+
+  .scp-front-lever { transform: rotate(-66.68deg) scaleX(0.8362); }
+  .scp-front-grip { transform: translate(266.98px, 104.83px) scale(1.143); }
+  .scp-front-upper { transform: rotate(52.68deg) scaleX(0.5545); }
+  .scp-front-elbow { transform: translate(226.15px, 93.81px); }
+  .scp-front-fore { transform: translate(226.15px, 93.81px) rotate(136.85deg) scaleX(0.8055); }
+  .scp-front-hand { transform: translate(214.40px, 104.83px) scale(1.143); }
+
+  .dcp-front-lever { transform: rotate(-81.90deg) scaleX(0.8441); }
+  .dcp-front-plate { transform: translate(289.81px, 138.72px) scale(1.077); }
+
+  .dcp-side-lever { transform: rotate(-77.25deg); }
+  .dcp-side-upper { transform: rotate(38.43deg); }
+  .dcp-side-fore { transform: rotate(-70.58deg); }
+
+  .bp-upper { transform: rotate(1.39deg); }
+  .bp-fore { transform: rotate(-108.50deg); }
+  .bp-bar { transform: translate(9.28px, 33.26px); }
+
+  .bp-top-upper { transform: rotate(45.91deg) scaleX(1.238); }
+  .bp-top-elbow { transform: translate(243.00px, 108.00px); }
+  .bp-top-fore { transform: rotate(-77.91deg) scaleX(0.597); }
+  .bp-top-bar { transform: translateY(16.00px); }
+
+  .bp-head-upper { transform: rotate(31.59deg); }
+  .bp-head-fore { transform: rotate(-121.28deg); }
+  .bp-head-bar { transform: translateY(48.00px); }
+  .bp-muscle-glow { opacity: 0.94; }
+
+  .lp-upper { transform: rotate(31.59deg); }
+  .lp-fore { transform: rotate(-121.28deg); }
+  .lp-bar { transform: translateY(52.00px); }
+
+  .lp-side-upper { transform: rotate(52.65deg); }
+  .lp-side-fore { transform: rotate(-128.57deg); }
+  .lp-side-bar { transform: translateY(56.00px); }
+  .lp-side-stack { transform: translateY(-26.00px); }
+  .lp-muscle-glow { opacity: 0.94; }
+
+  .bp-flash-ring,
+  .lp-flash-ring {
+    opacity: 0;
+  }
+}

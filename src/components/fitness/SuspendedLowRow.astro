@@ -1,0 +1,436 @@
+{/* VIEW 1: Side Profile — Overhead-Pivot Plate-Loaded Low Row (0.00px Lock + High Cantilevered Plate!) */}
+<svg
+  class="exercise-svg slr-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="slr-side-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="slr-lat-grad" x1="184" y1="104" x2="218" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="slr-side-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#slr-side-window)">
+    {/* Heavy Steel A-Frame Gantry Cage + Seat & Chest Support Pad */}
+    <path class="slr-frame" d="M74 202L116 68H154L194 202" opacity="0.72" />
+    <path class="slr-frame" d="M68 202H262M152 162H248V202" />
+    {/* Front Angled Footplate */}
+    <path class="slr-pad" d="M128 192L152 174L158 182L134 200Z" />
+    {/* Seat Pad + Angled Chest Support Pad */}
+    <rect class="slr-pad" x="198" y="152" width="48" height="12" rx="4" />
+    <rect class="slr-pad" x="172" y="102" width="12" height="36" rx="4" transform="rotate(-14 178 120)" />
+
+    {/* Seated Trainee Facing Left (Chest Firmly Against Pad!) */}
+    <path class="slr-skin" d="M192 152L224 152L218 164L168 188L154 182Z" />
+    <path class="slr-skin" d="M150 182L164 176L164 188L138 198Q136 190 150 182Z" />
+    <path
+      class="slr-skin"
+      d="M182 104Q198 96 218 106L218 152H192L180 124Z"
+    />
+    <circle class="slr-skin" cx="192" cy="84" r="12" />
+
+    {/* Glowing Unilateral Mid/Lower Lat */}
+    <g class="slr-lat-glow">
+      <path
+        class="ex-muscle-core"
+        fill="url(#slr-lat-grad)"
+        filter="url(#slr-side-glow)"
+        d="M196 108Q216 116 215 144Q206 152 195 148Q192 128 196 108Z"
+      />
+      <path class="ex-muscle-fiber" d="M198 118L210 125M198 130L210 137M198 141L208 146" />
+    </g>
+    <circle class="ex-flash-ring slr-flash-ring" cx="204" cy="130" r="13" />
+
+    {/* Pull Arc Guide */}
+    <path class="ex-cue-guide" d="M115 134A66 66 0 0 0 166 140" />
+    <path class="slr-arrow" d="M160 136L166 140L160 145" />
+
+    {/* Overhead-Pivoted Swinging Lever Arm + Vertical Handle + High Cantilevered Weight Plate */}
+    <g class="slr-side-boom">
+      {/* Rear cantilevered plate horn (lifts high UP as handle pulls BACK!) */}
+      <path class="slr-frame-heavy" d="M146 68L214 92" opacity="0.88" />
+      <circle class="ex-plate" cx="214" cy="92" r="16" opacity="0.82" />
+      <circle class="slr-pad" cx="214" cy="92" r="5" />
+      {/* Front swinging drop arm to vertical neutral handle at (115, 126.3) */}
+      <path class="slr-frame-heavy" d="M146 68L115 126.3" />
+      <path class="slr-handle" d="M115 112V136" />
+    </g>
+    {/* Fixed Overhead Pivot Axle Hub */}
+    <circle class="slr-pad" cx="146" cy="68" r="7" />
+    <circle class="ex-joint" cx="146" cy="68" r="2.5" />
+
+    {/* Exact 2-Link IK Arm Locked Between S=(196, 108) and Handle H(t), L1=L2=43! */}
+    <g class="slr-side-arm">
+      <g class="slr-sd-upper">
+        <path class="slr-bone" d="M0 -6.4H43A6.4 6.4 0 0 1 43 6.4H0A6.4 6.4 0 0 1 0 -6.4Z" />
+      </g>
+      <g class="slr-sd-fore">
+        <path class="slr-bone" d="M0 -5.2H43A4.8 4.8 0 0 1 43 4.8H0A5.2 5.2 0 0 1 0 -5.2Z" />
+      </g>
+      <circle class="ex-joint slr-sd-elbow" cx="0" cy="0" r="2.2" />
+      <g class="slr-sd-hand">
+        <rect class="slr-skin" x="-6" y="-5.5" width="12" height="11" rx="4" />
+        <path class="slr-crease" d="M-4 -2H4M-4 2H4" />
+      </g>
+    </g>
+    <circle class="ex-joint" cx="196" cy="108" r="2.3" />
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">OVERHEAD PIVOT</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">PLATE SWINGS UP</text>
+    <text class="ex-svg-tag" x="24" y="42" text-anchor="start">CHEST ON PAD</text>
+    <text class="ex-svg-tag" x="336" y="196" text-anchor="end">ELBOWS LOW →</text>
+  </g>
+</svg>
+
+{/* VIEW 2: Rear View — Symmetrical Twin Overhead Cage & High Outer Plates (Matches Photo 3!) */}
+<svg
+  class="exercise-svg slr-svg"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="slr-rear-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="slr-rear-grad" x1="146" y1="98" x2="214" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="slr-rear-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#slr-rear-window)">
+    {/* Wide Symmetrical Hammer-Style Cage Uprights */}
+    <path class="slr-frame" d="M88 202L116 54H244L272 202" opacity="0.65" />
+    <path class="slr-frame" d="M82 202H278" />
+    <rect class="slr-pad" x="150" y="156" width="60" height="12" rx="4" />
+
+    {/* High Outer Cantilevered Weight Plates Swinging UP & Outward */}
+    {[-1, 1].map((sign) => (
+      <g transform={`translate(180 0) scale(${sign} 1)`}>
+        <g class="slr-rear-plate">
+          <path class="slr-frame-heavy" d="M36 58L98 78" />
+          <rect class="ex-plate" x="92" y="56" width="12" height="42" rx="3" />
+          <rect class="ex-plate" x="106" y="61" width="8" height="32" rx="2" />
+        </g>
+        <circle class="slr-pad" cx="36" cy="58" r="5" />
+        <circle class="ex-joint" cx="36" cy="58" r="1.9" />
+      </g>
+    ))}
+
+    {/* Seated Back Facing Away From Viewer */}
+    <path
+      class="slr-skin"
+      d="M148 98Q180 86 212 98L206 158H154Z"
+    />
+    <circle class="slr-skin" cx="180" cy="76" r="13" />
+    <path class="slr-crease" d="M180 96V152" opacity="0.45" />
+
+    {/* Bilateral Glowing Mid/Lower Lats */}
+    <g class="slr-lat-glow">
+      <path
+        class="ex-muscle-core"
+        fill="url(#slr-rear-grad)"
+        filter="url(#slr-rear-glow)"
+        d="M150 106Q144 128 158 152H174Q170 128 174 108Z"
+      />
+      <path
+        class="ex-muscle-core"
+        fill="url(#slr-rear-grad)"
+        filter="url(#slr-rear-glow)"
+        d="M210 106Q216 128 202 152H186Q190 128 186 108Z"
+      />
+    </g>
+    <circle class="ex-flash-ring slr-flash-ring" cx="162" cy="130" r="12" />
+    <circle class="ex-flash-ring slr-flash-ring" cx="198" cy="130" r="12" />
+
+    {/* Bilateral Arms Driving Elbows Low & Tight to Lower Ribs */}
+    {[-1, 1].map((sign) => (
+      <g transform={`translate(180 0) scale(${sign} 1)`}>
+        <g class="slr-rear-elbow">
+          <path class="slr-arm-outline" d="M32 104L46 138L30 132" />
+          <path class="slr-arm-fill" d="M32 104L46 138L30 132" />
+          <circle class="ex-joint" cx="46" cy="138" r="2.2" />
+        </g>
+      </g>
+    ))}
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">DUAL LEVER ARMS</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">SYMMETRIC PULL</text>
+    <text class="ex-svg-tag" x="180" y="196" text-anchor="middle">LOWER LAT THICKNESS</text>
+  </g>
+</svg>
+
+{/* VIEW 3: Sculpted Vertical Neutral-Grip Handle Close-Up */}
+<svg
+  class="exercise-svg slr-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="slr-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#slr-grip-window)">
+    {/* Central Chest Pad Reference */}
+    <rect class="slr-pad" x="152" y="54" width="56" height="86" rx="10" />
+    <path class="slr-pad-shine" d="M160 62V132" />
+    <text class="ex-svg-tag" x="180" y="102" text-anchor="middle">PAD</text>
+
+    {/* Mirrored Vertical Curved Neutral Handles + Sculpted Bilateral Hands */}
+    {[-1, 1].map((sign) => (
+      <g transform={`translate(180 0) scale(${sign} 1)`}>
+        <g class="slr-grip-stage">
+          {/* Curved Mounting Bracket + Vertical Knurled Rubber Handle */}
+          <path class="slr-frame-heavy" d="M28 118Q64 126 68 106V60" />
+          <rect class="slr-rubber" x="61" y="60" width="14" height="54" rx="5" />
+          <path class="slr-pad-shine" d="M65 66V108" />
+          <path class="slr-knurl" d="M62 72H74M62 78H74M62 84H74M62 90H74M62 96H74M62 102H74" />
+
+          {/* Sculpted Neutral-Grip Hand (Palm Facing Inward!) */}
+          <path class="slr-skin" d="M78 74L118 84L114 112L78 106Z" />
+          <path class="slr-accent" d="M84 78Q80 90 83 103" />
+          <path class="slr-crease" d="M90 80Q86 92 89 105" />
+          {/* Rounded palm & dorsal wrap */}
+          <path
+            class="slr-skin"
+            d="M62 72Q72 68 82 74Q87 90 82 106Q72 110 62 106Z"
+          />
+          {/* Four curled fingers facing inward */}
+          <path class="slr-skin" d="M56 75Q56 71 63 71H71Q76 71 76 76Q76 80 70 80H62Q56 80 56 75Z" />
+          <path class="slr-skin" d="M55 83Q55 79 62 79H71Q76 79 76 84Q76 88 70 88H61Q55 88 55 83Z" />
+          <path class="slr-skin" d="M56 91Q56 87 62 87H70Q75 87 75 92Q75 96 69 96H61Q56 96 56 91Z" />
+          <path class="slr-skin" d="M58 99Q58 95 63 95H69Q74 95 74 100Q74 104 68 104H62Q58 104 58 99Z" />
+          <path class="slr-crease" d="M62 73V78M62 81V86M62 89V94M63 97V102" />
+          {/* Sculpted thumb resting on top edge */}
+          <path class="slr-skin" d="M66 72Q60 63 68 62Q75 61 80 69L78 75Z" />
+        </g>
+      </g>
+    ))}
+
+    {/* Inward-facing palm arrows */}
+    <path class="slr-arrow" d="M138 156L146 156M142 152L146 156L142 160" />
+    <path class="slr-arrow" d="M222 156L214 156M218 152L214 156L218 160" />
+    <text class="ex-svg-tag" x="180" y="160" text-anchor="middle">PALMS IN</text>
+
+    <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">VERTICAL NEUTRAL GRIP · WRISTS STACKED</text>
+    <text class="ex-svg-tag" x="180" y="196" text-anchor="middle">DRIVE BACK &amp; LOW TO LOWER RIBS</text>
+  </g>
+</svg>
+
+<style>
+  @property --mid-slr {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes slr-rep {
+    0%, 6%, 96%, 100% { --mid-slr: 0; }
+    42%, 54% { --mid-slr: 1; }
+  }
+
+  :global([data-anim="suspended-plate-low-row"] .exercise-svg-frame) {
+    animation: slr-rep 3.4s ease-in-out infinite;
+  }
+
+  .slr-svg {
+    --t: var(--mid-slr, 1);
+  }
+
+  .slr-frame {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .slr-frame-heavy {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .slr-handle {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+  }
+
+  .slr-pad,
+  .slr-rubber {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .slr-pad-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .slr-knurl {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+
+  .slr-skin,
+  .slr-bone {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .slr-arm-outline {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 10.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .slr-arm-fill {
+    stroke: var(--surface-elevated);
+    stroke-width: 7.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .slr-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .slr-accent {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .slr-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .slr-lat-glow {
+    opacity: calc(0.24 + 0.76 * var(--t));
+  }
+
+  .slr-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--t)));
+    transform: scale(calc(0.76 + 0.52 * var(--t)));
+  }
+
+  /* View 1 (Side): Boom rotates -46deg around (146,68); Handle H(t) on r=66, α=118deg -> 72deg; L1=L2=43 from S=(196,108) */
+  .slr-side-boom {
+    transform-origin: 146px 68px;
+    transform: rotate(calc(-46deg * var(--t)));
+  }
+
+  .slr-side-arm {
+    --ang: calc(118deg - 46deg * var(--t));
+    --hx: calc(146 + 66 * cos(var(--ang)));
+    --hy: calc(68 + 66 * sin(var(--ang)));
+    --dx: calc(var(--hx) - 196);
+    --dy: calc(var(--hy) - 108);
+    --d: hypot(var(--dx), var(--dy));
+    --th1: calc(atan2(var(--dy), var(--dx)) - acos(var(--d) / 86));
+    --ex: calc(196 + 43 * cos(var(--th1)));
+    --ey: calc(108 + 43 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), var(--hx) - var(--ex));
+  }
+
+  .slr-sd-upper {
+    transform: translate(196px, 108px) rotate(var(--th1));
+  }
+
+  .slr-sd-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .slr-sd-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .slr-sd-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Rear): Outer cantilevered weight plates lift UP cleanly around (36, 58) + elbows pull down/out slightly */
+  .slr-rear-plate {
+    transform-origin: 36px 58px;
+    transform: rotate(calc(-20deg * var(--t)));
+  }
+
+  .slr-rear-elbow {
+    transform-origin: 32px 104px;
+    transform: translateY(calc(8px * var(--t))) scaleX(calc(1 + 0.14 * var(--t)));
+  }
+
+  /* View 3 (Grip Close-Up): Gentle breathing pull motion */
+  .slr-grip-stage {
+    transform: translateY(calc(10px * var(--t)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="suspended-plate-low-row"] .exercise-svg-frame) {
+      animation: none;
+      --mid-slr: 1;
+    }
+    .slr-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,0 +1,705 @@
+---
+import { PULLDOWN_ARM } from '../../data/fitness';
+import type { Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dialHoles = Array.from({ length: 16 }, (_, i) => {
+  const angle = (i * 22.5 * Math.PI) / 180;
+  return {
+    cx: (180 + 27 * Math.cos(angle)).toFixed(1),
+    cy: (88 + 27 * Math.sin(angle)).toFixed(1),
+  };
+});
+const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
+  const angle = (i * 36 * Math.PI) / 180;
+  return {
+    cx: (7.5 * Math.cos(angle)).toFixed(1),
+    cy: (7.5 * Math.sin(angle)).toFixed(1),
+  };
+});
+---
+
+<div class="upp-arm-picker" role="radiogroup" aria-label={PULLDOWN_ARM.label[locale]}>
+  <span>{PULLDOWN_ARM.label[locale]}</span>
+  {(['right', 'left'] as const).map((arm) => (
+    <label>
+      <input type="radio" name="unilateral-plate-arm" value={arm} checked={arm === 'right'} />
+      {PULLDOWN_ARM[arm][locale]}
+    </label>
+  ))}
+</div>
+
+{/* VIEW 1: Front View — Unilateral Chest-Supported Plate-Loaded Lat Pulldown (Matches User Photo) */}
+<svg
+  class="exercise-svg upp-svg upp-front is-active-view"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="upp-front-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="upp-front-lat" x1="146" y1="112" x2="174" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <clipPath id="upp-front-window">
+      <rect x="10" y="10" width="340" height="200" rx="6" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="204" x2="332" y2="204" />
+
+  <g clip-path="url(#upp-front-window)">
+    {/* Mirror ONLY the geometry when switching Right/Left so text labels stay readable */}
+    <g class="upp-mirror">
+      {/* Rear Frame & Upper Pivot Tower */}
+      <path class="ex-equip-line" d="M126 204V30H234V204" opacity="0.5" />
+      <rect class="ex-equip-frame" x="122" y="26" width="116" height="8" rx="3" />
+      {/* Rear Weight Horns (Resting side stays low; working side rises smoothly) */}
+      <path class="ex-equip-line" d="M234 148H276" />
+      <rect class="ex-plate" x="252" y="128" width="9" height="40" rx="2.5" />
+      <rect class="ex-plate" x="263" y="133" width="8" height="30" rx="2" />
+      <g class="upp-front-plates">
+        <path class="ex-equip-line" d="M124 148H84" />
+        <rect class="ex-plate" x="99" y="128" width="9" height="40" rx="2.5" />
+        <rect class="ex-plate" x="89" y="133" width="8" height="30" rx="2" />
+      </g>
+
+      {/* Seated Hips & Thighs Straddling Center Beam */}
+      <path class="upp-skin" d="M150 156H210L224 188H198L180 172L162 188H136Z" />
+      <path class="upp-skin" d="M134 186L158 190L156 204H132Z" />
+      <path class="upp-skin" d="M202 190L226 186L228 204H204Z" />
+
+      {/* Center Seat Beam + Dual Thick Black Thigh Roller Pads */}
+      <rect class="upp-machine-dark" x="171" y="142" width="18" height="62" rx="6" />
+      <rect class="upp-pad" x="124" y="169" width="44" height="21" rx="9" />
+      <path class="upp-pad-shine" d="M130 174H162" />
+      <rect class="upp-pad" x="192" y="169" width="44" height="21" rx="9" />
+      <path class="upp-pad-shine" d="M198 174H230" />
+
+      {/* Head & Torso (Braced Firmly Against Chest Pad) */}
+      <circle class="upp-skin" cx="180" cy="86" r="14" />
+      <path
+        class="upp-skin"
+        d="M154 106Q180 99 206 106L203 158Q180 162 157 158Z"
+      />
+      {/* Resting side (viewer right) subtle shoulder contour */}
+      <path class="upp-crease" d="M180 105V148" opacity="0.28" />
+
+      {/* Glowing Working-Side Lat (Viewer Left = Default Right Arm) */}
+      <g class="upp-lat-glow">
+        <path
+          class="ex-muscle-core"
+          fill="url(#upp-front-lat)"
+          filter="url(#upp-front-glow)"
+          d="M154 110Q145 128 156 154L168 156Q165 134 166 112Z"
+        />
+        <path class="ex-muscle-fiber" d="M156 119L164 128M157 132L165 140M159 144L166 150" />
+      </g>
+      <circle class="ex-flash-ring upp-flash-ring" cx="158" cy="134" r="14" />
+
+      {/* Resting Arm Bracing on Curved Side Support Handle (Viewer Right) */}
+      <path class="upp-arm-outline" d="M206 108L226 138L210 128" />
+      <path class="upp-arm-fill" d="M206 108L226 138L210 128" />
+      <circle class="ex-joint" cx="226" cy="138" r="2.1" />
+
+      {/* Center Angled Chest Support Pad + Twin Curved Black Support Handles (In Front of Torso) */}
+      <path class="upp-handle-curve" d="M170 132Q150 134 150 116V109" />
+      <path class="upp-handle-curve" d="M190 132Q210 134 210 116V109" />
+      <rect class="upp-pad" x="166" y="106" width="28" height="38" rx="8" />
+      <rect class="upp-machine-dark" x="174" y="114" width="12" height="26" rx="4" />
+      <circle class="ex-joint" cx="180" cy="122" r="2.2" />
+      {/* Resting Hand Curled Firmly Around Right Curved Support Handle */}
+      <g transform="translate(210 122)">
+        <rect class="upp-skin" x="-6.5" y="-6.5" width="13" height="14" rx="4" />
+        <path class="upp-crease" d="M-5 -2H4M-5 1.5H4M-5 5H4" />
+      </g>
+
+      {/* Resting Side Curved White Overhead Boom Arm (Parked High Above!) */}
+      <g class="upp-boom-parked">
+        <path class="upp-boom-white" d="M226 30V54Q228 60 232 62" />
+        <path class="upp-boom-white" d="M226 30Q226 14 242 14Q254 14 256 28" />
+        <path class="upp-boom-shine" d="M229 29Q229 17 242 17" />
+        <circle class="upp-dial" cx="232" cy="62" r="10.5" />
+        <circle class="ex-joint" cx="232" cy="62" r="2.4" />
+      </g>
+
+      {/* Working-Side Pull Range Guide */}
+      <path class="ex-cue-guide" d="M90 58V122" />
+      <path class="upp-arrow" d="M86 116L90 122L94 116" />
+
+      {/* Working-Side Arm (Exact 2-Link IK to Rotating Dial Handle!) */}
+      <g class="upp-front-arm">
+        <g class="upp-fr-upper">
+          <path class="upp-limb-bone" d="M0 -6.2H41A6.2 6.2 0 0 1 41 6.2H0A6.2 6.2 0 0 1 0 -6.2Z" />
+        </g>
+        <g class="upp-fr-fore">
+          <path class="upp-limb-bone" d="M0 -5.2H41A4.8 4.8 0 0 1 41 4.8H0A5.2 5.2 0 0 1 0 -5.2Z" />
+        </g>
+        <circle class="ex-joint upp-fr-elbow" cx="0" cy="0" r="2.3" />
+      </g>
+
+      {/* Working-Side Independent White Curved Overhead Boom + Signature Multi-Hole Indexing Dial */}
+      {/* Fixed Overhead Pivot Hinge & Connecting White Boom (0.00px Lock at All Frames!) */}
+      <g class="upp-front-arm">
+        <g class="upp-fr-boom">
+          <path class="upp-boom-white" d="M0 0Q0 -5 46 -5H92" />
+          <path class="upp-boom-shine" d="M4 -2H88" />
+        </g>
+        <circle class="upp-pad" cx="126" cy="30" r="6" />
+        <circle class="ex-joint" cx="126" cy="30" r="2.2" />
+      </g>
+      <g class="upp-front-working">
+        {/* Handle bar protruding downward from circular dial */}
+        <g class="upp-front-dial-anchor">
+          <path class="upp-handle-bar" d="M0 4L-6 18" />
+          <ellipse class="upp-dial" cx="0" cy="-2" rx="12" ry="9" />
+          {frontDialHoles.map(({ cx, cy }) => (
+            <circle class="upp-hole" cx={cx} cy={Number(cy) * 0.72 - 2} r="0.9" />
+          ))}
+          <circle class="ex-joint" cx="0" cy="-2" r="2.2" />
+          {/* Working Hand Gripping the Angled Handle */}
+          <rect class="upp-skin" x="-7" y="1" width="13" height="11" rx="4" transform="rotate(20)" />
+          <path class="upp-crease" d="M-5 5L4 8M-6 8.5L3 11.5" />
+        </g>
+      </g>
+      <circle class="ex-joint" cx="154" cy="108" r="2.4" />
+    </g>
+
+    {/* Non-mirrored readable labels (clear of booms, thighs & top-right arm switcher!) */}
+    <text class="ex-svg-tag" x="22" y="26" text-anchor="start">ONE SIDE</text>
+    <text class="ex-svg-tag" x="24" y="196" text-anchor="start">PULL DOWN</text>
+    <text class="ex-svg-tag" x="336" y="196" text-anchor="end">BRACE HAND</text>
+  </g>
+</svg>
+
+{/* VIEW 2: Side Profile — Rigid-Body Overhead Boom & 2-Link IK (0.00px Lock!) */}
+<svg
+  class="exercise-svg upp-svg upp-side"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="upp-side-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="upp-side-lat" x1="204" y1="112" x2="226" y2="162" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <clipPath id="upp-side-window">
+      <rect x="10" y="10" width="340" height="200" rx="6" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="204" x2="332" y2="204" />
+
+  <g clip-path="url(#upp-side-window)">
+    {/* Machine Main Frame & High Overhead Pivot Tower */}
+    <path class="ex-equip-line" d="M164 204L188 122H238L242 62V204" opacity="0.55" />
+    <path class="ex-equip-line" d="M138 204H264" />
+    {/* Seat Pad + Angled Chest Support Pad + Curved Support Handle */}
+    <rect class="upp-pad" x="194" y="164" width="46" height="12" rx="4" />
+    <path class="upp-handle-curve" d="M174 128H156V110" />
+    <rect class="upp-pad" x="176" y="106" width="14" height="44" rx="5" transform="rotate(-10 183 128)" />
+    {/* Thick Thigh Roller Pad */}
+    <circle class="upp-pad" cx="182" cy="154" r="10.5" />
+    <circle class="ex-joint" cx="182" cy="154" r="2.6" />
+
+    {/* Resting Far Arm Holding Curved Support Handle */}
+    <path class="upp-arm-outline" d="M210 112L178 126L156 116" opacity="0.48" />
+    <path class="upp-arm-fill" d="M210 112L178 126L156 116" opacity="0.48" />
+
+    {/* Pull Arc Guide */}
+    <path class="ex-cue-guide" d="M167 40.5A78 78 0 0 0 196.2 125.1" />
+    <path class="upp-arrow" d="M190 120L196 125L198 117" />
+
+    {/* Rigid-Body Pivoting White Overhead Boom + Counterweight Plate Horn */}
+    <g class="upp-side-boom">
+      {/* Rear horn with black weight plates (lifts UP as front handle pulls DOWN) */}
+      <path class="ex-equip-line" d="M242 62L302 74" />
+      <circle class="ex-plate" cx="302" cy="74" r="18" />
+      <circle class="upp-pad" cx="302" cy="74" r="6" />
+      {/* Front curved white boom down to circular indexing dial at (167, 40.5) */}
+      <path
+        class="upp-boom-white"
+        d="M242 62Q218 22 178 24Q167 25 167 40.5"
+      />
+      <path
+        class="upp-boom-shine"
+        d="M238 58Q216 26 178 28"
+      />
+      <circle class="upp-dial" cx="167" cy="40.5" r="8.5" />
+      <circle class="ex-joint" cx="167" cy="40.5" r="2.2" />
+    </g>
+    {/* Fixed Overhead Pivot Axle Hub */}
+    <circle class="upp-pad" cx="242" cy="62" r="8" />
+    <circle class="ex-joint" cx="242" cy="62" r="2.8" />
+
+    {/* Seated Trainee Facing Left Against Chest Pad */}
+    <path class="upp-skin" d="M196 164L224 164L220 198H206L196 178Z" />
+    <path class="upp-skin" d="M174 164H212L216 174H178L174 200H162L164 170Z" />
+    <path class="upp-skin" d="M160 198H176L177 204H152Q152 199 160 198Z" />
+    <circle class="upp-skin" cx="204" cy="86" r="13" />
+    <path
+      class="upp-skin"
+      d="M190 110Q206 100 226 110L224 164H198L192 140Z"
+    />
+
+    {/* Glowing Unilateral Lat */}
+    <g class="upp-lat-glow">
+      <path
+        class="ex-muscle-core"
+        fill="url(#upp-side-lat)"
+        filter="url(#upp-side-glow)"
+        d="M208 112Q224 120 223 152Q215 162 206 158Q204 132 208 112Z"
+      />
+      <path class="ex-muscle-fiber" d="M210 121L219 128M209 134L220 140M209 146L217 152" />
+    </g>
+    <circle class="ex-flash-ring upp-flash-ring" cx="214" cy="136" r="13" />
+
+    {/* Exact 2-Link IK Working Arm Locked to (167,40.5) Rotated by -70° around (242,62) */}
+    <g class="upp-side-arm">
+      <g class="upp-sd-upper">
+        <path class="upp-limb-bone" d="M0 -6.4H45A6.4 6.4 0 0 1 45 6.4H0A6.4 6.4 0 0 1 0 -6.4Z" />
+      </g>
+      <g class="upp-sd-fore">
+        <path class="upp-limb-bone" d="M0 -5.2H45A4.8 4.8 0 0 1 45 4.8H0A5.2 5.2 0 0 1 0 -5.2Z" />
+      </g>
+      <circle class="ex-joint upp-sd-elbow" cx="0" cy="0" r="2.3" />
+      <g class="upp-sd-hand">
+        <rect class="upp-skin" x="-6.5" y="-5.5" width="13" height="11" rx="4" />
+        <path class="upp-crease" d="M-4 -2H4M-4 2H4" />
+      </g>
+    </g>
+    <circle class="ex-joint" cx="214" cy="110" r="2.4" />
+
+    <text class="ex-svg-tag" x="22" y="26" text-anchor="start">ELBOW TO WAIST</text>
+    <text class="ex-svg-tag" x="30" y="196" text-anchor="start">CHEST ON PAD</text>
+    <text class="ex-svg-tag" x="330" y="196" text-anchor="end">PLATE LIFTS UP</text>
+  </g>
+</svg>
+
+{/* VIEW 3: Signature Multi-Hole Indexing Dial & Sculpted Rotating Handle Close-Up */}
+<svg
+  class="exercise-svg upp-svg upp-grip"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="upp-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#upp-grip-window)">
+    {/* Overhead curved white boom neck feeding into the indexing dial */}
+    <path class="upp-boom-white" d="M180 28V56" />
+    <path class="upp-boom-shine" d="M175 30V54" />
+    <rect class="upp-collar" x="167" y="48" width="26" height="10" rx="2.5" />
+
+    {/* Signature circular multi-hole angle-indexing dial (exact photo feature!) */}
+    <circle class="upp-dial-lg" cx="180" cy="88" r="35" />
+    <circle class="upp-dial-ring" cx="180" cy="88" r="20" />
+    {dialHoles.map(({ cx, cy }) => (
+      <circle class="upp-hole-lg" cx={cx} cy={cy} r="2.2" />
+    ))}
+    <circle class="upp-collar" cx="180" cy="88" r="9.5" />
+    <circle class="ex-joint" cx="180" cy="88" r="3.4" />
+
+    {/* Spring pull-pin selector knob */}
+    <rect class="upp-collar" x="210" y="83" width="16" height="10" rx="3" />
+    <rect class="upp-pad" x="224" y="80" width="9" height="16" rx="3" />
+    <path class="upp-crease" d="M227 83V93M230 83V93" />
+    <path class="upp-accent" d="M236 88H248" />
+    <text class="ex-svg-tag" x="252" y="92" text-anchor="start">LOCK PIN</text>
+
+    {/* Swiveling knurled handle extending down-left from dial */}
+    <g transform="translate(180 120) rotate(20)">
+      {/* Bracket yoke & chrome pivot */}
+      <rect class="upp-collar" x="-11" y="-12" width="22" height="16" rx="3" />
+      <circle class="ex-joint" cx="0" cy="-4" r="2.3" />
+      {/* Black rubber knurled handle sleeve */}
+      <rect class="upp-rubber" x="-8" y="4" width="16" height="58" rx="6" />
+      <path class="upp-shine" d="M-3 10V56" />
+      <path class="upp-knurl" d="M-7 16H7M-7 22H7M-7 28H7M-7 34H7M-7 40H7M-7 46H7M-7 52H7" />
+      <rect class="upp-collar" x="-9.5" y="58" width="19" height="6" rx="2" />
+
+      {/* Sculpted hand wrapping around angled rotating handle */}
+      {/* Wrist & tapered forearm coming from bottom-right */}
+      <path class="upp-skin" d="M18 14L66 28L56 56L16 48Z" />
+      <path class="upp-accent" d="M24 18Q18 32 22 46" />
+      <path class="upp-crease" d="M30 20Q25 33 28 47" />
+      {/* Rounded palm base & dorsal contour */}
+      <path
+        class="upp-skin"
+        d="M-5 12Q6 8 20 14Q26 30 20 48Q6 52 -5 46Z"
+      />
+      {/* Four individually proportioned rounded curled fingers wrapping front */}
+      <path class="upp-skin" d="M-11 14Q-11 10 -4 10H6Q11 10 11 15Q11 20 5 20H-4Q-11 20 -11 14Z" />
+      <path class="upp-skin" d="M-12 23Q-12 19 -5 19H7Q12 19 12 24Q12 29 6 29H-5Q-12 29 -12 23Z" />
+      <path class="upp-skin" d="M-11 32Q-11 28 -5 28H6Q11 28 11 33Q11 38 5 38H-5Q-11 38 -11 32Z" />
+      <path class="upp-skin" d="M-9 41Q-9 37 -4 37H5Q9 37 9 42Q9 46 4 46H-4Q-9 46 -9 41Z" />
+      {/* Finger joint creases */}
+      <path class="upp-crease" d="M-5 12V18M-5 21V27M-5 30V36M-4 39V44" />
+      {/* Sculpted thumb locked on upper edge */}
+      <path
+        class="upp-skin"
+        d="M2 12Q-4 4 4 2Q12 0 18 10L16 17Z"
+      />
+      <path class="upp-crease" d="M6 7Q9 9 11 13" />
+    </g>
+
+    <text class="ex-svg-tag" x="180" y="26" text-anchor="middle">INDEX DIAL · ROTATING GRIP</text>
+    <text class="ex-svg-tag" x="180" y="198" text-anchor="middle">ADJUST ANGLE · BRACE OPPOSITE HAND</text>
+  </g>
+</svg>
+
+<style>
+  .upp-arm-picker {
+    position: absolute;
+    z-index: 3;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .upp-arm-picker label {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .upp-arm-picker input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .upp-arm-picker label:has(:checked) {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Mirror ONLY geometry when switching Right -> Left arm (text stays crisp!) */
+  .upp-arm-picker:has([value="left"]:checked) ~ .upp-front .upp-mirror {
+    transform-origin: 180px 110px;
+    transform: scaleX(-1);
+  }
+
+  /* Show the Right/Left switcher only on the Front view where mirroring applies */
+  :global([data-anim="unilateral-plate-pulldown"]:not([data-active-view="front"])) .upp-arm-picker {
+    display: none;
+  }
+
+  @property --mid-upp {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes upp-rep {
+    0%, 6%, 96%, 100% { --mid-upp: 0; }
+    42%, 54% { --mid-upp: 1; }
+  }
+
+  :global([data-anim="unilateral-plate-pulldown"] .exercise-svg-frame) {
+    animation: upp-rep 3.4s ease-in-out infinite;
+  }
+
+  .upp-svg {
+    --t: var(--mid-upp, 1);
+  }
+
+  .upp-skin {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .upp-limb-bone {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.5;
+  }
+
+  .upp-arm-outline {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 11;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .upp-arm-fill {
+    stroke: var(--surface-elevated);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .upp-machine-dark {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.6;
+  }
+
+  .upp-pad {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .upp-pad-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .upp-handle-curve {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .upp-handle-bar {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .upp-boom-white {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 6.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .upp-boom-shine {
+    stroke: var(--surface-elevated);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.78;
+  }
+
+  .upp-dial {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.5;
+  }
+
+  .upp-dial-lg {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 2;
+  }
+
+  .upp-dial-ring {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.2;
+    opacity: 0.45;
+  }
+
+  .upp-hole,
+  .upp-hole-lg {
+    fill: var(--bg);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 0.9;
+  }
+
+  .upp-collar {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.5;
+  }
+
+  .upp-rubber {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .upp-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    opacity: 0.6;
+  }
+
+  .upp-knurl {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+
+  .upp-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .upp-accent {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .upp-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .upp-lat-glow {
+    opacity: calc(0.24 + 0.76 * var(--t));
+  }
+
+  .upp-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--t)));
+    transform: scale(calc(0.76 + 0.52 * var(--t)));
+  }
+
+  /* View 1 (Front): Working-side handle drops (104 -> 114, 58 -> 122), S=(154,108), L1=L2=41 */
+  .upp-front-plates {
+    transform: translateY(calc(-24px * var(--t)));
+  }
+
+  .upp-front-working {
+    transform: translate(calc(10px * var(--t)), calc(64px * var(--t)));
+  }
+
+  .upp-front-dial-anchor {
+    transform: translate(104px, 58px);
+  }
+
+  .upp-front-arm {
+    --hx: calc(104 + 10 * var(--t));
+    --hy: calc(58 + 64 * var(--t));
+    --bx: calc(var(--hx) - 126);
+    --by: calc(var(--hy) - 30);
+    --blen: hypot(var(--bx), var(--by));
+    --bang: atan2(var(--by), var(--bx));
+    --dx: calc(var(--hx) - 154);
+    --dy: calc(var(--hy) - 108);
+    --d: hypot(var(--dx), var(--dy));
+    --th1: calc(atan2(var(--dy), var(--dx)) - acos(var(--d) / 82));
+    --ex: calc(154 + 41 * cos(var(--th1)));
+    --ey: calc(108 + 41 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), var(--hx) - var(--ex));
+  }
+
+  .upp-fr-boom {
+    transform: translate(126px, 30px) rotate(var(--bang)) scaleX(calc(var(--blen) / 92));
+  }
+
+  .upp-fr-upper {
+    transform: translate(154px, 108px) rotate(var(--th1));
+  }
+
+  .upp-fr-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .upp-fr-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  /* View 2 (Side): Rigid-body boom rotates -70deg around (242,62); exact 2-link IK L1=L2=45 from S=(214,110) */
+  .upp-side-boom {
+    transform-origin: 242px 62px;
+    transform: rotate(calc(-70deg * var(--t)));
+  }
+
+  .upp-side-arm {
+    --ang: calc(196deg - 70deg * var(--t));
+    --hx: calc(242 + 78 * cos(var(--ang)));
+    --hy: calc(62 + 78 * sin(var(--ang)));
+    --dx: calc(var(--hx) - 214);
+    --dy: calc(var(--hy) - 110);
+    --d: hypot(var(--dx), var(--dy));
+    --th1: calc(atan2(var(--dy), var(--dx)) - acos(var(--d) / 90));
+    --ex: calc(214 + 45 * cos(var(--th1)));
+    --ey: calc(110 + 45 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), var(--hx) - var(--ex));
+  }
+
+  .upp-sd-upper {
+    transform: translate(214px, 110px) rotate(var(--th1));
+  }
+
+  .upp-sd-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .upp-sd-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .upp-sd-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="unilateral-plate-pulldown"] .exercise-svg-frame) {
+      animation: none;
+      --mid-upp: 1;
+    }
+    .upp-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,0 +1,474 @@
+{/* VIEW 1: Side Profile — Plate-Loaded Seated Ab Crunch (Rigid Pivot Around Lumbar Axis!) */}
+<svg
+  class="exercise-svg sac-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="sac-side-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="sac-side-abs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="sac-side-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#sac-side-window)">
+    {/* Curved arched base frame + front steel footboard + fixed rear stanchion */}
+    <path class="sac-frame" d="M102 202Q108 156 138 150H234Q254 150 260 202" />
+    <path class="sac-frame" d="M180 162V202M112 202H144" />
+    {/* Angled steel footplate */}
+    <path class="sac-pad" d="M114 196L138 190L140 198L116 202Z" />
+    {/* Seat pad + red height-adjustment lever accent */}
+    <rect class="sac-pad" x="158" y="150" width="48" height="12" rx="4" />
+    <path class="sac-accent" d="M164 166H176" />
+    <rect class="sac-pad" x="196" y="128" width="12" height="28" rx="4" />
+
+    {/* Fixed Lower Body: Seated Hips, Thighs, Shins Locked Behind Twin Front Rollers */}
+    <path class="sac-skin" d="M138 140H194L198 152H140Z" />
+    <path class="sac-skin" d="M136 142L149 144L142 192H128Z" />
+    <path class="sac-skin" d="M126 190L142 188L142 196L114 200Q114 193 126 190Z" />
+    {/* Thick front shin/ankle roller pad */}
+    <circle class="sac-pad" cx="122" cy="176" r="10" />
+    <circle class="ex-joint" cx="122" cy="176" r="2.6" />
+
+    {/* Crunch Arc Guide */}
+    <path class="ex-cue-guide" d="M160 66A86 86 0 0 0 112 108" />
+    <path class="sac-arrow" d="M116 100L112 108L121 107" />
+
+    {/* Rigid-Body Pivoting Upper Torso + Elbow Pad + Overhead Curved Handle + Rear Plate Horn */}
+    <g class="sac-side-pivot">
+      {/* Rear lever horn with black weight plates (swings UP as torso crunches DOWN) */}
+      <path class="sac-frame" d="M180 144L246 154" />
+      <circle class="ex-plate" cx="246" cy="154" r="18" />
+      <circle class="sac-pad" cx="246" cy="154" r="6" />
+      <circle class="ex-joint" cx="246" cy="154" r="2" />
+
+      {/* Upper machine lever arm connecting pivot up to elbow pad & overhead grip */}
+      <path class="sac-frame" d="M180 144L196 108L158 106L154 78" />
+      <rect class="sac-pad" x="148" y="102" width="28" height="12" rx="5" />
+      <path class="sac-pad-shine" d="M153 106H171" />
+      {/* Curved overhead handle with bulbous rubber grip */}
+      <path class="sac-handle" d="M154 78Q160 68 170 70" />
+      <circle class="sac-pad" cx="170" cy="70" r="5.5" />
+
+      {/* Upper Torso + Head Curling Forward-Downward */}
+      <path
+        class="sac-skin"
+        d="M170 146Q166 116 172 90Q188 86 196 92Q198 118 192 146Z"
+      />
+      <circle class="sac-skin" cx="176" cy="71" r="12.5" />
+
+      {/* Glowing Sculpted Rectus Abdominis (3 Stacked Segments!) */}
+      <g class="sac-abs-glow">
+        <path
+          class="ex-muscle-core"
+          fill="url(#sac-side-abs)"
+          filter="url(#sac-side-glow)"
+          d="M172 104H184Q187 104 186 114H172Z"
+        />
+        <path
+          class="ex-muscle-core"
+          fill="url(#sac-side-abs)"
+          filter="url(#sac-side-glow)"
+          d="M171 117H184Q186 117 185 127H171Z"
+        />
+        <path
+          class="ex-muscle-core"
+          fill="url(#sac-side-abs)"
+          filter="url(#sac-side-glow)"
+          d="M170 130H183Q185 130 184 142H170Z"
+        />
+      </g>
+      <circle class="ex-flash-ring sac-flash-ring" cx="176" cy="122" r="14" />
+
+      {/* Working Arm Glued to Elbow Pad & Bulbous Overhead Handle */}
+      <path class="sac-arm-outline" d="M180 96L158 101L168 74" />
+      <path class="sac-arm-fill" d="M180 96L158 101L168 74" />
+      <circle class="ex-joint" cx="158" cy="101" r="2.2" />
+      {/* Sculpted hand wrapping grip */}
+      <circle class="sac-skin" cx="170" cy="70" r="5" />
+    </g>
+
+    {/* Fixed Lumbar Crunch Pivot Axle Hub */}
+    <circle class="sac-pad" cx="180" cy="144" r="6.5" />
+    <circle class="ex-joint" cx="180" cy="144" r="2.4" />
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">RIBS TO PELVIS</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">PLATE LIFTS UP</text>
+    <text class="ex-svg-tag" x="24" y="196" text-anchor="start">SHINS LOCKED</text>
+  </g>
+</svg>
+
+{/* VIEW 2: Front View — Twin Arched Frame, Dual Elbow Pads, Twin Ankle Rollers & Plates (Matches User Photo!) */}
+<svg
+  class="exercise-svg sac-svg"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="sac-front-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="sac-front-abs" x1="168" y1="98" x2="192" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="sac-front-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#sac-front-window)">
+    {/* Twin Arched Outer Steel Base Legs + Front Footboard */}
+    <path class="sac-frame" d="M74 202Q78 134 114 134H246Q282 134 286 202" />
+    <rect class="sac-pad" x="116" y="190" width="128" height="10" rx="3" />
+    <path class="sac-frame" d="M180 154V190" />
+
+    {/* Side-Mounted Weight Plates (Left Lower Horn — Lifts Slightly on Crunch!) */}
+    <g class="sac-front-plates">
+      <path class="sac-frame" d="M98 148H72" />
+      <rect class="ex-plate" x="78" y="128" width="10" height="40" rx="2.5" />
+      <rect class="ex-plate" x="66" y="133" width="8" height="30" rx="2" />
+    </g>
+
+    {/* High Rear Backrest Frame */}
+    <path class="sac-frame" d="M150 48Q180 38 210 48V98H150Z" opacity="0.55" />
+
+    {/* Seated Hips, Center Seat Pad & Red Seat-Height Lever Accent */}
+    <rect class="sac-pad" x="158" y="140" width="44" height="14" rx="5" />
+    <path class="sac-red-lever" d="M172 158Q180 164 188 158" />
+
+    {/* Fixed Lower Legs Behind Twin Black Ankle Roller Pads */}
+    <path class="sac-skin" d="M150 134H177L174 176H152Z" />
+    <path class="sac-skin" d="M183 134H210L208 176H186Z" />
+    <path class="sac-skin" d="M151 174H174L175 192H149Z" />
+    <path class="sac-skin" d="M186 174H209L211 192H185Z" />
+    {/* Dual Thick Black Ankle Roller Pads */}
+    <rect class="sac-pad" x="142" y="164" width="35" height="16" rx="7" />
+    <path class="sac-pad-shine" d="M148 168H171" />
+    <rect class="sac-pad" x="183" y="164" width="35" height="16" rx="7" />
+    <path class="sac-pad-shine" d="M189 168H212" />
+
+    {/* Moving Upper Torso, Dual Elbow Pads & Overhead Bulbous Grips */}
+    <g class="sac-front-crunch">
+      {/* Torso */}
+      <path
+        class="sac-skin"
+        d="M152 84Q180 76 208 84L204 136Q180 140 156 136Z"
+      />
+      {/* Head Dipping Forward */}
+      <circle class="sac-skin" cx="180" cy="64" r="14" />
+
+      {/* 6-Pack Sculpted Glowing Rectus Abdominis (3×2 Grid!) */}
+      <g class="sac-abs-glow">
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="168" y="92" width="10" height="10" rx="3" />
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="182" y="92" width="10" height="10" rx="3" />
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="168" y="106" width="10" height="10" rx="3" />
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="182" y="106" width="10" height="10" rx="3" />
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="169" y="120" width="9" height="11" rx="3" />
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="182" y="120" width="9" height="11" rx="3" />
+      </g>
+      <circle class="ex-flash-ring sac-flash-ring" cx="180" cy="110" r="17" />
+
+      {/* Twin Thick Black Elbow Pads */}
+      <rect class="sac-pad" x="118" y="98" width="28" height="14" rx="6" />
+      <path class="sac-pad-shine" d="M123 102H141" />
+      <rect class="sac-pad" x="214" y="98" width="28" height="14" rx="6" />
+      <path class="sac-pad-shine" d="M219 102H237" />
+
+      {/* Bilateral Bent Arms on Elbow Pads Reaching Up to Bulbous Overhead Handles */}
+      <path class="sac-arm-outline" d="M153 88L132 101L146 66" />
+      <path class="sac-arm-fill" d="M153 88L132 101L146 66" />
+      <path class="sac-arm-outline" d="M207 88L228 101L214 66" />
+      <path class="sac-arm-fill" d="M207 88L228 101L214 66" />
+      {/* Bulbous Rounded Grip Ends & Hands */}
+      <circle class="sac-pad" cx="148" cy="64" r="6" />
+      <circle class="sac-pad" cx="212" cy="64" r="6" />
+      <circle class="sac-skin" cx="146" cy="66" r="4.8" />
+      <circle class="sac-skin" cx="214" cy="66" r="4.8" />
+      <path class="sac-crease" d="M143 65H149M211 65H217" />
+    </g>
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">ELBOWS ON PADS</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">ANKLE ROLLERS</text>
+    <text class="ex-svg-tag" x="24" y="88" text-anchor="start">PLATE HORN</text>
+  </g>
+</svg>
+
+{/* VIEW 3: Sculpted Spinal Flexion Cue Close-Up (Ribs Curl Toward Locked Pelvis!) */}
+<svg
+  class="exercise-svg sac-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="sac-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="sac-cue-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
+    </linearGradient>
+    <filter id="sac-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#sac-grip-window)">
+    {/* Locked Seat & Pelvis Baseline Reference */}
+    <rect class="sac-pad" x="142" y="156" width="66" height="12" rx="4" />
+    <path class="sac-ref-line" d="M214 48V168" />
+    <text class="ex-svg-tag" x="224" y="148" text-anchor="start">HIPS LOCKED</text>
+
+    {/* Fixed Lower Pelvis Silhouette */}
+    <path class="sac-skin" d="M150 132H196Q202 146 196 156H150Q146 144 150 132Z" />
+    <path class="sac-accent" d="M156 144Q174 140 190 148" />
+    <circle class="ex-joint" cx="180" cy="144" r="2.6" />
+
+    {/* Pivoting Upper Ribcage + Segmented Thoracic/Lumbar Spine + 3 Stacked Ab Segments */}
+    <g class="sac-cue-curl">
+      <path
+        class="sac-skin"
+        d="M152 54H198Q204 92 198 134H152Q144 96 152 54Z"
+      />
+      {/* Segmented thoracic & lumbar vertebrae */}
+      <path class="sac-spine-line" d="M188 58Q194 94 186 132" />
+      <rect class="sac-vertebra" x="184" y="60" width="9" height="7" rx="2" />
+      <rect class="sac-vertebra" x="186" y="72" width="9" height="7" rx="2" />
+      <rect class="sac-vertebra" x="187" y="84" width="9" height="7" rx="2" />
+      <rect class="sac-vertebra" x="187" y="96" width="9" height="7" rx="2" />
+      <rect class="sac-vertebra" x="185" y="108" width="9" height="7" rx="2" />
+      <rect class="sac-vertebra" x="182" y="120" width="9" height="7" rx="2" />
+
+      {/* 3 Sculpted Upper-to-Mid Rectus Abdominis Segments Compressing Downward */}
+      <g class="sac-abs-glow">
+        <path
+          class="ex-muscle-core"
+          fill="url(#sac-cue-grad)"
+          filter="url(#sac-cue-glow)"
+          d="M154 62H169Q172 62 172 66V76Q172 79 168 79H154Q151 79 151 75V66Q151 62 154 62Z"
+        />
+        <path
+          class="ex-muscle-core"
+          fill="url(#sac-cue-grad)"
+          filter="url(#sac-cue-glow)"
+          d="M153 83H168Q171 83 171 87V97Q171 100 167 100H153Q150 100 150 96V87Q150 83 153 83Z"
+        />
+        <path
+          class="ex-muscle-core"
+          fill="url(#sac-cue-grad)"
+          filter="url(#sac-cue-glow)"
+          d="M153 104H168Q171 104 171 108V122Q171 125 167 125H154Q150 125 150 120V108Q150 104 153 104Z"
+        />
+        <path class="ex-muscle-fiber" d="M154 70H168M154 91H167M154 114H167" />
+      </g>
+      <circle class="ex-flash-ring sac-flash-ring" cx="161" cy="92" r="14" />
+    </g>
+
+    {/* Downward Spinal Flexion Arc Arrow (Generous Clearance From Text!) */}
+    <path class="ex-cue-guide" d="M128 64A48 48 0 0 0 122 126" />
+    <path class="sac-arrow" d="M120 118L122 126L129 122" />
+    <text class="ex-svg-tag" x="100" y="98" text-anchor="end">CURL RIBS</text>
+
+    <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">SPINAL FLEXION · NO HIP SWING</text>
+    <text class="ex-svg-tag" x="180" y="192" text-anchor="middle">EXHALE &amp; SHORTEN RIBS TOWARD PELVIS</text>
+  </g>
+</svg>
+
+<style>
+  @property --mid-sac {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes sac-rep {
+    0%, 6%, 96%, 100% { --mid-sac: 0; }
+    42%, 54% { --mid-sac: 1; }
+  }
+
+  :global([data-anim="plate-loaded-ab-crunch"] .exercise-svg-frame) {
+    animation: sac-rep 3.4s ease-in-out infinite;
+  }
+
+  .sac-svg {
+    --t: var(--mid-sac, 1);
+  }
+
+  .sac-frame {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sac-pad {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .sac-pad-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .sac-handle {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sac-skin {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .sac-arm-outline {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 11;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sac-arm-fill {
+    stroke: var(--surface-elevated);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sac-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .sac-accent {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .sac-red-lever {
+    stroke: var(--ex-muscle-core-1);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+
+  .sac-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sac-ref-line {
+    stroke: var(--accent);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 3;
+    opacity: 0.75;
+  }
+
+  .sac-spine-line {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-dasharray: 2 2;
+    opacity: 0.55;
+  }
+
+  .sac-vertebra {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+  }
+
+  .sac-abs-glow {
+    opacity: calc(0.24 + 0.76 * var(--t));
+  }
+
+  .sac-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--t)));
+    transform: scale(calc(0.76 + 0.52 * var(--t)));
+  }
+
+  /* View 1 (Side): Rotate entire upper torso + elbow pad + handle + rear plate horn around (180, 144) */
+  .sac-side-pivot {
+    transform-origin: 180px 144px;
+    transform: rotate(calc(-30deg * var(--t)));
+  }
+
+  /* View 2 (Front): Subtle crunch drop & perspective compression + side plate lift */
+  .sac-front-crunch {
+    transform-origin: 180px 136px;
+    transform: translateY(calc(12px * var(--t))) scaleY(calc(1 - 0.13 * var(--t)));
+  }
+
+  .sac-front-plates {
+    transform: translateY(calc(-16px * var(--t)));
+  }
+
+  /* View 3 (Spinal Flexion Cue): Curl upper ribcage down toward locked pelvis */
+  .sac-cue-curl {
+    transform-origin: 180px 134px;
+    transform: rotate(calc(-18deg * var(--t)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="plate-loaded-ab-crunch"] .exercise-svg-frame) {
+      animation: none;
+      --mid-sac: 1;
+    }
+    .sac-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

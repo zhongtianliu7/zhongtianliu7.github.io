@@ -1,0 +1,122 @@
+---
+const sides = [-1, 1];
+---
+
+<svg
+  class="exercise-svg overhand-grip"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="oh-grip-window">
+      <rect x="12" y="10" width="336" height="200" rx="6" />
+    </clipPath>
+  </defs>
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  {/* First-person seated view from the chest pad looking at the blue high-row handles.
+      Overhand (pronated) grip: backs of hands face up, palms face down, thumbs point inward. */}
+  <g clip-path="url(#oh-grip-window)">
+    <text class="ex-svg-tag" x="180" y="25" text-anchor="middle">OVERHAND GRIP · PALMS DOWN</text>
+
+    {sides.map((sign) => (
+      <g transform={`translate(180 0) scale(${sign} 1)`}>
+        <path class="ex-cue-guide" d="M22 68V128" />
+        <path class="oh-accent" d="M17 122L22 128L27 122" />
+
+        <g class="oh-grip">
+          {/* Blue MTS high-row lever arm descending into angled horizontal steel grip */}
+          <path class="oh-lever" d="M48 -150L54 -22" />
+          <path class="oh-shine" d="M44 -150L50 -22" />
+          <path class="oh-steel" d="M54 -22L52 -7Q51 0 42 0H-38" />
+          <path class="oh-shine" d="M52 -19L50 -7Q49 -3 42 -3H34" />
+
+          {/* Rubber horizontal/slightly-angled grip bar */}
+          <rect class="oh-rubber" x="-40" y="-6" width="80" height="12" rx="3.2" />
+          <path class="oh-shine" d="M-36 -3H36M-36 3H36" />
+          <path class="oh-accent" d="M-34 -5V5M34 -5V5" />
+
+          {/* Four finger tips curling over the far/top edge of the bar (overhand grip) */}
+          {[-20, -8, 4, 16].map((x, idx) => (
+            <g transform={`translate(${x} ${[-2, -3, -2, 0][idx]})`}>
+              <path
+                class="ex-body oh-skin"
+                d="M-5.5 -2Q-5.5 -10 0 -10Q5.5 -10 5.5 -2V4Q5.5 7 0 7Q-5.5 7 -5.5 4Z"
+              />
+              <path class="oh-crease" d="M-3 -4Q0 -6 3 -4" />
+            </g>
+          ))}
+
+          {/* Thumb pointing inward (toward center) along the inner underside of the bar */}
+          <path
+            class="ex-body oh-skin"
+            d="M-18 14Q-28 12 -32 4Q-34 -1 -28 -2L-16 2Q-12 6 -14 14Z"
+          />
+
+          {/* Back of hand (dorsum) facing upward & forearm extending back toward athlete */}
+          <path class="ex-body oh-skin" d="M-17 28L-26 146H26L17 28Z" />
+          <path
+            class="ex-body oh-skin"
+            d="M-24 2Q-25 -4 -17 -5L16 -5Q24 -4 24 4L22 22Q20 32 0 34Q-20 32 -22 22Z"
+          />
+          {/* Knuckle ridge & subtle metacarpal tendon lines (unmistakably back-of-hand / overhand) */}
+          <path class="oh-crease" d="M-18 1Q-12 -1 -6 1M-4 0Q2 -2 8 0M10 1Q15 -1 20 1" />
+          <path class="oh-crease" d="M-11 7L-13 22M0 6V22M11 7L13 22" opacity="0.65" />
+          <path class="oh-accent" d="M-15 39Q0 43 15 39M-16 45Q0 49 16 45" />
+        </g>
+      </g>
+    ))}
+  </g>
+</svg>
+
+<style>
+  .oh-grip {
+    --p: var(--mid-high-row, 1);
+    --scale: calc(0.88 + 0.22 * var(--p));
+    transform: translate(calc(80px * var(--scale)), calc(70px + 54px * var(--p))) rotate(-7deg) scale(var(--scale));
+  }
+
+  .oh-skin {
+    fill: var(--surface-elevated);
+  }
+  .oh-rubber {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+  .oh-lever,
+  .oh-steel,
+  .oh-accent,
+  .oh-crease,
+  .oh-shine {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .oh-lever {
+    stroke: color-mix(in srgb, var(--accent) 61%, #1648bb);
+    stroke-width: 13;
+  }
+  .oh-steel {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 7.5;
+  }
+  .oh-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.15;
+    opacity: 0.65;
+  }
+  .oh-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+  }
+  .oh-accent {
+    stroke: var(--accent);
+    stroke-width: 1.65;
+  }
+</style>

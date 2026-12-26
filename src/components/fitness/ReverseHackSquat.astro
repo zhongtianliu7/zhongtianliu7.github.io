@@ -1,0 +1,276 @@
+{/* VIEW 1: Side View (Unchanged — Facing Machine, Angled Sled Rail, Glutes + Quads) */}
+<svg
+  class="exercise-svg rhs-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="rhs-side-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="rhs-side-grad" x1="120" y1="100" x2="170" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <path class="ex-equip-frame" d="M88 192H272V200H88Z" opacity="0.52" />
+  <path class="ex-equip-line" d="M168 186L238 28M188 192L258 34" stroke-width="3" opacity="0.55" />
+  <path class="ex-equip-frame" d="M98 158L178 176L174 188L94 170Z" />
+
+  <path class="ex-body" d="M116 154L138 160L136 168L112 162Z" />
+
+  <g class="rhs-sled">
+    <rect class="ex-equip-frame" x="176" y="70" width="22" height="58" rx="6" transform="rotate(24 187 99)" />
+    <rect class="ex-equip-frame" x="166" y="54" width="24" height="14" rx="5" transform="rotate(24 178 61)" />
+    <circle class="ex-plate" cx="222" cy="96" r="18" />
+    <circle class="ex-joint" cx="222" cy="96" r="3" />
+    <path class="ex-body" d="M150 68L178 76L164 118L136 108Z" />
+    <circle class="ex-body" cx="166" cy="52" r="10.5" />
+    <path class="ex-body" d="M168 78L192 66L196 74L172 86Z" />
+  </g>
+
+  <g class="rhs-legs">
+    <path class="ex-body rhs-shin" d="M-6 0H6V44H-6Z" />
+    <path class="ex-body rhs-thigh" d="M-7 0H7V44H-7Z" />
+    <g class="rhs-muscle-glow">
+      <circle class="ex-muscle-aura" filter="url(#rhs-side-glow)" cx="0" cy="0" r="11" />
+      <circle class="ex-muscle-core" fill="url(#rhs-side-grad)" cx="0" cy="0" r="9.5" />
+    </g>
+  </g>
+
+  <text class="ex-svg-tag" x="28" y="34" text-anchor="start">FACE MACHINE · GLUTES &amp; QUADS</text>
+  <text class="ex-svg-tag" x="332" y="182" text-anchor="end">HEELS PLANTED</text>
+</svg>
+
+{/* VIEW 2: Clean Isometric 3/4 Oblique View (Strictly Parallel 62 deg Rails, Exact Unified Sled Vector!) */}
+<svg
+  class="exercise-svg rhs-svg"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="rhs-34-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Base Frame + Rear Vertical Strut + Strictly Parallel 62 deg Guide Rails */}
+  <path class="ex-equip-frame" d="M104 190L246 174L266 192L124 200Z" opacity="0.35" />
+  <path class="ex-equip-line" d="M254 184V50" stroke-width="2.6" opacity="0.4" />
+  <path class="ex-equip-frame" d="M142 184L208 58M210 170L276 44" stroke-width="4.5" opacity="0.48" />
+  <path class="ex-equip-line" d="M208 58L276 44" stroke-width="3" opacity="0.48" />
+
+  {/* Clear ~62 deg Incline Indicator Arc */}
+  <path class="ex-cue-guide" d="M114 186A36 36 0 0 1 146 154" />
+  <text class="ex-svg-tag" x="78" y="156" text-anchor="middle">~62°</text>
+
+  {/* Perpendicular Angled Footplate */}
+  <path class="ex-equip-frame" d="M106 164L178 148L206 172L134 188Z" opacity="0.65" />
+  <path class="ex-equip-line" d="M118 172L188 156" opacity="0.35" />
+
+  {/* Static Planted Feet (Far Background Foot + Near Foreground Foot) */}
+  <path class="ex-body" d="M156 156L178 151L182 159L158 164Z" opacity="0.78" />
+  <path class="ex-body" d="M128 168L152 163L156 171L130 176Z" />
+
+  {/* Far Leg (Explicitly Computed — Zero Mirror Bug!) */}
+  <g class="rhs-34-far-leg" opacity="0.78">
+    <path class="ex-body rhs-34-far-shin" d="M-5.5 0H5.5V38H-5.5Z" />
+    <path class="ex-body rhs-34-far-thigh" d="M-7 0H7V38H-7Z" />
+    <circle class="ex-body rhs-34-far-knee" cx="0" cy="0" r="5.2" />
+  </g>
+
+  {/* Sliding Sled (Travels Strictly Parallel Along Rail: dx=+22, dy=-42) */}
+  <g class="rhs-34-sled">
+    {/* Far Elliptical Weight Plate */}
+    <ellipse class="ex-plate" cx="242" cy="84" rx="9" ry="18" opacity="0.75" />
+    {/* Angled Front Pad & Twin Shoulder Pads */}
+    <path class="ex-equip-frame" d="M168 84L198 78L182 128L152 134Z" />
+    <rect class="ex-equip-frame" x="150" y="72" width="18" height="22" rx="5" transform="rotate(24 159 83)" />
+    <rect class="ex-equip-frame" x="176" y="66" width="18" height="22" rx="5" transform="rotate(24 185 77)" />
+    {/* Athlete Torso Facing Into Pad + Hands on Handles + Head */}
+    <path class="ex-body" d="M132 90L166 82L156 130L124 138Z" />
+    <path class="ex-body" d="M156 90L188 76L194 84L162 98Z" />
+    <circle class="ex-body" cx="152" cy="68" r="10.5" />
+    {/* Near Elliptical Weight Plate on Horizontal Peg */}
+    <path class="ex-bar-shaft" d="M180 100L214 94" />
+    <ellipse class="ex-plate" cx="218" cy="94" rx="10" ry="20" />
+    <circle class="ex-joint" cx="218" cy="94" r="2.5" />
+  </g>
+
+  {/* Near Leg (Foreground Full Contrast + Solid Coral-Orange Glute & Quad Glow!) */}
+  <g class="rhs-34-near-leg">
+    <path class="ex-body rhs-34-near-shin" d="M-6 0H6V40H-6Z" />
+    <path class="ex-body rhs-34-near-thigh" d="M-8 0H8V40H-8Z" />
+    <g class="rhs-34-near-quad rhs-muscle-glow">
+      <rect class="ex-muscle-aura" filter="url(#rhs-34-glow)" x="-6" y="6" width="12" height="24" rx="5" />
+      <rect class="ex-muscle-core" fill="var(--ex-muscle-core-1)" x="-5" y="8" width="10" height="20" rx="4" />
+    </g>
+    <g class="rhs-34-near-glute rhs-muscle-glow">
+      <circle class="ex-muscle-aura" filter="url(#rhs-34-glow)" cx="0" cy="0" r="11" />
+      <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="0" cy="0" r="9" />
+    </g>
+    <circle class="ex-body rhs-34-near-knee" cx="0" cy="0" r="5.8" />
+    <circle class="ex-joint rhs-34-near-knee" cx="0" cy="0" r="2.2" />
+  </g>
+
+  <text class="ex-svg-tag" x="24" y="28" text-anchor="start">3/4 · 62° RAIL</text>
+  <text class="ex-svg-tag" x="336" y="196" text-anchor="end">UNIFIED RAIL TRACK</text>
+</svg>
+
+<style>
+  @property --mid-rhs {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes rhs-rep {
+    0%, 6%, 96%, 100% { --mid-rhs: 0; }
+    42%, 54% { --mid-rhs: 1; }
+  }
+
+  :global([data-anim="reverse-hack-squat"] .exercise-svg-frame) {
+    animation: rhs-rep 3.8s ease-in-out infinite;
+  }
+
+  .rhs-svg {
+    --sq: var(--mid-rhs, 1);
+  }
+
+  .rhs-muscle-glow {
+    opacity: calc(0.25 + 0.75 * var(--sq));
+  }
+
+  /* View 1 (Side): Sled travels up along 24 deg rail */
+  .rhs-sled {
+    transform: translate(calc(16px * var(--sq)), calc(-34px * var(--sq)));
+  }
+
+  .rhs-legs {
+    --hx: calc(146 + 16 * var(--sq));
+    --hy: calc(114 - 34 * var(--sq));
+    --kx: calc(134 + 2 * var(--sq));
+    --ky: calc(130 - 12 * var(--sq));
+    --s1x: calc(var(--kx) - 126);
+    --s1y: calc(var(--ky) - 158);
+    --t1x: calc(var(--hx) - var(--kx));
+    --t1y: calc(var(--hy) - var(--ky));
+  }
+
+  .rhs-shin {
+    transform: translate(126px, 158px) rotate(calc(atan2(var(--s1y), var(--s1x)) - 90deg))
+      scaleY(calc(hypot(var(--s1x), var(--s1y)) / 44));
+  }
+
+  .rhs-thigh {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)))
+      rotate(calc(atan2(var(--t1y), var(--t1x)) - 90deg))
+      scaleY(calc(hypot(var(--t1x), var(--t1y)) / 44));
+  }
+
+  .rhs-legs .rhs-muscle-glow {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Clean Isometric 3/4): Exact Parallel Rail Motion (dx=+22, dy=-42) */
+  .rhs-34-sled {
+    transform: translate(calc(22px * var(--sq)), calc(-42px * var(--sq)));
+  }
+
+  .rhs-34-far-leg {
+    --ax: 168;
+    --ay: 157;
+    --kx: calc(162 + 12 * var(--sq));
+    --ky: calc(134 - 16 * var(--sq));
+    --hx: calc(156 + 22 * var(--sq));
+    --hy: calc(128 - 42 * var(--sq));
+    --s1x: calc(var(--kx) - var(--ax));
+    --s1y: calc(var(--ky) - var(--ay));
+    --t1x: calc(var(--hx) - var(--kx));
+    --t1y: calc(var(--hy) - var(--ky));
+  }
+
+  .rhs-34-far-shin {
+    transform: translate(calc(1px * var(--ax)), calc(1px * var(--ay)))
+      rotate(calc(atan2(var(--s1y), var(--s1x)) - 90deg))
+      scaleY(calc(hypot(var(--s1x), var(--s1y)) / 38));
+  }
+
+  .rhs-34-far-thigh {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)))
+      rotate(calc(atan2(var(--t1y), var(--t1x)) - 90deg))
+      scaleY(calc(hypot(var(--t1x), var(--t1y)) / 38));
+  }
+
+  .rhs-34-far-knee {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)));
+  }
+
+  .rhs-34-near-leg {
+    --ax: 140;
+    --ay: 169;
+    --kx: calc(132 + 14 * var(--sq));
+    --ky: calc(144 - 16 * var(--sq));
+    --hx: calc(128 + 22 * var(--sq));
+    --hy: calc(138 - 42 * var(--sq));
+    --s1x: calc(var(--kx) - var(--ax));
+    --s1y: calc(var(--ky) - var(--ay));
+    --t1x: calc(var(--hx) - var(--kx));
+    --t1y: calc(var(--hy) - var(--ky));
+  }
+
+  .rhs-34-near-shin {
+    transform: translate(calc(1px * var(--ax)), calc(1px * var(--ay)))
+      rotate(calc(atan2(var(--s1y), var(--s1x)) - 90deg))
+      scaleY(calc(hypot(var(--s1x), var(--s1y)) / 40));
+  }
+
+  .rhs-34-near-thigh,
+  .rhs-34-near-quad {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)))
+      rotate(calc(atan2(var(--t1y), var(--t1x)) - 90deg))
+      scaleY(calc(hypot(var(--t1x), var(--t1y)) / 40));
+  }
+
+  .rhs-34-near-glute {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  .rhs-34-near-knee {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="reverse-hack-squat"] .exercise-svg-frame) {
+      animation: none;
+      --mid-rhs: 1;
+    }
+  }
+</style>

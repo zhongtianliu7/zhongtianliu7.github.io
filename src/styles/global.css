@@ -1362,6 +1362,40 @@ html[lang="zh-CN"] .lead-copy {
   color: var(--faint);
 }
 
+.interest-tag-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+}
+
+.interest-arrow {
+  width: 17px;
+  height: 17px;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.interest-card-link:hover .interest-arrow {
+  transform: translateX(4px);
+}
+
+.interest-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.interest-link-pill {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--accent);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  white-space: nowrap;
+}
+
 .interest-body {
   display: flex;
   flex-direction: column;

@@ -1,0 +1,422 @@
+{/* VIEW 1: Side Profile — Selectorized Lying Leg Curl (Angled Split Pad + Pivot Cam + Lifting Stack!) */}
+<svg
+  class="exercise-svg llc-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="llc-side-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="llc-ham-grad" x1="154" y1="98" x2="208" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
+    </linearGradient>
+    <filter id="llc-side-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#llc-side-window)">
+    {/* Weight Stack Tower (LEFT) */}
+    <rect class="llc-tower" x="38" y="44" width="44" height="158" rx="6" />
+    <path class="llc-tower-line" d="M48 56V188M72 56V188" />
+    {[0, 1, 2, 3, 4].map((i) => (
+      <rect class="ex-equip-frame" x="45" y={156 + i * 7} width="30" height="5.5" rx="1.2" opacity="0.55" />
+    ))}
+    <g class="llc-stack">
+      {[0, 1, 2, 3].map((i) => (
+        <rect class="ex-plate" x="45" y={124 + i * 7} width="30" height="5.5" rx="1.2" />
+      ))}
+      <circle class="ex-joint" cx="60" cy="148" r="1.9" />
+    </g>
+
+    {/* Machine Base Frame & Angled Split Prone Bench Pads */}
+    <path class="llc-frame" d="M126 202L148 134M256 202L244 128M116 202H272" />
+    {/* Rear Thigh Pad + Front Torso Pad Forming Subtle Hip-Flexed Apex */}
+    <path class="llc-pad" d="M144 128L206 108L212 118L148 138Z" />
+    <path class="llc-pad" d="M210 108L278 118L276 128L208 118Z" />
+    {/* Front Side Grab Handle */}
+    <path class="llc-handle" d="M266 126L278 152" />
+
+    {/* Fixed Prone Trainee: Torso, Head, Arms Gripping Handles & Thighs */}
+    <circle class="llc-skin" cx="288" cy="106" r="11.5" />
+    <path class="llc-skin" d="M210 102Q242 94 276 106L274 118L210 108Z" />
+    <path class="llc-arm-outline" d="M266 108L274 134L276 148" />
+    <path class="llc-arm-fill" d="M266 108L274 134L276 148" />
+    <circle class="llc-skin" cx="276" cy="148" r="4.5" />
+
+    {/* Thigh Resting Along Rear Angled Pad */}
+    <path class="llc-skin" d="M146 118L204 98Q218 100 214 112L152 130Q142 126 146 118Z" />
+    {/* Glowing Solid Coral-Orange Hamstrings Along Top/Back of Thigh */}
+    <g class="llc-ham-glow">
+      <path
+        class="ex-muscle-core"
+        fill="url(#llc-ham-grad)"
+        filter="url(#llc-side-glow)"
+        d="M156 114Q180 99 202 100Q202 109 182 114Q164 118 156 114Z"
+      />
+      <path class="ex-muscle-fiber" d="M162 113L196 103M168 115L198 107" />
+    </g>
+    <circle class="ex-flash-ring llc-flash-ring" cx="180" cy="108" r="13" />
+
+    {/* Curl Arc Guide Arrow */}
+    <path class="ex-cue-guide" d="M98 134A54 54 0 0 1 154 68" />
+    <path class="llc-arrow" d="M147 66L154 68L150 75" />
+
+    {/* Pivoting Shin, Foot, Lever Arm & Ankle Roller Pad Around Knee Axle (148, 122)! */}
+    <g class="llc-curl-pivot">
+      {/* Machine Lever Arm */}
+      <path class="llc-frame-heavy" d="M148 122L96 144" />
+      {/* Shin Extending Out From Knee */}
+      <path class="llc-skin" d="M146 114L96 136L102 148L152 128Z" />
+      {/* Foot */}
+      <path class="llc-skin" d="M98 134L86 144L90 154L104 146Z" />
+      {/* Ankle Roller Pad Resting Above Achilles */}
+      <circle class="llc-pad" cx="102" cy="128" r="8" />
+      <circle class="ex-joint" cx="102" cy="128" r="2.2" />
+    </g>
+
+    {/* Fixed Machine Knee Pivot Hub */}
+    <circle class="llc-pad" cx="148" cy="122" r="7.5" />
+    <circle class="ex-joint" cx="148" cy="122" r="2.8" />
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">STACK LIFTS ↑</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">HIPS PINNED</text>
+    <text class="ex-svg-tag" x="190" y="196" text-anchor="middle">FULL CURL</text>
+    <text class="ex-svg-tag" x="336" y="196" text-anchor="end">HANDLES</text>
+  </g>
+</svg>
+
+{/* VIEW 2: Rear View — Bilateral Hamstrings Glow (Matches User Anatomy Image!) */}
+<svg
+  class="exercise-svg llc-svg"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="llc-rear-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="llc-rear-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="llc-rear-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#llc-rear-window)">
+    {/* Rear Bench Frame */}
+    <path class="llc-frame" d="M116 202L126 128M244 202L234 128" opacity="0.65" />
+    <rect class="llc-pad" x="132" y="114" width="96" height="16" rx="6" />
+    {/* Upper Back & Head Extending Forward */}
+    <path class="llc-skin" d="M148 76Q180 66 212 76L208 114H152Z" />
+    <circle class="llc-skin" cx="180" cy="58" r="12" />
+    {/* Arms Gripping Front Side Handles */}
+    <path class="llc-arm-outline" d="M150 82L128 100L122 114" />
+    <path class="llc-arm-fill" d="M150 82L128 100L122 114" />
+    <path class="llc-arm-outline" d="M210 82L232 100L238 114" />
+    <path class="llc-arm-fill" d="M210 82L232 100L238 114" />
+
+    {/* Bilateral Thighs & Glowing Coral-Orange Hamstrings */}
+    {[-1, 1].map((sign) => (
+      <g transform={`translate(180 0) scale(${sign} 1)`}>
+        <path class="llc-skin" d="M6 112H36L34 164H8Z" />
+        <g class="llc-ham-glow">
+          <path
+            class="ex-muscle-core"
+            fill="url(#llc-rear-grad)"
+            filter="url(#llc-rear-glow)"
+            d="M10 116H32L30 156Q21 162 12 156Z"
+          />
+          <path class="ex-muscle-fiber" d="M21 120V154" />
+        </g>
+        <circle class="ex-flash-ring llc-flash-ring" cx="21" cy="136" r="12" />
+      </g>
+    ))}
+
+    {/* Rising Dual Shins + Wide Ankle Roller Bar */}
+    <g class="llc-rear-curl">
+      <rect class="llc-skin" x="148" y="138" width="22" height="44" rx="9" />
+      <rect class="llc-skin" x="190" y="138" width="22" height="44" rx="9" />
+      <rect class="llc-pad" x="128" y="160" width="104" height="14" rx="6" />
+      <path class="llc-pad-shine" d="M136 164H224" />
+    </g>
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">BILATERAL HAMSTRINGS</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">TOES NEUTRAL</text>
+    <text class="ex-svg-tag" x="180" y="196" text-anchor="middle">CONTROL THE NEGATIVE · NO BOUNCE</text>
+  </g>
+</svg>
+
+{/* VIEW 3: Precision Knee Pivot & Ankle Roller Setup Close-Up */}
+<svg
+  class="exercise-svg llc-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="llc-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="llc-cue-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
+    </linearGradient>
+    <filter id="llc-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#llc-grip-window)">
+    {/* Bench Pad Edge & Crosshair Axis */}
+    <rect class="llc-pad" x="180" y="126" width="110" height="12" rx="4" />
+    <path class="llc-axis-line" d="M174 60V164M114 114H244" />
+    <text class="ex-svg-tag" x="230" y="82" text-anchor="start">AXIS LOCK</text>
+
+    {/* Close-Up Thigh + Glowing Hamstrings */}
+    <path class="llc-skin" d="M174 96H282V126H174Q160 118 164 106Q166 96 174 96Z" />
+    <g class="llc-ham-glow">
+      <path
+        class="ex-muscle-core"
+        fill="url(#llc-cue-grad)"
+        filter="url(#llc-cue-glow)"
+        d="M188 97H268Q264 110 242 110H188Z"
+      />
+    </g>
+
+    {/* Rotating Shin & Roller Just Above Achilles */}
+    <g class="llc-cue-shin">
+      <path class="llc-frame-heavy" d="M174 114H106" />
+      <path class="llc-skin" d="M174 100H102V126H174Z" />
+      <path class="llc-skin" d="M104 100H88V130H104Z" />
+      <circle class="llc-pad" cx="110" cy="96" r="10.5" />
+      <circle class="ex-joint" cx="110" cy="96" r="3" />
+    </g>
+
+    {/* Precision Mechanical Bearing Hub Centered on Knee */}
+    <circle class="llc-hub" cx="174" cy="114" r="13.5" />
+    <circle class="llc-hub-inner" cx="174" cy="114" r="8.5" />
+    <path class="llc-crosshair" d="M174 102V126M162 114H186" />
+    <circle class="ex-joint" cx="174" cy="114" r="3.2" />
+    {[0, 60, 120, 180, 240, 300].map((deg) => {
+      const r = (deg * Math.PI) / 180;
+      return (
+        <circle
+          class="llc-bolt"
+          cx={(174 + 10.6 * Math.cos(r)).toFixed(1)}
+          cy={(114 + 10.6 * Math.sin(r)).toFixed(1)}
+          r="1.1"
+        />
+      );
+    })}
+    <circle class="ex-flash-ring llc-flash-ring" cx="174" cy="114" r="20" />
+
+    <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">KNEE CENTER = MACHINE PIVOT AXLE</text>
+    <text class="ex-svg-tag" x="180" y="196" text-anchor="middle">PAD RESTS JUST ABOVE ACHILLES TENDON</text>
+  </g>
+</svg>
+
+<style>
+  @property --mid-llc {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes llc-rep {
+    0%, 6%, 96%, 100% { --mid-llc: 0; }
+    42%, 54% { --mid-llc: 1; }
+  }
+
+  :global([data-anim="lying-leg-curl"] .exercise-svg-frame) {
+    animation: llc-rep 3.5s ease-in-out infinite;
+  }
+
+  .llc-svg {
+    --t: var(--mid-llc, 1);
+  }
+
+  .llc-tower {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.5;
+    opacity: 0.72;
+  }
+
+  .llc-tower-line {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+    opacity: 0.4;
+  }
+
+  .llc-frame {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .llc-frame-heavy {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+  }
+
+  .llc-handle {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+  }
+
+  .llc-pad {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .llc-pad-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .llc-skin {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .llc-arm-outline {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 9.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .llc-arm-fill {
+    stroke: var(--surface-elevated);
+    stroke-width: 6.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .llc-axis-line {
+    stroke: var(--accent);
+    stroke-width: 1.1;
+    stroke-dasharray: 4 3;
+    opacity: 0.72;
+  }
+
+  .llc-hub {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.8;
+  }
+
+  .llc-hub-inner {
+    fill: var(--surface-elevated);
+    stroke: var(--accent);
+    stroke-width: 1.3;
+  }
+
+  .llc-crosshair {
+    stroke: var(--accent);
+    stroke-width: 1.1;
+    opacity: 0.85;
+  }
+
+  .llc-bolt {
+    fill: var(--ex-bar-stroke);
+  }
+
+  .llc-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .llc-ham-glow {
+    opacity: calc(0.24 + 0.76 * var(--t));
+  }
+
+  .llc-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--t)));
+    transform: scale(calc(0.76 + 0.52 * var(--t)));
+  }
+
+  /* View 1 (Side): Stack lifts -24px; Shin + roller pivot +118deg clockwise around knee (148, 122) */
+  .llc-stack {
+    transform: translateY(calc(-24px * var(--t)));
+  }
+
+  .llc-curl-pivot {
+    transform-origin: 148px 122px;
+    transform: rotate(calc(118deg * var(--t)));
+  }
+
+  /* View 2 (Rear): Dual shins & roller bar compress cleanly up toward glutes */
+  .llc-rear-curl {
+    transform-origin: 180px 138px;
+    transform: translateY(calc(-16px * var(--t))) scaleY(calc(1 - 0.52 * var(--t)));
+  }
+
+  /* View 3 (Setup Cue): Rotate shin cleanly around knee bearing (174, 114) */
+  .llc-cue-shin {
+    transform-origin: 174px 114px;
+    transform: rotate(calc(96deg * var(--t)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="lying-leg-curl"] .exercise-svg-frame) {
+      animation: none;
+      --mid-llc: 1;
+    }
+    .llc-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

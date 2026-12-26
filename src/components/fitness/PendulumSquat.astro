@@ -1,0 +1,328 @@
+---
+const sides = [1, -1];
+---
+
+{/* VIEW 1: Side View (Rebuilt From User Poster: Facing Machine Pad, Glutes Sitting Back Deep!) */}
+<svg
+  class="exercise-svg pms-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="hs-side-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="hs-side-grad" x1="126" y1="90" x2="176" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Facing-Machine Hack Squat Frame (Matches User Reference Poster!) */}
+  <path class="ex-equip-frame" d="M84 192H278V200H84Z" opacity="0.55" />
+  <path class="ex-equip-line" d="M168 186L238 28M188 192L258 34" stroke-width="3.2" opacity="0.55" />
+  <path class="ex-equip-line" d="M242 192L254 88" stroke-width="2.6" opacity="0.42" />
+  {/* Angled Footplate Perpendicular to Sled Rail */}
+  <path class="ex-equip-frame" d="M82 154L176 178L172 190L78 166Z" />
+
+  {/* Static Feet Braced Flat With Heels Grounded */}
+  <path class="ex-body" d="M106 150L138 158L135 167L102 159Z" />
+
+  {/* Sliding Sled + Front Pad + Shoulder Pads + Side-Mounted Plate + Facing Athlete */}
+  <g class="hs-poster-sled">
+    {/* Front Chest/Back Pad & Side Weight Plate */}
+    <path class="ex-equip-frame" d="M180 68L198 76L176 128L158 120Z" />
+    <rect class="ex-equip-frame" x="166" y="54" width="26" height="14" rx="5" transform="rotate(24 179 61)" />
+    <circle class="ex-plate" cx="222" cy="96" r="18" />
+    <circle class="ex-joint" cx="222" cy="96" r="3" />
+    {/* Athlete Torso Facing Right Into Pad, Hands Gripping Handles */}
+    <path class="ex-body" d="M144 68L176 76L160 120L128 110Z" />
+    <path class="ex-body" d="M166 78L192 64L198 72L172 86Z" />
+    <circle class="ex-body" cx="164" cy="50" r="10.5" />
+  </g>
+
+  {/* Articulated Legs: Hip Sits Back Deeply -> Straightens Up Along Rail */}
+  <g class="hs-poster-legs">
+    <path class="ex-body hs-p-shin" d="M-6 0H6V44H-6Z" />
+    <path class="ex-body hs-p-thigh" d="M-8 0H8V44H-8Z" />
+    {/* Glowing Glutes & Hamstrings/Quads (Matches Poster Red Muscle Map!) */}
+    <g class="hs-p-glute pms-muscle-glow">
+      <circle class="ex-muscle-aura" filter="url(#hs-side-glow)" cx="0" cy="0" r="12" />
+      <circle class="ex-muscle-core" fill="url(#hs-side-grad)" cx="0" cy="0" r="10" />
+    </g>
+    <g class="hs-p-quad pms-muscle-glow">
+      <rect class="ex-muscle-aura" filter="url(#hs-side-glow)" x="-6" y="8" width="12" height="24" rx="5" />
+      <rect class="ex-muscle-core" fill="var(--ex-muscle-core-1)" x="-5" y="10" width="10" height="20" rx="4" />
+    </g>
+    <circle class="ex-body hs-p-knee" cx="0" cy="0" r="5.5" />
+    <circle class="ex-joint hs-p-knee" cx="0" cy="0" r="2.1" />
+  </g>
+
+  {/* Subtle Slide Arrow */}
+  <path class="ex-cue-guide" d="M248 128L272 74" />
+  <path class="hs-arrow" d="M266 79L272 74L274 82" />
+
+  <text class="ex-svg-tag" x="24" y="28" text-anchor="start">FACE PAD · GLUTES</text>
+  <text class="ex-svg-tag" x="28" y="188" text-anchor="start">HEELS FLAT</text>
+</svg>
+
+{/* VIEW 2: Rear 3/4 View (Matches Poster Directly: Facing In, Wide Feet, Deep Glutes Sitting Back!) */}
+<svg
+  class="exercise-svg pms-svg"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="hs-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Angled 3/4 Perspective Rails & Wide Footplate */}
+  <path class="ex-equip-frame" d="M110 20L148 188M250 20L212 188" stroke-width="4.5" opacity="0.42" />
+  <path class="ex-equip-line" d="M108 24H252" stroke-width="3" opacity="0.45" />
+  <path class="ex-equip-frame" d="M92 170H268L254 192H106Z" opacity="0.58" />
+
+  {/* Static Wide Feet (Toes Slightly Out) */}
+  <path class="ex-body" d="M132 172H158L162 184H126Z" />
+  <path class="ex-body" d="M202 172H228L234 184H198Z" />
+
+  {/* Articulated Bilateral Legs Sitting Back & Knees Flaring Out Over Toes */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="hs-bi-leg">
+          <path class="ex-body hs-bi-shin" d="M-6 0H6V40H-6Z" />
+          <path class="ex-body hs-bi-thigh" d="M-8 0H8V40H-8Z" />
+          <circle class="ex-body hs-bi-knee" cx="0" cy="0" r="6" />
+          <circle class="ex-joint hs-bi-knee" cx="0" cy="0" r="2.2" />
+        </g>
+      </g>
+    ))
+  }
+
+  {/* Sliding Sled + Side Plates + Facing-In Athlete Back & Glowing Glutes */}
+  <g class="hs-bi-sled">
+    <path class="ex-bar-shaft" d="M72 92H288" />
+    <rect class="ex-plate" x="80" y="72" width="12" height="40" rx="3" />
+    <rect class="ex-plate" x="268" y="72" width="12" height="40" rx="3" />
+    <path class="ex-body" d="M148 112H212L216 132H144Z" />
+    <g class="pms-muscle-glow">
+      <circle class="ex-muscle-aura" filter="url(#hs-rear-glow)" cx="164" cy="124" r="12" />
+      <circle class="ex-muscle-aura" filter="url(#hs-rear-glow)" cx="196" cy="124" r="12" />
+      <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="164" cy="124" r="10" />
+      <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="196" cy="124" r="10" />
+    </g>
+    <path class="ex-body" d="M146 68C158 60 202 60 214 68L208 116H152Z" />
+    <line class="ex-spine" x1="180" y1="68" x2="180" y2="110" />
+    {/* Dual Shoulder Pads Seen Framing Shoulders */}
+    <rect class="ex-equip-frame" x="140" y="56" width="20" height="24" rx="5" />
+    <rect class="ex-equip-frame" x="200" y="56" width="20" height="24" rx="5" />
+    <circle class="ex-body" cx="180" cy="50" r="11" />
+  </g>
+
+  <text class="ex-svg-tag" x="180" y="20" text-anchor="middle">FACE PAD · DEEP GLUTE STRETCH</text>
+  <text class="ex-svg-tag" x="28" y="176" text-anchor="start">KNEES OUT</text>
+  <text class="ex-svg-tag" x="332" y="176" text-anchor="end">HEELS FLAT</text>
+</svg>
+
+{/* VIEW 3: Opposite Right-Side 3/4 Mirror Profile (Shows Balanced Left/Right Mechanics!) */}
+<svg
+  class="exercise-svg pms-svg"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="hs-front-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Mirrored Facing-Machine Hack Squat Frame (Left-Side Profile View!) */}
+  <g transform="translate(360,0) scale(-1,1)">
+    <path class="ex-equip-frame" d="M84 192H278V200H84Z" opacity="0.55" />
+    <path class="ex-equip-line" d="M168 186L238 28M188 192L258 34" stroke-width="3.2" opacity="0.55" />
+    <path class="ex-equip-line" d="M242 192L254 88" stroke-width="2.6" opacity="0.42" />
+    <path class="ex-equip-frame" d="M82 154L176 178L172 190L78 166Z" />
+    <path class="ex-body" d="M106 150L138 158L135 167L102 159Z" />
+
+    <g class="hs-poster-sled">
+      <path class="ex-equip-frame" d="M180 68L198 76L176 128L158 120Z" />
+      <rect class="ex-equip-frame" x="166" y="54" width="26" height="14" rx="5" transform="rotate(24 179 61)" />
+      <circle class="ex-plate" cx="222" cy="96" r="18" />
+      <circle class="ex-joint" cx="222" cy="96" r="3" />
+      <path class="ex-body" d="M144 68L176 76L160 120L128 110Z" />
+      <path class="ex-body" d="M166 78L192 64L198 72L172 86Z" />
+      <circle class="ex-body" cx="164" cy="50" r="10.5" />
+    </g>
+
+    <g class="hs-poster-legs">
+      <path class="ex-body hs-p-shin" d="M-6 0H6V44H-6Z" />
+      <path class="ex-body hs-p-thigh" d="M-8 0H8V44H-8Z" />
+      <g class="hs-p-glute pms-muscle-glow">
+        <circle class="ex-muscle-aura" filter="url(#hs-front-glow)" cx="0" cy="0" r="12" />
+        <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="0" cy="0" r="10" />
+      </g>
+      <g class="hs-p-quad pms-muscle-glow">
+        <rect class="ex-muscle-aura" filter="url(#hs-front-glow)" x="-6" y="8" width="12" height="24" rx="5" />
+        <rect class="ex-muscle-core" fill="var(--ex-muscle-core-1)" x="-5" y="10" width="10" height="20" rx="4" />
+      </g>
+      <circle class="ex-body hs-p-knee" cx="0" cy="0" r="5.5" />
+      <circle class="ex-joint hs-p-knee" cx="0" cy="0" r="2.1" />
+    </g>
+  </g>
+
+  <text class="ex-svg-tag" x="336" y="28" text-anchor="end">RIGHT · KNEE ALIGN</text>
+  <text class="ex-svg-tag" x="332" y="188" text-anchor="end">NO LOCKOUT</text>
+</svg>
+
+<style>
+  @property --mid-pms {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes pms-rep {
+    0%, 6%, 96%, 100% { --mid-pms: 0; }
+    42%, 54% { --mid-pms: 1; }
+  }
+
+  :global([data-anim="pendulum-machine-squat"] .exercise-svg-frame) {
+    animation: pms-rep 3.8s ease-in-out infinite;
+  }
+
+  .pms-svg {
+    --sq: var(--mid-pms, 1);
+  }
+
+  .hs-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pms-muscle-glow {
+    opacity: calc(0.25 + 0.75 * var(--sq));
+  }
+
+  /* Views 1 & 3 (Left/Right Side Facing Machine — Matches Reference Poster!) */
+  .hs-poster-sled {
+    transform: translate(calc(16px * var(--sq)), calc(-34px * var(--sq)));
+  }
+
+  .hs-poster-legs {
+    --ax: 122;
+    --ay: 158;
+    --hx: calc(134 + 16 * var(--sq));
+    --hy: calc(114 - 34 * var(--sq));
+    --kx: calc(146 - 4 * var(--sq));
+    --ky: calc(132 - 14 * var(--sq));
+    --s1x: calc(var(--kx) - var(--ax));
+    --s1y: calc(var(--ky) - var(--ay));
+    --t1x: calc(var(--hx) - var(--kx));
+    --t1y: calc(var(--hy) - var(--ky));
+  }
+
+  .hs-p-shin {
+    transform: translate(calc(1px * var(--ax)), calc(1px * var(--ay)))
+      rotate(calc(atan2(var(--s1y), var(--s1x)) - 90deg))
+      scaleY(calc(hypot(var(--s1x), var(--s1y)) / 44));
+  }
+
+  .hs-p-thigh,
+  .hs-p-quad {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)))
+      rotate(calc(atan2(var(--t1y), var(--t1x)) - 90deg))
+      scaleY(calc(hypot(var(--t1x), var(--t1y)) / 44));
+  }
+
+  .hs-p-glute {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  .hs-p-knee {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)));
+  }
+
+  /* View 2 (Rear 3/4 Facing In) */
+  .hs-bi-sled {
+    transform: translateY(calc(28px * (1 - var(--sq))));
+  }
+
+  .hs-bi-leg {
+    --ax: 146;
+    --ay: 176;
+    --kx: calc(128 + 20 * var(--sq));
+    --ky: calc(146 + 2 * var(--sq));
+    --hx: calc(158 + 2 * var(--sq));
+    --hy: calc(146 - 28 * var(--sq));
+    --s1x: calc(var(--kx) - var(--ax));
+    --s1y: calc(var(--ky) - var(--ay));
+    --t1x: calc(var(--hx) - var(--kx));
+    --t1y: calc(var(--hy) - var(--ky));
+  }
+
+  .hs-bi-shin {
+    transform: translate(calc(1px * var(--ax)), calc(1px * var(--ay)))
+      rotate(calc(atan2(var(--s1y), var(--s1x)) - 90deg))
+      scaleY(calc(hypot(var(--s1x), var(--s1y)) / 40));
+  }
+
+  .hs-bi-thigh {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)))
+      rotate(calc(atan2(var(--t1y), var(--t1x)) - 90deg))
+      scaleY(calc(hypot(var(--t1x), var(--t1y)) / 40));
+  }
+
+  .hs-bi-knee {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="pendulum-machine-squat"] .exercise-svg-frame) {
+      animation: none;
+      --mid-pms: 1;
+    }
+  }
+</style>

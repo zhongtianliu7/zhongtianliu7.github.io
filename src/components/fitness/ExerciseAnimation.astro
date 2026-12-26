@@ -1,0 +1,115 @@
+---
+import type { ExerciseAnimationId, ExerciseViewMeta } from '../../data/fitness';
+import type { Locale } from '../../i18n';
+import AbsAnimations from './AbsAnimations.astro';
+import ArmAnimations from './ArmAnimations.astro';
+import BackAnimations from './BackAnimations.astro';
+import ChestAnimations from './ChestAnimations.astro';
+import LegAnimations from './LegAnimations.astro';
+import ShoulderAnimations from './ShoulderAnimations.astro';
+
+interface Props {
+  id: ExerciseAnimationId;
+  locale: Locale;
+  groupCode: string;
+  views: ExerciseViewMeta[];
+  glowPhaseLabel: string;
+  pauseLabel: string;
+  playLabel: string;
+  autoCycleLabel: string;
+  angleSwitchAria: string;
+}
+
+const {
+  id,
+  locale,
+  groupCode,
+  views,
+  glowPhaseLabel,
+  pauseLabel,
+  playLabel,
+  autoCycleLabel,
+  angleSwitchAria,
+} = Astro.props;
+
+const initialView = views[0];
+---
+
+<div
+  class="exercise-stage"
+  data-anim={id}
+  data-active-view={initialView.id}
+  data-paused="false"
+  data-autocycle="true"
+>
+  <div class="exercise-stage-top">
+    <span class="exercise-badge">
+      <span class="exercise-live-dot" aria-hidden="true"></span>
+      <span>{groupCode} · {glowPhaseLabel}</span>
+    </span>
+
+    <div class="exercise-stage-controls">
+      <button
+        type="button"
+        class="exercise-ctrl-btn exercise-auto-btn is-active"
+        data-exercise-auto
+        aria-pressed="true"
+        title={autoCycleLabel}
+      >
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 8a5 5 0 1 1-1.4-3.5" />
+          <path d="M13 2.5v2.8h-2.8" />
+        </svg>
+        <span>{autoCycleLabel}</span>
+      </button>
+
+      <button
+        type="button"
+        class="exercise-ctrl-btn exercise-toggle-btn"
+        data-exercise-toggle
+        data-pause-label={pauseLabel}
+        data-play-label={playLabel}
+        aria-label={pauseLabel}
+      >
+        <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="3.5" y="2.5" width="3.2" height="11" rx="1" />
+          <rect x="9.3" y="2.5" width="3.2" height="11" rx="1" />
+        </svg>
+        <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4.2 2.6 13 8l-8.8 5.4V2.6Z" />
+        </svg>
+        <span data-toggle-text>{pauseLabel}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="exercise-svg-frame">
+    <ChestAnimations id={id} />
+    <BackAnimations id={id} locale={locale} />
+    <ShoulderAnimations id={id} />
+    <ArmAnimations id={id} />
+    <AbsAnimations id={id} />
+    <LegAnimations id={id} locale={locale} />
+  </div>
+
+  <div class="exercise-stage-footer">
+    <div class="exercise-views" role="group" aria-label={angleSwitchAria}>
+      {
+        views.map((view, idx) => (
+          <button
+            type="button"
+            class:list={['view-pill', { 'is-active': idx === 0 }]}
+            data-view-btn={view.id}
+            data-view-caption={view.caption[locale]}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {view.shortLabel[locale]}
+          </button>
+        ))
+      }
+    </div>
+    <span class="exercise-view-caption" data-active-caption>
+      {initialView.caption[locale]}
+    </span>
+  </div>
+</div>

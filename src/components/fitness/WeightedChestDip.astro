@@ -1,0 +1,395 @@
+---
+const sides = [1, -1];
+---
+
+{/* VIEW 1: Side View (25 deg Forward Torso Lean, Dip Belt + Hanging Plate, Lower Pec Focus) */}
+<svg
+  class="exercise-svg dip-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="dip-side-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="dip-side-grad" x1="150" y1="74" x2="180" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Dip Station Upright Frame & Parallel Handle */}
+  <path class="ex-equip-frame" d="M104 192H248V200H104Z" opacity="0.5" />
+  <rect class="ex-equip-frame" x="206" y="24" width="22" height="168" rx="3" opacity="0.36" />
+  <path class="ex-bar-shaft" d="M132 110H208" />
+
+  {/* Vertical Descent/Ascent Cue Arrow */}
+  <path class="ex-cue-guide" d="M90 66V110" />
+  <path class="dip-arrow" d="M86 72L90 66L94 72M86 104L90 110L94 104" />
+  <text class="ex-svg-tag" x="34" y="34" text-anchor="start">25° FORWARD LEAN · LOWER PEC ↓</text>
+
+  {/* Moving Athlete (Forward Lean, Dip Belt, Hanging Plate, Bent Crossed Legs) */}
+  <g class="dip-body-shift">
+    {/* Hanging Weight Plate Suspended From Dip Belt */}
+    <line x1="158" y1="112" x2="158" y2="132" stroke="#E8C547" stroke-width="2" />
+    <circle class="ex-plate" cx="158" cy="144" r="13" />
+    <circle class="ex-joint" cx="158" cy="144" r="2.6" />
+
+    {/* Crossed Bent Legs Floating Above Floor */}
+    <path class="ex-body" d="M134 114L154 108L164 142L144 148Z" />
+    <path class="ex-body" d="M144 144L160 140L138 164L126 156Z" />
+    <path class="ex-body" d="M124 154L138 164L126 170L118 162Z" />
+
+    {/* Forward-Leaning Torso (~25 deg Chest Dip Posture) */}
+    <path
+      class="ex-body"
+      d="M132 108C136 86 146 66 164 60C176 58 184 68 180 80L156 116C146 118 134 115 132 108Z"
+    />
+    {/* Iconic Yellow Dip Belt */}
+    <path d="M132 105L158 111L156 119L130 113Z" fill="#E8C547" opacity="0.88" />
+    {/* Neck & Head Looking Slightly Forward-Down */}
+    <path class="ex-body" d="M168 58L178 50L186 58L176 66Z" />
+    <circle class="ex-body" cx="186" cy="48" r="10.5" />
+
+    {/* TARGET GLOWING MUSCLE: Lower Pectoralis Major */}
+    <g class="dip-muscle-glow">
+      <path
+        class="ex-muscle-aura"
+        filter="url(#dip-side-glow)"
+        d="M158 76C166 72 178 76 180 85C175 94 163 96 156 89Z"
+      />
+      <path
+        class="ex-muscle-core"
+        fill="url(#dip-side-grad)"
+        d="M158 76C166 72 178 76 180 85C175 94 163 96 156 89Z"
+      />
+      <path class="ex-muscle-fiber" d="M160 85Q168 89 177 86" />
+    </g>
+    <circle class="ex-flash-ring dip-flash-ring" cx="168" cy="84" r="11" />
+  </g>
+
+  {/* Near-Side Arm Connecting Moving Shoulder to Static Dip Handle (154,110) */}
+  <g class="dip-side-arm">
+    <path class="ex-body dip-side-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+    <path class="ex-body dip-side-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+    <circle class="ex-joint dip-side-elbow" cx="0" cy="0" r="3.2" />
+    <circle class="ex-body" cx="154" cy="110" r="4.6" />
+  </g>
+  <circle class="ex-joint dip-side-shoulder" cx="0" cy="0" r="2.6" />
+
+  <text class="ex-svg-tag" x="332" y="182" text-anchor="end">WEIGHTED DIP BELT</text>
+</svg>
+
+{/* VIEW 2: Rear View (Matches User Photos 3, 4 & 5: Parallel Tower, Pull-Up Bars, Yellow Belt & Plate) */}
+<svg
+  class="exercise-svg dip-svg"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="dip-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="dip-rear-grad" x1="146" y1="68" x2="214" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Dip Station Twin Uprights, Upper Pull-Up Handles & Side Step Platforms */}
+  <path class="ex-equip-frame" d="M114 28V198M246 28V198" stroke-width="5" opacity="0.45" />
+  <path class="ex-equip-line" d="M114 28L94 18H70M246 28L266 18H290" stroke-width="2.6" opacity="0.65" />
+  <rect class="ex-equip-frame" x="86" y="170" width="38" height="10" rx="3" opacity="0.48" />
+  <rect class="ex-equip-frame" x="236" y="170" width="38" height="10" rx="3" opacity="0.48" />
+  <path class="ex-bar-shaft" d="M118 110H136M224 110H242" />
+
+  {/* Moving Athlete From Behind */}
+  <g class="dip-rear-shift">
+    {/* Hanging Weight Plate Between Crossed Legs */}
+    <rect class="ex-plate" x="174" y="132" width="12" height="36" rx="3" />
+    <path class="ex-body" d="M158 116H174V166L164 176L156 164Z" />
+    <path class="ex-body" d="M186 116H202V164L194 176L186 166Z" />
+    {/* Crossed Shoes */}
+    <path class="ex-body" d="M164 170L188 180L184 186L160 176Z" />
+
+    {/* V-Taper Back Torso & Head */}
+    <path
+      class="ex-body"
+      d="M148 64C158 56 169 54 180 54C191 54 202 56 212 64C217 78 210 98 202 118H158C150 98 143 78 148 64Z"
+    />
+    <line class="ex-spine" x1="180" y1="58" x2="180" y2="108" />
+    {/* Iconic Yellow Dip Belt */}
+    <rect x="155" y="102" width="50" height="10" rx="3" fill="#E8C547" opacity="0.88" />
+    <circle class="ex-body" cx="180" cy="48" r="10.5" />
+
+    {/* Synergist Back/Tricep Tension Cue */}
+    <g class="dip-muscle-glow">
+      <path
+        class="ex-muscle-aura"
+        filter="url(#dip-rear-glow)"
+        d="M152 68C156 78 158 92 152 98C144 92 144 76 152 68Z"
+      />
+      <path
+        class="ex-muscle-aura"
+        filter="url(#dip-rear-glow)"
+        d="M208 68C204 78 202 92 208 98C216 92 216 76 208 68Z"
+      />
+      <path
+        class="ex-muscle-core"
+        fill="url(#dip-rear-grad)"
+        d="M152 68C156 78 158 92 152 98C144 92 144 76 152 68Z"
+      />
+      <path
+        class="ex-muscle-core"
+        fill="url(#dip-rear-grad)"
+        d="M208 68C204 78 202 92 208 98C216 92 216 76 208 68Z"
+      />
+    </g>
+  </g>
+
+  {/* Symmetrical Arms Flaring Slightly Outward at Bottom */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="dip-rear-arm">
+          <path class="ex-body dip-rear-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+          <path class="ex-body dip-rear-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+          <circle class="ex-joint dip-rear-elbow" cx="0" cy="0" r="3" />
+          <circle class="ex-body" cx="128" cy="110" r="4.6" />
+        </g>
+        <circle class="ex-joint dip-rear-shoulder" cx="0" cy="0" r="2.5" />
+      </g>
+    ))
+  }
+
+  <text class="ex-svg-tag" x="24" y="190" text-anchor="start">ELBOW FLARE</text>
+  <text class="ex-svg-tag" x="336" y="190" text-anchor="end">FULL DEPTH</text>
+</svg>
+
+{/* VIEW 3: Front View (Highlighting Bilateral Lower Pec Crescents) */}
+<svg
+  class="exercise-svg dip-svg"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="dip-front-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="dip-front-grad" x1="146" y1="74" x2="214" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <path class="ex-bar-shaft" d="M116 110H136M224 110H244" />
+
+  <g class="dip-rear-shift">
+    <rect class="ex-plate" x="174" y="132" width="12" height="36" rx="3" />
+    <path class="ex-body" d="M158 116H174V166L164 176L156 164Z" />
+    <path class="ex-body" d="M186 116H202V164L194 176L186 166Z" />
+    <path
+      class="ex-body"
+      d="M148 64C158 56 169 54 180 54C191 54 202 56 212 64C217 78 210 98 202 118H158C150 98 143 78 148 64Z"
+    />
+    <rect x="155" y="102" width="50" height="10" rx="3" fill="#E8C547" opacity="0.88" />
+    <circle class="ex-body" cx="180" cy="48" r="10.5" />
+
+    {/* Bilateral Glowing Lower Pec Crescents */}
+    <g class="dip-muscle-glow">
+      <path
+        class="ex-muscle-aura"
+        filter="url(#dip-front-glow)"
+        d="M150 76C156 70 172 72 178 82C174 92 158 95 149 87Z"
+      />
+      <path
+        class="ex-muscle-aura"
+        filter="url(#dip-front-glow)"
+        d="M210 76C204 70 188 72 182 82C186 92 202 95 211 87Z"
+      />
+      <path
+        class="ex-muscle-core"
+        fill="url(#dip-front-grad)"
+        d="M150 76C156 70 172 72 178 82C174 92 158 95 149 87Z"
+      />
+      <path
+        class="ex-muscle-core"
+        fill="url(#dip-front-grad)"
+        d="M210 76C204 70 188 72 182 82C186 92 202 95 211 87Z"
+      />
+    </g>
+    <circle class="ex-flash-ring dip-flash-ring" cx="163" cy="83" r="10" />
+    <circle class="ex-flash-ring dip-flash-ring" cx="197" cy="83" r="10" />
+  </g>
+
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="dip-rear-arm">
+          <path class="ex-body dip-rear-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+          <path class="ex-body dip-rear-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+          <circle class="ex-joint dip-rear-elbow" cx="0" cy="0" r="3" />
+          <circle class="ex-body" cx="128" cy="110" r="4.6" />
+        </g>
+        <circle class="ex-joint dip-rear-shoulder" cx="0" cy="0" r="2.5" />
+      </g>
+    ))
+  }
+
+  <text class="ex-svg-tag" x="24" y="190" text-anchor="start">DEPRESS SHOULDERS</text>
+  <text class="ex-svg-tag" x="336" y="190" text-anchor="end">LOWER PECS</text>
+</svg>
+
+<style>
+  @property --mid-dip {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes dip-rep {
+    0%, 6%, 96%, 100% { --mid-dip: 0; }
+    42%, 54% { --mid-dip: 1; }
+  }
+
+  :global([data-anim="weighted-chest-dip"] .exercise-svg-frame) {
+    animation: dip-rep 3.5s ease-in-out infinite;
+  }
+
+  .dip-svg {
+    --dip: var(--mid-dip, 1);
+  }
+
+  .dip-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .dip-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--dip));
+  }
+
+  .dip-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--dip)));
+    transform: scale(calc(0.76 + 0.52 * var(--dip)));
+  }
+
+  /* View 1 (Side): Static handle=(154,110), body shifts down 30px at bottom stretch */
+  .dip-body-shift {
+    transform: translateY(calc(30px * (1 - var(--dip))));
+  }
+
+  .dip-side-arm {
+    --sx: 162;
+    --sy: calc(104 - 30 * var(--dip));
+    --ex: calc(128 + 28 * var(--dip));
+    --ey: calc(92 - 2 * var(--dip));
+    --u1x: calc(var(--ex) - var(--sx));
+    --u1y: calc(var(--ey) - var(--sy));
+    --u2x: calc(154 - var(--ex));
+    --u2y: calc(110 - var(--ey));
+  }
+
+  .dip-side-shoulder {
+    transform: translate(162px, calc(1px * (104 - 30 * var(--dip))));
+  }
+
+  .dip-side-upper {
+    transform: translate(calc(1px * var(--sx)), calc(1px * var(--sy)))
+      rotate(atan2(var(--u1y), var(--u1x))) scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .dip-side-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .dip-side-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  /* Views 2 & 3 (Rear / Front): Static handle=(128,110), body shifts down 26px */
+  .dip-rear-shift {
+    transform: translateY(calc(26px * (1 - var(--dip))));
+  }
+
+  .dip-rear-arm {
+    --sx: 148;
+    --sy: calc(94 - 26 * var(--dip));
+    --ex: calc(108 + 28 * var(--dip));
+    --ey: calc(88 + 2 * var(--dip));
+    --u1x: calc(var(--ex) - var(--sx));
+    --u1y: calc(var(--ey) - var(--sy));
+    --u2x: calc(128 - var(--ex));
+    --u2y: calc(110 - var(--ey));
+  }
+
+  .dip-rear-shoulder {
+    transform: translate(148px, calc(1px * (94 - 26 * var(--dip))));
+  }
+
+  .dip-rear-upper {
+    transform: translate(calc(1px * var(--sx)), calc(1px * var(--sy)))
+      rotate(atan2(var(--u1y), var(--u1x))) scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .dip-rear-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .dip-rear-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="weighted-chest-dip"] .exercise-svg-frame) {
+      animation: none;
+      --mid-dip: 1;
+    }
+    .dip-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

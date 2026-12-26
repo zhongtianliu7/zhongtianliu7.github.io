@@ -1,0 +1,339 @@
+---
+import NeutralGripCloseup from './NeutralGripCloseup.astro';
+
+const views = ['side', 'rear', 'front'] as const;
+const sides = [1, -1];
+---
+
+<NeutralGripCloseup variant="pulldown" />
+
+{views.map(view => (
+  <svg
+    class:list={['exercise-svg', 'pulldown', { 'is-active-view': view === 'side' }]}
+    data-view-panel={view}
+    viewBox="0 0 360 220"
+    fill="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <filter id={`pd-glow-${view}`} x="-70%" y="-70%" width="240%" height="240%">
+        <feGaussianBlur stdDeviation="3.5" />
+      </filter>
+      <linearGradient id={`pd-muscle-${view}`} x1="0" y1="0" x2=".7" y2="1">
+        <stop stop-color="var(--ex-muscle-core-1)" />
+        <stop offset="1" stop-color="var(--ex-muscle-core-2)" />
+      </linearGradient>
+    </defs>
+    <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
+    <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+    {view === 'side' && (
+      <>
+        {/* The lower arm carries the plates. A fixed-length link joins it to the top lever. */}
+        <path class="ex-floor" d="M24 202H336" />
+        <path class="ex-equip-frame" d="M98 198L122 184H247L285 163H307V181H294L259 193H125L111 201H98Z" />
+        <path class="ex-equip-frame" d="M244 56H253L276 170L268 177Z" />
+        <path class="ex-equip-frame" d="M257 181L305 91Q311 83 318 89V199H309V104L268 183Z" />
+        <path class="ex-equip-line" d="M296 201H329M319 121H329M319 170H329M125 192V201H142" />
+        <path class="ex-equip-frame" d="M95 166L108 163L128 185L116 190Z" />
+        <rect class="ex-equip-frame" x="79" y="155" width="64" height="11" rx="5" />
+        <path class="ex-equip-frame" d="M146 201L180 193L184 198L161 202Z" />
+
+        <g class="pd-seat">
+          <path class="ex-body" d="M149 148L163 147Q168 154 165 169L163 190H152L150 169Z" />
+          <path class="ex-body" d="M152 187L163 186Q166 190 179 190L180 193L151 200Z" />
+          <path class="ex-body" d="M94 138Q107 134 126 136L157 139Q166 139 165 148Q164 155 154 155L106 155Q91 155 94 138Z" />
+          <path class="ex-equip-frame" d="M174 185L165 134L133 131L134 125L170 128L180 184Z" />
+          <circle class="ex-equip-frame" cx="167" cy="132" r="5" />
+          <circle class="ex-joint" cx="167" cy="132" r="1.8" />
+          <circle class="pad" cx="135" cy="128" r="9" />
+          <circle class="ex-equip-frame" cx="135" cy="128" r="5" />
+          <circle class="ex-joint" cx="135" cy="128" r="2" />
+        </g>
+
+        <g class="pd-trunk">
+          <path class="ex-body" d="M100 81H111L113 97H100Z" />
+          <path class="ex-body" d="M96 73C96 58 119 58 119 74L121 78L118 80Q119 89 111 88Q96 87 96 73Z" />
+          <path class="ex-body" d="M92 105Q91 91 106 90Q121 91 123 106Q125 118 118 135L119 144Q107 151 95 145Q98 130 92 105Z" />
+          <g class="lp-muscle-glow">
+            <path class="ex-muscle-aura" filter="url(#pd-glow-side)" d="M94 103Q113 109 109 123L101 140Q96 129 94 103Z" />
+            <path class="ex-muscle-core" fill="url(#pd-muscle-side)" d="M94 103Q113 109 109 123L101 140Q96 129 94 103Z" />
+            <path class="ex-muscle-fiber" d="M97 110L106 116M98 119L106 125M100 127L103 132" />
+          </g>
+          <circle class="ex-flash-ring lp-flash-ring" cx="102" cy="121" r="10" />
+        </g>
+
+        <g transform="translate(246 56)">
+          <g class="pd-beam">
+            <path class="ex-lever-beam" d="M-140 0Q-134 -5 -117 -4L0 0H45" />
+            <path class="ex-equip-line" d="M-115 -4L-28 -1" />
+            <circle class="ex-equip-frame" r="7" cx="45" />
+            <circle class="ex-joint" r="2" cx="45" />
+          </g>
+          <circle class="ex-equip-frame" r="7.5" />
+          <circle class="ex-joint" r="2.6" />
+        </g>
+        <path class="ex-cable pd-link" d="M0 0H108.26525" />
+        <g transform="translate(300 177)">
+          <g class="pd-loader">
+            <path class="ex-lever-beam" d="M0 0H-94" />
+            <circle class="ex-equip-frame" r="4.5" cx="-60" />
+            <circle class="ex-joint" r="2" cx="-60" />
+            <g transform="translate(-94 0)">
+              <circle class="ex-plate" r="24" />
+              <circle class="ex-equip-line" r="20" />
+              {[0,120,240].map(a => <path class="ex-bar-shaft" opacity=".6" transform={`rotate(${a})`} d="M-7 -13Q0 -17 7 -13" />)}
+              <circle class="ex-equip-frame" r="7" />
+              <circle class="ex-joint" r="3" />
+            </g>
+          </g>
+          <circle class="ex-equip-frame" r="6" />
+          <circle class="ex-joint" r="2.4" />
+        </g>
+
+        <path class="ex-cue-guide" d="M145 87Q143 101 148 113M183 151L189 117" />
+        <path class="pd-arrow" d="M142 109L148 113L151 106M184 121L189 117L192 123" />
+        <text class="ex-svg-tag" x="154" y="103">PULL</text>
+        <g class="pd-grip">
+          <path class="ex-equip-line" d="M0 0Q17 -1 19 7L15 11L3 5" />
+          <path class="ex-bar-shaft pd-grip-accent" d="M0 0Q-5 17 5 17H11" />
+          <circle class="ex-equip-frame" r="4.2" />
+          <circle class="ex-joint" r="1.8" />
+        </g>
+      </>
+    )}
+
+    {/* The front camera crops in on the two grips. The rear camera includes the seat. */}
+    <g transform={view === 'front' ? 'translate(180 0) scale(1.36)' : view === 'rear' ? 'translate(180 0)' : undefined}>
+      {view === 'rear' && (
+        <>
+          <path class="ex-floor" d="M-134 202H134" />
+          <path class="ex-equip-frame" d="M-67 183H67L77 196H67L61 191H-61L-67 196H-77Z" />
+          <path class="ex-equip-line" d="M0 165V201M-18 201H18" />
+          {sides.map(sign => (
+            <g transform={`scale(${sign} 1)`}>
+              <path class="ex-equip-frame" d="M40 56H48L57 190H49Z" />
+              <path class="ex-equip-line" d="M44 77L60 106V186M35 195H77" />
+              <g class="pd-plate-edge">
+                <path class="ex-equip-line" d="M44 0H94" />
+                <rect class="ex-plate" x="67" y="-23" width="9" height="46" rx="2.5" />
+                <rect class="ex-plate" x="77" y="-23" width="7" height="46" rx="2.5" />
+                <path class="ex-bar-shaft" d="M85 0H94" />
+              </g>
+              <path class="ex-body" d="M19 144H33Q37 154 32 190H22Z" />
+              <path class="ex-body" d="M21 188H33L39 196H20Z" />
+              <rect class="pad" x="4" y="123" width="31" height="13" rx="5" />
+            </g>
+          ))}
+          <rect class="ex-equip-frame" x="-33" y="155" width="66" height="10" rx="4" />
+          <path class="ex-body" d="M-21 136H21L28 154H-28Z" />
+        </>
+      )}
+
+      {view !== 'side' && (
+        <>
+          {sides.map(sign => (
+            <g transform={`scale(${sign} 1)`}>
+              {view === 'front' && (
+                <path class="ex-equip-frame" d="M41 56H47L56 151H34V145H49Z" />
+              )}
+              <g class="pd-far-beam">
+                <path class="ex-lever-beam" d="M0 0H46" />
+              </g>
+              <circle class="ex-equip-frame" cx="44" cy="56" r="5.5" />
+              <circle class="ex-joint" cx="44" cy="56" r="2" />
+              {view === 'rear' && (
+                <>
+                  <path class="ex-cue-guide" d="M101 65V99" />
+                  <path class="pd-arrow" d="M97 94L101 99L105 94" />
+                </>
+              )}
+            </g>
+          ))}
+          <path class="ex-body" d="M-6 82H6V99H-6Z" />
+          <path class="ex-body" d="M-12 73C-12 57 12 57 12 73Q12 88 0 88Q-12 88 -12 73Z" />
+          <path class="ex-body pd-body" d="M-27 102Q-27 95 -12 93L0 90L12 93Q27 95 27 102C27 118 16 128 18 147Q0 152 -18 147C-16 128 -27 118 -27 102Z" />
+
+          {view === 'rear' ? (
+            <>
+              <path class="ex-spine" d="M0 95V144" />
+              {sides.map(sign => (
+                <g transform={`scale(${sign} 1)`}>
+                  <path class="ex-synergist pd-blade" d="M3 96L18 100L8 111L3 106Z" />
+                  <g class="lp-muscle-glow">
+                    <path class="ex-muscle-aura" filter="url(#pd-glow-rear)" d="M3 111Q10 110 24 103Q19 129 4 142Z" />
+                    <path class="ex-muscle-core" fill="url(#pd-muscle-rear)" d="M3 111Q10 110 24 103Q19 129 4 142Z" />
+                    <path class="ex-muscle-fiber" d="M6 115L20 109M6 123L17 116M6 132L13 124" />
+                  </g>
+                  <circle class="ex-flash-ring lp-flash-ring" cx="12" cy="121" r="10" />
+                </g>
+              ))}
+            </>
+          ) : (
+            <>
+              <path class="ex-equip-line" d="M-20 100Q-5 97 0 105Q5 97 20 100M-19 111Q-8 117 0 111Q8 117 19 111" />
+              <path class="ex-spine" d="M0 113V133" />
+              <rect class="pad" x="-34" y="138" width="31" height="13" rx="5" />
+              <rect class="pad" x="3" y="138" width="31" height="13" rx="5" />
+            </>
+          )}
+        </>
+      )}
+
+      {(view === 'side' ? [1] : sides).map(sign => (
+        <g transform={`scale(${sign} 1)`}>
+          {view !== 'side' && (
+            <g class="pd-grip">
+              <path class="ex-equip-line" d="M0 0L-6 7L20 14L29 12" />
+              <path class="ex-bar-shaft" d="M0 0L6 7L27 10L37 8" opacity=".74" />
+              <path class="ex-bar-shaft pd-grip-accent" d="M0 0Q-8 8 -4 14L0 17H6" />
+              {view === 'front' && (
+                <path class="pd-arrow" d="M29 24L10 19M13 23L10 19L15 17" />
+              )}
+              <circle class="ex-equip-frame" r="4.2" />
+              <circle class="ex-joint" r="1.8" />
+            </g>
+          )}
+          <g class="pd-arm">
+            <path class="ex-body pd-upper" d="M-1 -6C9 -8 25 -6 39 -4V4C25 6 9 8 -1 6Q-10 0 -1 -6Z" />
+            <path class="ex-body pd-fore" d="M-1 -4.4Q11 -6 39 -3V3Q11 6 -1 4.4Q-6 0 -1 -4.4Z" />
+            <circle class="ex-joint pd-shoulder" r="2.5" />
+            <g class="pd-elbow">
+              <circle class="ex-body" r="4" />
+              <circle class="ex-joint" r="1.8" />
+            </g>
+            <g class="pd-hand">
+              <circle class="ex-body" r="5" />
+              <circle class="ex-joint" r="2" />
+            </g>
+          </g>
+        </g>
+      ))}
+    </g>
+  </svg>
+))}
+
+<style>
+  @property --mid-pulldown {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes plate-pull {
+    0%, 6%, 96%, 100% { --mid-pulldown: 0; }
+    42%, 54% { --mid-pulldown: 1; }
+  }
+
+  :global([data-anim="plate-loaded-lat-pulldown"] .exercise-svg-frame) {
+    animation: plate-pull 3.4s ease-in-out infinite;
+  }
+
+  .pulldown {
+    --pull: var(--mid-pulldown, 1);
+    /* Side projection in SVG units. The upper arm pivots at (246,56).
+       The bent grip hangs from its free end. z is distance from the centre. */
+    --tilt: calc(18.8deg - 30.8deg * var(--pull));
+    --hx: calc(246 - 140 * cos(var(--tilt)));
+    --hy: calc(56 - 140 * sin(var(--tilt)));
+    --hz: calc(17 + 15 * var(--pull));
+    --wx: calc(var(--hx) + 5);
+    --wy: calc(var(--hy) + 17);
+
+    /* Triangle from the counterarm tip to the lower pivot (300,177)
+       and the link pin. Keep the connecting link at its rest length. */
+    --tip-x: calc(246 + 45 * cos(var(--tilt)));
+    --tip-y: calc(56 + 45 * sin(var(--tilt)));
+    --vx: calc(300 - var(--tip-x));
+    --vy: calc(177 - var(--tip-y));
+    --distance: hypot(var(--vx), var(--vy));
+    --lift: calc(atan2(var(--vy), var(--vx)) - acos(
+      (var(--distance) * var(--distance) + 60 * 60 - 108.26525 * 108.26525) / (120 * var(--distance))
+    ));
+
+    /* Two 39-unit arm segments. Project out lateral differences before
+       solving the elbow in the side plane, then reuse it for both cameras. */
+    --lean: calc(-10deg - 8deg * var(--pull));
+    --sx: calc(106 + 54 * sin(var(--lean)));
+    --sy: calc(154 - 54 * cos(var(--lean)));
+    --ez: calc(22 + 19 * var(--pull) + 4 * sin(180deg * var(--pull)));
+    --upper-z: calc(var(--ez) - 25);
+    --fore-z: calc(var(--ez) - var(--hz));
+    --upper-length: sqrt(39 * 39 - var(--upper-z) * var(--upper-z));
+    --dx: calc(var(--wx) - var(--sx));
+    --dy: calc(var(--wy) - var(--sy));
+    --reach: hypot(var(--dx), var(--dy));
+    --angle: calc(atan2(var(--dy), var(--dx)) + acos(
+      (var(--reach) * var(--reach) + var(--fore-z) * var(--fore-z) - var(--upper-z) * var(--upper-z))
+      / (2 * var(--reach) * var(--upper-length))
+    ));
+    --ex: calc(var(--sx) + var(--upper-length) * cos(var(--angle)));
+    --ey: calc(var(--sy) + var(--upper-length) * sin(var(--angle)));
+  }
+
+  .pad {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-plate-stroke);
+    stroke-width: 1.55;
+  }
+  .pd-body { fill: var(--surface-elevated); }
+  .pd-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pd-grip-accent {
+    stroke: var(--accent);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+  .pd-trunk {
+    transform-origin: 106px 154px;
+    transform: rotate(var(--lean));
+  }
+  .pd-blade { transform: translateY(calc(4px * (var(--pull) - 1))); }
+  .pd-beam { transform: rotate(var(--tilt)); }
+  .pd-loader { transform: rotate(var(--lift)); }
+  .pd-link {
+    transform: translate(calc(1px * var(--tip-x)), calc(1px * var(--tip-y)))
+      rotate(atan2(var(--vy) - 60 * sin(var(--lift)), var(--vx) - 60 * cos(var(--lift))));
+  }
+  .pd-far-beam {
+    transform: translate(44px, 56px) rotate(atan2(var(--hy) - 56, var(--hz) - 44))
+      scaleX(calc(hypot(var(--hy) - 56, var(--hz) - 44) / 46));
+  }
+  .pd-plate-edge { transform: translateY(calc(1px * (177 - 94 * sin(var(--lift))))); }
+  .pd-grip { transform: translate(calc(1px * var(--hz)), calc(1px * var(--hy))); }
+  [data-view-panel="side"] .pd-grip {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  .pd-arm {
+    --shoulder: 25;
+    --elbow: var(--ez);
+    --hand: var(--hz);
+    --ux: calc(var(--elbow) - var(--shoulder));
+    --uy: calc(var(--ey) - var(--sy));
+    --fx: calc(var(--hand) - var(--elbow));
+    --fy: calc(var(--wy) - var(--ey));
+    --shoulder-pos: translate(calc(1px * var(--shoulder)), calc(1px * var(--sy)));
+    --elbow-pos: translate(calc(1px * var(--elbow)), calc(1px * var(--ey)));
+  }
+  [data-view-panel="side"] .pd-arm {
+    --shoulder: var(--sx);
+    --elbow: var(--ex);
+    --hand: var(--wx);
+  }
+  .pd-upper {
+    transform: var(--shoulder-pos) rotate(atan2(var(--uy), var(--ux)))
+      scaleX(calc(hypot(var(--ux), var(--uy)) / 39));
+  }
+  .pd-fore {
+    transform: var(--elbow-pos) rotate(atan2(var(--fy), var(--fx)))
+      scaleX(calc(hypot(var(--fx), var(--fy)) / 39));
+  }
+  .pd-shoulder { transform: var(--shoulder-pos); }
+  .pd-elbow { transform: var(--elbow-pos); }
+  .pd-hand { transform: translate(calc(1px * var(--hand)), calc(1px * var(--wy))); }
+</style>

@@ -1,0 +1,14 @@
+---
+import type { ExerciseAnimationId } from '../../data/fitness';
+import SeatedAbCrunch from './SeatedAbCrunch.astro';
+import WeightedLegRaise from './WeightedLegRaise.astro';
+
+interface Props {
+  id: ExerciseAnimationId;
+}
+
+const { id } = Astro.props;
+---
+
+{id === 'plate-loaded-leg-raise' && <WeightedLegRaise />}
+{id === 'plate-loaded-ab-crunch' && <SeatedAbCrunch />}

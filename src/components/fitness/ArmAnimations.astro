@@ -1,0 +1,498 @@
+---
+import type { ExerciseAnimationId } from '../../data/fitness';
+import TricepsPushdown from './TricepsPushdown.astro';
+import LyingEZTricepsExtension from './LyingEZTricepsExtension.astro';
+
+interface Props {
+  id: ExerciseAnimationId;
+}
+
+const { id } = Astro.props;
+const sides = [1, -1];
+---
+
+{id === 'cable-triceps-pushdown' && <TricepsPushdown />}
+{id === 'lying-ez-bar-triceps-extension' && <LyingEZTricepsExtension />}
+
+{
+  id === 'seated-machine-arm-curl' && (
+    <>
+      {/* VIEW 1: Side Profile (48 deg Preacher Pad, Cam Aligned with Elbow, Weight Stack Tower) */}
+      <svg
+        class="exercise-svg arm-curl is-active-view"
+        data-view-panel="side"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="ac-side-glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="4.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="ac-side-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+          <clipPath id="ac-stack-clip">
+            <rect x="64" y="34" width="36" height="158" />
+          </clipPath>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+        {/* Rear/Side Selectorized Weight Stack Tower + Rising Active Plates */}
+        <path class="ex-equip-frame" d="M58 22H106V200H58Z" opacity="0.45" />
+        <path class="ex-equip-line" d="M58 22V200M106 22V200M52 200H236" />
+        <circle class="ex-equip-frame" cx="82" cy="34" r="6" />
+        <circle class="ex-joint" cx="82" cy="34" r="2" />
+        <rect class="ex-equip-frame" x="67" y="156" width="30" height="36" rx="2" opacity="0.45" />
+        <g clip-path="url(#ac-stack-clip)">
+          <g class="ac-side-stack">
+            <line class="ex-cable" x1="82" y1="34" x2="82" y2="124" />
+            <rect class="ex-plate" x="67" y="124" width="30" height="28" rx="2.5" />
+            <path class="ex-equip-line" d="M67 133H97M67 142H97" />
+            <circle class="ex-joint" cx="82" cy="138" r="2" />
+          </g>
+        </g>
+
+        {/* Machine Base, Seat, Angled 48 deg Preacher Arm Pad & Footrests */}
+        <rect class="ex-equip-frame" x="122" y="148" width="44" height="10" rx="4" />
+        <path class="ex-equip-line" d="M144 158V200M188 122V200M176 200H202" />
+        {/* Angled Preacher Pad Supporting Upper Arm/Triceps */}
+        <path class="ex-equip-frame" d="M161 92L171 84L198 118L188 126Z" />
+        <circle class="ex-equip-frame" cx="186.1" cy="119.2" r="7" />
+
+        {/* Curl Arc Cue */}
+        <path class="ex-cue-guide" d="M226 144A46 46 0 0 0 214 82" />
+        <path class="ac-arrow" d="M219 86L214 82L211 88" />
+        <text class="ex-svg-tag" x="240" y="114" text-anchor="start">ELBOW PIVOT ↺</text>
+
+        {/* Seated Athlete Leaning Slightly Forward Over Preacher Pad */}
+        <path
+          class="ex-body"
+          d="M126 142C146 141 168 144 184 150C189 152 188 160 180 161C162 160 142 156 124 152Z"
+        />
+        <path
+          class="ex-body"
+          d="M184 152C187 166 189 180 190 193L180 194C178 180 175 166 174 156Z"
+        />
+        <path class="ex-body" d="M179 193H193L204 196C206 197 206 199 204 200H178Z" />
+
+        <path
+          class="ex-body"
+          d="M132 76C144 74 158 82 161 95C161 108 152 128 146 146H124C124 126 126 98 132 76Z"
+        />
+        <path class="ex-body" d="M141 64L151 67L149 78H139Z" />
+        <circle class="ex-body" cx="151" cy="56" r="11.5" />
+
+        {/* Upper Arm Pressed Firmly onto 48 deg Preacher Pad (S=(158,88) -> E=(186.1,119.2)) */}
+        <g transform="translate(158 88) rotate(48)">
+          <path
+            class="ex-body"
+            d="M-3 -6C11 -7 29 -5.5 41 -4.4C43.5 -2 43.5 2 41 4.4C29 5.5 11 7 -3 6C-5 3 -5 -3 -3 -6Z"
+          />
+          {/* TARGET GLOWING MUSCLE: Biceps Brachii Peak on Front/Top of Upper Arm */}
+          <g class="ac-muscle-glow">
+            <path
+              class="ex-muscle-aura"
+              filter="url(#ac-side-glow)"
+              d="M6 -7.5C15 -11.5 28 -10.5 34 -4.5C28 -1.5 14 -1.5 6 -4.5Z"
+            />
+            <path
+              class="ex-muscle-core"
+              fill="url(#ac-side-grad)"
+              d="M6 -7.5C15 -11.5 28 -10.5 34 -4.5C28 -1.5 14 -1.5 6 -4.5Z"
+            />
+            <path class="ex-muscle-fiber" d="M10 -5.5Q20 -8 29 -4.8" />
+          </g>
+          <circle class="ex-flash-ring ac-flash-ring" cx="20" cy="-6" r="11" />
+        </g>
+
+        {/* White U-Shaped Machine Lever + Rotating Forearm & Grip Around Elbow Pivot E=(186.1,119.2) */}
+        <g transform="translate(186.1 119.2)">
+          <g class="ac-side-arm">
+            <path class="ac-lever-white" d="M0 0L40 0" />
+            <path class="ac-lever-shine" d="M4 0H36" />
+            <path
+              class="ex-body"
+              d="M-2.5 -4.6C9 -5.2 28 -3.8 39 -2.8C41 -1 41 1 39 2.8C28 3.8 9 5.2 -2.5 4.6C-4.5 2 -4.5 -2 -2.5 -4.6Z"
+            />
+            {/* Pivoting Angled Black Grip Handle */}
+            <path class="ex-bar-shaft" d="M40 0L46 -7" />
+            <circle class="ex-body" cx="40" cy="0" r="4.8" />
+            <circle class="ex-joint" cx="40" cy="0" r="1.8" />
+          </g>
+          <circle class="ex-equip-frame" cx="0" cy="0" r="4.8" />
+          <circle class="ex-joint" cx="0" cy="0" r="2" />
+        </g>
+        <circle class="ex-joint" cx="158" cy="88" r="2.4" />
+      </svg>
+
+      {/* VIEW 2: Front View (Exact Silhouette of User Photo: Preacher Pad, White U-Frame, Central Swivel & Angled Grips) */}
+      <svg
+        class="exercise-svg arm-curl"
+        data-view-panel="front"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="ac-front-glow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="4.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="ac-front-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+        {/* Left-Side Weight Stack Tower (Matching Photo Background) & Machine Base */}
+        <rect class="ex-equip-frame" x="48" y="34" width="44" height="156" rx="5" opacity="0.45" />
+        <path class="ex-equip-line" d="M56 124H84M56 134H84M56 144H84" opacity="0.4" />
+        <path class="ex-equip-frame" d="M120 186H240L248 202H112Z" opacity="0.65" />
+        <path class="ex-equip-line" d="M180 124V188M136 112V188M224 112V188" />
+        <text class="ex-svg-tag" x="180" y="21" text-anchor="middle">PREACHER PAD · ARM CURL</text>
+
+        {/* Seated Athlete Behind Preacher Pad */}
+        <path class="ex-body" d="M148 134H212L218 152H142Z" />
+        <path class="ex-body" d="M138 148C134 162 134 176 138 190H154C155 178 156 164 158 150Z" />
+        <path class="ex-body" d="M222 148C226 162 226 176 222 190H206C205 178 204 164 202 150Z" />
+        <path class="ex-body" d="M134 190H154V198H132C132 193 133 190 134 190Z" />
+        <path class="ex-body" d="M206 190H226C227 190 228 193 228 198H206Z" />
+
+        <path
+          class="ex-body"
+          d="M150 66C160 60 200 60 210 66C214 78 210 98 204 112H156C150 98 146 78 150 66Z"
+        />
+        <rect class="ex-body" x="174" y="52" width="12" height="10" rx="3" />
+        <circle class="ex-body" cx="180" cy="42" r="11.5" />
+
+        {/* Wide Contoured Black Preacher Arm Pad with Side Bolsters (Matches Photo!) */}
+        <path class="ex-equip-frame" d="M128 84Q180 78 232 84L224 122Q180 128 136 122Z" />
+        <rect class="ex-equip-frame" x="116" y="78" width="14" height="38" rx="5" />
+        <rect class="ex-equip-frame" x="230" y="78" width="14" height="38" rx="5" />
+
+        {/* Upper Arms Resting Forward on Preacher Pad + Glowing Biceps */}
+        {sides.map((sign) => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            <path
+              class="ex-body"
+              d="M27 72L42 104C44 109 40 114 34 113L18 82Z"
+            />
+            <g class="ac-muscle-glow">
+              <path
+                class="ex-muscle-aura"
+                filter="url(#ac-front-glow)"
+                d="M24 79C32 78 39 86 38 97C36 104 28 105 24 99C22 93 22 85 24 79Z"
+              />
+              <path
+                class="ex-muscle-core"
+                fill="url(#ac-front-grad)"
+                d="M24 79C32 78 39 86 38 97C36 104 28 105 24 99C22 93 22 85 24 79Z"
+              />
+              <path class="ex-muscle-fiber" d="M27 84Q31 90 32 97" />
+            </g>
+            <circle class="ex-flash-ring ac-flash-ring" cx="31" cy="91" r="10" />
+            <circle class="ex-body" cx="36" cy="108" r="4.6" />
+            <circle class="ex-joint" cx="36" cy="108" r="2.1" />
+          </g>
+        ))}
+
+        {/* Curling White U-Bar + Central Twin-Swivel Hub + Twin Angled Grips + Forearms */}
+        <g class="ac-front-curl">
+          {/* Outer White U-Shaped Lever Frame */}
+          <path class="ac-lever-white" d="M-98 -2Q-92 22 -52 24H52Q92 22 98 -2" />
+          <path class="ac-lever-shine" d="M-94 -2Q-88 19 -50 21H50Q88 19 94 -2" />
+          {/* Central Twin-Swivel Hub & Angled Black Handles */}
+          <rect class="ex-equip-frame" x="-14" y="17" width="28" height="12" rx="4" />
+          <path class="ex-bar-shaft" d="M-9 22V6Q-9 0 -18 0H-74M9 22V6Q9 0 18 0H74" />
+        </g>
+
+        {sides.map((sign) => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            <path class="ex-cue-guide" d="M62 142V96" />
+            <path class="ac-arrow" d="M58 102L62 96L66 102" />
+            <g class="ac-front-arm">
+              <path
+                class="ex-body ac-front-fore"
+                d="M-2.5 -4.6C10 -5.4 28 -4 38 -3C40 -1 40 1 38 3C28 4 10 5.4 -2.5 4.6C-4.5 2 -4.5 -2 -2.5 -4.6Z"
+              />
+              <g class="ac-front-hand">
+                <circle class="ex-body" cx="0" cy="0" r="5.2" />
+                <circle class="ex-joint" cx="0" cy="0" r="1.9" />
+              </g>
+            </g>
+          </g>
+        ))}
+      </svg>
+
+      {/* VIEW 3: Supinated / Angled EZ-Style Grip Close-Up (Matches User Photo Handle Geometry!) */}
+      <svg
+        class="exercise-svg arm-curl"
+        data-view-panel="grip"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id="ac-grip-window">
+            <rect x="12" y="12" width="336" height="196" rx="6" />
+          </clipPath>
+        </defs>
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+        <g clip-path="url(#ac-grip-window)">
+          <text class="ex-svg-tag" x="180" y="26" text-anchor="middle">SUPINATED · SWIVEL GRIPS</text>
+          <path class="ex-cue-guide" d="M180 156V84" />
+          <path class="ac-arrow" d="M175 90L180 84L185 90" />
+
+          <g class="ac-grip-stage">
+            {/* White U-Frame + Central Machined Twin-Swivel Hub + Twin Angled Black Curl Handles */}
+            <path class="ac-lever-white" d="M44 4Q52 38 112 40H248Q308 38 316 4" />
+            <path class="ac-lever-shine" d="M48 4Q56 34 114 36H246Q304 34 312 4" />
+            <rect class="ac-hub" x="155" y="28" width="50" height="22" rx="7" />
+            <path class="ac-shine" d="M161 32H199" />
+            <circle class="ac-bolt" cx="161" cy="39" r="1.4" />
+            <circle class="ac-bolt" cx="199" cy="39" r="1.4" />
+            <circle class="ac-hub-ring" cx="171" cy="39" r="5" />
+            <circle class="ac-hub-ring" cx="189" cy="39" r="5" />
+            <circle class="ex-joint" cx="171" cy="39" r="2.2" />
+            <circle class="ex-joint" cx="189" cy="39" r="2.2" />
+
+            {/* Brushed metal arms + knurled black rubber grip sleeves with end collars */}
+            <path class="ac-handle-bar" d="M171 35V12Q171 2 156 2H56" />
+            <path class="ac-handle-bar" d="M189 35V12Q189 2 204 2H304" />
+            <rect class="ac-rubber" x="64" y="-5" width="78" height="14" rx="4" />
+            <rect class="ac-rubber" x="218" y="-5" width="78" height="14" rx="4" />
+            <path class="ac-shine" d="M68 -1H138M222 -1H292" />
+            <path class="ac-knurl" d="M74 -4V8M80 -4V8M126 -4V8M132 -4V8M228 -4V8M234 -4V8M280 -4V8M286 -4V8" />
+            <rect class="ac-hub" x="58" y="-7" width="6" height="18" rx="1.5" />
+            <rect class="ac-hub" x="296" y="-7" width="6" height="18" rx="1.5" />
+
+            {/* Mirrored Sculpted Supinated Hands (Palms Up, 4 Rounded Fingers Curled Over Top, Outer Thumb) */}
+            {sides.map((sign) => (
+              <g transform={`translate(180 0) scale(${sign} 1)`}>
+                <g transform="translate(76 2) rotate(-6)">
+                  {/* Forearm extending back toward elbows on preacher pad */}
+                  <path class="ex-body ac-skin" d="M-15 24L-25 128H24L15 24Z" />
+                  {/* Subtle wrist tendons & creases */}
+                  <path class="ac-crease" d="M-6 36L-9 76M6 36L8 74" />
+                  <path class="ac-accent" d="M-13 30Q0 35 13 30" />
+                  <path class="ac-crease" d="M-11 36Q0 40 11 36" />
+
+                  {/* Sculpted palm facing upward (supinated grip) */}
+                  <path
+                    class="ex-body ac-skin"
+                    d="M-21 4Q-23 23 -12 27Q0 30 12 27Q23 23 21 4L19 -5H-19Z"
+                  />
+                  {/* Palm life line & thenar pad crease */}
+                  <path class="ac-crease" d="M-15 11Q-4 8 15 12" />
+                  <path class="ac-crease" d="M6 12Q13 17 11 25" />
+
+                  {/* Four individually proportioned rounded curled fingers */}
+                  <path class="ex-body ac-skin" d="M-19 -2Q-20 -11 -14 -11Q-9 -11 -9 -2V4H-19Z" />
+                  <path class="ex-body ac-skin" d="M-9 -3Q-9 -13 -3 -13Q3 -13 3 -3V5H-9Z" />
+                  <path class="ex-body ac-skin" d="M2 -3Q2 -14 8 -14Q13 -14 13 -3V5H2Z" />
+                  <path class="ex-body ac-skin" d="M12 -1Q12 -10 17 -10Q22 -10 21 -1V4H12Z" />
+                  {/* Finger joint creases & rounded tip accents */}
+                  <path class="ac-crease" d="M-17 -5H-11M-7 -6H1M4 -7H11M14 -4H19" />
+                  <path class="ac-crease" d="M-16 1H-12M-6 2H0M5 2H10M15 1H18" />
+
+                  {/* Sculpted thumb wrapping around outer/top edge */}
+                  <path
+                    class="ex-body ac-skin"
+                    d="M17 10Q28 7 30 -3Q30 -10 23 -10Q18 -10 14 -3L13 5Z"
+                  />
+                  <path class="ac-crease" d="M21 -5Q24 -2 23 3" />
+                </g>
+              </g>
+            ))}
+          </g>
+        </g>
+      </svg>
+    </>
+  )
+}
+
+<style>
+  @property --mid-arm-curl {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes arm-curl-rep {
+    0%, 6%, 96%, 100% { --mid-arm-curl: 0; }
+    42%, 54% { --mid-arm-curl: 1; }
+  }
+
+  :global([data-anim="seated-machine-arm-curl"] .exercise-svg-frame) {
+    animation: arm-curl-rep 3.4s ease-in-out infinite;
+  }
+
+  .arm-curl {
+    --curl: var(--mid-arm-curl, 1);
+  }
+
+  .ac-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ac-lever-white {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ac-lever-shine {
+    stroke: var(--surface-elevated);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.78;
+  }
+
+  .ac-handle-bar {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ac-skin {
+    fill: var(--surface-elevated);
+  }
+
+  .ac-hub {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.6;
+  }
+
+  .ac-hub-ring {
+    stroke: var(--accent);
+    stroke-width: 1.1;
+    opacity: 0.7;
+  }
+
+  .ac-bolt {
+    fill: var(--ex-bar-stroke);
+  }
+
+  .ac-rubber {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .ac-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    opacity: 0.65;
+  }
+
+  .ac-knurl {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1;
+    opacity: 0.5;
+  }
+
+  .ac-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .ac-accent {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .ac-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--curl));
+  }
+
+  .ac-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--curl)));
+    transform: scale(calc(0.76 + 0.52 * var(--curl)));
+  }
+
+  /* View 1 (Side): Forearm & U-bar rotate around elbow pivot (186.1, 119.2) from +32 deg to -54 deg */
+  .ac-side-stack {
+    transform: translateY(calc(-26px * var(--curl)));
+  }
+
+  .ac-side-arm {
+    transform-origin: 0px 0px;
+    transform: rotate(calc(32deg - 86deg * var(--curl)));
+  }
+
+  /* View 2 (Front): U-bar curls upward toward chest/shoulders with 3D perspective scale */
+  .ac-front-curl {
+    --cy: calc(136 - 42 * var(--curl));
+    --cs: calc(0.92 + 0.16 * var(--curl));
+    transform: translate(180px, calc(1px * var(--cy))) scale(var(--cs));
+  }
+
+  .ac-front-arm {
+    --cs: calc(0.92 + 0.16 * var(--curl));
+    --hx: calc(50 * var(--cs));
+    --hy: calc(136 - 42 * var(--curl));
+    --dx: calc(var(--hx) - 36);
+    --dy: calc(var(--hy) - 108);
+    --len: hypot(var(--dx), var(--dy));
+    --ang: atan2(var(--dy), var(--dx));
+  }
+
+  .ac-front-fore {
+    transform: translate(36px, 108px) rotate(var(--ang)) scaleX(calc(var(--len) / 39));
+  }
+
+  .ac-front-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy))) scale(var(--cs));
+  }
+
+  /* View 3 (Grip Close-Up) */
+  .ac-grip-stage {
+    transform: translateY(calc(134px - 44px * var(--curl)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="seated-machine-arm-curl"] .exercise-svg-frame) {
+      animation: none;
+      --mid-arm-curl: 1;
+    }
+    .ac-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

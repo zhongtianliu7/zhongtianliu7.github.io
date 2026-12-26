@@ -1,0 +1,443 @@
+---
+const sides = [1, -1];
+---
+
+{/* VIEW 1: Front View (Exact Match to Photo 2: Dual Side Weight Towers, Blue Converging Overhead Arms & Wide Grips) */}
+<svg
+  class="exercise-svg conv-shldr is-active-view"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="csp-front-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="csp-front-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <clipPath id="csp-stack-clip">
+      <rect x="108" y="84" width="32" height="108" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Dual Side Selectorized Weight Stack Towers + Central Backrest/Seat (Matches Photo 2!) */}
+  {sides.map((sign) => (
+    <g transform={`translate(180 0) scale(${sign} 1)`}>
+      <rect class="ex-equip-frame" x="104" y="72" width="38" height="128" rx="4" opacity="0.52" />
+      <rect class="ex-equip-frame" x="110" y="160" width="26" height="32" rx="2" opacity="0.45" />
+      <g clip-path="url(#csp-stack-clip)">
+        <g class="csp-front-stack">
+          <rect class="ex-plate" x="110" y="130" width="26" height="26" rx="2" />
+          <path class="ex-equip-line" d="M110 138H136M110 147H136" />
+        </g>
+      </g>
+      {/* Overhead Blue Converging Lever Arm & Black Curved Grip (Anchored to Tower Pivot (84,56)!) */}
+      <path class="ex-cue-guide" d="M56 82Q50 56 42 34" />
+      <path class="csp-arrow" d="M39 40L42 34L47 39" />
+      <g class="csp-fr-arm">
+        <path class="csp-lever-blue csp-fr-lever" d="M0 0L38 0" />
+        <g class="csp-fr-grip">
+          <path class="ex-bar-shaft" d="M8 0H-18" />
+        </g>
+      </g>
+      <path class="ex-equip-frame" d="M104 76L84 56" stroke-width="4" />
+      <circle class="ex-equip-frame" cx="84" cy="56" r="5" />
+      <circle class="ex-joint" cx="84" cy="56" r="2" />
+    </g>
+  ))}
+
+  <rect class="ex-equip-frame" x="156" y="76" width="48" height="74" rx="6" />
+  <rect class="ex-equip-frame" x="154" y="150" width="52" height="11" rx="4" />
+  <path class="ex-equip-line" d="M180 161V202M96 196H264" />
+  <text class="ex-svg-tag" x="180" y="21" text-anchor="middle">CONVERGING OVERHEAD ↑</text>
+
+  {/* Seated Athlete Facing Forward */}
+  <path class="ex-body" d="M156 144H204L214 158H146Z" />
+  <path class="ex-body" d="M142 156C138 168 138 182 142 194H156C157 182 158 168 160 158Z" />
+  <path class="ex-body" d="M218 156C222 168 222 182 218 194H204C203 182 202 168 200 158Z" />
+  <path class="ex-body" d="M138 194H157V201H135C135 197 136 194 138 194Z" />
+  <path class="ex-body" d="M203 194H222C224 194 225 197 225 201H203Z" />
+
+  <path
+    class="ex-body"
+    d="M154 102C163 95 197 95 206 102C210 114 206 134 200 146H160C154 134 150 114 154 102Z"
+  />
+  <rect class="ex-body" x="174" y="86" width="12" height="11" rx="3" />
+  <circle class="ex-body" cx="180" cy="75" r="11.5" />
+
+  {/* Mirrored Pure-CSS 2-Link IK Arms + TARGET GLOWING MUSCLES: Anterior & Lateral Deltoids */}
+  {sides.map((sign) => (
+    <g transform={`translate(180 0) scale(${sign} 1)`}>
+      <g class="csp-fr-arm">
+        <path
+          class="ex-body csp-fr-upper"
+          d="M-3 -5.5C10 -6.2 28 -5 40 -4.2C42.5 -2 42.5 2 40 4.2C28 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+        />
+        <path
+          class="ex-body csp-fr-fore"
+          d="M-2.5 -4.4C10 -5 28 -3.6 39 -2.8C41 -1 41 1 39 2.8C28 3.6 10 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+        />
+        <g class="csp-fr-elbow">
+          <circle class="ex-body" cx="0" cy="0" r="4.5" />
+          <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+        </g>
+        <g class="csp-fr-hand">
+          <circle class="ex-body" cx="0" cy="0" r="4.8" />
+          <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+        </g>
+      </g>
+
+      <g class="csp-muscle-glow">
+        <path
+          class="ex-muscle-aura"
+          filter="url(#csp-front-glow)"
+          d="M19 99C29 98 35 105 34 116C31 122 23 123 19 117C18 111 18 104 19 99Z"
+        />
+        <path
+          class="ex-muscle-core"
+          fill="url(#csp-front-grad)"
+          d="M19 99C29 98 35 105 34 116C31 122 23 123 19 117C18 111 18 104 19 99Z"
+        />
+        <path class="ex-muscle-fiber" d="M22 103Q27 106 29 112M21 109Q25 113 26 118" />
+      </g>
+      <circle class="ex-flash-ring csp-flash-ring" cx="26" cy="109" r="11" />
+      <circle class="ex-joint" cx="25" cy="108" r="2.4" />
+    </g>
+  ))}
+</svg>
+
+{/* VIEW 2: Side Profile (Matches Photo 3 Machine Placard: 76 deg Inclined Bench, Overhead Arch & Pivot Arm) */}
+<svg
+  class="exercise-svg conv-shldr"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="csp-side-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="csp-side-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Machine Overhead Arch Frame & 76 deg Adjustable Seat (Directly Inspired by Photo 3 Placard!) */}
+  <path class="ex-equip-frame" d="M98 202V46Q98 24 124 24H180L178 34H126Q108 34 108 48V202Z" />
+  <path class="ex-equip-frame" d="M120 80L132 77L146 152L134 155Z" />
+  <rect class="ex-equip-frame" x="136" y="152" width="46" height="10" rx="4" />
+  <path class="ex-equip-line" d="M148 162V202M174 162V202M86 202H214" />
+
+  {/* Forward-Upward Arc Cue */}
+  <path class="ex-cue-guide" d="M196 86Q194 60 184 38" />
+  <path class="csp-arrow" d="M180 44L184 38L189 43" />
+  <text class="ex-svg-tag" x="208" y="64" text-anchor="start">ARC OVERHEAD ↑</text>
+
+  {/* Seated Athlete Facing Right */}
+  <path
+    class="ex-body"
+    d="M144 144C166 143 188 146 206 152C211 154 210 162 202 163C182 162 160 158 142 154Z"
+  />
+  <path
+    class="ex-body"
+    d="M206 154C210 168 213 182 215 194L205 195C202 181 198 168 196 158Z"
+  />
+  <path class="ex-body" d="M204 194H218L229 197C231 198 231 200 229 201H203Z" />
+
+  <path
+    class="ex-body"
+    d="M136 94C148 91 162 97 166 110C169 122 165 140 162 154H140C137 136 135 114 136 94Z"
+  />
+  <path class="ex-body" d="M142 82L152 83L152 94H142Z" />
+  <circle class="ex-body" cx="149" cy="73" r="11.5" />
+
+  {/* TARGET GLOWING MUSCLE: Anterior & Lateral Deltoid */}
+  <g class="csp-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#csp-side-glow)"
+      d="M147 97C159 96 167 103 166 114C164 122 155 124 149 118C145 112 145 103 147 97Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#csp-side-grad)"
+      d="M147 97C159 96 167 103 166 114C164 122 155 124 149 118C145 112 145 103 147 97Z"
+    />
+    <path class="ex-muscle-fiber" d="M152 101Q156 107 157 115M158 103Q161 108 162 114" />
+  </g>
+  <circle class="ex-flash-ring csp-flash-ring" cx="156" cy="108" r="12" />
+
+  {/* Overhead Pivoting Blue Lever Arm + Handle */}
+  <g class="csp-side-arm">
+    <path class="csp-lever-blue csp-side-lever" d="M0 0L46 0" />
+    <path
+      class="ex-body csp-side-upper"
+      d="M-3 -5.5C10 -6.2 27 -5 38 -4.2C40.5 -2 40.5 2 38 4.2C27 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+    />
+    <path
+      class="ex-body csp-side-fore"
+      d="M-2.5 -4.4C9 -5 27 -3.6 37 -2.8C39 -1 39 1 37 2.8C27 3.6 9 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+    />
+    <g class="csp-side-elbow">
+      <circle class="ex-body" cx="0" cy="0" r="4.5" />
+      <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+    </g>
+    <g class="csp-side-hand">
+      <circle class="ex-body" cx="0" cy="0" r="4.8" />
+      <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+    </g>
+  </g>
+  <circle class="ex-equip-frame" cx="122" cy="54" r="5" />
+  <circle class="ex-joint" cx="122" cy="54" r="2" />
+  <circle class="ex-joint" cx="156" cy="106" r="2.4" />
+</svg>
+
+{/* VIEW 3: Top-Down Overhead View (Converging Scapular-Plane Overhead Press) */}
+<svg
+  class="exercise-svg conv-shldr"
+  data-view-panel="top"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="csp-top-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="csp-top-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  {/* Left/Right Weight Stack Towers, Seat & Backrest Overhead */}
+  <rect class="ex-equip-frame" x="48" y="84" width="32" height="52" rx="4" opacity="0.52" />
+  <rect class="ex-equip-frame" x="280" y="84" width="32" height="52" rx="4" opacity="0.52" />
+  <rect class="ex-equip-frame" x="154" y="64" width="52" height="26" rx="6" opacity="0.6" />
+  <rect class="ex-equip-frame" x="150" y="114" width="60" height="30" rx="7" opacity="0.45" />
+  <text class="ex-svg-tag" x="180" y="23" text-anchor="middle">SCAPULAR PLANE · CONVERGE</text>
+
+  {/* Athlete Overhead (Facing Down +Y) */}
+  <path
+    class="ex-body"
+    d="M150 96C162 89 198 89 210 96C215 105 212 118 202 124H158C148 118 145 105 150 96Z"
+  />
+  <circle class="ex-body" cx="180" cy="102" r="13" />
+
+  {sides.map((sign) => (
+    <g transform={`translate(180 0) scale(${sign} 1)`}>
+      <path class="ex-cue-guide" d="M58 118Q50 112 42 106" />
+      <g class="csp-top-group">
+        <path class="csp-lever-blue" d="M84 102L58 118" />
+        <path class="ex-bar-shaft" d="M62 118H40" />
+        <path
+          class="ex-body csp-top-arm"
+          d="M28 102L56 118"
+        />
+      </g>
+
+      <g class="csp-muscle-glow">
+        <path
+          class="ex-muscle-aura"
+          filter="url(#csp-top-glow)"
+          d="M20 92C31 92 37 99 36 109C33 116 24 117 20 112C19 105 19 98 20 92Z"
+        />
+        <path
+          class="ex-muscle-core"
+          fill="url(#csp-top-grad)"
+          d="M20 92C31 92 37 99 36 109C33 116 24 117 20 112C19 105 19 98 20 92Z"
+        />
+        <path class="ex-muscle-fiber" d="M23 98Q29 100 33 104M23 106Q28 108 31 110" />
+      </g>
+      <circle class="ex-flash-ring csp-flash-ring" cx="28" cy="104" r="11" />
+      <circle class="ex-joint" cx="28" cy="104" r="2.4" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  @property --mid-conv-shldr {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes conv-shldr-rep {
+    0%, 6%, 96%, 100% { --mid-conv-shldr: 0; }
+    42%, 54% { --mid-conv-shldr: 1; }
+  }
+
+  :global([data-anim="selectorized-shoulder-press"] .exercise-svg-frame) {
+    animation: conv-shldr-rep 3.4s ease-in-out infinite;
+  }
+
+  .conv-shldr {
+    --press: var(--mid-conv-shldr, 1);
+  }
+
+  .csp-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .csp-lever-blue {
+    stroke: color-mix(in srgb, var(--accent) 62%, #1648bb);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .csp-lever-shine {
+    stroke: var(--surface-elevated);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: 0.72;
+  }
+
+  .csp-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--press));
+  }
+
+  .csp-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--press)));
+    transform: scale(calc(0.76 + 0.52 * var(--press)));
+  }
+
+  .csp-front-stack {
+    transform: translateY(calc(-24px * var(--press)));
+  }
+
+  /* View 1 (Front): Anchor at tower pivot (84,56), S=(25,108), H=(56->42, 82->34), L1=L2=40 */
+  .csp-fr-arm {
+    --hx: calc(56 - 14 * var(--press));
+    --hy: calc(82 - 48 * var(--press));
+    --dx: calc(var(--hx) - 25);
+    --dy: calc(var(--hy) - 108);
+    --d: hypot(var(--dx), var(--dy));
+    --th1: calc(atan2(var(--dy), var(--dx)) + acos(var(--d) / 80));
+    --ex: calc(25 + 40 * cos(var(--th1)));
+    --ey: calc(108 + 40 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), var(--hx) - var(--ex));
+    --ldx: calc(var(--hx) - 84);
+    --ldy: calc(var(--hy) - 56);
+  }
+
+  .csp-fr-lever {
+    transform: translate(84px, 56px) rotate(atan2(var(--ldy), var(--ldx)))
+      scaleX(calc(hypot(var(--ldx), var(--ldy)) / 38));
+  }
+
+  .csp-fr-grip {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  .csp-fr-upper {
+    transform: translate(25px, 108px) rotate(var(--th1));
+  }
+
+  .csp-fr-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .csp-fr-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .csp-fr-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Side): Pivot=(122,54), S=(156,106), H=(178->168, 86->38), L1=L2=38 */
+  .csp-side-arm {
+    --hx: calc(178 - 10 * var(--press));
+    --hy: calc(86 - 48 * var(--press));
+    --dx: calc(var(--hx) - 156);
+    --dy: calc(var(--hy) - 106);
+    --d: hypot(var(--dx), var(--dy));
+    --th1: calc(atan2(var(--dy), var(--dx)) + acos(var(--d) / 76));
+    --ex: calc(156 + 38 * cos(var(--th1)));
+    --ey: calc(106 + 38 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), var(--hx) - var(--ex));
+    --ldx: calc(var(--hx) - 122);
+    --ldy: calc(var(--hy) - 54);
+  }
+
+  .csp-side-lever {
+    transform: translate(122px, 54px) rotate(atan2(var(--ldy), var(--ldx)))
+      scaleX(calc(hypot(var(--ldx), var(--ldy)) / 46));
+  }
+
+  .csp-side-upper {
+    transform: translate(156px, 106px) rotate(var(--th1));
+  }
+
+  .csp-side-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .csp-side-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .csp-side-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 3 (Top): Converging inward */
+  .csp-top-group {
+    transform: translate(calc(-14px * var(--press)), calc(-10px * var(--press)));
+  }
+
+  .csp-top-arm {
+    stroke-width: 9;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="selectorized-shoulder-press"] .exercise-svg-frame) {
+      animation: none;
+      --mid-conv-shldr: 1;
+    }
+    .csp-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,0 +1,361 @@
+---
+import type { ExerciseAnimationId } from '../../data/fitness';
+import type { Locale } from '../../i18n';
+import SingleArmPulldown from './SingleArmPulldown.astro';
+import SingleArmPlateRow from './SingleArmPlateRow.astro';
+import ChestSupportedRow from './ChestSupportedRow.astro';
+import CloseGripLatPulldown from './CloseGripLatPulldown.astro';
+import CloseUnderhandPulldown from './CloseUnderhandPulldown.astro';
+import MediumNeutralPulldown from './MediumNeutralPulldown.astro';
+import PlateLoadedLatPulldown from './PlateLoadedLatPulldown.astro';
+import SeatedCableRow from './SeatedCableRow.astro';
+import SealRow from './SealRow.astro';
+import SuspendedLowRow from './SuspendedLowRow.astro';
+import StraightArmPulldown from './StraightArmPulldown.astro';
+import TBarRow from './TBarRow.astro';
+import UnilateralPlatePulldown from './UnilateralPlatePulldown.astro';
+import WeightedBackExtension from './WeightedBackExtension.astro';
+
+interface Props {
+  id: ExerciseAnimationId;
+  locale: Locale;
+}
+
+const { id, locale } = Astro.props;
+---
+
+{id === 'seated-cable-row' && <SeatedCableRow />}
+{id === 'plate-loaded-lat-pulldown' && <PlateLoadedLatPulldown />}
+{id === 'chest-supported-high-row' && <ChestSupportedRow variant="high" />}
+{id === 'underhand-machine-row' && <ChestSupportedRow variant="underhand" />}
+{id === 'close-grip-lat-pulldown' && <CloseGripLatPulldown />}
+{id === 'single-arm-cable-pulldown' && <SingleArmPulldown locale={locale} />}
+{id === 'tbar-wide-row' && <TBarRow />}
+{id === 'straight-arm-cable-pulldown' && <StraightArmPulldown />}
+{id === 'medium-neutral-lat-pulldown' && <MediumNeutralPulldown />}
+{id === 'close-underhand-lat-pulldown' && <CloseUnderhandPulldown />}
+{id === 'unilateral-plate-pulldown' && <UnilateralPlatePulldown locale={locale} />}
+{id === 'cambered-bar-seal-row' && <SealRow />}
+{id === 'suspended-plate-low-row' && <SuspendedLowRow />}
+{id === 'plate-loaded-back-extension' && <WeightedBackExtension />}
+{id === 'single-arm-plate-row' && <SingleArmPlateRow locale={locale} />}
+
+{
+  id === 'wide-grip-lat-pulldown' && (
+    <>
+      {/* VIEW 1: Rear View (Bilateral Lat Wings & Vertical Forearms) */}
+      <svg
+        class="exercise-svg is-active-view"
+        data-view-panel="rear"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="lp-rear-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="5.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="lp-rear-grad" x1="152" y1="118" x2="208" y2="158" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+          <clipPath id="lp-rear-cable-clip">
+            <rect x="172" y="25" width="16" height="96" />
+          </clipPath>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+        {/* Vertical Pull-Range Guides */}
+        <line class="ex-guide-path" x1="118" y1="44" x2="118" y2="96" />
+        <line class="ex-guide-path" x1="242" y1="44" x2="242" y2="96" />
+        <line class="canvas-tick-major" x1="111" y1="44" x2="125" y2="44" />
+        <line class="canvas-tick-major" x1="111" y1="96" x2="125" y2="96" />
+        <line class="canvas-tick-major" x1="235" y1="44" x2="249" y2="44" />
+        <line class="canvas-tick-major" x1="235" y1="96" x2="249" y2="96" />
+
+        {/* Machine Frame & Pulley */}
+        <path class="ex-equip-line" d="M106 16H254M150 16V202M210 16V202" opacity="0.55" />
+        <rect class="ex-equip-frame" x="104" y="13" width="152" height="6" rx="2" />
+        <circle class="ex-equip-frame" cx="180" cy="25" r="7.5" />
+        <circle class="ex-joint" cx="180" cy="25" r="2.2" />
+
+        {/* Seat & Thigh Hold-Down Pads */}
+        <rect class="ex-equip-frame" x="148" y="168" width="64" height="10" rx="4" />
+        <path class="ex-equip-line" d="M180 178V202M164 202H196" />
+        <rect class="ex-equip-frame" x="132" y="155" width="22" height="8" rx="4" />
+        <rect class="ex-equip-frame" x="206" y="155" width="22" height="8" rx="4" />
+
+        {/* Taut Cable */}
+        <g clip-path="url(#lp-rear-cable-clip)">
+          <g class="lp-bar">
+            <line class="ex-cable" x1="180" y1="-22" x2="180" y2="39" />
+          </g>
+        </g>
+
+        {/* Wide Bent Lat Bar (behind head from rear view = pulled to front of neck) */}
+        <g class="lp-bar">
+          <path class="ex-bar-shaft" d="M111 47L126 39H234L249 47" />
+          <circle cx="180" cy="39" r="3.2" fill="var(--accent)" />
+        </g>
+
+        {/* Seated Hips, Sculpted Calves & Grounded Feet */}
+        <path class="ex-body" d="M158 158H202L206 168H154Z" />
+        <path
+          class="ex-body"
+          d="M143 163C141 174 142 186 145 196H155C157 186 157 174 156 163Z"
+        />
+        <path
+          class="ex-body"
+          d="M204 163C203 174 203 186 205 196H215C218 186 219 174 217 163Z"
+        />
+        <path class="ex-body" d="M142 196H156L157 202H138C138 198 140 196 142 196Z" />
+        <path class="ex-body" d="M204 196H218C220 196 222 198 222 202H203Z" />
+
+        {/* Broad V-Taper Back Torso */}
+        <path
+          class="ex-body"
+          d="M153 114C161 106 171 104 180 104C189 104 199 106 207 114C212 124 207 142 199 158L195 166H165L161 158C153 142 148 124 153 114Z"
+        />
+        <line class="ex-spine" x1="180" y1="108" x2="180" y2="160" />
+
+        {/* Synergist Mid/Lower Trapezius */}
+        <path class="ex-synergist" d="M180 108L189 122L180 138L171 122Z" />
+
+        {/* TARGET GLOWING MUSCLES: Bilateral Latissimus Dorsi */}
+        <g class="lp-muscle-glow">
+          <path
+            class="ex-muscle-aura"
+            filter="url(#lp-rear-glow)"
+            d="M177 127C170 123 161 117 154 121C151 129 154 144 163 156C169 159 175 156 177 151Z"
+          />
+          <path
+            class="ex-muscle-core"
+            fill="url(#lp-rear-grad)"
+            d="M177 127C170 123 161 117 154 121C151 129 154 144 163 156C169 159 175 156 177 151Z"
+          />
+          <path
+            class="ex-muscle-fiber"
+            d="M174 134Q164 129 156 125M174 142Q164 139 157 134M174 149Q167 148 162 144"
+          />
+          <path
+            class="ex-muscle-aura"
+            filter="url(#lp-rear-glow)"
+            d="M183 127C190 123 199 117 206 121C209 129 206 144 197 156C191 159 185 156 183 151Z"
+          />
+          <path
+            class="ex-muscle-core"
+            fill="url(#lp-rear-grad)"
+            d="M183 127C190 123 199 117 206 121C209 129 206 144 197 156C191 159 185 156 183 151Z"
+          />
+          <path
+            class="ex-muscle-fiber"
+            d="M186 134Q196 129 204 125M186 142Q196 139 203 134M186 149Q193 148 198 144"
+          />
+        </g>
+        <circle class="ex-flash-ring lp-flash-ring" cx="164" cy="138" r="13" />
+        <circle class="ex-flash-ring lp-flash-ring" cx="196" cy="138" r="13" />
+
+        {/* Neck & Head */}
+        <rect class="ex-body" x="174" y="98" width="12" height="10" rx="3" />
+        <circle class="ex-body" cx="180" cy="87" r="12.5" />
+
+        {/* Exact Mirrored 2-Link IK Arms */}
+        <g transform="translate(206 116)">
+          <g class="lp-upper">
+            <path
+              class="ex-body"
+              d="M-4 -6C10 -7 30 -5 43 -4C46 -2 46 2 43 4C30 5 10 7 -4 6C-7 3 -7 -3 -4 -6Z"
+            />
+            <circle class="ex-joint" cx="0" cy="0" r="2.6" />
+            <g transform="translate(42 0)">
+              <g class="lp-fore">
+                <path
+                  class="ex-body"
+                  d="M-3 -4.5C11 -5 30 -3.5 41 -2.8C43 -1 43 1 41 2.8C30 3.5 11 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
+                />
+                <circle class="ex-joint" cx="0" cy="0" r="2.3" />
+                <circle class="ex-body" cx="42" cy="0" r="4.8" />
+                <circle class="ex-joint" cx="42" cy="0" r="1.7" />
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <g transform="translate(360 0) scale(-1 1)">
+          <g transform="translate(206 116)">
+            <g class="lp-upper">
+              <path
+                class="ex-body"
+                d="M-4 -6C10 -7 30 -5 43 -4C46 -2 46 2 43 4C30 5 10 7 -4 6C-7 3 -7 -3 -4 -6Z"
+              />
+              <circle class="ex-joint" cx="0" cy="0" r="2.6" />
+              <g transform="translate(42 0)">
+                <g class="lp-fore">
+                  <path
+                    class="ex-body"
+                    d="M-3 -4.5C11 -5 30 -3.5 41 -2.8C43 -1 43 1 41 2.8C30 3.5 11 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
+                  />
+                  <circle class="ex-joint" cx="0" cy="0" r="2.3" />
+                  <circle class="ex-body" cx="42" cy="0" r="4.8" />
+                  <circle class="ex-joint" cx="42" cy="0" r="1.7" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      {/* VIEW 2: Side Profile (12 deg Lean, Clavicle Front Pull & Weight Stack) */}
+      <svg
+        class="exercise-svg"
+        data-view-panel="side"
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="lp-side-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="5.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="lp-side-grad" x1="122" y1="112" x2="144" y2="150" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+            <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+          </linearGradient>
+          <clipPath id="lp-side-cable-clip">
+            <rect x="156" y="26" width="16" height="86" />
+          </clipPath>
+          <clipPath id="lp-side-stack-clip">
+            <rect x="260" y="26" width="32" height="170" />
+          </clipPath>
+        </defs>
+
+        <path
+          class="canvas-grid"
+          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+        />
+        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <line class="ex-floor" x1="28" y1="200" x2="332" y2="200" />
+
+        {/* Machine Tower, Boom, Dual Pulleys & Animated Weight Stack */}
+        <path class="ex-equip-line" d="M256 16V200M294 16V200M246 200H304M216 146V200" opacity="0.65" />
+        <rect class="ex-equip-frame" x="154" y="13" width="144" height="6" rx="2" />
+        <circle class="ex-equip-frame" cx="164" cy="26" r="7" />
+        <circle class="ex-joint" cx="164" cy="26" r="2" />
+        <circle class="ex-equip-frame" cx="275" cy="26" r="7" />
+        <circle class="ex-joint" cx="275" cy="26" r="2" />
+        <line class="ex-cable" x1="164" y1="19" x2="275" y2="19" />
+
+        {/* Static Bottom Weight Plates + Rising Active Stack */}
+        <rect class="ex-equip-frame" x="262" y="156" width="26" height="38" rx="2" opacity="0.45" />
+        <path class="ex-equip-line" d="M262 166H288M262 175H288M262 184H288" opacity="0.45" />
+        <g clip-path="url(#lp-side-stack-clip)">
+          <g class="lp-side-stack">
+            <line class="ex-cable" x1="275" y1="26" x2="275" y2="122" />
+            <rect class="ex-plate" x="262" y="122" width="26" height="28" rx="2.5" />
+            <path class="ex-equip-line" d="M262 131H288M262 140H288" />
+            <circle class="ex-joint" cx="275" cy="136" r="2" />
+          </g>
+        </g>
+
+        {/* Seat & Thigh Hold-Down Pad */}
+        <rect class="ex-equip-frame" x="112" y="158" width="58" height="10" rx="4" />
+        <path class="ex-equip-line" d="M141 168V200M124 200H158M180 146H216" />
+        <circle class="ex-equip-frame" cx="180" cy="145" r="7.5" />
+
+        {/* 12 deg Lean & Vertical Clavicle Pull Guides */}
+        <line class="ex-guide-path" x1="138" y1="90" x2="138" y2="156" />
+        <line class="ex-cue-guide" x1="138" y1="156" x2="123" y2="92" />
+        <text class="ex-svg-tag" x="112" y="106" text-anchor="end">12°</text>
+        <line class="ex-guide-path" x1="164" y1="42" x2="164" y2="104" />
+        <line class="canvas-tick-major" x1="157" y1="42" x2="171" y2="42" />
+        <line class="canvas-tick-major" x1="157" y1="98" x2="171" y2="98" />
+
+        {/* Taut Front Pull Cable */}
+        <g clip-path="url(#lp-side-cable-clip)">
+          <g class="lp-side-bar">
+            <line class="ex-cable" x1="164" y1="-26" x2="164" y2="42" />
+          </g>
+        </g>
+
+        {/* Seated Athlete (Facing Right, Slight 12 deg Backward Lean) */}
+        <path
+          class="ex-body"
+          d="M136 146C155 145 178 148 194 152C198 154 198 161 191 162C173 162 152 160 134 158Z"
+        />
+        <path
+          class="ex-body"
+          d="M196 154C198 169 197 183 196 194H186C186 182 186 168 186 158Z"
+        />
+        <path class="ex-body" d="M185 193H198L212 197C214 198 214 200 210 200H184Z" />
+
+        {/* Slight Backward-Leaning Torso with Proud Chest */}
+        <path
+          class="ex-body"
+          d="M122 103C130 98 144 102 150 112C155 123 152 138 152 154L133 156C128 141 120 124 122 103Z"
+        />
+        <path class="ex-body" d="M125 91L135 93L133 102L123 101Z" />
+        <circle class="ex-body" cx="130" cy="81" r="12" />
+
+        {/* TARGET GLOWING MUSCLE: Lateral Latissimus Dorsi Wing */}
+        <g class="lp-muscle-glow">
+          <path
+            class="ex-muscle-aura"
+            filter="url(#lp-side-glow)"
+            d="M124 113C132 111 142 118 143 130C143 141 138 149 131 151C125 145 122 130 124 113Z"
+          />
+          <path
+            class="ex-muscle-core"
+            fill="url(#lp-side-grad)"
+            d="M124 113C132 111 142 118 143 130C143 141 138 149 131 151C125 145 122 130 124 113Z"
+          />
+          <path
+            class="ex-muscle-fiber"
+            d="M127 120Q134 122 140 126M126 129Q133 132 139 136M127 139Q132 141 136 144"
+          />
+        </g>
+        <circle class="ex-flash-ring lp-flash-ring" cx="134" cy="131" r="13" />
+
+        {/* Exact 2-Link IK Arm (S=(130,105), H=(164, 42->98), L1=40, L2=40) */}
+        <g transform="translate(130 105)">
+          <g class="lp-side-upper">
+            <path
+              class="ex-body"
+              d="M-4 -6C10 -7 28 -5 41 -4C44 -2 44 2 41 4C28 5 10 7 -4 6C-7 3 -7 -3 -4 -6Z"
+            />
+            <circle class="ex-joint" cx="0" cy="0" r="2.6" />
+            <g transform="translate(40 0)">
+              <g class="lp-side-fore">
+                <path
+                  class="ex-body"
+                  d="M-3 -4.5C10 -5 28 -3.5 39 -2.8C41 -1 41 1 39 2.8C28 3.5 10 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
+                />
+                <circle class="ex-joint" cx="0" cy="0" r="2.3" />
+                <circle class="ex-body" cx="40" cy="0" r="4.8" />
+              </g>
+            </g>
+          </g>
+        </g>
+
+        {/* Lat Bar Side Handle Cross-Section */}
+        <g class="lp-side-bar">
+          <circle cx="164" cy="42" r="3.4" fill="var(--ex-bar-stroke)" />
+          <circle cx="164" cy="42" r="1.6" fill="var(--accent)" />
+        </g>
+      </svg>
+    </>
+  )
+}

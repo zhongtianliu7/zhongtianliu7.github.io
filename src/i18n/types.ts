@@ -1,6 +1,8 @@
 export type Locale = 'zh' | 'en';
 
-export type PageKey = 'home' | 'about' | 'interests' | 'explore';
+export type NavKey = 'home' | 'about' | 'interests' | 'explore';
+
+export type PageKey = NavKey | 'fitness';
 
 export type LocalizedText = Record<Locale, string>;
 
@@ -28,7 +30,7 @@ export interface SiteDictionary {
   traitsAria: string;
   portalAria: string;
   interestsListAria: string;
-  nav: Record<PageKey, string>;
+  nav: Record<NavKey, string>;
   languageSwitch: {
     ariaLabel: string;
     title: string;
@@ -66,8 +68,26 @@ export interface SiteDictionary {
     captionEn: string;
     title: string;
     subtitle: string;
+    fitnessLinkHint: string;
     prevLabel: string;
     nextLabel: string;
+  };
+  fitness: {
+    kicker: string;
+    captionEn: string;
+    title: string;
+    subtitle: string;
+    allTab: string;
+    primaryLabel: string;
+    synergistLabel: string;
+    glowPhaseLabel: string;
+    pauseLabel: string;
+    playLabel: string;
+    autoCycleLabel: string;
+    cuesHeading: string;
+    angleSwitchAria: string;
+    backToInterests: string;
+    nextExplore: string;
   };
   explore: {
     kicker: string;

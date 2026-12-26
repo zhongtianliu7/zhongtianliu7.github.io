@@ -1,0 +1,392 @@
+---
+const sides = [1, -1];
+---
+
+{/* VIEW 1: Front View (Matches User Photos 1 & 2: Twin Elevated Footrests, Neutral Handles Sweeping Together) */}
+<svg
+  class="exercise-svg hpf-svg is-active-view"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="hpf-front-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="hpf-front-grad" x1="150" y1="84" x2="210" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* HOIST Weight Stack Shroud (Offset Rear-Left Silhouette Like Photos 1 & 2) */}
+  <rect class="ex-equip-frame" x="108" y="34" width="46" height="148" rx="6" opacity="0.28" />
+  <rect class="ex-equip-frame" x="150" y="64" width="60" height="62" rx="8" opacity="0.38" />
+
+  {/* Central Front Boom & Twin Winged Elevated Footrests (Key User Detail!) */}
+  <rect class="ex-equip-frame" x="172" y="136" width="16" height="44" rx="4" opacity="0.6" />
+  <path class="ex-equip-line" d="M180 180V200M152 174H208" stroke-width="2.6" opacity="0.65" />
+  <rect class="ex-equip-frame" x="134" y="168" width="32" height="12" rx="5" />
+  <rect class="ex-equip-frame" x="194" y="168" width="32" height="12" rx="5" />
+
+  {/* Seated Athlete With Both Feet Braced Firmly on Twin Footrests */}
+  <path class="ex-body" d="M148 124H174V162H144Z" />
+  <path class="ex-body" d="M186 124H212L216 162H186Z" />
+  <rect class="ex-body" x="138" y="158" width="24" height="12" rx="4" />
+  <rect class="ex-body" x="198" y="158" width="24" height="12" rx="4" />
+
+  <path class="ex-body" d="M150 72C160 66 200 66 210 72L204 128H156Z" />
+  <circle class="ex-body" cx="180" cy="52" r="11" />
+
+  {/* TARGET GLOWING MUSCLES: Bilateral Pectoralis Major */}
+  <g class="hpf-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#hpf-front-glow)"
+      d="M154 78C164 73 176 76 178 86C174 96 160 98 152 90Z"
+    />
+    <path
+      class="ex-muscle-aura"
+      filter="url(#hpf-front-glow)"
+      d="M206 78C196 73 184 76 182 86C186 96 200 98 208 90Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#hpf-front-grad)"
+      d="M154 78C164 73 176 76 178 86C174 96 160 98 152 90Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#hpf-front-grad)"
+      d="M206 78C196 73 184 76 182 86C186 96 200 98 208 90Z"
+    />
+    <path class="ex-muscle-fiber" d="M156 84H174M204 84H186" />
+  </g>
+  <circle class="ex-flash-ring hpf-flash-ring" cx="165" cy="86" r="10" />
+  <circle class="ex-flash-ring hpf-flash-ring" cx="195" cy="86" r="10" />
+
+  {/* Inward Fly Sweep Cue Arrows */}
+  <path class="ex-cue-guide" d="M84 56H144M276 56H216" />
+  <path class="hpf-arrow" d="M138 52L144 56L138 60M222 52L216 56L222 60" />
+
+  {/* Symmetrical Sweeping Arms + Vertical Handles Sweeping Together */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        {/* Curved Lower Machine Arm Link */}
+        <path class="ex-lever hpf-front-bar" d="M138 118Q108 106 82 78" />
+        <g class="hpf-front-arm">
+          <path class="ex-body hpf-front-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+          <path class="ex-body hpf-front-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+          <circle class="ex-joint hpf-front-elbow" cx="0" cy="0" r="3" />
+          <g class="hpf-front-hand">
+            <rect class="ex-equip-frame" x="-4" y="-12" width="8" height="24" rx="3" />
+            <circle class="ex-body" cx="0" cy="0" r="4.5" />
+          </g>
+        </g>
+        <circle class="ex-joint" cx="152" cy="82" r="2.6" />
+      </g>
+    ))
+  }
+
+  <text class="ex-svg-tag" x="180" y="24" text-anchor="middle">PEC FLY · HANDS TOGETHER</text>
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">FEET ON FOOTRESTS</text>
+  <text class="ex-svg-tag" x="332" y="182" text-anchor="end">ROC-IT LINKAGE</text>
+</svg>
+
+{/* VIEW 2: Side View (Matches HOIST RS-2302 Placard: Entire Seat + Footrests Rock Back ~16 deg!) */}
+<svg
+  class="exercise-svg hpf-svg"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="hpf-side-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="hpf-stack-clip">
+      <rect x="242" y="42" width="34" height="148" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Base Rail & Rear Weight Stack Tower */}
+  <path class="ex-equip-frame" d="M98 192H286V200H98Z" opacity="0.52" />
+  <rect class="ex-equip-frame" x="234" y="24" width="50" height="168" rx="3" opacity="0.34" />
+  <g clip-path="url(#hpf-stack-clip)">
+    <g class="hpf-stack">
+      <line class="ex-cable" x1="259" y1="42" x2="259" y2="122" />
+      <rect class="ex-plate" x="242" y="122" width="34" height="26" rx="2.5" />
+      <path class="ex-equip-line" d="M242 131H276M242 140H276" />
+      <circle class="ex-joint" cx="259" cy="135" r="2" />
+    </g>
+  </g>
+
+  {/* Signature HOIST ROC-IT Rocking Seat, Backrest, Footrests & Athlete (Tilts Back ~15 deg!) */}
+  <g class="hpf-rock-seat">
+    {/* Seat + Backrest Frame */}
+    <path class="ex-equip-frame" d="M168 78H182V146H168Z" />
+    <path class="ex-equip-frame" d="M122 140H182V150H122Z" />
+    {/* Elevated Footrest Boom + Winged Footrest Pad */}
+    <path class="ex-equip-line" d="M124 148L98 176" stroke-width="3" />
+    <rect class="ex-equip-frame" x="82" y="170" width="28" height="8" rx="3" />
+
+    {/* Seated Athlete Anchored on Rocking Unit */}
+    <path class="ex-body" d="M148 80H168V136H146Z" />
+    <circle class="ex-body" cx="158" cy="58" r="10.5" />
+    <path class="ex-body" d="M148 122H120C114 126 114 138 122 140H152Z" />
+    <path class="ex-body" d="M116 136L100 170H88L108 130Z" />
+    <rect class="ex-body" x="84" y="162" width="22" height="9" rx="3" />
+
+    {/* Glowing Chest */}
+    <g class="hpf-muscle-glow">
+      <circle class="ex-muscle-aura" filter="url(#hpf-side-glow)" cx="146" cy="96" r="11" />
+      <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="146" cy="96" r="9" />
+    </g>
+    <circle class="ex-flash-ring hpf-flash-ring" cx="146" cy="96" r="13" />
+
+    {/* Arm Swinging Forward Across Chest */}
+    <g class="hpf-side-arm">
+      <path class="ex-body hpf-side-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+      <path class="ex-body hpf-side-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+      <circle class="ex-joint hpf-side-elbow" cx="0" cy="0" r="3" />
+      <g class="hpf-side-hand">
+        <rect class="ex-equip-frame" x="-4" y="-12" width="8" height="24" rx="3" />
+        <circle class="ex-body" cx="0" cy="0" r="4.5" />
+      </g>
+    </g>
+    <circle class="ex-joint" cx="152" cy="90" r="2.6" />
+  </g>
+
+  <circle class="ex-joint" cx="174" cy="146" r="3.4" />
+  <text class="ex-svg-tag" x="28" y="34" text-anchor="start">SEAT &amp; FOOTRESTS TILT TOGETHER</text>
+  <text class="ex-svg-tag" x="28" y="188" text-anchor="start">KEEP FEET ON FOOTRESTS</text>
+</svg>
+
+{/* VIEW 3: Top Overhead View (Converging Fly Arc Across Mid-Chest) */}
+<svg
+  class="exercise-svg hpf-svg"
+  data-view-panel="top"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="hpf-top-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <rect class="ex-equip-frame" x="150" y="102" width="60" height="44" rx="8" opacity="0.38" />
+  <path class="ex-body" d="M138 112C150 100 210 100 222 112L212 134H148Z" />
+
+  <g class="hpf-muscle-glow">
+    <path class="ex-muscle-aura" filter="url(#hpf-top-glow)" d="M148 106C158 100 172 102 178 110C172 118 156 120 148 114Z" />
+    <path class="ex-muscle-aura" filter="url(#hpf-top-glow)" d="M212 106C202 100 188 102 182 110C188 118 204 120 212 114Z" />
+    <path class="ex-muscle-core" fill="var(--ex-muscle-core-1)" d="M148 106C158 100 172 102 178 110C172 118 156 120 148 114Z" />
+    <path class="ex-muscle-core" fill="var(--ex-muscle-core-1)" d="M212 106C202 100 188 102 182 110C188 118 204 120 212 114Z" />
+  </g>
+  <circle class="ex-flash-ring hpf-flash-ring" cx="162" cy="110" r="10" />
+  <circle class="ex-flash-ring hpf-flash-ring" cx="198" cy="110" r="10" />
+  <circle class="ex-body" cx="180" cy="118" r="12" />
+
+  <path class="ex-cue-guide" d="M84 106A64 64 0 0 1 158 46M276 106A64 64 0 0 0 202 46" />
+
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="hpf-top-arm">
+          <path class="ex-body hpf-top-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+          <path class="ex-body hpf-top-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+          <circle class="ex-joint hpf-top-elbow" cx="0" cy="0" r="3" />
+          <circle class="ex-body hpf-top-hand" cx="0" cy="0" r="4.5" />
+        </g>
+        <circle class="ex-joint" cx="144" cy="112" r="2.6" />
+      </g>
+    ))
+  }
+
+  <text class="ex-svg-tag" x="180" y="26" text-anchor="middle">WIDE CIRCULAR HUG · SQUEEZE INNER CHEST</text>
+</svg>
+
+<style>
+  @property --mid-hpf {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes hpf-rep {
+    0%, 6%, 96%, 100% { --mid-hpf: 0; }
+    42%, 54% { --mid-hpf: 1; }
+  }
+
+  :global([data-anim="hoist-rocit-pec-fly"] .exercise-svg-frame) {
+    animation: hpf-rep 3.5s ease-in-out infinite;
+  }
+
+  .hpf-svg {
+    --fly: var(--mid-hpf, 1);
+  }
+
+  .hpf-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hpf-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--fly));
+  }
+
+  .hpf-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--fly)));
+    transform: scale(calc(0.76 + 0.52 * var(--fly)));
+  }
+
+  .hpf-stack {
+    transform: translateY(calc(-20px * var(--fly)));
+  }
+
+  /* View 1 (Front): S=(152,82), hands sweep wide (82,78) -> tightly together (164,82) */
+  .hpf-front-bar {
+    transform-origin: 138px 118px;
+    transform: rotate(calc(24deg * var(--fly))) scaleX(calc(1 - 0.5 * var(--fly)));
+  }
+
+  .hpf-front-arm {
+    --hx: calc(82 + 82 * var(--fly));
+    --hy: calc(78 + 4 * var(--fly));
+    --ex: calc(116 + 44 * var(--fly));
+    --ey: calc(82 + 8 * var(--fly));
+    --u1x: calc(var(--ex) - 152);
+    --u1y: calc(var(--ey) - 82);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .hpf-front-upper {
+    transform: translate(152px, 82px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .hpf-front-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .hpf-front-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .hpf-front-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Side): Signature ROC-IT rocking seat tilts back ~14 deg during squeeze */
+  .hpf-rock-seat {
+    transform-origin: 174px 146px;
+    transform: rotate(calc(14deg * var(--fly)));
+  }
+
+  .hpf-side-arm {
+    --hx: calc(146 - 48 * var(--fly));
+    --hy: calc(90 - 2 * var(--fly));
+    --ex: calc(148 - 22 * var(--fly));
+    --ey: calc(98 - 2 * var(--fly));
+    --u1x: calc(var(--ex) - 152);
+    --u1y: calc(var(--ey) - 90);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .hpf-side-upper {
+    transform: translate(152px, 90px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .hpf-side-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .hpf-side-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .hpf-side-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 3 (Top): S=(144,112), soft-locked arc sweeping from wide (-180 deg) to mid (-78 deg) */
+  .hpf-top-arm {
+    --ang: calc(-182deg + 104deg * var(--fly));
+    --th1: calc(var(--ang) + 8deg);
+    --th2: calc(var(--ang) - 8deg);
+    --ex: calc(144 + 31 * cos(var(--th1)));
+    --ey: calc(112 + 31 * sin(var(--th1)));
+    --hx: calc(var(--ex) + 31 * cos(var(--th2)));
+    --hy: calc(var(--ey) + 31 * sin(var(--th2)));
+  }
+
+  .hpf-top-upper {
+    transform: translate(144px, 112px) rotate(var(--th1));
+  }
+
+  .hpf-top-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .hpf-top-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .hpf-top-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="hoist-rocit-pec-fly"] .exercise-svg-frame) {
+      animation: none;
+      --mid-hpf: 1;
+    }
+    .hpf-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

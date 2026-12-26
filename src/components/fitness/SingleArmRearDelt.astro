@@ -1,0 +1,446 @@
+{/* VIEW 1: Rear View (Matches Photo 3: High Pulley, Bracing Hand on Rail, Working Rear Delt Sweep) */}
+<svg
+  class="exercise-svg sard-svg is-active-view"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="sard-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="sard-rear-grad" x1="126" y1="84" x2="152" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <clipPath id="sard-stack-clip">
+      <rect x="262" y="54" width="32" height="138" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Right-Side Nautilus Cable Tower & High-Slot Pulley Wheel */}
+  <path class="ex-equip-frame" d="M254 18H302V200H254Z" opacity="0.4" />
+  <path class="ex-equip-line" d="M254 18V200M302 18V200M242 200H314" />
+  <rect class="ex-equip-frame" x="262" y="158" width="32" height="34" rx="2" opacity="0.45" />
+  <g clip-path="url(#sard-stack-clip)">
+    <g class="sard-rear-stack">
+      <line class="ex-cable" x1="278" y1="54" x2="278" y2="122" />
+      <rect class="ex-plate" x="262" y="122" width="32" height="26" rx="2.5" />
+      <path class="ex-equip-line" d="M262 131H294M262 140H294" />
+      <circle class="ex-joint" cx="278" cy="135" r="2" />
+    </g>
+  </g>
+  {/* High Swivel Pulley Wheel (Above Shoulder Height) */}
+  <circle class="ex-equip-frame" cx="248" cy="46" r="7.5" />
+  <circle class="ex-joint" cx="248" cy="46" r="2.2" />
+  <circle cx="254" cy="40" r="2.8" fill="var(--ex-muscle-dot)" />
+
+  {/* Sweep Guide Arrow on Working Side */}
+  <path class="ex-cue-guide" d="M122 64Q84 68 68 88" />
+  <path class="sard-arrow" d="M68 80L68 88L76 86" />
+
+  {/* Cable Running in Front of Torso (Behind From Rear View) */}
+  <path class="ex-cable sard-rear-cable" d="M0 0H100" />
+
+  {/* Standing Athlete Seen From Behind (Slightly Angled, Right Hand Bracing Rail) */}
+  <path class="ex-body" d="M138 140H188L192 152H134Z" />
+  <path class="ex-body" d="M142 150H160L158 194H144Z" />
+  <path class="ex-body" d="M166 150H184L182 194H168Z" />
+  <path class="ex-body" d="M141 194H159L161 200H137C137 196 139 194 141 194Z" />
+  <path class="ex-body" d="M167 194H185C187 194 189 196 189 200H165Z" />
+
+  {/* Bracing Right Arm Locked Solidly Onto Tower Upright Rail (252,92) */}
+  <path class="ex-body" d="M190 87L222 91L221 100L189 96Z" />
+  <path class="ex-body" d="M220 91L252 88L252 96L220 100Z" />
+  <circle class="ex-joint" cx="221" cy="95" r="2.6" />
+  <circle class="ex-body" cx="252" cy="92" r="4.6" />
+
+  {/* Broad V-Taper Back Torso & Head */}
+  <path
+    class="ex-body"
+    d="M132 90C143 82 153 80 163 80C173 80 183 82 194 90C199 102 193 122 185 142H141C133 122 127 102 132 90Z"
+  />
+  <line class="ex-spine" x1="163" y1="84" x2="163" y2="138" />
+  <circle class="ex-body" cx="163" cy="67" r="11" />
+
+  {/* Synergist Mid-Trap / Rhomboid Accent */}
+  <path class="ex-synergist" d="M150 88L161 94L160 110L148 104Z" />
+
+  {/* TARGET GLOWING MUSCLE: Working Left Rear Deltoid Cap */}
+  <g class="sard-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#sard-rear-glow)"
+      d="M128 86C136 81 146 84 148 93C146 102 137 105 129 99C125 94 125 89 128 86Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#sard-rear-grad)"
+      d="M128 86C136 81 146 84 148 93C146 102 137 105 129 99C125 94 125 89 128 86Z"
+    />
+    <path class="ex-muscle-fiber" d="M130 91H144M131 96H142" />
+  </g>
+  <circle class="ex-flash-ring sard-flash-ring" cx="137" cy="93" r="12" />
+
+  {/* Working Left Arm Sweeping Wide Across Body -> Shoulder Plane */}
+  <g class="sard-rear-arm">
+    <path class="ex-body sard-rear-upper" d="M-3 -5L31 -4V4L-3 5Z" />
+    <path class="ex-body sard-rear-fore" d="M-2.5 -4L31 -3V3L-2.5 4Z" />
+    <circle class="ex-joint sard-rear-elbow" cx="0" cy="0" r="3" />
+    <g class="sard-rear-hand">
+      {/* Red D-Handle Stirrup Accent */}
+      <path d="M-4 -4L4 -4L4 4L-4 4Z" stroke="var(--ex-muscle-dot)" stroke-width="1.8" fill="none" />
+      <circle class="ex-body" cx="0" cy="0" r="4.4" />
+    </g>
+  </g>
+  <circle class="ex-joint" cx="134" cy="92" r="2.6" />
+
+  <text class="ex-svg-tag" x="28" y="34" text-anchor="start">HIGH PULLEY · OVERHAND GRIP</text>
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">REAR DELT</text>
+  <text class="ex-svg-tag" x="248" y="182" text-anchor="end">BRACE RAIL</text>
+</svg>
+
+{/* VIEW 2: Top View (Cross-Body Diagonal Horizontal Abduction Arc) */}
+<svg
+  class="exercise-svg sard-svg"
+  data-view-panel="top"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="sard-top-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="sard-top-grad" x1="130" y1="100" x2="156" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  {/* Right Tower & Overhead Pulley Hub */}
+  <rect class="ex-equip-frame" x="248" y="42" width="44" height="82" rx="4" opacity="0.38" />
+  <circle class="ex-equip-frame" cx="242" cy="60" r="6" />
+  <circle class="ex-joint" cx="242" cy="60" r="2.2" />
+
+  {/* Sweeping Circular Guide Arc */}
+  <path class="ex-cue-guide" d="M196 66A70 70 0 0 0 70 116" />
+  <path class="sard-arrow" d="M74 109L70 116L78 118" />
+
+  {/* Taut Cable From Pulley (242,60) to Moving D-Handle */}
+  <path class="ex-cable sard-top-cable" d="M0 0H100" />
+
+  {/* Bracing Right Arm Onto Tower Rail */}
+  <path class="ex-body" d="M192 99H248V107H192Z" />
+  <circle class="ex-body" cx="250" cy="103" r="4.5" />
+
+  {/* Top-View Torso & Head */}
+  <path class="ex-body" d="M132 102C136 90 152 86 166 86C180 86 196 90 200 102L192 122H140Z" />
+
+  {/* TARGET GLOWING MUSCLE: Left Rear Deltoid Cap */}
+  <g class="sard-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#sard-top-glow)"
+      d="M132 102C135 112 144 116 153 112C149 103 140 99 132 102Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#sard-top-grad)"
+      d="M132 102C135 112 144 116 153 112C149 103 140 99 132 102Z"
+    />
+  </g>
+  <circle class="ex-flash-ring sard-flash-ring" cx="143" cy="108" r="10" />
+  <circle class="ex-body" cx="166" cy="94" r="11.5" />
+
+  {/* Sweeping Working Arm (162 deg Soft-Locked Elbow) */}
+  <g class="sard-top-arm">
+    <path class="ex-body sard-top-upper" d="M-3 -5L31 -4V4L-3 5Z" />
+    <path class="ex-body sard-top-fore" d="M-2.5 -4L31 -3V3L-2.5 4Z" />
+    <circle class="ex-joint sard-top-elbow" cx="0" cy="0" r="3" />
+    <g class="sard-top-hand">
+      <path d="M-4 -4L4 -4L4 4L-4 4Z" stroke="var(--ex-muscle-dot)" stroke-width="1.8" fill="none" />
+      <circle class="ex-body" cx="0" cy="0" r="4.5" />
+    </g>
+  </g>
+  <circle class="ex-joint" cx="138" cy="104" r="2.6" />
+
+  <text class="ex-svg-tag" x="180" y="182" text-anchor="middle">WIDE CROSS-BODY ARC · LOCKED TORSO</text>
+</svg>
+
+{/* VIEW 3: Grip Close-up (Sculpted Pronated Overhand Grip on Red D-Handle Stirrup) */}
+<svg
+  class="exercise-svg sard-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="sard-grip-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="sard-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#sard-grip-window)">
+    <path class="ex-cue-guide" d="M136 52H78" />
+    <path class="sard-arrow" d="M86 47L78 52L86 57" />
+
+    <g class="sard-grip-unit">
+      {/* Taut Diagonal Cable & Heavy Carabiner */}
+      <line class="ex-cable" x1="214" y1="88" x2="326" y2="30" />
+      <rect class="ex-equip-frame" x="206" y="80" width="14" height="14" rx="4" transform="rotate(-24 213 87)" />
+      <circle class="ex-joint" cx="212" cy="88" r="2.8" />
+
+      {/* Red Nautilus-Style D-Handle Stirrup */}
+      <path
+        d="M210 88L188 68H138V118H188L210 88Z"
+        stroke="var(--ex-muscle-dot)"
+        stroke-width="3.6"
+        stroke-linejoin="round"
+        fill="none"
+      />
+      <rect class="sard-rubber" x="132" y="85" width="62" height="16" rx="5" />
+      <path class="sard-shine" d="M138 89H188M138 97H188" />
+
+      {/* Forearm Extending From Left Into Neutral Overhand Wrist */}
+      <path class="ex-body sard-palm" d="M38 118L136 86L146 112L52 146Z" />
+      <path class="sard-accent" d="M116 93Q121 105 125 116M123 91Q128 103 132 114" />
+
+      {/* Sculpted Back of Hand & Four Knuckles Facing UP (Pronated!) */}
+      <path
+        class="ex-body sard-palm"
+        d="M136 82Q138 72 148 72H186Q194 74 196 86L194 100Q188 106 178 104H140Q134 96 136 82Z"
+      />
+      <path class="sard-crease" d="M142 86Q149 80 156 86Q163 80 170 86Q177 80 184 86Q189 81 193 86" />
+
+      {/* Four Rounded Curled Fingers Wrapping Beneath D-Handle */}
+      {[144, 158, 172, 185].map((x) => (
+        <g transform={`translate(${x} 102)`}>
+          <path class="ex-body sard-palm" d="M-6 -4H6V4Q6 10 0 10Q-6 10 -6 4Z" />
+          <path class="sard-crease" d="M-3 3Q0 1 3 3" />
+        </g>
+      ))}
+
+      {/* Sculpted Thumb Locking Along Front Edge */}
+      <path class="ex-body sard-palm" d="M138 84Q126 84 126 94Q126 102 136 100L142 96Z" />
+      <path class="sard-crease" d="M131 90Q130 94 134 96" />
+
+      {/* Warm Coral Knuckles-Up Highlight */}
+      <g class="sard-muscle-glow">
+        <rect
+          class="ex-muscle-core"
+          fill="var(--ex-muscle-core-1)"
+          filter="url(#sard-grip-glow)"
+          x="140"
+          y="71"
+          width="48"
+          height="9"
+          rx="4.5"
+          opacity="0.78"
+        />
+      </g>
+    </g>
+  </g>
+
+  <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">PRONATED OVERHAND · KNUCKLES UP</text>
+  <text class="ex-svg-tag" x="180" y="192" text-anchor="middle">PALM DOWN · NEUTRAL WRIST ON D-HANDLE</text>
+</svg>
+
+<style>
+  @property --mid-sard {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes sard-rep {
+    0%, 6%, 96%, 100% { --mid-sard: 0; }
+    42%, 54% { --mid-sard: 1; }
+  }
+
+  :global([data-anim="single-arm-cable-rear-delt"] .exercise-svg-frame) {
+    animation: sard-rep 3.5s ease-in-out infinite;
+  }
+
+  .sard-svg {
+    --pull: var(--mid-sard, 1);
+  }
+
+  .sard-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sard-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--pull));
+  }
+
+  .sard-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--pull)));
+    transform: scale(calc(0.76 + 0.52 * var(--pull)));
+  }
+
+  /* View 1 (Rear): Pulley=(248,46), S=(134,92), H=(200->66, 74->100) */
+  .sard-rear-stack {
+    transform: translateY(calc(-22px * var(--pull)));
+  }
+
+  .sard-rear-arm {
+    --hx: calc(200 - 134 * var(--pull));
+    --hy: calc(74 + 26 * var(--pull));
+    --ex: calc(166 - 66 * var(--pull));
+    --ey: calc(86 + 8 * var(--pull));
+    --u1x: calc(var(--ex) - 134);
+    --u1y: calc(var(--ey) - 92);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .sard-rear-cable {
+    --hx: calc(200 - 134 * var(--pull));
+    --hy: calc(74 + 26 * var(--pull));
+    --cdx: calc(var(--hx) - 248);
+    --cdy: calc(var(--hy) - 46);
+    transform: translate(248px, 46px) rotate(atan2(var(--cdy), var(--cdx)))
+      scaleX(calc(hypot(var(--cdx), var(--cdy)) / 100));
+  }
+
+  .sard-rear-upper {
+    transform: translate(134px, 92px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 31));
+  }
+
+  .sard-rear-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 31));
+  }
+
+  .sard-rear-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .sard-rear-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Top): Pulley=(242,60), S=(138,104), soft-locked arc -32 deg -> -190 deg (r=62px) */
+  .sard-top-arm {
+    --ang: calc(-32deg - 158deg * var(--pull));
+    --th1: calc(var(--ang) - 8deg);
+    --th2: calc(var(--ang) + 8deg);
+    --ex: calc(138 + 31 * cos(var(--th1)));
+    --ey: calc(104 + 31 * sin(var(--th1)));
+    --hx: calc(var(--ex) + 31 * cos(var(--th2)));
+    --hy: calc(var(--ey) + 31 * sin(var(--th2)));
+  }
+
+  .sard-top-cable {
+    --ang: calc(-32deg - 158deg * var(--pull));
+    --th1: calc(var(--ang) - 8deg);
+    --th2: calc(var(--ang) + 8deg);
+    --hx: calc(138 + 31 * cos(var(--th1)) + 31 * cos(var(--th2)));
+    --hy: calc(104 + 31 * sin(var(--th1)) + 31 * sin(var(--th2)));
+    --cdx: calc(var(--hx) - 242);
+    --cdy: calc(var(--hy) - 60);
+    transform: translate(242px, 60px) rotate(atan2(var(--cdy), var(--cdx)))
+      scaleX(calc(hypot(var(--cdx), var(--cdy)) / 100));
+  }
+
+  .sard-top-upper {
+    transform: translate(138px, 104px) rotate(var(--th1));
+  }
+
+  .sard-top-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .sard-top-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .sard-top-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 3 (Grip): Sweep Pull Along Diagonal Line */
+  .sard-grip-unit {
+    transform: translate(calc(-16px * var(--pull)), calc(8px * var(--pull)));
+  }
+
+  .sard-palm {
+    fill: var(--surface-elevated);
+  }
+
+  .sard-rubber {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .sard-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.2;
+    opacity: 0.65;
+    stroke-linecap: round;
+  }
+
+  .sard-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .sard-accent {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="single-arm-cable-rear-delt"] .exercise-svg-frame) {
+      animation: none;
+      --mid-sard: 1;
+    }
+    .sard-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

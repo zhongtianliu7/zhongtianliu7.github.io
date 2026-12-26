@@ -1,0 +1,419 @@
+---
+const sides = [1, -1];
+---
+
+{/* VIEW 1: Rear View (Exact Match to User Photos: Standing Platform, Twin White Lever Arms, 90 deg T-Raise) */}
+<svg
+  class="exercise-svg smlr is-active-view"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="smlr-rear-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="smlr-rear-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Side Selectorized Weight Stack Cabinet (Left Side, Matching Newtech Photo) & Front Column */}
+  <rect class="ex-equip-frame" x="30" y="96" width="38" height="104" rx="4" opacity="0.55" />
+  <path class="ex-equip-line" d="M36 142H62M36 152H62M36 162H62M36 172H62" opacity="0.45" />
+  <rect class="ex-equip-frame" x="166" y="72" width="28" height="114" rx="4" opacity="0.5" />
+
+  {/* Wide Textured Non-Slip Standing Footplate */}
+  <path class="ex-equip-frame" d="M134 188H226L234 202H126Z" />
+  <path class="ex-equip-line" d="M142 193H218M138 198H222" opacity="0.55" />
+
+  {/* Guided Circular Abduction Arcs */}
+  <line class="ex-guide-path" x1="78" y1="74" x2="282" y2="74" />
+  <text class="ex-svg-tag" x="180" y="23" text-anchor="middle">GUIDED ARC · 90°</text>
+
+  {/* Twin Pivoting Curved White Lever Arms (In Front of Athlete -> Drawn Behind Rear Silhouette) */}
+  {sides.map((sign) => (
+    <g transform={`translate(180 0) scale(${sign} 1)`}>
+      <path class="ex-cue-guide" d="M72 136A76 76 0 0 0 98 76" />
+      <path class="smlr-arrow" d="M93 81L98 76L101 82" />
+      <g transform="translate(20 76)">
+        <g class="smlr-rear-lever">
+          <path class="smlr-arm-beam" d="M0 0Q38 9 76 0" />
+          <path class="smlr-arm-shine" d="M4 -1Q38 7 72 -1" />
+          {/* Pivoting Black Handle Grip */}
+          <rect class="ex-equip-frame" x="72" y="-7" width="8" height="14" rx="3" />
+          <circle class="ex-joint" cx="76" cy="0" r="2" />
+        </g>
+        <circle class="ex-equip-frame" cx="0" cy="0" r="5" />
+      </g>
+    </g>
+  ))}
+
+  {/* Standing Athletic Lifter Viewed From Behind (Matching User Photos!) */}
+  <path class="ex-body" d="M161 126H199L202 142H158Z" />
+  <path class="ex-body" d="M159 141H176L174 190H161Z" />
+  <path class="ex-body" d="M184 141H201L199 190H186Z" />
+  <path class="ex-body" d="M158 189H175V196H156C156 192 157 189 158 189Z" />
+  <path class="ex-body" d="M185 189H202C203 189 204 192 204 196H185Z" />
+
+  {/* Tapered Athletic Back, Spine, Neck & Head */}
+  <path
+    class="ex-body"
+    d="M153 72C162 65 198 65 207 72C211 86 205 110 199 128H161C155 110 149 86 153 72Z"
+  />
+  <path class="ex-spine" d="M180 74V124" />
+  <rect class="ex-body" x="174" y="55" width="12" height="11" rx="3" />
+  <circle class="ex-body" cx="180" cy="44" r="11.5" />
+
+  {/* Mirrored Pure-CSS 2-Link IK Arms Locked 0.00px to White Lever Handles + Glowing Lateral Delts */}
+  {sides.map((sign) => (
+    <g transform={`translate(180 0) scale(${sign} 1)`}>
+      <g class="smlr-rear-arm">
+        <path
+          class="ex-body smlr-rear-upper"
+          d="M-3 -5.5C10 -6.2 28 -5 39 -4.2C41.5 -2 41.5 2 39 4.2C28 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
+        />
+        <path
+          class="ex-body smlr-rear-fore"
+          d="M-2.5 -4.4C10 -5 28 -3.6 38 -2.8C40 -1 40 1 38 2.8C28 3.6 10 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
+        />
+        <g class="smlr-rear-elbow">
+          <circle class="ex-body" cx="0" cy="0" r="4.5" />
+          <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+        </g>
+        <g class="smlr-rear-hand">
+          <circle class="ex-body" cx="0" cy="0" r="4.8" />
+          <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+        </g>
+      </g>
+
+      {/* TARGET GLOWING MUSCLE: Lateral Deltoid Cap */}
+      <g class="smlr-muscle-glow">
+        <path
+          class="ex-muscle-aura"
+          filter="url(#smlr-rear-glow)"
+          d="M19 67C29 66 35 73 34 84C31 90 23 91 19 85C18 79 18 72 19 67Z"
+        />
+        <path
+          class="ex-muscle-core"
+          fill="url(#smlr-rear-grad)"
+          d="M19 67C29 66 35 73 34 84C31 90 23 91 19 85C18 79 18 72 19 67Z"
+        />
+        <path class="ex-muscle-fiber" d="M22 71Q27 74 29 80M21 77Q25 81 26 86" />
+      </g>
+      <circle class="ex-flash-ring smlr-flash-ring" cx="26" cy="77" r="11" />
+      <circle class="ex-joint" cx="25" cy="74" r="2.4" />
+    </g>
+  ))}
+</svg>
+
+{/* VIEW 2: Side Profile (Standing on Platform Facing Machine Tower + Rising Weight Stack) */}
+<svg
+  class="exercise-svg smlr"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="smlr-side-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="smlr-side-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <clipPath id="smlr-stack-clip">
+      <rect x="242" y="34" width="38" height="158" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Front Machine Tower, Pulley, Rising Weight Stack & Standing Platform */}
+  <path class="ex-equip-frame" d="M236 22H286V200H236Z" opacity="0.45" />
+  <path class="ex-equip-line" d="M118 194H286M236 22V200M286 22V200" />
+  <rect class="ex-equip-frame" x="122" y="192" width="76" height="8" rx="3" />
+  <circle class="ex-equip-frame" cx="261" cy="34" r="6" />
+  <circle class="ex-joint" cx="261" cy="34" r="2" />
+  <rect class="ex-equip-frame" x="246" y="156" width="30" height="36" rx="2" opacity="0.45" />
+  <g clip-path="url(#smlr-stack-clip)">
+    <g class="smlr-side-stack">
+      <line class="ex-cable" x1="261" y1="34" x2="261" y2="124" />
+      <rect class="ex-plate" x="246" y="124" width="30" height="28" rx="2.5" />
+      <path class="ex-equip-line" d="M246 133H276M246 142H276" />
+      <circle class="ex-joint" cx="261" cy="138" r="2" />
+    </g>
+  </g>
+
+  {/* Front Pivot Column & Subtle Chest Support Pad */}
+  <path class="ex-equip-frame" d="M200 72H212V194H200Z" />
+  <rect class="ex-equip-frame" x="192" y="84" width="10" height="34" rx="4" />
+  <text class="ex-svg-tag" x="148" y="34" text-anchor="middle">CONSTANT TENSION</text>
+
+  {/* Standing Athlete Facing Machine Tower (Right) */}
+  <path class="ex-body" d="M150 128H168L171 160L156 162Z" />
+  <path class="ex-body" d="M156 160L170 159L165 186H153Z" />
+  <path class="ex-body" d="M152 185H167L178 188C180 189 180 191 178 192H151Z" />
+
+  <path
+    class="ex-body"
+    d="M153 68C165 66 177 72 178 86C178 102 173 116 170 130H150C149 112 149 88 153 68Z"
+  />
+  <path class="ex-body" d="M157 56L167 57L166 68H156Z" />
+  <circle class="ex-body" cx="164" cy="46" r="11.5" />
+
+  {/* TARGET GLOWING MUSCLE: Lateral Deltoid Cap */}
+  <g class="smlr-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#smlr-side-glow)"
+      d="M154 67C166 66 174 73 173 84C171 92 162 94 156 88C152 82 152 73 154 67Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#smlr-side-grad)"
+      d="M154 67C166 66 174 73 173 84C171 92 162 94 156 88C152 82 152 73 154 67Z"
+    />
+    <path class="ex-muscle-fiber" d="M159 71Q163 77 164 85M165 73Q168 78 169 84" />
+  </g>
+  <circle class="ex-flash-ring smlr-flash-ring" cx="164" cy="78" r="12" />
+
+  {/* Side-Projected Arm + Pivoting White Lever Handle */}
+  <path class="ex-cue-guide" d="M180 136Q194 108 192 78" />
+  <path class="smlr-arrow" d="M188 83L192 78L196 84" />
+  <g transform="translate(164 76)">
+    <g class="smlr-side-arm">
+      <path
+        class="ex-body"
+        d="M-4 -5.5C12 -6.2 44 -4.6 60 -3.4C62 -1.5 62 1.5 60 3.4C44 4.6 12 6.2 -4 5.5C-6 3 -6 -3 -4 -5.5Z"
+      />
+    </g>
+    <g class="smlr-side-hand">
+      <rect class="ex-equip-frame" x="-5" y="-5" width="10" height="10" rx="3" />
+      <circle class="ex-body" cx="0" cy="0" r="4.6" />
+      <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+    </g>
+    <circle class="ex-joint" cx="0" cy="0" r="2.4" />
+  </g>
+</svg>
+
+{/* VIEW 3: Top-Down Overhead View (Facing Machine Column, Slight Forward Scapular Plane Arc) */}
+<svg
+  class="exercise-svg smlr"
+  data-view-panel="top"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="smlr-top-glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="smlr-top-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  {/* Front Machine Housing & Standing Platform */}
+  <rect class="ex-equip-frame" x="128" y="34" width="104" height="24" rx="5" opacity="0.6" />
+  <rect class="ex-equip-frame" x="142" y="102" width="76" height="58" rx="6" opacity="0.45" />
+  <text class="ex-svg-tag" x="180" y="23" text-anchor="middle">GUIDED LATERAL ARC</text>
+
+  {/* Overhead Athlete Facing Up (-Y, Toward Machine) */}
+  <path
+    class="ex-body"
+    d="M150 104C162 97 198 97 210 104C215 113 212 126 202 132H158C148 126 145 113 150 104Z"
+  />
+  <circle class="ex-body" cx="180" cy="114" r="13.5" />
+
+  {sides.map((sign) => (
+    <g transform={`translate(180 0) scale(${sign} 1)`}>
+      <path class="ex-cue-guide" d="M28 114L104 86" />
+      <g transform="translate(28 114) rotate(-20)">
+        <g class="smlr-top-arm">
+          <path
+            class="ex-body"
+            d="M-2 -5.2C14 -5.8 48 -4.4 64 -3.4C66 -1.5 66 1.5 64 3.4C48 4.4 14 5.8 -2 5.2Z"
+          />
+        </g>
+        <g class="smlr-top-hand">
+          <rect class="ex-equip-frame" x="-4" y="-9" width="8" height="18" rx="3" />
+          <circle class="ex-body" cx="0" cy="0" r="4.8" />
+          <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+        </g>
+      </g>
+
+      <g class="smlr-muscle-glow">
+        <path
+          class="ex-muscle-aura"
+          filter="url(#smlr-top-glow)"
+          d="M20 102C31 102 37 109 36 119C33 126 24 127 20 122C19 115 19 108 20 102Z"
+        />
+        <path
+          class="ex-muscle-core"
+          fill="url(#smlr-top-grad)"
+          d="M20 102C31 102 37 109 36 119C33 126 24 127 20 122C19 115 19 108 20 102Z"
+        />
+        <path class="ex-muscle-fiber" d="M23 108Q29 110 33 114M23 116Q28 118 31 120" />
+      </g>
+      <circle class="ex-flash-ring smlr-flash-ring" cx="28" cy="114" r="11" />
+      <circle class="ex-joint" cx="28" cy="114" r="2.4" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  @property --mid-smlr {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes smlr-rep {
+    0%, 6%, 96%, 100% { --mid-smlr: 0; }
+    42%, 54% { --mid-smlr: 1; }
+  }
+
+  :global([data-anim="standing-machine-lateral-raise"] .exercise-svg-frame) {
+    animation: smlr-rep 3.4s ease-in-out infinite;
+  }
+
+  .smlr {
+    --raise: var(--mid-smlr, 1);
+  }
+
+  .smlr-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .smlr-arm-beam {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .smlr-arm-shine {
+    stroke: var(--surface-elevated);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    opacity: 0.72;
+  }
+
+  .smlr-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--raise));
+  }
+
+  .smlr-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--raise)));
+    transform: scale(calc(0.76 + 0.52 * var(--raise)));
+  }
+
+  /* View 1 (Rear): Lever P=(20,76), R=76, angle 50 deg -> -4 deg; Arm S=(25,74), L1=L2=39 */
+  .smlr-rear-lever {
+    transform-origin: 0px 0px;
+    transform: rotate(calc(50deg - 54deg * var(--raise)));
+  }
+
+  .smlr-rear-arm {
+    --la: calc(50deg - 54deg * var(--raise));
+    --hx: calc(20 + 76 * cos(var(--la)));
+    --hy: calc(76 + 76 * sin(var(--la)));
+    --dx: calc(var(--hx) - 25);
+    --dy: calc(var(--hy) - 74);
+    --d: hypot(var(--dx), var(--dy));
+    --th1: calc(atan2(var(--dy), var(--dx)) - acos(var(--d) / 78));
+    --ex: calc(25 + 39 * cos(var(--th1)));
+    --ey: calc(74 + 39 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), var(--hx) - var(--ex));
+  }
+
+  .smlr-rear-upper {
+    transform: translate(25px, 74px) rotate(var(--th1));
+  }
+
+  .smlr-rear-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .smlr-rear-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .smlr-rear-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Side): Rising weight stack + projected forward-outward arm */
+  .smlr-side-stack {
+    transform: translateY(calc(-26px * var(--raise)));
+  }
+
+  .smlr-side-arm {
+    transform-origin: 0px 0px;
+    transform: rotate(calc(76deg - 72deg * var(--raise))) scaleX(calc(1 - 0.52 * var(--raise)));
+  }
+
+  .smlr-side-hand {
+    --sa: calc(76deg - 72deg * var(--raise));
+    --sl: calc(60 * (1 - 0.52 * var(--raise)));
+    transform: translate(calc(1px * var(--sl) * cos(var(--sa))), calc(1px * var(--sl) * sin(var(--sa))));
+  }
+
+  /* View 3 (Top): Outward extension along slight forward scapular arc */
+  .smlr-top-arm {
+    transform-origin: 0px 0px;
+    transform: scaleX(calc(0.46 + 0.54 * var(--raise)));
+  }
+
+  .smlr-top-hand {
+    transform: translateX(calc(30px + 34px * var(--raise)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="standing-machine-lateral-raise"] .exercise-svg-frame) {
+      animation: none;
+      --mid-smlr: 1;
+    }
+    .smlr-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

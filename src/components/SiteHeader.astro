@@ -1,6 +1,6 @@
 ---
 import { getAlternateLocale, getPagePath, NAV_ORDER } from '../data/site';
-import { getDictionary, type Locale, type PageKey } from '../i18n';
+import { getDictionary, type Locale, type NavKey, type PageKey } from '../i18n';
 import BrandMark from './BrandMark.astro';
 
 interface Props {
@@ -13,6 +13,7 @@ const dict = getDictionary(locale);
 const otherLocale = getAlternateLocale(locale);
 const switchHref = getPagePath(currentPage ?? 'home', otherLocale);
 const homeHref = getPagePath('home', locale);
+const activeNav: NavKey | undefined = currentPage === 'fitness' ? 'interests' : currentPage;
 ---
 
 <header class="site-header">
@@ -26,7 +27,7 @@ const homeHref = getPagePath('home', locale);
         NAV_ORDER.map((page) => (
           <a
             href={getPagePath(page, locale)}
-            aria-current={page === currentPage ? 'page' : undefined}
+            aria-current={page === activeNav ? 'page' : undefined}
           >
             {dict.nav[page]}
           </a>

@@ -1,0 +1,162 @@
+---
+interface Props {
+  variant: 'pulldown' | 'highrow';
+}
+
+const { variant } = Astro.props;
+const isHighRow = variant === 'highrow';
+const sides = [-1, 1];
+---
+
+<svg
+  class:list={['exercise-svg', 'neutral-grip', { 'is-highrow': isHighRow }]}
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id={`ng-window-${variant}`}>
+      <rect x="12" y="10" width="336" height="200" rx="6" />
+    </clipPath>
+  </defs>
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  {/* First-person seated view looking toward the twin independent neutral-grip handles.
+      Palms face inward toward each other with neutral wrists and thumbs on top/inside. */}
+  <g clip-path={`url(#ng-window-${variant})`}>
+    <text class="ex-svg-tag" x="180" y="25" text-anchor="middle">NEUTRAL GRIP · PALMS IN</text>
+
+    {/* Center inward palm-facing arrows (→ ←) */}
+    <path class="ng-guide" d="M148 112H169M212 112H191" />
+    <path class="ng-accent" d="M163 107L169 112L163 117M197 107L191 112L197 117" />
+
+    {sides.map((sign) => (
+      <g transform={`translate(180 0) scale(${sign} 1)`}>
+        <path class="ex-cue-guide" d="M126 56V134" />
+        <path class="ng-accent" d="M121 128L126 134L131 128" />
+
+        <g class="ng-grip">
+          {/* Machine arm descending to the neutral-grip bracket */}
+          {isHighRow ? (
+            <>
+              <path class="ng-lever-blue" d="M22 -145L16 -34" />
+              <path class="ng-shine" d="M18 -145L12 -34" />
+              <path class="ng-steel" d="M16 -34Q15 -22 6 -18L-4 -14" />
+            </>
+          ) : (
+            <>
+              <path class="ng-lever-dark" d="M36 -140Q20 -66 10 -32" />
+              <path class="ng-shine" d="M32 -140Q17 -66 7 -32" />
+              <path class="ng-steel" d="M10 -32Q4 -20 -4 -16" />
+              <circle class="ex-equip-frame" cx="10" cy="-32" r="5.5" />
+              <circle class="ex-joint" cx="10" cy="-32" r="2" />
+            </>
+          )}
+
+          {/* Forearm approaching from lower-outer side with straight neutral wrist */}
+          <path class="ex-body ng-palm" d="M22 30L46 136H8L-10 34Z" />
+          <path class="ng-accent" d="M-8 42Q8 46 24 38M-6 48Q10 52 26 44" />
+
+          {/* Vertical / fore-aft neutral rubber handle (receding slightly in 1st-person perspective) */}
+          <rect class="ng-rubber" x="-14" y="-30" width="14" height="62" rx="5.5" />
+          <path class="ng-shine" d="M-10 -24V26M-4 -24V26" />
+          <path class="ng-accent" d="M-13 -22H-1M-13 24H-1" />
+
+          {/* Outer hand & back-of-palm wrapping around the outside of the neutral handle */}
+          <path
+            class="ex-body ng-palm"
+            d="M0 -24Q14 -24 20 -12Q25 4 21 24Q16 36 0 36Q-6 36 -8 30L-2 22Q8 14 8 0Q8 -14 0 -24Z"
+          />
+
+          {/* Four curled fingers gripping the inner (palm-facing) edge of the handle */}
+          {[-16, -6, 4, 14].map((y, idx) => (
+            <g transform={`translate(${[-12, -13, -13, -11][idx]} ${y})`}>
+              <path
+                class="ex-body ng-palm"
+                d="M12 -4.8Q20 -4.8 20 0Q20 4.8 12 4.8H0Q-6.5 4.8 -6.5 0Q-6.5 -4.8 0 -4.8Z"
+              />
+              <path class="ng-crease" d="M2 -2.6V2.6" />
+            </g>
+          ))}
+
+          {/* Thumb resting cleanly across the top-inner ridge (classic neutral grip) */}
+          <path
+            class="ex-body ng-palm"
+            d="M12 -14Q12 -28 0 -30L-12 -28Q-19 -26 -18 -20Q-17 -15 -10 -16L2 -17Q7 -14 12 -14Z"
+          />
+          <path class="ng-crease" d="M-10 -25Q-8 -21 -10 -18" />
+        </g>
+      </g>
+    ))}
+  </g>
+</svg>
+
+<style>
+  .neutral-grip {
+    --p: var(--mid-pulldown, 1);
+  }
+  .neutral-grip.is-highrow {
+    --p: var(--mid-high-row, 1);
+  }
+
+  .ng-grip {
+    --scale: calc(0.88 + 0.22 * var(--p));
+    --gx: calc((58px + 12px * var(--p)) * var(--scale));
+    --gy: calc(74px + 48px * var(--p));
+    transform: translate(var(--gx), var(--gy)) scale(var(--scale));
+  }
+
+  .ng-palm {
+    fill: var(--surface-elevated);
+  }
+  .ng-rubber {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.75;
+  }
+  .ng-lever-blue,
+  .ng-lever-dark,
+  .ng-steel,
+  .ng-accent,
+  .ng-crease,
+  .ng-shine,
+  .ng-guide {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ng-lever-blue {
+    stroke: color-mix(in srgb, var(--accent) 61%, #1648bb);
+    stroke-width: 12;
+  }
+  .ng-lever-dark {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 10;
+  }
+  .ng-steel {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 6.5;
+  }
+  .ng-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.15;
+    opacity: 0.62;
+  }
+  .ng-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+  }
+  .ng-guide {
+    stroke: var(--ex-cue-guide);
+    stroke-width: 1.4;
+    stroke-dasharray: 3 3;
+  }
+  .ng-accent {
+    stroke: var(--accent);
+    stroke-width: 1.7;
+  }
+</style>

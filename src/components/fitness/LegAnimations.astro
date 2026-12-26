@@ -1,0 +1,30 @@
+---
+import type { ExerciseAnimationId } from '../../data/fitness';
+import type { Locale } from '../../i18n';
+import BarbellBackSquat from './BarbellBackSquat.astro';
+import GluteKickback from './GluteKickback.astro';
+import LyingLegCurl from './LyingLegCurl.astro';
+import PendulumSquat from './PendulumSquat.astro';
+import ReverseHackSquat from './ReverseHackSquat.astro';
+import SeatedCalfRaise from './SeatedCalfRaise.astro';
+import SeatedLegExtension from './SeatedLegExtension.astro';
+import SeatedLegPress from './SeatedLegPress.astro';
+import SlidingSplitSquat from './SlidingSplitSquat.astro';
+
+interface Props {
+  id: ExerciseAnimationId;
+  locale: Locale;
+}
+
+const { id, locale } = Astro.props;
+---
+
+{id === 'seated-leg-extension' && <SeatedLegExtension />}
+{id === 'seated-leg-press' && <SeatedLegPress />}
+{id === 'seated-calf-raise' && <SeatedCalfRaise />}
+{id === 'machine-split-squat' && <SlidingSplitSquat locale={locale} />}
+{id === 'lying-leg-curl' && <LyingLegCurl />}
+{id === 'barbell-back-squat' && <BarbellBackSquat />}
+{id === 'reverse-hack-squat' && <ReverseHackSquat />}
+{id === 'machine-glute-kickback' && <GluteKickback />}
+{id === 'pendulum-machine-squat' && <PendulumSquat />}

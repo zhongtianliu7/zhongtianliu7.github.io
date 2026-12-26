@@ -1,0 +1,422 @@
+{/* VIEW 1: Side View (Knee Aligned with Pivot Axle, Ankle Roller Sweep & Weight Stack) */}
+<svg
+  class="exercise-svg sle-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="sle-side-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="sle-side-grad" x1="126" y1="122" x2="174" y2="138" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <clipPath id="sle-stack-clip">
+      <rect x="260" y="42" width="34" height="148" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Leg Extension Frame & Right-Side Weight Stack Tower */}
+  <path class="ex-equip-frame" d="M84 192H298V200H84Z" opacity="0.5" />
+  <rect class="ex-equip-frame" x="252" y="24" width="50" height="168" rx="3" opacity="0.34" />
+  <rect class="ex-equip-frame" x="260" y="158" width="34" height="32" rx="2" opacity="0.45" />
+  <g clip-path="url(#sle-stack-clip)">
+    <g class="sle-stack">
+      <line class="ex-cable" x1="277" y1="42" x2="277" y2="122" />
+      <rect class="ex-plate" x="260" y="122" width="34" height="26" rx="2.5" />
+      <path class="ex-equip-line" d="M260 131H294M260 140H294" />
+      <circle class="ex-joint" cx="277" cy="135" r="2" />
+    </g>
+  </g>
+
+  {/* Seat Cushion, Angled Backrest & Side Anchor Handle */}
+  <path class="ex-equip-line" d="M116 146V192M164 146V192" stroke-width="2.4" opacity="0.6" />
+  <rect class="ex-equip-frame" x="108" y="142" width="66" height="10" rx="4" />
+  <path class="ex-equip-frame" d="M98 76L114 78L122 142H106Z" />
+  <path class="ex-bar-shaft" d="M126 146H150" />
+
+  {/* Curved Arc Extension Guide Arrow */}
+  <path class="ex-cue-guide" d="M188 188A56 56 0 0 0 232 134" />
+  <path class="sle-arrow" d="M226 140L232 134L236 141" />
+  <text class="ex-svg-tag" x="28" y="34" text-anchor="start">ALIGN KNEE WITH PIVOT · QUADS ↑</text>
+
+  {/* Seated Athlete Anchored on Backrest & Holding Side Handles */}
+  <path class="ex-body" d="M116 78L134 80L138 134H118Z" />
+  <path class="ex-body" d="M116 68L128 68L130 80H116Z" />
+  <circle class="ex-body" cx="122" cy="56" r="10.5" />
+  {/* Anchor Arm Holding Side Seat Handle */}
+  <path class="ex-body" d="M122 86L134 118L142 144L134 146L124 120L114 90Z" />
+  <circle class="ex-body" cx="138" cy="146" r="4.4" />
+
+  {/* Horizontal Thigh Resting Solidly on Seat */}
+  <path class="ex-body" d="M118 122C134 116 158 118 174 126C180 132 178 142 170 142H120C114 138 114 128 118 122Z" />
+
+  {/* TARGET GLOWING MUSCLE: Quadriceps Femoris (Top of Thigh) */}
+  <g class="sle-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#sle-side-glow)"
+      d="M124 122C138 118 158 120 172 128C168 134 144 136 124 130Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#sle-side-grad)"
+      d="M124 122C138 118 158 120 172 128C168 134 144 136 124 130Z"
+    />
+    <path class="ex-muscle-fiber" d="M130 126H164" />
+  </g>
+  <circle class="ex-flash-ring sle-flash-ring" cx="148" cy="126" r="12" />
+
+  {/* Pivoting Lower Leg & Ankle Roller Pad (Locked 0.00px Around Knee Pivot 174,136) */}
+  <g class="sle-pivot-leg">
+    {/* Machine Swing Lever Arm */}
+    <path class="ex-lever" d="M170 136H178V184H170Z" />
+    {/* Lower Leg / Shin */}
+    <path class="ex-body" d="M168 136H182L180 182H166Z" />
+    {/* Foot Pointing Up/Out */}
+    <path class="ex-body" d="M166 180H182L196 184C198 186 198 190 194 190H164Z" />
+    {/* Padded Front Ankle Roller Sitting Above Foot */}
+    <circle class="ex-equip-frame" cx="185" cy="174" r="6.5" />
+    <circle class="ex-joint" cx="185" cy="174" r="2.2" />
+  </g>
+
+  {/* Knee-Axis Machine Pivot Hub */}
+  <circle class="ex-equip-frame" cx="174" cy="136" r="6.5" />
+  <circle class="ex-joint" cx="174" cy="136" r="2.8" />
+
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">HIPS PINNED · FULL LOCKOUT</text>
+</svg>
+
+{/* VIEW 2: Front View (Matches User Illustration: Bilateral Quadriceps Teardrops & Roller Bar) */}
+<svg
+  class="exercise-svg sle-svg"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="sle-front-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="sle-front-grad" x1="150" y1="118" x2="210" y2="142" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Machine Backrest, Seat & Side Handles */}
+  <rect class="ex-equip-frame" x="148" y="64" width="64" height="62" rx="8" opacity="0.38" />
+  <rect class="ex-equip-frame" x="142" y="132" width="76" height="12" rx="4" opacity="0.52" />
+  <path class="ex-equip-line" d="M150 144V198M210 144V198M136 198H224" opacity="0.55" />
+  <path class="ex-bar-shaft" d="M132 134H146M214 134H228" />
+
+  {/* Seated Athlete Front View */}
+  <path class="ex-body" d="M152 68C162 62 198 62 208 68L202 120H158Z" />
+  <path class="ex-body" d="M148 72L136 132H144L154 78Z" />
+  <path class="ex-body" d="M212 72L224 132H216L206 78Z" />
+  <circle class="ex-body" cx="138" cy="134" r="4.5" />
+  <circle class="ex-body" cx="222" cy="134" r="4.5" />
+  <circle class="ex-body" cx="180" cy="48" r="11" />
+
+  {/* Thighs (Left & Right) */}
+  <path class="ex-body" d="M154 118H176V144H152Z" />
+  <path class="ex-body" d="M184 118H206L208 144H184Z" />
+
+  {/* TARGET GLOWING MUSCLES: Bilateral Quadriceps */}
+  <g class="sle-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#sle-front-glow)"
+      d="M156 120C162 118 172 119 174 128C174 138 168 142 158 140C153 136 153 126 156 120Z"
+    />
+    <path
+      class="ex-muscle-aura"
+      filter="url(#sle-front-glow)"
+      d="M204 120C198 118 188 119 186 128C186 138 192 142 202 140C207 136 207 126 204 120Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#sle-front-grad)"
+      d="M156 120C162 118 172 119 174 128C174 138 168 142 158 140C153 136 153 126 156 120Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#sle-front-grad)"
+      d="M204 120C198 118 188 119 186 128C186 138 192 142 202 140C207 136 207 126 204 120Z"
+    />
+    <path class="ex-muscle-fiber" d="M164 122V138M196 122V138" />
+  </g>
+  <circle class="ex-flash-ring sle-flash-ring" cx="164" cy="130" r="10" />
+  <circle class="ex-flash-ring sle-flash-ring" cx="196" cy="130" r="10" />
+
+  {/* Moving Shins, Feet & Horizontal Padded Roller Bar */}
+  <g class="sle-front-shins">
+    <path class="ex-body" d="M153 142H175L173 184H155Z" />
+    <path class="ex-body" d="M185 142H207L205 184H187Z" />
+    <rect class="ex-body" x="152" y="180" width="22" height="12" rx="4" />
+    <rect class="ex-body" x="186" y="180" width="22" height="12" rx="4" />
+    {/* Iconic Black Padded Roller Bar Across Front of Shins */}
+    <rect class="ex-equip-frame" x="142" y="168" width="76" height="12" rx="6" />
+    <path class="ex-bar-shaft" d="M134 174H142M218 174H226" />
+  </g>
+
+  <text class="ex-svg-tag" x="180" y="26" text-anchor="middle">BILATERAL QUADRICEPS FOCUS</text>
+  <text class="ex-svg-tag" x="28" y="176" text-anchor="start">GRIP HANDLES</text>
+  <text class="ex-svg-tag" x="332" y="176" text-anchor="end">TOES UP</text>
+</svg>
+
+{/* VIEW 3: Alignment Close-Up (Knee Pivot & Roller Bar Above Ankles) */}
+<svg
+  class="exercise-svg sle-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="sle-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="sle-quad-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
+    </linearGradient>
+    <filter id="sle-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#sle-grip-window)">
+    {/* Seat edge & crosshair alignment reference */}
+    <rect class="sle-pad" x="52" y="124" width="102" height="12" rx="4" />
+    <path class="sle-axis-line" d="M169 54V162M118 108H246" />
+    <text class="ex-svg-tag" x="114" y="68" text-anchor="end">AXIS LOCK</text>
+
+    {/* Sculpted thigh + teardrop quadriceps + patella contour */}
+    <path
+      class="sle-skin"
+      d="M58 88Q114 82 162 90Q178 93 181 108Q179 124 162 126Q114 128 58 124Z"
+    />
+    <g class="sle-muscle-glow">
+      <path
+        class="ex-muscle-core"
+        fill="url(#sle-quad-grad)"
+        filter="url(#sle-cue-glow)"
+        d="M72 89Q114 85 152 92Q164 95 162 103Q156 110 136 109Q104 108 72 104Z"
+      />
+      <path class="ex-muscle-fiber" d="M84 95Q118 93 148 97M92 102Q120 101 144 104" />
+    </g>
+    {/* Patella / kneecap contour */}
+    <path class="sle-crease" d="M166 94Q177 98 178 108Q177 116 170 119" />
+
+    {/* Close-Up Extending Shin, Foot & Sculpted Ankle Roller */}
+    <g class="sle-cue-shin">
+      {/* Brushed lever arm behind shin */}
+      <rect class="sle-bar-metal" x="163" y="108" width="12" height="62" rx="3" />
+      <path class="sle-shine" d="M166 112V166" />
+      {/* Sculpted shin & calf profile */}
+      <path
+        class="sle-skin"
+        d="M158 108Q170 104 181 108Q184 128 180 172H161Q156 144 158 108Z"
+      />
+      <path class="sle-crease" d="M175 116Q178 138 174 166" />
+      {/* Ankle crease & foot / shoe silhouette */}
+      <path class="sle-crease" d="M161 164Q170 167 179 164" />
+      <path
+        class="sle-skin"
+        d="M159 170H182L204 176Q209 178 208 184H157Q154 180 159 170Z"
+      />
+      <path class="sle-crease" d="M158 180H207" />
+      {/* Cylindrical foam ankle roller pad + inner axle & strap end-cap */}
+      <circle class="sle-pad" cx="189" cy="156" r="11" />
+      <circle class="sle-roller-ring" cx="189" cy="156" r="7.2" />
+      <circle class="ex-joint" cx="189" cy="156" r="2.8" />
+    </g>
+
+    {/* Precision Mechanical Knee Pivot Bearing Hub */}
+    <circle class="sle-hub" cx="169" cy="108" r="13.5" />
+    <circle class="sle-hub-inner" cx="169" cy="108" r="8.5" />
+    <path
+      class="sle-crosshair"
+      d="M169 96V120M157 108H181"
+    />
+    <circle class="ex-joint" cx="169" cy="108" r="3.2" />
+    <circle class="sle-bolt" cx="169" cy="97.5" r="1.1" />
+    <circle class="sle-bolt" cx="178.1" cy="102.8" r="1.1" />
+    <circle class="sle-bolt" cx="178.1" cy="113.2" r="1.1" />
+    <circle class="sle-bolt" cx="169" cy="118.5" r="1.1" />
+    <circle class="sle-bolt" cx="159.9" cy="113.2" r="1.1" />
+    <circle class="sle-bolt" cx="159.9" cy="102.8" r="1.1" />
+    <circle class="ex-flash-ring sle-flash-ring" cx="169" cy="108" r="20" />
+
+    <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">KNEE CENTER = MACHINE PIVOT AXLE</text>
+    <text class="ex-svg-tag" x="180" y="198" text-anchor="middle">PAD RESTS JUST ABOVE ANKLES</text>
+  </g>
+</svg>
+
+<style>
+  @property --mid-sle {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes sle-rep {
+    0%, 6%, 96%, 100% { --mid-sle: 0; }
+    42%, 54% { --mid-sle: 1; }
+  }
+
+  :global([data-anim="seated-leg-extension"] .exercise-svg-frame) {
+    animation: sle-rep 3.5s ease-in-out infinite;
+  }
+
+  .sle-svg {
+    --ext: var(--mid-sle, 1);
+  }
+
+  .sle-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sle-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--ext));
+  }
+
+  .sle-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--ext)));
+    transform: scale(calc(0.76 + 0.52 * var(--ext)));
+  }
+
+  .sle-stack {
+    transform: translateY(calc(-22px * var(--ext)));
+  }
+
+  /* View 1 (Side): Rotate shin + lever + pad around knee pivot (174, 136) by -84 deg */
+  .sle-pivot-leg {
+    transform-origin: 174px 136px;
+    transform: rotate(calc(-84deg * var(--ext)));
+  }
+
+  /* View 2 (Front): Lift lower legs & roller bar up cleanly toward knee line */
+  .sle-front-shins {
+    transform-origin: 180px 142px;
+    transform: scaleY(calc(1 - 0.68 * var(--ext)));
+  }
+
+  /* View 3 (Alignment Close-up): Rotate shin cleanly around (169, 108) */
+  .sle-cue-shin {
+    transform-origin: 169px 108px;
+    transform: rotate(calc(-80deg * var(--ext)));
+  }
+
+  .sle-skin {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+
+  .sle-pad,
+  .sle-bar-metal {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.6;
+  }
+
+  .sle-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+    opacity: 0.65;
+  }
+
+  .sle-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .sle-roller-ring {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1;
+    stroke-dasharray: 3 2;
+    opacity: 0.65;
+  }
+
+  .sle-axis-line {
+    stroke: var(--accent);
+    stroke-width: 1.1;
+    stroke-dasharray: 4 3;
+    opacity: 0.7;
+  }
+
+  .sle-hub {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.8;
+  }
+
+  .sle-hub-inner {
+    fill: var(--surface-elevated);
+    stroke: var(--accent);
+    stroke-width: 1.3;
+  }
+
+  .sle-crosshair {
+    stroke: var(--accent);
+    stroke-width: 1.1;
+    opacity: 0.85;
+  }
+
+  .sle-bolt {
+    fill: var(--ex-bar-stroke);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="seated-leg-extension"] .exercise-svg-frame) {
+      animation: none;
+      --mid-sle: 1;
+    }
+    .sle-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

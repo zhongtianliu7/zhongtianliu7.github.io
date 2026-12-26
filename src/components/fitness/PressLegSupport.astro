@@ -1,0 +1,38 @@
+---
+// Shared by the overhead and foot-end projections of the lying press.
+interface Props {
+  front?: boolean;
+}
+
+const { front = false } = Astro.props;
+---
+
+<g class="plcp-leg-support" transform={front ? 'translate(180 119) scale(1.14 0.93)' : 'translate(180 134)'}>
+  <path class="ex-equip-frame" d="M-4 26H4V65H-4Z" />
+  <path class="ex-equip-frame" d="M-31 0H31Q39 0 39 9V31Q39 39 31 39H-31Q-39 39-39 31V9Q-39 0-31 0Z" />
+  <path class="ex-equip-line" d="M-38 29Q0 34 38 29" />
+  <circle class="ex-joint" cy="44" r="2.2" />
+  <path class="ex-equip-line" d="M-1 49H1M-1 53H1" />
+  <path class="ex-body" d="M-22 2H22Q31 7 32 31Q32 41 22 42Q12 43 10 36L3 20Q0 14-3 20L-10 36Q-12 43-22 42Q-32 41-32 31Q-31 7-22 2Z" />
+  {
+    [1, -1].map((side) => (
+      <g transform={`scale(${side} 1)`}>
+        <path class="ex-body" d="M11 37Q9 43 13 56L14 70H25C25 56 32 45 31 36Q22 47 11 37Z" />
+        <path class="ex-body" d="M14 66L24 65Q28 70 32 72Q35 77 29 78H16Q11 78 14 66Z" />
+        <path class="ex-equip-line" d="M14 31Q20 26 27 30" />
+      </g>
+    ))
+  }
+  {/* Opaque front pads hide the shins, with the toes visible below the axle. */}
+  <path class="ex-equip-line" d="M-44 62H44" />
+  {
+    [1, -1].map((side) => (
+      <g transform={`scale(${side} 1)`}>
+        <rect x="5" y="53" width="36" height="18" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4" />
+        <path d="M9 57H35" stroke="var(--ex-cue-guide)" stroke-linecap="round" />
+        <ellipse class="ex-equip-frame" cx="39" cy="62" rx="3" ry="8.5" />
+        <circle class="ex-joint" cx="39" cy="62" r="1.6" />
+      </g>
+    ))
+  }
+</g>

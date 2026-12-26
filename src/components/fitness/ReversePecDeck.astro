@@ -1,0 +1,686 @@
+---
+const sides = [1, -1];
+---
+
+{/* VIEW 1: Rear View (Matches All 3 User Photos: Seated Astride, Wide Sweep to Shoulder Line, Rear Delts + Mid Back) */}
+<svg
+  class="exercise-svg rpd-svg is-active-view"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="rpd-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="rpd-rear-grad" x1="142" y1="92" x2="218" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Pec-Deck Central Weight Stack Tower, Base Beam & Top Pivot Bracket */}
+  <path class="ex-equip-frame" d="M38 190H322V198H38Z" opacity="0.55" />
+  <rect class="ex-equip-frame" x="150" y="18" width="60" height="172" rx="3" opacity="0.32" />
+  <path class="ex-equip-line" d="M168 18V190M192 18V190M124 24H236M130 32H230" opacity="0.6" />
+  <rect class="ex-equip-frame" x="118" y="21" width="124" height="8" rx="3" />
+
+  {/* Outward Sweep Arc Guides */}
+  <path class="ex-cue-guide" d="M126 58H78" />
+  <path class="rpd-arrow" d="M84 54L78 58L84 62" />
+  <path class="ex-cue-guide" d="M234 58H282" />
+  <path class="rpd-arrow" d="M276 54L282 58L276 62" />
+
+  {/* Symmetrical Overhead Swing Arms & Vertical Drop Rods (Mirrored Across x=180) */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        {/* Top Overhead Cam Pivot Hub + Articulated Link to Drop Rod */}
+        <circle class="ex-equip-frame" cx="144" cy="30" r="6" />
+        <circle class="ex-joint" cx="144" cy="30" r="2.2" />
+        <path class="ex-lever rpd-rear-cam" d="M0 -3H100V3H0Z" />
+
+        {/* Vertical White/Silver Drop Tube + Bottom Dual Handles */}
+        <g class="rpd-rear-rod">
+          <rect class="ex-equip-frame" x="-4" y="48" width="8" height="86" rx="3" />
+          {/* Unused Lower Vertical Handle Loop */}
+          <path class="ex-equip-line" d="M-4 110H-14V132" />
+          {/* Horizontal Upper Overhand Handle Sweeping Outward */}
+          <path class="ex-bar-shaft" d="M-4 102H14" />
+          <circle class="ex-joint" cx="0" cy="48" r="2.3" />
+        </g>
+      </g>
+    ))
+  }
+
+  {/* Narrow Bench Seat + Seated Wide-Stance Legs & Grounded Shoes */}
+  <rect class="ex-equip-frame" x="158" y="154" width="44" height="10" rx="4" />
+  <path class="ex-equip-line" d="M180 164V198" />
+  <path class="ex-body" d="M154 146H206L210 156H150Z" />
+  <path class="ex-body" d="M140 152L158 152L153 194H139Z" />
+  <path class="ex-body" d="M202 152L220 152L221 194H207Z" />
+  <path class="ex-body" d="M137 194H154L156 200H132C132 196 134 194 137 194Z" />
+  <path class="ex-body" d="M206 194H223C226 194 228 196 228 200H204Z" />
+
+  {/* Broad V-Taper Seated Back Torso */}
+  <path
+    class="ex-body"
+    d="M145 96C157 88 168 86 180 86C192 86 203 88 215 96C220 108 213 130 203 152H157C147 130 140 108 145 96Z"
+  />
+  <line class="ex-spine" x1="180" y1="90" x2="180" y2="146" />
+  <path class="ex-synergist" d="M180 112L188 126L180 140L172 126Z" />
+
+  {/* TARGET GLOWING MUSCLES: Rear Deltoids + Mid Trapezius / Rhomboids */}
+  <g class="rpd-muscle-glow">
+    {/* Bilateral Rear Deltoid Caps */}
+    <path
+      class="ex-muscle-aura"
+      filter="url(#rpd-rear-glow)"
+      d="M144 96C150 91 158 94 159 102C157 109 149 110 144 104Z"
+    />
+    <path
+      class="ex-muscle-aura"
+      filter="url(#rpd-rear-glow)"
+      d="M216 96C210 91 202 94 201 102C203 109 211 110 216 104Z"
+    />
+    {/* Bilateral Mid-Trap & Rhomboid Wings */}
+    <path
+      class="ex-muscle-aura"
+      filter="url(#rpd-rear-glow)"
+      d="M163 95C169 92 177 93 177 103C177 113 170 119 163 113C159 107 160 99 163 95Z"
+    />
+    <path
+      class="ex-muscle-aura"
+      filter="url(#rpd-rear-glow)"
+      d="M197 95C191 92 183 93 183 103C183 113 190 119 197 113C201 107 200 99 197 95Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#rpd-rear-grad)"
+      d="M144 96C150 91 158 94 159 102C157 109 149 110 144 104Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#rpd-rear-grad)"
+      d="M216 96C210 91 202 94 201 102C203 109 211 110 216 104Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#rpd-rear-grad)"
+      d="M163 95C169 92 177 93 177 103C177 113 170 119 163 113C159 107 160 99 163 95Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#rpd-rear-grad)"
+      d="M197 95C191 92 183 93 183 103C183 113 190 119 197 113C201 107 200 99 197 95Z"
+    />
+    <path
+      class="ex-muscle-fiber"
+      d="M147 101H156M164 102H175M165 109H174M213 101H204M196 102H185M195 109H186"
+    />
+  </g>
+  <circle class="ex-flash-ring rpd-flash-ring" cx="155" cy="102" r="12" />
+  <circle class="ex-flash-ring rpd-flash-ring" cx="205" cy="102" r="12" />
+
+  {/* Head Facing Chest Pad */}
+  <circle class="ex-body" cx="180" cy="74" r="11" />
+
+  {/* Symmetrical Straight/Soft-Bent Sweeping Arms Locked to Horizontal Handles */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="rpd-rear-arm">
+          <path class="ex-body rpd-rear-upper" d="M-3 -5L26 -4V4L-3 5Z" />
+          <path class="ex-body rpd-rear-fore" d="M-2.5 -4L26 -3V3L-2.5 4Z" />
+          <circle class="ex-joint rpd-rear-elbow" cx="0" cy="0" r="3" />
+          <circle class="ex-body rpd-rear-hand" cx="0" cy="0" r="4.6" />
+        </g>
+        <circle class="ex-joint" cx="146" cy="102" r="2.6" />
+      </g>
+    ))
+  }
+
+  <text class="ex-svg-tag" x="34" y="176" text-anchor="start">PRONATED GRIP</text>
+  <text class="ex-svg-tag" x="326" y="176" text-anchor="end">OPEN WIDE ↔</text>
+</svg>
+
+{/* VIEW 2: Side View (Chest Pad Alignment, Shoulder-Level Horizontal Sweep & Weight Stack) */}
+<svg
+  class="exercise-svg rpd-svg"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="rpd-side-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="rpd-side-grad" x1="126" y1="84" x2="152" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <clipPath id="rpd-side-stack-clip">
+      <rect x="238" y="34" width="42" height="150" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Machine Base Rail, Rear Weight Stack Tower & Overhead Forward Boom */}
+  <path class="ex-equip-frame" d="M88 192H294V200H88Z" opacity="0.55" />
+  <rect class="ex-equip-frame" x="232" y="18" width="54" height="174" rx="3" opacity="0.32" />
+  <path class="ex-equip-line" d="M232 18V192M286 18V192" opacity="0.55" />
+  <rect class="ex-equip-frame" x="238" y="158" width="42" height="28" rx="2" opacity="0.45" />
+  <g clip-path="url(#rpd-side-stack-clip)">
+    <g class="rpd-side-stack">
+      <line class="ex-cable" x1="259" y1="34" x2="259" y2="122" />
+      <rect class="ex-plate" x="238" y="122" width="42" height="26" rx="2.5" />
+      <path class="ex-equip-line" d="M238 131H280M238 140H280" />
+      <circle class="ex-joint" cx="259" cy="135" r="2" />
+    </g>
+  </g>
+  <rect class="ex-equip-frame" x="176" y="22" width="90" height="8" rx="3" />
+  <circle class="ex-equip-frame" cx="182" cy="30" r="6" />
+  <circle class="ex-joint" cx="182" cy="30" r="2.2" />
+
+  {/* Seat Pad & Upright Vertical Chest Pad */}
+  <path class="ex-equip-line" d="M136 159V192M172 128V192" />
+  <rect class="ex-equip-frame" x="114" y="150" width="44" height="9" rx="4" />
+  <rect class="ex-equip-frame" x="166" y="76" width="12" height="52" rx="5" />
+
+  {/* Horizontal Sweep Guide Above Shoulder Line */}
+  <path class="ex-cue-guide" d="M214 68H154" />
+  <path class="rpd-arrow" d="M161 64L154 68L161 72" />
+  <text class="ex-svg-tag" x="34" y="34" text-anchor="start">CHEST ON PAD · SWEEP ←</text>
+
+  {/* Articulated Overhead Cam Arm & Vertical Drop Tube Sweeping Front -> Shoulder Line */}
+  <path class="ex-lever rpd-side-cam" d="M0 -3H100V3H0Z" />
+  <g class="rpd-side-rod">
+    <rect class="ex-equip-frame" x="-4" y="44" width="8" height="84" rx="3" />
+    <path class="ex-equip-line" d="M-4 102H-12V122" />
+    <path class="ex-bar-shaft" d="M-4 94H10" />
+    <circle class="ex-joint" cx="0" cy="44" r="2.3" />
+  </g>
+
+  {/* Seated Lifter Facing Right Against Chest Pad */}
+  <path class="ex-body" d="M122 192H138L152 196C154 197 154 200 151 200H120Z" />
+  <path class="ex-body" d="M123 192L137 192L152 152C148 148 139 149 138 154Z" />
+  <path
+    class="ex-body"
+    d="M116 138C122 134 142 137 150 143C154 147 151 154 145 153L118 150C113 148 113 141 116 138Z"
+  />
+  <path
+    class="ex-body"
+    d="M116 138C120 118 126 94 134 78C144 74 160 76 165 82V124C158 134 146 142 138 144L116 138Z"
+  />
+  <path class="ex-body" d="M142 78L148 68L158 70L154 80Z" />
+  <circle class="ex-body" cx="152" cy="58" r="10.5" />
+
+  {/* TARGET GLOWING MUSCLES: Rear Deltoid Cap & Upper-Mid Back */}
+  <g class="rpd-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#rpd-side-glow)"
+      d="M128 84C135 80 144 82 146 92C145 102 136 107 128 101C124 96 124 89 128 84Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#rpd-side-grad)"
+      d="M128 84C135 80 144 82 146 92C145 102 136 107 128 101C124 96 124 89 128 84Z"
+    />
+    <path class="ex-muscle-fiber" d="M129 90H142M129 97H141" />
+  </g>
+  <circle class="ex-flash-ring rpd-flash-ring" cx="137" cy="92" r="11" />
+
+  {/* Near-Side Arm Sweeping Horizontally at Shoulder Height */}
+  <g class="rpd-side-arm">
+    <path class="ex-body rpd-side-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+    <path class="ex-body rpd-side-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+    <circle class="ex-joint rpd-side-elbow" cx="0" cy="0" r="3.2" />
+    <circle class="ex-body rpd-side-hand" cx="0" cy="0" r="4.6" />
+  </g>
+  <circle class="ex-joint" cx="146" cy="94" r="2.6" />
+
+  <text class="ex-svg-tag" x="34" y="176" text-anchor="start">SHOULDER LEVEL</text>
+</svg>
+
+{/* VIEW 3: Top View (Circular Pec-Deck Dual Swing Arcs Around Chest Pad) */}
+<svg
+  class="exercise-svg rpd-svg"
+  data-view-panel="top"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="rpd-top-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="rpd-top-grad" x1="138" y1="102" x2="222" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  {/* Machine Frame, Weight Tower & Vertical Chest Pad (Top Overhead Perspective) */}
+  <rect class="ex-equip-frame" x="150" y="22" width="60" height="36" rx="4" opacity="0.4" />
+  <rect class="ex-equip-frame" x="162" y="64" width="36" height="12" rx="4" />
+  <rect class="ex-equip-frame" x="158" y="114" width="44" height="34" rx="5" opacity="0.35" />
+
+  {/* Circular Arc Trajectory Guides */}
+  <path class="ex-cue-guide" d="M156 37A72 72 0 0 0 73 120" />
+  <path class="rpd-arrow" d="M78 113L73 120L81 122" />
+  <path class="ex-cue-guide" d="M204 37A72 72 0 0 1 287 120" />
+  <path class="rpd-arrow" d="M282 113L287 120L279 122" />
+
+  {/* Overhead Dual Swing Arms Rotating Symmetrically Outward */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <circle class="ex-equip-frame" cx="158" cy="70" r="5" />
+        <path class="ex-lever rpd-top-bar" d="M0 -3H100V3H0Z" />
+      </g>
+    ))
+  }
+
+  {/* Top-View Seated Shoulders, Torso & Head */}
+  <path class="ex-body" d="M138 106C140 94 160 88 180 88C200 88 220 94 222 106L212 126H148Z" />
+
+  {/* TARGET GLOWING MUSCLES: Top View Rear Deltoids + Mid Traps */}
+  <g class="rpd-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#rpd-top-glow)"
+      d="M140 105C143 114 152 117 160 113C156 105 147 101 140 105Z"
+    />
+    <path
+      class="ex-muscle-aura"
+      filter="url(#rpd-top-glow)"
+      d="M220 105C217 114 208 117 200 113C204 105 213 101 220 105Z"
+    />
+    <path
+      class="ex-muscle-aura"
+      filter="url(#rpd-top-glow)"
+      d="M163 109H197L191 122H169Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#rpd-top-grad)"
+      d="M140 105C143 114 152 117 160 113C156 105 147 101 140 105Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#rpd-top-grad)"
+      d="M220 105C217 114 208 117 200 113C204 105 213 101 220 105Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#rpd-top-grad)"
+      d="M163 109H197L191 122H169Z"
+    />
+  </g>
+  <circle class="ex-flash-ring rpd-flash-ring" cx="151" cy="110" r="10" />
+  <circle class="ex-flash-ring rpd-flash-ring" cx="209" cy="110" r="10" />
+
+  <circle class="ex-body" cx="180" cy="96" r="12" />
+
+  {/* Symmetrical 170 deg Soft-Locked Arms Locked to Handles */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="rpd-top-arm">
+          <path class="ex-body rpd-top-upper" d="M-3 -5L31 -4V4L-3 5Z" />
+          <path class="ex-body rpd-top-fore" d="M-2.5 -4L31 -3V3L-2.5 4Z" />
+          <circle class="ex-joint rpd-top-elbow" cx="0" cy="0" r="3.2" />
+          <g class="rpd-top-hand">
+            <path class="ex-bar-shaft" d="M-5 5L5 -5" />
+            <circle class="ex-body" cx="0" cy="0" r="4.6" />
+          </g>
+        </g>
+        <circle class="ex-joint" cx="144" cy="108" r="2.6" />
+      </g>
+    ))
+  }
+
+  <text class="ex-svg-tag" x="180" y="182" text-anchor="middle">WIDE CIRCULAR ARC · CHEST ANCHORED</text>
+</svg>
+
+{/* VIEW 4: Grip Close-up (Sculpted Pronated Hand on Upper Horizontal Bar vs Unused Lower U-Bar) */}
+<svg
+  class="exercise-svg rpd-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="rpd-grip-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="rpd-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#rpd-grip-window)">
+    {/* Horizontal Outward Sweep Cue */}
+    <path class="ex-cue-guide" d="M126 52H72" />
+    <path class="rpd-arrow" d="M80 47L72 52L80 57" />
+
+    <g class="rpd-grip-unit">
+      {/* Brushed Overhead Vertical Drop Tube */}
+      <rect class="rpd-bar-metal" x="106" y="20" width="14" height="114" rx="5" />
+      <path class="rpd-shine" d="M110 26V128" />
+      <circle class="ex-joint" cx="113" cy="96" r="2.6" />
+
+      {/* Lower Hanging Vertical U-Bar (Dimmed — Unused in Pronated Rear Delt Fly) */}
+      <path class="rpd-unused" d="M106 118H82V162H104" />
+      <rect class="ex-equip-frame" x="76" y="125" width="12" height="30" rx="4" opacity="0.4" />
+      <text class="ex-svg-tag" x="70" y="144" text-anchor="end" opacity="0.55">UNUSED</text>
+
+      {/* Upper Horizontal Overhand Handle Bar + Knurled Rubber Grip */}
+      <rect class="rpd-bar-metal" x="120" y="90" width="118" height="12" rx="4" />
+      <rect class="rpd-rubber" x="148" y="88" width="76" height="16" rx="5" />
+      <path class="rpd-shine" d="M154 92H218M154 100H218" />
+
+      {/* Forearm Sweeping From Right Into Neutral Overhand Wrist */}
+      <path class="ex-body rpd-palm" d="M204 82L302 48L312 74L214 104Z" />
+      <path class="rpd-accent" d="M222 76Q227 89 230 98M229 74Q234 87 237 96" />
+
+      {/* Sculpted Back of Hand & Knuckle Ridge Facing Viewer (Palms Down!) */}
+      <path
+        class="ex-body rpd-palm"
+        d="M152 86Q150 76 160 75H206Q216 76 218 88L216 102Q208 106 196 104H156Q148 98 152 86Z"
+      />
+      {/* Distinct Four Knuckle Contours */}
+      <path class="rpd-crease" d="M158 88Q165 82 172 88Q179 82 186 88Q193 82 200 88Q206 82 212 88" />
+
+      {/* Four Rounded Curled Fingers Wrapping Under Bar */}
+      {[160, 174, 188, 202].map((x) => (
+        <g transform={`translate(${x} 102)`}>
+          <path class="ex-body rpd-palm" d="M-6 -4H6V4Q6 10 0 10Q-6 10 -6 4Z" />
+          <path class="rpd-crease" d="M-3 3Q0 1 3 3" />
+        </g>
+      ))}
+
+      {/* Sculpted Outer Thumb Securing Front-Side */}
+      <path class="ex-body rpd-palm" d="M210 80Q222 79 224 89Q224 96 214 96L208 92Z" />
+      <path class="rpd-crease" d="M218 85Q220 88 216 91" />
+
+      {/* Highlighted Pronated Grip Alignment */}
+      <g class="rpd-muscle-glow">
+        <rect
+          class="ex-muscle-core"
+          fill="var(--ex-muscle-core-1)"
+          filter="url(#rpd-grip-glow)"
+          x="156"
+          y="74"
+          width="54"
+          height="9"
+          rx="4.5"
+          opacity="0.78"
+        />
+      </g>
+    </g>
+  </g>
+
+  <text class="ex-svg-tag" x="138" y="28" text-anchor="start">PRONATED OVERHAND · HORIZONTAL BAR</text>
+  <text class="ex-svg-tag" x="180" y="192" text-anchor="middle">PALMS DOWN · REDUCES EXTERNAL ROTATION</text>
+</svg>
+
+<style>
+  @property --mid-rpd {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes rpd-rep {
+    0%, 6%, 96%, 100% { --mid-rpd: 0; }
+    42%, 54% { --mid-rpd: 1; }
+  }
+
+  :global([data-anim="reverse-pec-deck-fly"] .exercise-svg-frame) {
+    animation: rpd-rep 3.5s ease-in-out infinite;
+  }
+
+  .rpd-svg {
+    --pull: var(--mid-rpd, 1);
+  }
+
+  .rpd-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .rpd-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--pull));
+  }
+
+  .rpd-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--pull)));
+    transform: scale(calc(0.76 + 0.52 * var(--pull)));
+  }
+
+  /* View 1 (Rear): Rod sweeps 134 -> 74, S=(146,102), H=(134->74, 100->104) */
+  .rpd-rear-rod {
+    transform: translateX(calc(134px - 60px * var(--pull)));
+  }
+
+  .rpd-rear-cam {
+    --dx: calc(134 - 60 * var(--pull) - 144);
+    --dy: 18;
+    transform: translate(144px, 30px) rotate(atan2(var(--dy), var(--dx)))
+      scaleX(calc(hypot(var(--dx), var(--dy)) / 100));
+  }
+
+  .rpd-rear-arm {
+    --hx: calc(134 - 60 * var(--pull));
+    --hy: calc(100 + 4 * var(--pull));
+    --ex: calc(140 - 30 * var(--pull));
+    --ey: calc(106 - 1 * var(--pull));
+    --u1x: calc(var(--ex) - 146);
+    --u1y: calc(var(--ey) - 102);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .rpd-rear-upper {
+    transform: translate(146px, 102px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 26));
+  }
+
+  .rpd-rear-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 26));
+  }
+
+  .rpd-rear-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .rpd-rear-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Side): Chest-supported horizontal sweep, rodX 214 -> 142, S=(146,94) */
+  .rpd-side-stack {
+    transform: translateY(calc(-20px * var(--pull)));
+  }
+
+  .rpd-side-rod {
+    transform: translateX(calc(214px - 72px * var(--pull)));
+  }
+
+  .rpd-side-cam {
+    --dx: calc(214 - 72 * var(--pull) - 182);
+    --dy: 14;
+    transform: translate(182px, 30px) rotate(atan2(var(--dy), var(--dx)))
+      scaleX(calc(hypot(var(--dx), var(--dy)) / 100));
+  }
+
+  .rpd-side-arm {
+    --hx: calc(214 - 72 * var(--pull));
+    --hy: calc(94 + 2 * var(--pull));
+    --ex: calc(180 - 36 * var(--pull));
+    --ey: calc(99 + 1 * var(--pull));
+    --u1x: calc(var(--ex) - 146);
+    --u1y: calc(var(--ey) - 94);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .rpd-side-upper {
+    transform: translate(146px, 94px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .rpd-side-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .rpd-side-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .rpd-side-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 3 (Top): S=(144,108), soft-locked 162 deg wing sweeps -80 deg -> -190 deg (r=62px) */
+  .rpd-top-arm {
+    --ang: calc(-80deg - 110deg * var(--pull));
+    --th1: calc(var(--ang) - 8deg);
+    --th2: calc(var(--ang) + 8deg);
+    --ex: calc(144 + 31 * cos(var(--th1)));
+    --ey: calc(108 + 31 * sin(var(--th1)));
+    --hx: calc(var(--ex) + 31 * cos(var(--th2)));
+    --hy: calc(var(--ey) + 31 * sin(var(--th2)));
+  }
+
+  .rpd-top-bar {
+    --ang: calc(-80deg - 110deg * var(--pull));
+    --th1: calc(var(--ang) - 8deg);
+    --th2: calc(var(--ang) + 8deg);
+    --hx: calc(144 + 31 * cos(var(--th1)) + 31 * cos(var(--th2)));
+    --hy: calc(108 + 31 * sin(var(--th1)) + 31 * sin(var(--th2)));
+    --bdx: calc(var(--hx) - 158);
+    --bdy: calc(var(--hy) - 70);
+    transform: translate(158px, 70px) rotate(atan2(var(--bdy), var(--bdx)))
+      scaleX(calc(hypot(var(--bdx), var(--bdy)) / 100));
+  }
+
+  .rpd-top-upper {
+    transform: translate(144px, 108px) rotate(var(--th1));
+  }
+
+  .rpd-top-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .rpd-top-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .rpd-top-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 4 (Grip): Handle & Sculpted Pronated Hand Sweep Outward */
+  .rpd-grip-unit {
+    transform: translateX(calc(-18px * var(--pull)));
+  }
+
+  .rpd-palm {
+    fill: var(--surface-elevated);
+  }
+
+  .rpd-bar-metal,
+  .rpd-rubber {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .rpd-unused {
+    stroke: var(--ex-equip-stroke);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.45;
+  }
+
+  .rpd-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.2;
+    opacity: 0.65;
+    stroke-linecap: round;
+  }
+
+  .rpd-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .rpd-accent {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="reverse-pec-deck-fly"] .exercise-svg-frame) {
+      animation: none;
+      --mid-rpd: 1;
+    }
+    .rpd-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

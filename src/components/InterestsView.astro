@@ -3,6 +3,7 @@ import BrandEmblem from './BrandEmblem.astro';
 import InterestIcon from './InterestIcon.astro';
 import PageJumpBar from './PageJumpBar.astro';
 import { profile } from '../data/profile';
+import { getPagePath } from '../data/site';
 import { getDictionary, type Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -12,6 +13,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
+const fitnessHref = getPagePath('fitness', locale);
 ---
 
 <BaseLayout locale={locale} page="interests">
@@ -33,20 +35,56 @@ const dict = getDictionary(locale);
 
     <div class="interests-grid" aria-label={dict.interestsListAria}>
       {
-        profile.interests.map((item, idx) => (
-          <article class="interest-card stagger-card" style={`--stagger: ${idx};`}>
-            <div class="interest-card-top">
-              <div class="interest-icon" aria-hidden="true">
-                <InterestIcon id={item.id} />
+        profile.interests.map((item, idx) =>
+          item.id === 'fitness' ? (
+            <a
+              class="interest-card interest-card-link stagger-card"
+              style={`--stagger: ${idx};`}
+              href={fitnessHref}
+            >
+              <div class="interest-card-top">
+                <div class="interest-icon" aria-hidden="true">
+                  <InterestIcon id={item.id} />
+                </div>
+                <span class="interest-tag interest-tag-action">
+                  <span>{item.category[locale]}</span>
+                  <svg
+                    class="interest-arrow"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </span>
               </div>
-              <span class="interest-tag">{item.category[locale]}</span>
-            </div>
-            <div class="interest-body">
-              <h2 class="interest-title">{item.title[locale]}</h2>
-              {locale === 'zh' && <span class="interest-sub">{item.subtitleEn}</span>}
-            </div>
-          </article>
-        ))
+              <div class="interest-body">
+                <div class="interest-title-row">
+                  <h2 class="interest-title">{item.title[locale]}</h2>
+                  <span class="interest-link-pill">{dict.interests.fitnessLinkHint}</span>
+                </div>
+                {locale === 'zh' && <span class="interest-sub">{item.subtitleEn}</span>}
+              </div>
+            </a>
+          ) : (
+            <article class="interest-card stagger-card" style={`--stagger: ${idx};`}>
+              <div class="interest-card-top">
+                <div class="interest-icon" aria-hidden="true">
+                  <InterestIcon id={item.id} />
+                </div>
+                <span class="interest-tag">{item.category[locale]}</span>
+              </div>
+              <div class="interest-body">
+                <h2 class="interest-title">{item.title[locale]}</h2>
+                {locale === 'zh' && <span class="interest-sub">{item.subtitleEn}</span>}
+              </div>
+            </article>
+          ),
+        )
       }
     </div>
 

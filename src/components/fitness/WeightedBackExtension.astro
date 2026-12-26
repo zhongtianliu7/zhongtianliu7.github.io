@@ -1,0 +1,469 @@
+{/* VIEW 1: Side Profile — Plate-Loaded Back Extension (Pure Hip Hinge + Rigid Loaded Lever Arc!) */}
+<svg
+  class="exercise-svg wbe-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="wbe-side-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="wbe-erector-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="wbe-side-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#wbe-side-window)">
+    {/* Heavy U-Shaped Floor Frame, Rear Footplate, Calf Roller & Angled Thigh Support Pad */}
+    <path class="wbe-frame" d="M72 202H272M106 202V188H236L256 202" />
+    <path class="wbe-frame" d="M192 176V124" />
+    {/* Angled Rear Footplate */}
+    <path class="wbe-pad" d="M236 196L262 176L268 184L242 202Z" />
+    {/* Calf / Ankle Lock Roller */}
+    <circle class="wbe-pad" cx="222" cy="168" r="8.5" />
+    <circle class="ex-joint" cx="222" cy="168" r="2.2" />
+    {/* Tilted Front Hip/Thigh Pad */}
+    <rect class="wbe-pad" x="180" y="114" width="16" height="44" rx="6" transform="rotate(-38 188 136)" />
+
+    {/* Fixed Lower Body: Legs Anchored Firmly Behind Thigh Pad & Footplate */}
+    <path class="wbe-skin" d="M188 112L242 172L232 184L178 124Z" />
+    <path class="wbe-skin" d="M232 182L246 174L254 184L236 194Z" />
+
+    {/* Upward Hip Extension Guide Arc */}
+    <path class="ex-cue-guide" d="M118 168A84 84 0 0 1 138 96" />
+    <path class="wbe-arrow" d="M132 100L138 96L141 104" />
+
+    {/* Pivoting Torso + Head + Glowing Erector Spinae & Glute */}
+    <g class="wbe-torso-pivot">
+      {/* Upper Torso Extending From Hip Pivot (192, 112) Leftward at 162° Base Angle */}
+      <path
+        class="wbe-skin"
+        d="M192 112L144 128Q134 118 140 106L186 94Q198 100 192 112Z"
+      />
+      <circle class="wbe-skin" cx="128" cy="116" r="11.5" />
+
+      {/* Glowing Lower Back Erector Spinae */}
+      <g class="wbe-back-glow">
+        <path
+          class="ex-muscle-core"
+          fill="url(#wbe-erector-grad)"
+          filter="url(#wbe-side-glow)"
+          d="M184 96Q162 96 144 106Q144 116 164 114Q184 112 184 96Z"
+        />
+        <path class="ex-muscle-fiber" d="M150 108L178 101M156 112L179 107" />
+      </g>
+      <circle class="ex-flash-ring wbe-flash-ring" cx="164" cy="105" r="13" />
+    </g>
+
+    {/* Rigid Pivoting Side Plate-Loaded Lever Arm Around P=(192, 176), R=68, β=184° -> 228° */}
+    <g class="wbe-lever-pivot">
+      <path class="wbe-frame-heavy" d="M192 176L124.2 171.3" />
+      {/* Outer Weight Plate Mounted on Lever Arm */}
+      <circle class="ex-plate" cx="136" cy="172" r="17" />
+      <circle class="wbe-pad" cx="136" cy="172" r="5.5" />
+      {/* Horizontal Front Grip Handle Bar */}
+      <circle class="wbe-pad" cx="124.2" cy="171.3" r="5" />
+      <circle class="ex-joint" cx="124.2" cy="171.3" r="2" />
+    </g>
+    {/* Fixed Machine Lever Pivot Hub */}
+    <circle class="wbe-pad" cx="192" cy="176" r="6.5" />
+    <circle class="ex-joint" cx="192" cy="176" r="2.4" />
+
+    {/* Exact Straight Arm Connecting Rotating Shoulder S(t) to Rotating Handle B(t) (0.00px Lock!) */}
+    <g class="wbe-side-arm">
+      <g class="wbe-sd-arm">
+        <path class="wbe-bone" d="M0 -5.2H48A4.8 4.8 0 0 1 48 4.8H0A5.2 5.2 0 0 1 0 -5.2Z" />
+      </g>
+      <circle class="ex-joint wbe-sd-shoulder" cx="0" cy="0" r="2.3" />
+      <circle class="wbe-skin wbe-sd-hand" cx="0" cy="0" r="4.8" />
+    </g>
+
+    <circle class="ex-joint" cx="192" cy="112" r="2.5" />
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">HIP HINGE · STRAIGHT ARMS</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">STOP AT NEUTRAL</text>
+    <text class="ex-svg-tag" x="24" y="196" text-anchor="start">PLATE ARC ↑</text>
+    <text class="ex-svg-tag" x="336" y="196" text-anchor="end">LEGS LOCKED</text>
+  </g>
+</svg>
+
+{/* VIEW 2: Front View — U-Frame, Twin Weighted Side Arms & Straight-Arm Lift (Matches User Photos!) */}
+<svg
+  class="exercise-svg wbe-svg"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="wbe-front-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="wbe-front-grad" x1="156" y1="74" x2="204" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="wbe-front-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#wbe-front-window)">
+    {/* Wide Front U-Shaped Floor Frame */}
+    <path class="wbe-frame-heavy" d="M74 202V188Q74 180 86 180H274Q286 180 286 188V202" />
+    <path class="wbe-frame" d="M104 180L116 118H244L256 180" opacity="0.55" />
+    {/* Tilted Front Thigh/Hip Pads */}
+    <rect class="wbe-pad" x="148" y="106" width="64" height="22" rx="6" />
+
+    {/* Rising Torso (Foreshortened Low Hinge → Tall Upright Chest!) */}
+    <g class="wbe-front-torso">
+      <path class="wbe-skin" d="M148 76Q180 62 212 76L208 118H152Z" />
+      <circle class="wbe-skin" cx="180" cy="58" r="13.5" />
+      {/* Subtle Glowing Erector / Core Highlight */}
+      <g class="wbe-back-glow">
+        <rect
+          class="ex-muscle-core"
+          fill="url(#wbe-front-grad)"
+          filter="url(#wbe-front-glow)"
+          x="166"
+          y="80"
+          width="28"
+          height="32"
+          rx="6"
+          opacity="0.78"
+        />
+      </g>
+      <circle class="ex-flash-ring wbe-flash-ring" cx="180" cy="96" r="16" />
+    </g>
+
+    {/* Straight Arms Extending Down From Shoulders to Lifting Horizontal Barbell Handle! */}
+    {[-1, 1].map((sign) => (
+      <g transform={`translate(180 0) scale(${sign} 1)`}>
+        <g class="wbe-front-arm">
+          <g class="wbe-fr-arm">
+            <path class="wbe-bone" d="M0 -5.6H52A5.2 5.2 0 0 1 52 5.2H0A5.6 5.6 0 0 1 0 -5.6Z" />
+          </g>
+          <circle class="ex-joint wbe-fr-shoulder" cx="0" cy="0" r="2.2" />
+        </g>
+      </g>
+    ))}
+
+    {/* Moving Horizontal Weighted Handle Bar + Outer Plates on Side Arms */}
+    <g class="wbe-front-bar">
+      <path class="wbe-bar" d="M98 164H262" />
+      <path class="wbe-bar-shine" d="M102 161H258" />
+      {/* Outer Olympic Plates */}
+      <rect class="ex-plate" x="78" y="144" width="12" height="40" rx="3" />
+      <rect class="ex-plate" x="92" y="149" width="8" height="30" rx="2" />
+      <rect class="ex-plate" x="270" y="144" width="12" height="40" rx="3" />
+      <rect class="ex-plate" x="260" y="149" width="8" height="30" rx="2" />
+      {/* Gripping Overhand Hands Locked at x=180 ± 42 */}
+      <rect class="wbe-skin" x="131" y="158" width="14" height="12" rx="4" />
+      <rect class="wbe-skin" x="215" y="158" width="14" height="12" rx="4" />
+      <path class="wbe-crease" d="M134 162H142M218 162H226" />
+    </g>
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">FRONT HANDLE BAR</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">OVERHAND GRIP</text>
+    <text class="ex-svg-tag" x="180" y="198" text-anchor="middle">DRIVE HIPS INTO PAD</text>
+  </g>
+</svg>
+
+{/* VIEW 3: Sculpted Neutral Spine & Hip Hinge Cue Close-Up */}
+<svg
+  class="exercise-svg wbe-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="wbe-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="wbe-cue-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
+    </linearGradient>
+    <filter id="wbe-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#wbe-grip-window)">
+    {/* Angled Thigh Support Pad Reference & Neutral Stop Axis */}
+    <rect class="wbe-pad" x="158" y="128" width="60" height="16" rx="6" transform="rotate(-36 188 136)" />
+    <path class="wbe-ref-line" d="M104 54L244 166" />
+    <text class="ex-svg-tag" x="24" y="48" text-anchor="start">NEUTRAL STOP</text>
+
+    {/* Over-Hyperextension Warning Dashed Zone */}
+    <path class="wbe-warn-arc" d="M138 68A66 66 0 0 1 174 52" />
+    <text class="ex-svg-tag" x="236" y="56" text-anchor="start">NO OVER-ARCH</text>
+
+    {/* Pivoting Pelvis + Segmented Lumbar/Thoracic Spine + Sculpted Erector Bands */}
+    <g class="wbe-cue-pivot">
+      <path class="wbe-skin" d="M188 122L134 78Q144 64 162 66L208 106Q204 124 188 122Z" />
+      {/* Segmented Spine Vertebrae Along Straight Neutral Back */}
+      <path class="wbe-spine-line" d="M142 74L194 114" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect
+          class="wbe-vertebra"
+          x={145 + i * 10}
+          y={72 + i * 8}
+          width="8"
+          height="7"
+          rx="2"
+          transform={`rotate(38 ${149 + i * 10} ${75.5 + i * 8})`}
+        />
+      ))}
+      {/* Glowing Solid Erector Spinae Muscle Band */}
+      <g class="wbe-back-glow">
+        <path
+          class="ex-muscle-core"
+          fill="url(#wbe-cue-grad)"
+          filter="url(#wbe-cue-glow)"
+          d="M150 68Q170 78 192 98Q188 108 176 102Q156 88 144 74Z"
+        />
+      </g>
+      <circle class="ex-flash-ring wbe-flash-ring" cx="170" cy="86" r="14" />
+    </g>
+
+    {/* Fixed Pelvis / Pad Pivot Hub */}
+    <circle class="wbe-pad" cx="192" cy="118" r="7" />
+    <circle class="ex-joint" cx="192" cy="118" r="2.6" />
+    <text class="ex-svg-tag" x="234" y="138" text-anchor="start">HIP HINGE</text>
+
+    <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">HIP HINGE · NEUTRAL SPINE EXTENSION</text>
+    <text class="ex-svg-tag" x="180" y="196" text-anchor="middle">SQUEEZE GLUTES &amp; LOWER BACK · ZERO SWING</text>
+  </g>
+</svg>
+
+<style>
+  @property --mid-wbe {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes wbe-rep {
+    0%, 6%, 96%, 100% { --mid-wbe: 0; }
+    42%, 54% { --mid-wbe: 1; }
+  }
+
+  :global([data-anim="plate-loaded-back-extension"] .exercise-svg-frame) {
+    animation: wbe-rep 3.5s ease-in-out infinite;
+  }
+
+  .wbe-svg {
+    --t: var(--mid-wbe, 1);
+  }
+
+  .wbe-frame {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wbe-frame-heavy {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wbe-bar {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+  }
+
+  .wbe-bar-shine {
+    stroke: var(--surface-elevated);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    opacity: 0.72;
+  }
+
+  .wbe-pad {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .wbe-skin,
+  .wbe-bone {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .wbe-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .wbe-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wbe-ref-line {
+    stroke: var(--accent);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+    opacity: 0.72;
+  }
+
+  .wbe-warn-arc {
+    stroke: var(--ex-muscle-core-1);
+    stroke-width: 1.4;
+    stroke-dasharray: 3 3;
+    opacity: 0.75;
+  }
+
+  .wbe-spine-line {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-dasharray: 2 2;
+    opacity: 0.5;
+  }
+
+  .wbe-vertebra {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+  }
+
+  .wbe-back-glow {
+    opacity: calc(0.24 + 0.76 * var(--t));
+  }
+
+  .wbe-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--t)));
+    transform: scale(calc(0.76 + 0.52 * var(--t)));
+  }
+
+  /* View 1 (Side): Torso rotates 162° -> 230° (+68deg clockwise around (192,112)); Lever rotates +44deg around (192,176) */
+  .wbe-torso-pivot {
+    transform-origin: 192px 112px;
+    transform: rotate(calc(68deg * var(--t)));
+  }
+
+  .wbe-lever-pivot {
+    transform-origin: 192px 176px;
+    transform: rotate(calc(44deg * var(--t)));
+  }
+
+  .wbe-side-arm {
+    --sa: calc(162deg + 68deg * var(--t));
+    --sx: calc(192 + 54 * cos(var(--sa)));
+    --sy: calc(112 + 54 * sin(var(--sa)));
+    --ba: calc(184deg + 44deg * var(--t));
+    --bx: calc(192 + 68 * cos(var(--ba)));
+    --by: calc(176 + 68 * sin(var(--ba)));
+    --dx: calc(var(--bx) - var(--sx));
+    --dy: calc(var(--by) - var(--sy));
+    --len: hypot(var(--dx), var(--dy));
+    --ang: atan2(var(--dy), var(--dx));
+  }
+
+  .wbe-sd-arm {
+    transform: translate(calc(1px * var(--sx)), calc(1px * var(--sy)))
+      rotate(var(--ang)) scaleX(calc(var(--len) / 48));
+  }
+
+  .wbe-sd-shoulder {
+    transform: translate(calc(1px * var(--sx)), calc(1px * var(--sy)));
+  }
+
+  .wbe-sd-hand {
+    transform: translate(calc(1px * var(--bx)), calc(1px * var(--by)));
+  }
+
+  /* View 2 (Front): Torso rises from hunched low hinge (scaleY 0.72) up tall proud neutral chest */
+  .wbe-front-torso {
+    transform-origin: 180px 118px;
+    transform: translateY(calc(14px * (1 - var(--t)))) scaleY(calc(0.72 + 0.34 * var(--t)));
+  }
+
+  .wbe-front-bar {
+    transform: translateY(calc(-42px * var(--t)));
+  }
+
+  .wbe-front-arm {
+    --sy: calc(118 - (118 - 76) * (0.72 + 0.34 * var(--t)) + 14 * (1 - var(--t)));
+    --hy: calc(164 - 42 * var(--t));
+    --dx: calc(42 - 32);
+    --dy: calc(var(--hy) - var(--sy));
+    --len: hypot(var(--dx), var(--dy));
+    --ang: atan2(var(--dy), var(--dx));
+  }
+
+  .wbe-fr-arm {
+    transform: translate(32px, calc(1px * var(--sy)))
+      rotate(var(--ang)) scaleX(calc(var(--len) / 52));
+  }
+
+  .wbe-fr-shoulder {
+    transform: translate(32px, calc(1px * var(--sy)));
+  }
+
+  /* View 3 (Neutral Spine Cue): Hinge downward (-42deg) and rise smoothly to exact neutral line (0deg) */
+  .wbe-cue-pivot {
+    transform-origin: 192px 118px;
+    transform: rotate(calc(-42deg * (1 - var(--t))));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="plate-loaded-back-extension"] .exercise-svg-frame) {
+      animation: none;
+      --mid-wbe: 1;
+    }
+    .wbe-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

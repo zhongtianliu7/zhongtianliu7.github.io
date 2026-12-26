@@ -1,0 +1,480 @@
+{/* VIEW 1: Side Profile — Elevated Seal Row Bench, Pure Prone Pull, Zero Lower-Back Cheat! */}
+<svg
+  class="exercise-svg sr-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="sr-side-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="sr-back-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="sr-side-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#sr-side-window)">
+    {/* Elevated Seal Row Bench uprights with perforation holes + Cross Beam */}
+    <rect class="sr-frame-post" x="96" y="106" width="12" height="96" rx="2" />
+    <rect class="sr-frame-post" x="262" y="106" width="12" height="96" rx="2" />
+    <path class="sr-frame" d="M84 202H122M250 202H288M108 184H262" />
+    {/* Elevated Horizontal Bench Pad */}
+    <rect class="sr-pad" x="92" y="96" width="186" height="12" rx="4" />
+    <path class="sr-pad-shine" d="M100 100H270" />
+
+    {/* Trainee Lying Flat Prone on Bench (Facing Left — Chest Glued to Pad!) */}
+    <circle class="sr-skin" cx="92" cy="84" r="11.5" />
+    <path
+      class="sr-skin"
+      d="M110 96Q118 76 146 78Q174 78 190 86L190 96Z"
+    />
+    {/* Straight Extended Hips & Legs Flat Along Bench */}
+    <path class="sr-skin" d="M188 86H246L268 88L270 96H188Z" />
+    <path class="sr-skin" d="M268 88L276 74L282 78L274 96Z" />
+
+    {/* Glowing Mid/Upper Back & Lats */}
+    <g class="sr-back-glow">
+      <path
+        class="ex-muscle-core"
+        fill="url(#sr-back-grad)"
+        filter="url(#sr-side-glow)"
+        d="M124 81Q152 75 178 84Q174 94 148 93Q126 93 124 81Z"
+      />
+      <path class="ex-muscle-fiber" d="M132 85H168M138 89H162" />
+    </g>
+    <circle class="ex-flash-ring sr-flash-ring" cx="150" cy="86" r="13" />
+
+    {/* Vertical Bar Pull Guide Line */}
+    <path class="ex-cue-guide" d="M128 172V122" />
+    <path class="sr-arrow" d="M124 129L128 122L132 129" />
+
+    {/* Moving Barbell & Side Olympic Plate (Lifts Vertically Straight Up!) */}
+    <g class="sr-side-bar">
+      <circle class="ex-plate" cx="128" cy="168" r="18" />
+      <circle class="sr-pad" cx="128" cy="168" r="6" />
+      <circle class="ex-joint" cx="128" cy="168" r="2.2" />
+    </g>
+
+    {/* Exact 2-Link IK Arm Locked Between Fixed Shoulder S=(128, 102) and Hand H=(128, 168-44t), L1=L2=35! */}
+    <g class="sr-side-arm">
+      <g class="sr-sd-upper">
+        <path class="sr-bone" d="M0 -6.4H35A6.4 6.4 0 0 1 35 6.4H0A6.4 6.4 0 0 1 0 -6.4Z" />
+      </g>
+      <g class="sr-sd-fore">
+        <path class="sr-bone" d="M0 -5.2H35A4.8 4.8 0 0 1 35 4.8H0A5.2 5.2 0 0 1 0 -5.2Z" />
+      </g>
+      <circle class="ex-joint sr-sd-elbow" cx="0" cy="0" r="2.2" />
+      <circle class="sr-skin sr-sd-hand" cx="0" cy="0" r="4.6" />
+    </g>
+    <circle class="ex-joint" cx="128" cy="102" r="2.3" />
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">CHEST PINNED FLAT</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">ZERO MOMENTUM</text>
+    <text class="ex-svg-tag" x="24" y="196" text-anchor="start">ROW ↑</text>
+    <text class="ex-svg-tag" x="185" y="196" text-anchor="middle">ELBOWS HIGH</text>
+  </g>
+</svg>
+
+{/* VIEW 2: Front View — Wide Perforated LEAD Frame & Cambered U-Drop Barbell (Matches User Photos!) */}
+<svg
+  class="exercise-svg sr-svg"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="sr-front-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="sr-front-grad" x1="140" y1="74" x2="220" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="sr-front-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#sr-front-window)">
+    {/* Wide Perforated Seal Row Gantry Frame */}
+    <rect class="sr-frame-post" x="72" y="92" width="14" height="110" rx="2" />
+    <rect class="sr-frame-post" x="274" y="92" width="14" height="110" rx="2" />
+    <rect class="sr-frame-post" x="72" y="92" width="216" height="18" rx="3" />
+    {/* Signature Perforation Holes Along Frame Crossbar */}
+    {[96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256].map((x) => (
+      <circle class="sr-hole" cx={x} cy="101" r="1.5" />
+    ))}
+    {/* Center Bench End Pad */}
+    <rect class="sr-pad" x="150" y="84" width="60" height="14" rx="4" />
+
+    {/* Trainee Prone Facing Viewer (Shoulders Flared Wide, Head Centered!) */}
+    <path class="sr-skin" d="M126 88Q180 62 234 88L228 98Q180 86 132 98Z" />
+    <circle class="sr-skin" cx="180" cy="88" r="13" />
+
+    {/* Bilateral Glowing Upper/Mid Back & Rear Delts */}
+    <g class="sr-back-glow">
+      <path
+        class="ex-muscle-core"
+        fill="url(#sr-front-grad)"
+        filter="url(#sr-front-glow)"
+        d="M136 79Q154 68 176 74Q166 84 140 86Z"
+      />
+      <path
+        class="ex-muscle-core"
+        fill="url(#sr-front-grad)"
+        filter="url(#sr-front-glow)"
+        d="M224 79Q206 68 184 74Q194 84 220 86Z"
+      />
+    </g>
+    <circle class="ex-flash-ring sr-flash-ring" cx="152" cy="78" r="10" />
+    <circle class="ex-flash-ring sr-flash-ring" cx="208" cy="78" r="10" />
+
+    {/* Mirrored 2-Link IK Arms Pulling Cambered Barbell Straight Up! */}
+    {[-1, 1].map((sign) => (
+      <g transform={`translate(180 0) scale(${sign} 1)`}>
+        <g class="sr-front-arm">
+          <g class="sr-fr-upper">
+            <path class="sr-bone" d="M0 -6.2H38A6.2 6.2 0 0 1 38 6.2H0A6.2 6.2 0 0 1 0 -6.2Z" />
+          </g>
+          <g class="sr-fr-fore">
+            <path class="sr-bone" d="M0 -5.2H38A4.8 4.8 0 0 1 38 4.8H0A5.2 5.2 0 0 1 0 -5.2Z" />
+          </g>
+          <circle class="ex-joint sr-fr-elbow" cx="0" cy="0" r="2.2" />
+        </g>
+      </g>
+    ))}
+
+    {/* Signature Cambered U-Drop Barbell + Outer Olympic Weight Plates */}
+    <g class="sr-front-bar">
+      <path
+        class="sr-bar"
+        d="M44 156H122L142 178H218L238 156H316"
+      />
+      <path
+        class="sr-bar-shine"
+        d="M48 153H121L142 175H218L239 153H312"
+      />
+      {/* Left & Right Olympic Plates */}
+      <rect class="ex-plate" x="50" y="136" width="10" height="40" rx="2.5" />
+      <rect class="ex-plate" x="62" y="141" width="7" height="30" rx="2" />
+      <rect class="ex-plate" x="300" y="136" width="10" height="40" rx="2.5" />
+      <rect class="ex-plate" x="291" y="141" width="7" height="30" rx="2" />
+      {/* Gripping Hands Locked at x=120 / x=240 (180 ± 60) */}
+      <rect class="sr-skin" x="113" y="150" width="14" height="12" rx="4" />
+      <rect class="sr-skin" x="233" y="150" width="14" height="12" rx="4" />
+      <path class="sr-crease" d="M116 154H124M236 154H244" />
+    </g>
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">CAMBERED BAR</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">ELBOWS 45–60°</text>
+    <text class="ex-svg-tag" x="180" y="198" text-anchor="middle">U-DROP · EXTRA ROM</text>
+  </g>
+</svg>
+
+{/* VIEW 3: Cambered U-Drop Bar vs Straight Bar ROM Close-Up + Sculpted Overhand Grip */}
+<svg
+  class="exercise-svg sr-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="sr-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#sr-grip-window)">
+    {/* Elevated Bench Pad Cross-Section Above */}
+    <rect class="sr-pad" x="132" y="54" width="96" height="24" rx="6" />
+    <path class="sr-pad-shine" d="M140 60H220" />
+    <text class="ex-svg-tag" x="180" y="70" text-anchor="middle">BENCH PAD</text>
+
+    {/* Straight-Bar Blocked Limit Reference Line */}
+    <path class="sr-limit-line" d="M52 84H308" />
+    <text class="ex-svg-tag" x="122" y="80" text-anchor="end">STRAIGHT LIMIT</text>
+    <text class="ex-svg-tag" x="238" y="80" text-anchor="start">BLOCKED</text>
+
+    {/* Animated Cambered Bar Lifting Around the Bench Pad! */}
+    <g class="sr-grip-stage">
+      <path
+        class="sr-bar-lg"
+        d="M42 132H118L142 164H218L242 132H318"
+      />
+      <path
+        class="sr-bar-shine"
+        d="M46 129H116L142 161H218L244 129H314"
+      />
+      {/* Knurling ticks on grip zones */}
+      <path
+        class="sr-knurl"
+        d="M66 128V136M72 128V136M78 128V136M282 128V136M288 128V136M294 128V136"
+      />
+      {/* Outer collars */}
+      <rect class="sr-pad" x="44" y="121" width="7" height="22" rx="1.5" />
+      <rect class="sr-pad" x="309" y="121" width="7" height="22" rx="1.5" />
+
+      {/* Mirrored Sculpted Overhand Hands Gripping Upper Flat Sections */}
+      {[-1, 1].map((sign) => (
+        <g transform={`translate(180 0) scale(${sign} 1)`}>
+          <g transform="translate(88 132)">
+            {/* Back of hand + dorsal tendons facing forward */}
+            <path
+              class="sr-skin"
+              d="M-20 -10Q-20 -18 -12 -18H12Q20 -18 20 -10L19 5Q17 12 0 13Q-17 12 -19 5Z"
+            />
+            <path class="sr-crease" d="M-12 -12V-2M-4 -13V-1M4 -13V-1M12 -12V-2" />
+            <path class="sr-accent" d="M-17 -2Q-13 -5 -9 -2M-7 -2Q-3 -5 1 -2M3 -2Q7 -5 11 -2" />
+            {/* Four rounded curled fingers wrapping under bar */}
+            <path class="sr-skin" d="M-18 4V11Q-18 16 -13 16Q-8 16 -8 11V4Z" />
+            <path class="sr-skin" d="M-8 4V12Q-8 17 -2 17Q3 17 3 12V4Z" />
+            <path class="sr-skin" d="M3 4V12Q3 17 8 17Q13 17 13 12V4Z" />
+            <path class="sr-skin" d="M13 4V10Q13 14 17 14Q21 14 21 10V4Z" />
+            <path class="sr-crease" d="M-15 10H-11M-5 11H0M5 11H10M15 9H19" />
+            {/* Sculpted thumb wrapping inside */}
+            <path class="sr-skin" d="M-17 -4Q-26 -2 -27 5Q-27 10 -20 10L-13 6Z" />
+          </g>
+        </g>
+      ))}
+    </g>
+
+    {/* Extra ROM indicator bracket inside U-drop */}
+    <path class="sr-accent" d="M180 86V118" />
+    <text class="ex-svg-tag" x="180" y="196" text-anchor="middle">+5–8 CM EXTRA ROM · FULL SCAPULAR SQUEEZE</text>
+    <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">CAMBERED BAR · OVERHAND GRIP</text>
+  </g>
+</svg>
+
+<style>
+  @property --mid-sr {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes sr-rep {
+    0%, 6%, 96%, 100% { --mid-sr: 0; }
+    42%, 54% { --mid-sr: 1; }
+  }
+
+  :global([data-anim="cambered-bar-seal-row"] .exercise-svg-frame) {
+    animation: sr-rep 3.4s ease-in-out infinite;
+  }
+
+  .sr-svg {
+    --t: var(--mid-sr, 1);
+  }
+
+  .sr-frame {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sr-frame-post {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.6;
+  }
+
+  .sr-hole {
+    fill: var(--bg);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 0.8;
+  }
+
+  .sr-pad {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .sr-pad-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .sr-bar {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sr-bar-lg {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 7.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sr-bar-shine {
+    stroke: var(--surface-elevated);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.72;
+  }
+
+  .sr-knurl {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1;
+    opacity: 0.5;
+  }
+
+  .sr-skin,
+  .sr-bone {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .sr-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .sr-accent {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .sr-limit-line {
+    stroke: var(--ex-muscle-core-1);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+    opacity: 0.78;
+  }
+
+  .sr-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sr-back-glow {
+    opacity: calc(0.24 + 0.76 * var(--t));
+  }
+
+  .sr-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--t)));
+    transform: scale(calc(0.76 + 0.52 * var(--t)));
+  }
+
+  /* View 1 (Side): Vertical pull from y=168 to y=124 (Δy=-44px); exact 2-link IK L1=L2=35 from S=(128,102) */
+  .sr-side-bar {
+    transform: translateY(calc(-44px * var(--t)));
+  }
+
+  .sr-side-arm {
+    --hy: calc(168 - 44 * var(--t));
+    --dy: calc(var(--hy) - 102);
+    --d: hypot(0, var(--dy));
+    --th1: calc(90deg - acos(var(--d) / 70));
+    --ex: calc(128 + 35 * cos(var(--th1)));
+    --ey: calc(102 + 35 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), 128 - var(--ex));
+  }
+
+  .sr-sd-upper {
+    transform: translate(128px, 102px) rotate(var(--th1));
+  }
+
+  .sr-sd-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .sr-sd-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .sr-sd-hand {
+    transform: translate(128px, calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Front): Vertical cambered bar lifts -42px; mirrored 2-link IK S=(46,88), H=(60, 156-42t), L1=L2=38 */
+  .sr-front-bar {
+    transform: translateY(calc(-42px * var(--t)));
+  }
+
+  .sr-front-arm {
+    --hy: calc(156 - 42 * var(--t));
+    --dx: 14;
+    --dy: calc(var(--hy) - 88);
+    --d: hypot(var(--dx), var(--dy));
+    --th1: calc(atan2(var(--dy), var(--dx)) - acos(var(--d) / 76));
+    --ex: calc(46 + 38 * cos(var(--th1)));
+    --ey: calc(88 + 38 * sin(var(--th1)));
+    --th2: atan2(var(--hy) - var(--ey), 60 - var(--ex));
+  }
+
+  .sr-fr-upper {
+    transform: translate(46px, 88px) rotate(var(--th1));
+  }
+
+  .sr-fr-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey))) rotate(var(--th2));
+  }
+
+  .sr-fr-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  /* View 3 (Grip ROM Close-Up): Subtle lift approaching bench pad underside */
+  .sr-grip-stage {
+    transform: translateY(calc(-42px * var(--t)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="cambered-bar-seal-row"] .exercise-svg-frame) {
+      animation: none;
+      --mid-sr: 1;
+    }
+    .sr-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,0 +1,445 @@
+{/* VIEW 1: Side Profile — Nautilus Tilt Seat Calf (Exact Lever Pivot, Knee Pads, Safety Handle & Plate Horn!) */}
+<svg
+  class="exercise-svg scr-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="scr-side-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="scr-calf-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="scr-side-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#scr-side-window)">
+    {/* Nautilus Low Base Frame & Angled Rear Seat Stanchion */}
+    <path class="scr-frame" d="M72 202V150L116 142L144 188H288L296 202" />
+    <path class="scr-frame" d="M58 202H306" />
+    {/* Flat Padded Seat */}
+    <rect class="scr-pad" x="62" y="132" width="60" height="14" rx="5" />
+    <path class="scr-pad-shine" d="M68 136H116" />
+
+    {/* Raised Steel Foot Block (Centered Directly Beneath Knees!) */}
+    <rect class="scr-pad" x="178" y="176" width="28" height="10" rx="3" />
+    <path class="scr-frame" d="M192 186V202" />
+
+    {/* Chrome Safety-Stop Release Handle (Matches Placard!) */}
+    <path class="scr-safety" d="M234 188V130L224 114" />
+    <circle class="scr-pad" cx="224" cy="114" r="4" />
+
+    {/* Seated Torso + Head (Steady Upright Posture, Slight Forward Lean) */}
+    <path
+      class="scr-skin"
+      d="M84 132L96 82Q108 78 118 84L108 132Z"
+    />
+    <circle class="scr-skin" cx="110" cy="64" r="12" />
+    {/* Arms Resting Forward Onto Chrome Grab Bar */}
+    <path class="scr-arm-outline" d="M108 90L148 106L182 96" />
+    <path class="scr-arm-fill" d="M108 90L148 106L182 96" />
+
+    {/* Articulated Lower Leg: Foot Ball Pinned on Block Edge (194, 176)! */}
+    <g class="scr-shin-group">
+      {/* Calf / Shin */}
+      <path
+        class="scr-skin"
+        d="M170 120L192 122L190 174H174Z"
+      />
+      {/* Glowing Soleus & Gastrocnemius Along Rear Lower Leg */}
+      <g class="scr-calf-glow">
+        <path
+          class="ex-muscle-core"
+          fill="url(#scr-calf-grad)"
+          filter="url(#scr-side-glow)"
+          d="M171 128Q165 144 172 162Q177 166 180 158Q181 142 178 128Z"
+        />
+      </g>
+      <circle class="ex-flash-ring scr-flash-ring" cx="174" cy="146" r="13" />
+    </g>
+
+    {/* Foot Flexing Around Ball-of-Foot Contact on Raised Block (192, 176) */}
+    <g class="scr-foot-pivot">
+      <path
+        class="scr-skin"
+        d="M168 176L198 172Q203 173 203 178L170 184Q165 182 168 176Z"
+      />
+      <path class="scr-crease" d="M172 180L198 175" />
+    </g>
+
+    {/* Pivoting Thigh + Heavy Main Lever Beam + Dual Knee Pads + Chrome Grab Bar + Plate Horn */}
+    <g class="scr-lever-pivot">
+      {/* Seated Thigh Rising With Knee Pads */}
+      <path class="scr-skin" d="M98 124H186Q194 128 190 140H98Z" />
+
+      {/* Main Heavy Horizontal Lever Beam */}
+      <path class="scr-frame-heavy" d="M120 128H278" />
+      {/* Dual Thick Black Knee/Thigh Pads + Top Chrome Grab Handle */}
+      <rect class="scr-pad" x="158" y="102" width="44" height="16" rx="6" />
+      <path class="scr-pad-shine" d="M164 106H196" />
+      <path class="scr-frame" d="M180 102V86" />
+      <circle class="scr-pad" cx="180" cy="86" r="5.5" />
+      <circle class="ex-joint" cx="180" cy="86" r="2" />
+
+      {/* Angled Plate-Loading Horn + 10kg Plate at Front End */}
+      <path class="scr-frame" d="M278 128L292 88" />
+      <circle class="ex-plate" cx="278" cy="128" r="19" />
+      <circle class="scr-pad" cx="278" cy="128" r="6" />
+      <circle class="ex-joint" cx="278" cy="128" r="2.2" />
+    </g>
+
+    {/* Fixed Main Pivot Hub Behind/Under Front Seat Edge */}
+    <circle class="scr-pad" cx="120" cy="128" r="6.5" />
+    <circle class="ex-joint" cx="120" cy="128" r="2.4" />
+
+    {/* Vertical Lift Arc Guide Beside Weight Plate */}
+    <path class="ex-cue-guide" d="M310 132A60 60 0 0 0 304 92" />
+    <path class="scr-arrow" d="M300 99L304 92L309 98" />
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">BENT-KNEE · SOLEUS FOCUS</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">PLATE LIFTS UP</text>
+    <text class="ex-svg-tag" x="336" y="42" text-anchor="end">DROP HEEL BELOW BAR</text>
+    <text class="ex-svg-tag" x="24" y="196" text-anchor="start">BALL OF FOOT</text>
+  </g>
+</svg>
+
+{/* VIEW 2: Rear View — Dual Calf / Soleus Peak Contraction Highlight (Matches Placard!) */}
+<svg
+  class="exercise-svg scr-svg"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="scr-rear-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="scr-rear-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="scr-rear-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#scr-rear-window)">
+    {/* Wide Raised Foot Block */}
+    <rect class="scr-pad" x="118" y="176" width="124" height="10" rx="3" />
+    <path class="scr-frame" d="M132 186V202M228 186V202" />
+
+    {/* Seated Back & Shoulders (Facing Away From Viewer) */}
+    <path class="scr-skin" d="M148 76Q180 68 212 76L208 118H152Z" />
+    <circle class="scr-skin" cx="180" cy="54" r="13" />
+    {/* Flat Seat Pad */}
+    <rect class="scr-pad" x="142" y="114" width="76" height="12" rx="4" />
+
+    {/* Bilateral Moving Calves + Dual Knee Pads Above */}
+    <g class="scr-rear-lift">
+      {/* Dual Thigh Pads + Chrome Grab Bar */}
+      <rect class="scr-pad" x="134" y="102" width="38" height="10" rx="4" />
+      <rect class="scr-pad" x="188" y="102" width="38" height="10" rx="4" />
+      <path class="scr-frame" d="M138 96H222" opacity="0.7" />
+
+      {/* Left & Right Sculpted Calves With Glowing Soleus / Gastrocnemius */}
+      {[-1, 1].map((sign) => (
+        <g transform={`translate(180 0) scale(${sign} 1)`}>
+          <path class="scr-skin" d="M22 118H44Q48 144 40 164L39 180H27L26 164Q18 144 22 118Z" />
+          {/* Glowing Rear Calf Belly */}
+          <g class="scr-calf-glow">
+            <path
+              class="ex-muscle-core"
+              fill="url(#scr-rear-grad)"
+              filter="url(#scr-rear-glow)"
+              d="M24 128Q33 122 42 128Q44 146 37 160Q33 163 29 160Q22 146 24 128Z"
+            />
+          </g>
+          <path class="scr-crease" d="M33 130V172" />
+          <circle class="ex-flash-ring scr-flash-ring" cx="33" cy="144" r="12" />
+        </g>
+      ))}
+    </g>
+
+    {/* Grounded Forefoot Anchor Silhouettes on Block */}
+    <rect class="scr-skin" x="142" y="172" width="18" height="8" rx="3" />
+    <rect class="scr-skin" x="200" y="172" width="18" height="8" rx="3" />
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">SYMMETRIC LIFT</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">SOLEUS + GASTROCS</text>
+    <text class="ex-svg-tag" x="24" y="196" text-anchor="start">NO BOUNCE</text>
+    <text class="ex-svg-tag" x="336" y="196" text-anchor="end">FULL CONTRACTION</text>
+  </g>
+</svg>
+
+{/* VIEW 3: Sculpted Foot Block Pivot & Full Ankle ROM Close-Up */}
+<svg
+  class="exercise-svg scr-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="scr-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="scr-cue-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="scr-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#scr-grip-window)">
+    {/* Heavy Knurled Foot Block Edge Close-Up */}
+    <rect class="scr-pad" x="176" y="126" width="96" height="22" rx="4" />
+    <path class="scr-knurl" d="M182 126V132M190 126V132M198 126V132M206 126V132M214 126V132M222 126V132M230 126V132M238 126V132" />
+    <path class="scr-frame" d="M224 148V184" />
+
+    {/* Ghost Bottom Stretch Position (Drop Heel Below Bar!) */}
+    <path
+      class="scr-ghost"
+      d="M196 126L108 158Q102 152 108 142L186 112Z"
+    />
+    <path class="scr-ref-line" d="M98 126H172" />
+    <text class="ex-svg-tag" x="92" y="158" text-anchor="end">DROP HEEL</text>
+
+    {/* Animated Sculpted Foot & Lower Achilles / Soleus Rotating Around Ball-of-Foot (192, 124)! */}
+    <g class="scr-cue-foot">
+      {/* Lower shin & Achilles tendon */}
+      <path class="scr-skin" d="M126 52H154L150 112H128Z" />
+      <g class="scr-calf-glow">
+        <path
+          class="ex-muscle-core"
+          fill="url(#scr-cue-grad)"
+          filter="url(#scr-cue-glow)"
+          d="M128 56Q122 80 130 104H138Q136 80 138 56Z"
+        />
+      </g>
+      {/* Achilles tendon line */}
+      <path class="scr-accent" d="M132 98V116" />
+      {/* Sculpted shoe/foot profile resting ball firmly on block edge */}
+      <path
+        class="scr-skin"
+        d="M110 116Q112 106 132 104L206 114Q216 116 216 124Q214 128 194 128H116Q108 126 110 116Z"
+      />
+      <path class="scr-crease" d="M114 122H212" />
+    </g>
+
+    {/* Glowing Ball-of-Foot Pivot Contact Hub */}
+    <circle class="scr-accent-dot" cx="192" cy="126" r="4" />
+    <circle class="ex-flash-ring scr-flash-ring" cx="192" cy="126" r="14" />
+
+    {/* Upward Heel Drive Arc Arrow */}
+    <path class="ex-cue-guide" d="M98 122A88 88 0 0 1 114 78" />
+    <path class="scr-arrow" d="M108 82L114 78L116 86" />
+    <text class="ex-svg-tag" x="108" y="68" text-anchor="end">DRIVE UP</text>
+
+    <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">BALL OF FOOT ON BAR · FULL ANKLE ROM</text>
+    <text class="ex-svg-tag" x="180" y="196" text-anchor="middle">PAUSE 1S AT DEEP STRETCH &amp; PEAK SQUEEZE</text>
+  </g>
+</svg>
+
+<style>
+  @property --mid-scr {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes scr-rep {
+    0%, 6%, 96%, 100% { --mid-scr: 0; }
+    42%, 54% { --mid-scr: 1; }
+  }
+
+  :global([data-anim="seated-calf-raise"] .exercise-svg-frame) {
+    animation: scr-rep 3.4s ease-in-out infinite;
+  }
+
+  .scr-svg {
+    --t: var(--mid-scr, 1);
+  }
+
+  .scr-frame {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .scr-frame-heavy {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+  }
+
+  .scr-safety {
+    stroke: var(--ex-muscle-core-1);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .scr-pad {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .scr-pad-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .scr-skin {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .scr-arm-outline {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 9.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .scr-arm-fill {
+    stroke: var(--surface-elevated);
+    stroke-width: 6.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .scr-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .scr-knurl {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.2;
+    opacity: 0.7;
+  }
+
+  .scr-ghost {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+    opacity: 0.45;
+  }
+
+  .scr-ref-line {
+    stroke: var(--accent);
+    stroke-width: 1.1;
+    stroke-dasharray: 3 3;
+    opacity: 0.65;
+  }
+
+  .scr-accent {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .scr-accent-dot {
+    fill: var(--accent);
+  }
+
+  .scr-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .scr-calf-glow {
+    opacity: calc(0.24 + 0.76 * var(--t));
+  }
+
+  .scr-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--t)));
+    transform: scale(calc(0.76 + 0.52 * var(--t)));
+  }
+
+  /* View 1 (Side): Lever beam + knee pads + weight plate rotate -11deg around (120, 128) */
+  .scr-lever-pivot {
+    transform-origin: 120px 128px;
+    transform: rotate(calc(-11deg * var(--t)));
+  }
+
+  .scr-shin-group {
+    transform: translateY(calc(-13px * var(--t)));
+  }
+
+  .scr-foot-pivot {
+    transform-origin: 192px 176px;
+    transform: rotate(calc(-12deg + 36deg * var(--t)));
+  }
+
+  /* View 2 (Rear): Both calves & knee pads lift cleanly up into peak tiptoe squeeze */
+  .scr-rear-lift {
+    transform: translateY(calc(-12px * var(--t)));
+  }
+
+  /* View 3 (Foot Block ROM Cue): Rotate heel from below block (-16deg) to high tiptoe (+24deg) around (192, 126) */
+  .scr-cue-foot {
+    transform-origin: 192px 126px;
+    transform: rotate(calc(-14deg + 36deg * var(--t)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="seated-calf-raise"] .exercise-svg-frame) {
+      animation: none;
+      --mid-scr: 1;
+    }
+    .scr-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

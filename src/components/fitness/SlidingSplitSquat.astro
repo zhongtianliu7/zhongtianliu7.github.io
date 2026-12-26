@@ -1,0 +1,570 @@
+---
+import type { Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const labels = {
+  group: locale === 'zh' ? '发力腿' : 'Working leg',
+  left: locale === 'zh' ? '左腿' : 'Left',
+  right: locale === 'zh' ? '右腿' : 'Right',
+};
+---
+
+{/* Pure CSS Single-Leg Switcher (Shown ONLY on Front View!) */}
+<div class="sss-leg-picker" role="radiogroup" aria-label={labels.group}>
+  <span>{labels.group}</span>
+  <label>
+    <input type="radio" name="split-squat-leg" value="left" checked />
+    {labels.left}
+  </label>
+  <label>
+    <input type="radio" name="split-squat-leg" value="right" />
+    {labels.right}
+  </label>
+</div>
+
+{/* VIEW 1: Side Profile — Fixed Front Foot, Sliding Rear Carriage on Chrome Rails, Exact 2-Link IK! */}
+<svg
+  class="exercise-svg sss-svg is-active-view"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="sss-side-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="sss-leg-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
+    </linearGradient>
+    <filter id="sss-side-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#sss-side-window)">
+    {/* Sturdy Dark Machine Outer Frame + Fixed Horizontal Side Bar */}
+    <path class="sss-frame" d="M64 202V54H300V202" opacity="0.65" />
+    <path class="sss-frame" d="M64 118H298" opacity="0.45" />
+    {/* Fixed Front Vertical Grab Handle */}
+    <path class="sss-handle" d="M74 84V128" />
+
+    {/* Fixed Front Base Platform + Ankle Roller + Calf Brace Pad */}
+    <rect class="sss-pad" x="86" y="190" width="52" height="10" rx="3" />
+    <circle class="sss-pad" cx="98" cy="182" r="6" />
+    <rect class="sss-pad" x="122" y="148" width="12" height="24" rx="4" />
+
+    {/* Twin Horizontal Chrome Linear Rails */}
+    <path class="sss-rail" d="M138 188H294" />
+    <path class="sss-rail-shine" d="M140 186H292" />
+
+    {/* Fixed Front Foot (Working Leg Anchored Flat!) */}
+    <path class="sss-skin" d="M98 184H120L122 191H94Q94 186 98 184Z" />
+
+    {/* Sliding Rear Carriage + Rear Foot Sliding Backward Along Chrome Rails */}
+    <g class="sss-rear-carriage">
+      <rect class="sss-pad" x="164" y="179" width="40" height="9" rx="3" />
+      <path class="sss-pad-shine" d="M170 182H198" />
+      <path class="sss-skin" d="M170 172H192L194 180H168Q168 175 170 172Z" />
+    </g>
+
+    {/* Rear Trailing Leg (Stretches Cleanly Back Between Hip H(t) and Sliding Carriage!) */}
+    <g class="sss-rear-leg">
+      <g class="sss-rl-bone">
+        <path class="sss-rear-bone" d="M0 -7.5H84A6.5 6.5 0 0 1 84 6.5H0A7.5 7.5 0 0 1 0 -7.5Z" />
+      </g>
+    </g>
+
+    {/* Front Working Leg (Exact 2-Link IK: H=(132+18t, 114+32t) to Fixed A=(114, 188), L1=L2=42!) */}
+    <g class="sss-front-leg">
+      {/* Thigh With Glowing Solid Coral-Orange Quad! */}
+      <g class="sss-fl-thigh">
+        <path class="sss-bone" d="M0 -9.5H42A8.5 8.5 0 0 1 42 8.5H0A9.5 9.5 0 0 1 0 -9.5Z" />
+        <g class="sss-muscle-glow">
+          <path
+            class="ex-muscle-core"
+            fill="url(#sss-leg-grad)"
+            filter="url(#sss-side-glow)"
+            d="M8 -8Q24 -11 36 -5Q34 2 22 2Q10 1 8 -8Z"
+          />
+        </g>
+      </g>
+      {/* Shin */}
+      <g class="sss-fl-shin">
+        <path class="sss-bone" d="M0 -7.5H42A6 6 0 0 1 42 6H0A7.5 7.5 0 0 1 0 -7.5Z" />
+      </g>
+      <circle class="ex-joint sss-fl-knee" cx="0" cy="0" r="2.5" />
+    </g>
+
+    {/* Overhead White Swinging Yoke Boom Connected to Descending Shoulder Pad */}
+    <g class="sss-yoke-group">
+      <path class="sss-yoke-white" d="M294 56Q216 48 134 62" />
+      <path class="sss-yoke-shine" d="M290 54Q216 46 138 60" />
+      {/* Outer Olympic Plate on Shoulder Yoke */}
+      <circle class="ex-plate" cx="122" cy="60" r="14" opacity="0.9" />
+      <circle class="sss-pad" cx="122" cy="60" r="4.5" />
+    </g>
+
+    {/* Descending Torso + Head + Shoulder Pad + Straight Arm Holding Front Handle */}
+    <g class="sss-torso-group">
+      {/* Subtle Glute Glow on Front Working Side */}
+      <g class="sss-muscle-glow">
+        <circle
+          class="ex-muscle-core"
+          fill="url(#sss-leg-grad)"
+          filter="url(#sss-side-glow)"
+          cx="134"
+          cy="112"
+          r="9"
+          opacity="0.72"
+        />
+      </g>
+      <path class="sss-skin" d="M120 114L114 68Q126 62 138 68L142 114Z" />
+      <circle class="sss-skin" cx="122" cy="52" r="11" />
+      {/* Shoulder Pad Resting Firmly on Trapezius */}
+      <rect class="sss-pad" x="116" y="61" width="22" height="9" rx="4" />
+      {/* Forearm Gripping Front Vertical Handle */}
+      <path class="sss-arm-outline" d="M118 76L94 96L74 102" />
+      <path class="sss-arm-fill" d="M118 76L94 96L74 102" />
+      <circle class="sss-skin" cx="74" cy="102" r="4.5" />
+    </g>
+
+    <circle class="ex-joint" cx="114" cy="188" r="2.2" />
+
+    {/* Slide Arrow Along Chrome Rail */}
+    <path class="ex-cue-guide" d="M196 168H254" />
+    <path class="sss-arrow" d="M248 164L254 168L248 172" />
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">FRONT LEG LOADS 80%+</text>
+    <text class="ex-svg-tag" x="336" y="26" text-anchor="end">SWING YOKE</text>
+    <text class="ex-svg-tag" x="56" y="196" text-anchor="end">ANCHOR</text>
+    <text class="ex-svg-tag" x="288" y="198" text-anchor="end">SLIDE →</text>
+  </g>
+</svg>
+
+{/* VIEW 2: Front View — Twin Shoulder Pads, Vertical Handles & Unilateral Stance (Matches Photo 3!) */}
+<svg
+  class="exercise-svg sss-svg sss-front"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="sss-front-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="sss-front-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="sss-front-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <g clip-path="url(#sss-front-window)">
+    <g class="sss-mirror">
+      {/* Dark Outer Uprights & Twin Vertical Front Support Handles */}
+      <path class="sss-frame" d="M98 202V44M262 202V44" opacity="0.7" />
+      <path class="sss-handle" d="M110 82V124M250 82V124" />
+      {/* Twin Rear Linear Rails Leading Away */}
+      <path class="sss-rail" d="M164 202L172 132M196 202L188 132" opacity="0.55" />
+      {/* Front Ankle Roller Pad & Calf Brace */}
+      <rect class="sss-pad" x="150" y="182" width="60" height="12" rx="5" />
+      <rect class="sss-pad" x="180" y="148" width="26" height="16" rx="5" />
+
+      {/* Rear Trailing Leg (Softly Behind, Viewer Left) */}
+      <path class="sss-rear-bone" d="M160 128L164 176H176L174 128Z" opacity="0.45" />
+
+      {/* Working Front Leg (Viewer Right = Default Left Leg!) */}
+      <g class="sss-front-workleg">
+        <path class="sss-skin" d="M180 126H204L202 188H184Z" />
+        {/* Glowing Working Front Quad */}
+        <g class="sss-muscle-glow">
+          <path
+            class="ex-muscle-core"
+            fill="url(#sss-front-grad)"
+            filter="url(#sss-front-glow)"
+            d="M183 128H201L199 158Q192 164 185 158Z"
+          />
+        </g>
+        <circle class="ex-flash-ring sss-flash-ring" cx="192" cy="144" r="14" />
+        {/* Front Foot Planted Flat */}
+        <rect class="sss-skin" x="182" y="186" width="22" height="10" rx="4" />
+      </g>
+
+      {/* Descending Upper Body + Twin White Shoulder Pad Yokes + Arms on Handles */}
+      <g class="sss-front-upper">
+        {/* White Overhead Yoke Bar */}
+        <path class="sss-yoke-white" d="M126 70H234" />
+        <rect class="sss-pad" x="148" y="64" width="20" height="18" rx="5" />
+        <rect class="sss-pad" x="192" y="64" width="20" height="18" rx="5" />
+        {/* Torso & Head */}
+        <path class="sss-skin" d="M150 82Q180 72 210 82L206 130H154Z" />
+        <circle class="sss-skin" cx="180" cy="60" r="13.5" />
+        {/* Arms Reaching Out to Twin Vertical Support Handles */}
+        <path class="sss-arm-outline" d="M152 86L128 102L110 98" />
+        <path class="sss-arm-fill" d="M152 86L128 102L110 98" />
+        <path class="sss-arm-outline" d="M208 86L232 102L250 98" />
+        <path class="sss-arm-fill" d="M208 86L232 102L250 98" />
+        <circle class="sss-skin" cx="110" cy="98" r="4.8" />
+        <circle class="sss-skin" cx="250" cy="98" r="4.8" />
+      </g>
+    </g>
+
+    <text class="ex-svg-tag" x="24" y="26" text-anchor="start">ONE LEG AT A TIME</text>
+    <text class="ex-svg-tag" x="88" y="196" text-anchor="end">HANDLES</text>
+    <text class="ex-svg-tag" x="270" y="196" text-anchor="start">KNEE TRACK</text>
+  </g>
+</svg>
+
+{/* VIEW 3: Sculpted Front-Leg Alignment & Load Bias Close-Up */}
+<svg
+  class="exercise-svg sss-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="sss-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+    <linearGradient id="sss-cue-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <filter id="sss-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <g clip-path="url(#sss-grip-window)">
+    {/* Vertical Alignment Plumb Line Through Hip -> Knee -> Mid-Foot */}
+    <path class="sss-axis-line" d="M180 42V182" />
+    <text class="ex-svg-tag" x="212" y="56" text-anchor="start">STACK AXIS</text>
+
+    {/* Sculpted Front Working Leg Anatomy Close-Up */}
+    <path
+      class="sss-skin"
+      d="M158 48H202L200 106Q198 118 192 126L194 166H166L168 126Q162 118 160 106Z"
+    />
+    {/* Teardrop Quad + Glute Highlight */}
+    <g class="sss-muscle-glow">
+      <path
+        class="ex-muscle-core"
+        fill="url(#sss-cue-grad)"
+        filter="url(#sss-cue-glow)"
+        d="M162 56Q180 48 198 56L196 102Q180 112 164 102Z"
+      />
+    </g>
+    {/* Patella Kneecap Alignment Ring */}
+    <circle class="sss-pad" cx="180" cy="116" r="10.5" />
+    <circle class="sss-accent-dot" cx="180" cy="116" r="3.5" />
+    <circle class="ex-flash-ring sss-flash-ring" cx="180" cy="116" r="18" />
+
+    {/* Grounded Shoe & Whole-Foot Pressure Zone */}
+    <path class="sss-skin" d="M158 166H202L208 178H152Q152 172 158 166Z" />
+    <path class="sss-accent" d="M160 174H200" />
+
+    <text class="ex-svg-tag" x="144" y="80" text-anchor="end">80%+ LOAD</text>
+    <text class="ex-svg-tag" x="144" y="94" text-anchor="end">FRONT LEG</text>
+    <text class="ex-svg-tag" x="216" y="120" text-anchor="start">NO VALGUS</text>
+    <text class="ex-svg-tag" x="216" y="168" text-anchor="start">FOOT FLAT</text>
+
+    <text class="ex-svg-tag" x="180" y="28" text-anchor="middle">FRONT LEG ALIGNMENT · HIP → KNEE → TOE</text>
+    <text class="ex-svg-tag" x="180" y="196" text-anchor="middle">GLIDE REAR LEG LIGHTLY · COMPLETE SET &amp; SWITCH</text>
+  </g>
+</svg>
+
+<style>
+  .sss-leg-picker {
+    position: absolute;
+    z-index: 3;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .sss-leg-picker label {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .sss-leg-picker input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .sss-leg-picker label:has(:checked) {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .sss-leg-picker:has([value="right"]:checked) ~ .sss-front .sss-mirror {
+    transform-origin: 180px 110px;
+    transform: scaleX(-1);
+  }
+
+  :global([data-anim="machine-split-squat"]:not([data-active-view="front"])) .sss-leg-picker {
+    display: none;
+  }
+
+  @property --mid-sss {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes sss-rep {
+    0%, 6%, 96%, 100% { --mid-sss: 0; }
+    42%, 54% { --mid-sss: 1; }
+  }
+
+  :global([data-anim="machine-split-squat"] .exercise-svg-frame) {
+    animation: sss-rep 3.6s ease-in-out infinite;
+  }
+
+  .sss-svg {
+    --t: var(--mid-sss, 1);
+  }
+
+  .sss-frame {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sss-handle {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+
+  .sss-rail {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 3.8;
+    stroke-linecap: round;
+  }
+
+  .sss-rail-shine {
+    stroke: var(--surface-elevated);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    opacity: 0.72;
+  }
+
+  .sss-yoke-white {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+  }
+
+  .sss-yoke-shine {
+    stroke: var(--surface-elevated);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    opacity: 0.75;
+  }
+
+  .sss-pad {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .sss-pad-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .sss-skin,
+  .sss-bone,
+  .sss-rear-bone {
+    fill: var(--surface-elevated);
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .sss-rear-bone {
+    opacity: 0.65;
+  }
+
+  .sss-arm-outline {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 9.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sss-arm-fill {
+    stroke: var(--surface-elevated);
+    stroke-width: 6.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sss-accent {
+    stroke: var(--accent);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .sss-accent-dot {
+    fill: var(--accent);
+  }
+
+  .sss-axis-line {
+    stroke: var(--accent);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+    opacity: 0.75;
+  }
+
+  .sss-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sss-muscle-glow {
+    opacity: calc(0.24 + 0.76 * var(--t));
+  }
+
+  .sss-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--t)));
+    transform: scale(calc(0.76 + 0.52 * var(--t)));
+  }
+
+  /* View 1 (Side): Rear foot carriage slides +74px; Torso/Yoke drop +32px */
+  .sss-rear-carriage {
+    transform: translateX(calc(74px * var(--t)));
+  }
+
+  .sss-torso-group,
+  .sss-yoke-group {
+    transform: translate(calc(18px * var(--t)), calc(32px * var(--t)));
+  }
+
+  /* Exact Front Working Leg 2-Link IK: Hip H=(132+18t, 114+32t) to Fixed A=(114, 188), L1=L2=42 */
+  .sss-front-leg {
+    --hx: calc(132 + 18 * var(--t));
+    --hy: calc(114 + 32 * var(--t));
+    --dx: calc(114 - var(--hx));
+    --dy: calc(188 - var(--hy));
+    --d: hypot(var(--dx), var(--dy));
+    --th1: calc(atan2(var(--dy), var(--dx)) + acos(var(--d) / 84));
+    --kx: calc(var(--hx) + 42 * cos(var(--th1)));
+    --ky: calc(var(--hy) + 42 * sin(var(--th1)));
+    --th2: atan2(188 - var(--ky), 114 - var(--kx));
+  }
+
+  .sss-fl-thigh {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy))) rotate(var(--th1));
+  }
+
+  .sss-fl-shin {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky))) rotate(var(--th2));
+  }
+
+  .sss-fl-knee {
+    transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)));
+  }
+
+  /* Rear Trailing Leg connecting Hip H(t) to Sliding Rear Foot (184+74t, 178) */
+  .sss-rear-leg {
+    --hx: calc(132 + 18 * var(--t));
+    --hy: calc(114 + 32 * var(--t));
+    --rx: calc(184 + 74 * var(--t));
+    --dx: calc(var(--rx) - var(--hx));
+    --dy: calc(178 - var(--hy));
+    --len: hypot(var(--dx), var(--dy));
+    --ang: atan2(var(--dy), var(--dx));
+  }
+
+  .sss-rl-bone {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)))
+      rotate(var(--ang)) scaleX(calc(var(--len) / 84));
+  }
+
+  /* View 2 (Front): Smooth vertical dip with subtle knee compression */
+  .sss-front-upper {
+    transform: translateY(calc(24px * var(--t)));
+  }
+
+  .sss-front-workleg {
+    transform-origin: 192px 188px;
+    transform: scaleY(calc(1 - 0.24 * var(--t)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="machine-split-squat"] .exercise-svg-frame) {
+      animation: none;
+      --mid-sss: 1;
+    }
+    .sss-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

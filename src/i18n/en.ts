@@ -46,6 +46,11 @@ export const en: SiteDictionary = {
       description:
         'Current directions in research, study, and technology: ISAC, AFDM, MIMO, MATLAB/Python scientific computing, and AI tools.',
     },
+    fitness: {
+      title: 'Fitness Movement Guide — MID',
+      description:
+        'Strength training movements and target muscle activation visualizations across chest, back, shoulders, and legs.',
+    },
   },
   home: {
     eyebrow: 'WELCOME · PERSONAL SPACE',
@@ -89,8 +94,27 @@ export const en: SiteDictionary = {
     captionEn: 'BEYOND TECHNOLOGY',
     title: 'Interests beyond technology',
     subtitle: 'Sport brings rhythm and energy; calligraphy and travel broaden everyday life.',
+    fitnessLinkHint: 'Movement guide',
     prevLabel: 'Previous: About',
     nextLabel: 'Next: Explorations',
+  },
+  fitness: {
+    kicker: '02-A · Fitness Guide',
+    captionEn: 'BIOMECHANICS',
+    title: 'Strength movement guide',
+    subtitle:
+      'Multi-angle biomechanical views and concise form cues with target muscle illumination on contraction.',
+    allTab: 'All',
+    primaryLabel: 'Primary Muscle',
+    synergistLabel: 'Synergists',
+    glowPhaseLabel: 'Muscle Pulse',
+    pauseLabel: 'Pause',
+    playLabel: 'Play',
+    autoCycleLabel: 'Auto Cam',
+    cuesHeading: 'Form Cues',
+    angleSwitchAria: 'Switch camera angle',
+    backToInterests: 'Back: Interests',
+    nextExplore: 'Next: Explorations',
   },
   explore: {
     kicker: '03 · Current Explorations',

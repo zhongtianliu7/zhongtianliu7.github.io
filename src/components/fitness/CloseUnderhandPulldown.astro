@@ -1,0 +1,436 @@
+---
+const sides = [1, -1];
+---
+
+{/* VIEW 1: Rear View (Matches Photo 2 Directly: Short Straight Bar, Narrow Underhand Grip, Lower Lat Glow) */}
+<svg
+  class="exercise-svg cup-svg is-active-view"
+  data-view-panel="rear"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="cup-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="cup-rear-grad" x1="150" y1="118" x2="210" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+    <clipPath id="cup-rear-cable-clip">
+      <rect x="172" y="24" width="16" height="96" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Pulldown Frame, High Pulley & Seat */}
+  <path class="ex-equip-line" d="M110 16H250M148 16V202M212 16V202" opacity="0.45" />
+  <rect class="ex-equip-frame" x="108" y="13" width="144" height="6" rx="2" />
+  <circle class="ex-equip-frame" cx="180" cy="24" r="7" />
+  <circle class="ex-joint" cx="180" cy="24" r="2.2" />
+
+  <rect class="ex-equip-frame" x="150" y="166" width="60" height="10" rx="4" />
+  <path class="ex-equip-line" d="M180 176V202" />
+  <rect class="ex-equip-frame" x="134" y="154" width="22" height="8" rx="4" />
+  <rect class="ex-equip-frame" x="204" y="154" width="22" height="8" rx="4" />
+
+  {/* Taut Cable & Short Straight Knurled Bar (Matches Photo 2 Narrow Underhand Bar!) */}
+  <g clip-path="url(#cup-rear-cable-clip)">
+    <line class="ex-cable cup-bar" x1="180" y1="-60" x2="180" y2="0" />
+  </g>
+  <g class="cup-bar">
+    <path class="ex-bar-shaft" d="M138 0H222" />
+    <circle class="ex-joint" cx="180" cy="0" r="2.5" />
+  </g>
+
+  {/* Seated Legs & V-Taper Back Torso */}
+  <path class="ex-body" d="M158 156H202L206 166H154Z" />
+  <path class="ex-body" d="M144 162H158V198H142Z" />
+  <path class="ex-body" d="M202 162H216L218 198H202Z" />
+  <path
+    class="ex-body"
+    d="M150 108C160 100 200 100 210 108C214 120 208 140 200 158H160C152 140 146 120 150 108Z"
+  />
+  <line class="ex-spine" x1="180" y1="104" x2="180" y2="152" />
+
+  {/* TARGET GLOWING MUSCLES: Lower & Mid Latissimus Dorsi */}
+  <g class="cup-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#cup-rear-glow)"
+      d="M155 120C151 132 157 146 167 154C173 149 175 137 170 126C166 120 159 116 155 120Z"
+    />
+    <path
+      class="ex-muscle-aura"
+      filter="url(#cup-rear-glow)"
+      d="M205 120C209 132 203 146 193 154C187 149 185 137 190 126C194 120 201 116 205 120Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#cup-rear-grad)"
+      d="M155 120C151 132 157 146 167 154C173 149 175 137 170 126C166 120 159 116 155 120Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#cup-rear-grad)"
+      d="M205 120C209 132 203 146 193 154C187 149 185 137 190 126C194 120 201 116 205 120Z"
+    />
+  </g>
+  <circle class="ex-flash-ring cup-flash-ring" cx="163" cy="138" r="10.5" />
+  <circle class="ex-flash-ring cup-flash-ring" cx="197" cy="138" r="10.5" />
+
+  <circle class="ex-body" cx="180" cy="88" r="11" />
+
+  {/* Narrow Tucked Pulling Arms (Hands Tight at 148 / 212) */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="cup-rear-arm">
+          <path class="ex-body cup-rear-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+          <path class="ex-body cup-rear-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+          <circle class="ex-joint cup-rear-elbow" cx="0" cy="0" r="3" />
+          <circle class="ex-body cup-rear-hand" cx="0" cy="0" r="4.5" />
+        </g>
+        <circle class="ex-joint" cx="150" cy="108" r="2.6" />
+      </g>
+    ))
+  }
+
+  <text class="ex-svg-tag" x="28" y="34" text-anchor="start">CLOSE UNDERHAND BAR</text>
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">PALMS TOWARD YOU</text>
+  <text class="ex-svg-tag" x="332" y="182" text-anchor="end">ELBOWS IN FRONT</text>
+</svg>
+
+{/* VIEW 2: Side View (Elbows Tucked Tightly Forward-Down Past Ribs -> Lower Lat Focus) */}
+<svg
+  class="exercise-svg cup-svg"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="cup-side-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="cup-side-cable-clip">
+      <rect x="172" y="24" width="24" height="106" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  <path class="ex-equip-frame" d="M236 18H278V200H236Z" opacity="0.34" />
+  <rect class="ex-equip-frame" x="172" y="18" width="76" height="8" rx="3" />
+  <circle class="ex-equip-frame" cx="186" cy="28" r="7" />
+  <circle class="ex-joint" cx="186" cy="28" r="2.2" />
+
+  <path class="ex-equip-line" d="M138 158V200M188 142V200" opacity="0.55" />
+  <rect class="ex-equip-frame" x="118" y="150" width="46" height="10" rx="4" />
+  <circle class="ex-equip-frame" cx="184" cy="136" r="8" />
+
+  <g clip-path="url(#cup-side-cable-clip)">
+    <line class="ex-cable cup-side-bar" x1="186" y1="-60" x2="186" y2="0" />
+  </g>
+
+  <path class="ex-body" d="M196 192H214L228 196C230 197 230 200 227 200H194Z" />
+  <path class="ex-body" d="M196 192L210 192L212 148C208 144 200 145 198 150Z" />
+  <path class="ex-body" d="M140 138L204 142C210 144 210 152 202 153L140 150Z" />
+  <path class="ex-body" d="M130 92C136 86 146 86 154 92L160 144H136Z" />
+  <circle class="ex-body" cx="144" cy="70" r="10.5" />
+
+  {/* Glowing Lower Lat */}
+  <g class="cup-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#cup-side-glow)"
+      d="M136 112C144 106 153 112 153 126C151 138 140 142 134 132Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="var(--ex-muscle-core-1)"
+      d="M136 112C144 106 153 112 153 126C151 138 140 142 134 132Z"
+    />
+  </g>
+  <circle class="ex-flash-ring cup-flash-ring" cx="144" cy="124" r="11" />
+
+  {/* Narrow Underhand Arm Driving Elbow Forward-Down to Ribcage */}
+  <g class="cup-side-arm">
+    <path class="ex-body cup-side-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+    <path class="ex-body cup-side-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+    <circle class="ex-joint cup-side-elbow" cx="0" cy="0" r="3" />
+    <circle class="ex-body cup-side-hand" cx="0" cy="0" r="4.5" />
+  </g>
+  <circle class="ex-joint" cx="146" cy="94" r="2.6" />
+
+  <text class="ex-svg-tag" x="28" y="34" text-anchor="start">DRIVE ELBOWS TO RIBS</text>
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">LOWER LAT FOCUS</text>
+</svg>
+
+{/* VIEW 3: Grip Close-up (First-Person Sculpted Underhand Palms Facing Viewer on Short Straight Bar) */}
+<svg
+  class="exercise-svg cup-svg"
+  data-view-panel="grip"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="cup-grip-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="cup-grip-window">
+      <rect x="12" y="12" width="336" height="196" rx="6" />
+    </clipPath>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  {/* First-Person Looking Up at Short Straight Pulldown Bar: Palms Facing You, Thumbs Outward */}
+  <g clip-path="url(#cup-grip-window)">
+    {/* Downward Pull Direction Guides */}
+    <path class="ex-cue-guide" d="M180 42V66" opacity="0.4" />
+    <g class="cup-grip-unit">
+      {/* Taut Vertical Cable + Central Swivel Carabiner */}
+      <line class="ex-cable" x1="180" y1="-90" x2="180" y2="-10" />
+      <rect class="ex-equip-frame" x="174" y="-14" width="12" height="12" rx="3" />
+      <circle class="ex-joint" cx="180" cy="-2" r="2.8" />
+
+      {/* Continuous Short Straight Knurled Steel Bar */}
+      <rect class="cup-bar-body" x="64" y="-6" width="232" height="12" rx="4" />
+      <path class="cup-shine" d="M70 -3H290M70 3H290" />
+      <path class="cup-accent" d="M76 -5V5M284 -5V5" />
+
+      {/* Symmetrical Sculpted Underhand Hands (Narrow Shoulder-Width: ±62px) */}
+      {
+        sides.map((sign) => (
+          <g transform={`translate(180 0) scale(${sign} 1)`}>
+            <g transform="translate(60 0) scale(0.88)">
+              {/* Forearm & Sculpted Open Palm Facing Viewer */}
+              <path class="ex-body cup-palm" d="M-14 40L-20 156H28L18 40Z" />
+              <path
+                class="ex-body cup-palm"
+                d="M-14 41Q-24 31 -25 15L-25 -6Q-21 -20 -3 -18L22 -14L27 4Q31 23 18 41Q2 46 -14 41Z"
+              />
+              {/* Palm Creases & Wrist Lines */}
+              <path class="cup-crease" d="M-20 14Q-11 11 6 18M-15 28Q-7 19 2 20Q11 21 13 33" />
+              <path class="cup-accent" d="M-14 47Q2 51 19 46M-15 53Q2 57 19 52" />
+
+              {/* Warm Coral Contact Glow Across Upper Palm / Base of Fingers */}
+              <g class="cup-muscle-glow">
+                <rect
+                  class="ex-muscle-core"
+                  fill="var(--ex-muscle-core-1)"
+                  filter="url(#cup-grip-glow)"
+                  x="-21"
+                  y="3"
+                  width="42"
+                  height="10"
+                  rx="5"
+                  opacity="0.72"
+                />
+              </g>
+
+              {/* Knurled Sleeve Over Bar Segment */}
+              <rect class="cup-rubber" x="-30" y="-6" width="60" height="12" rx="3" />
+              <path class="cup-shine" d="M-27 -3H27M-27 3H27" />
+
+              {/* Four Individual Rounded Fingers Wrapping Over Top of Straight Bar */}
+              {[-19, -7, 5, 17].map((x, i) => (
+                <g transform={`translate(${x} ${[3, 0, -1, 1][i]})`}>
+                  <path class="ex-body cup-palm" d="M-6 -5Q-6 -15 0 -15Q6 -15 6 -6V1Q6 7 0 7Q-6 7 -6 1Z" />
+                  <path class="cup-crease" d="M-3 -3Q0 -5 3 -3" />
+                </g>
+              ))}
+
+              {/* Sculpted Outer Thumb Wrapping Naturally From Outside */}
+              <path
+                class="ex-body cup-palm"
+                d="M8 30Q3 20 10 13L23 0Q29 -5 32 1Q34 5 30 11L26 21Q24 31 18 38"
+              />
+              <path class="cup-crease" d="M21 3Q26 4 28 8M14 13Q19 13 21 16" />
+            </g>
+          </g>
+        ))
+      }
+    </g>
+  </g>
+
+  <text class="ex-svg-tag" x="166" y="26" text-anchor="end">NARROW STRAIGHT BAR</text>
+  <text class="ex-svg-tag" x="194" y="26" text-anchor="start">UNDERHAND GRIP</text>
+  <text class="ex-svg-tag" x="28" y="196" text-anchor="start">PALMS FACING YOU</text>
+  <text class="ex-svg-tag" x="332" y="196" text-anchor="end">THUMBS OUTWARD</text>
+</svg>
+
+<style>
+  @property --mid-cup {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes cup-rep {
+    0%, 6%, 96%, 100% { --mid-cup: 0; }
+    42%, 54% { --mid-cup: 1; }
+  }
+
+  :global([data-anim="close-underhand-lat-pulldown"] .exercise-svg-frame) {
+    animation: cup-rep 3.5s ease-in-out infinite;
+  }
+
+  .cup-svg {
+    --pull: var(--mid-cup, 1);
+  }
+
+  .cup-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--pull));
+  }
+
+  .cup-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--pull)));
+    transform: scale(calc(0.76 + 0.52 * var(--pull)));
+  }
+
+  /* View 1 (Rear): Narrow straight bar travels y=42 -> y=104 */
+  .cup-bar {
+    transform: translateY(calc(42px + 62px * var(--pull)));
+  }
+
+  .cup-rear-arm {
+    --hx: 148;
+    --hy: calc(42 + 62 * var(--pull));
+    --ex: calc(146 - 4 * var(--pull));
+    --ey: calc(78 + 56 * var(--pull));
+    --u1x: calc(var(--ex) - 150);
+    --u1y: calc(var(--ey) - 108);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .cup-rear-upper {
+    transform: translate(150px, 108px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .cup-rear-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .cup-rear-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .cup-rear-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Side): Narrow elbow drives forward-down cleanly past ribs */
+  .cup-side-bar {
+    transform: translateY(calc(44px + 60px * var(--pull)));
+  }
+
+  .cup-side-arm {
+    --hx: calc(186 - 10 * var(--pull));
+    --hy: calc(44 + 60 * var(--pull));
+    --ex: calc(172 - 14 * var(--pull));
+    --ey: calc(74 + 58 * var(--pull));
+    --u1x: calc(var(--ex) - 146);
+    --u1y: calc(var(--ey) - 94);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .cup-side-upper {
+    transform: translate(146px, 94px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .cup-side-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .cup-side-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .cup-side-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 3 (Grip): First-person sculpted underhand bar pulling down & closer */
+  .cup-grip-unit {
+    --sc: calc(0.92 + 0.14 * var(--pull));
+    transform-origin: 180px 0px;
+    transform: translateY(calc(76px + 34px * var(--pull))) scale(var(--sc));
+  }
+
+  .cup-palm {
+    fill: var(--surface-elevated);
+  }
+
+  .cup-bar-body,
+  .cup-rubber {
+    fill: var(--surface);
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.7;
+  }
+
+  .cup-shine {
+    stroke: var(--ex-bar-stroke);
+    stroke-width: 1.2;
+    opacity: 0.65;
+    stroke-linecap: round;
+  }
+
+  .cup-crease {
+    stroke: var(--ex-body-stroke);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .cup-accent {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="close-underhand-lat-pulldown"] .exercise-svg-frame) {
+      animation: none;
+      --mid-cup: 1;
+    }
+    .cup-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

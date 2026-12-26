@@ -1,0 +1,463 @@
+---
+const sides = [1, -1];
+---
+
+{/* VIEW 1: Front View (Matches User Photos 2 & 3: Twin Overhead Curved Arms, Wide Ribbed Deck, Converging Handles) */}
+<svg
+  class="exercise-svg wcp-svg is-active-view"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="wcp-front-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="wcp-front-grad" x1="150" y1="80" x2="210" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Overhead Main Frame & Wide Ribbed Steel Platform Deck */}
+  <rect class="ex-equip-frame" x="98" y="182" width="164" height="16" rx="3" opacity="0.45" />
+  <path class="ex-equip-line" d="M126 182V198M154 182V198M180 182V198M206 182V198M234 182V198" opacity="0.3" />
+  <path class="ex-equip-frame" d="M110 22H250M116 22V182M244 22V182" stroke-width="4" opacity="0.34" />
+  {/* Backrest & Narrow Seat Pad */}
+  <rect class="ex-equip-frame" x="150" y="62" width="60" height="58" rx="8" opacity="0.42" />
+  <rect class="ex-equip-frame" x="158" y="128" width="44" height="12" rx="4" opacity="0.55" />
+
+  {/* Dual Rear Plate-Loaded Weight Horns (Lift Slightly During Press) */}
+  <g class="wcp-front-plates">
+    <path class="ex-bar-shaft" d="M84 146H118M242 146H276" />
+    <rect class="ex-plate" x="86" y="126" width="12" height="40" rx="3" />
+    <rect class="ex-plate" x="262" y="126" width="12" height="40" rx="3" />
+  </g>
+
+  {/* Wide-Stance Athlete Braced Flat on Ribbed Deck */}
+  <path class="ex-body" d="M152 126L132 132L126 178H142L148 142H172V126Z" />
+  <path class="ex-body" d="M208 126L228 132L234 178H218L212 142H188V126Z" />
+  <path class="ex-body" d="M122 178H144L146 188H116Z" />
+  <path class="ex-body" d="M216 178H238L244 188H214Z" />
+
+  {/* Torso & Head */}
+  <path class="ex-body" d="M148 70C160 64 200 64 212 70L206 130H154Z" />
+  <circle class="ex-body" cx="180" cy="52" r="11" />
+
+  {/* TARGET GLOWING MUSCLES: Wide-to-Inner Pectoralis Major */}
+  <g class="wcp-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#wcp-front-glow)"
+      d="M152 78C162 72 176 75 178 86C174 96 158 98 150 89Z"
+    />
+    <path
+      class="ex-muscle-aura"
+      filter="url(#wcp-front-glow)"
+      d="M208 78C198 72 184 75 182 86C186 96 202 98 210 89Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#wcp-front-grad)"
+      d="M152 78C162 72 176 75 178 86C174 96 158 98 150 89Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#wcp-front-grad)"
+      d="M208 78C198 72 184 75 182 86C186 96 202 98 210 89Z"
+    />
+    <path class="ex-muscle-fiber" d="M154 84H174M206 84H186" />
+  </g>
+  <circle class="ex-flash-ring wcp-flash-ring" cx="164" cy="86" r="10" />
+  <circle class="ex-flash-ring wcp-flash-ring" cx="196" cy="86" r="10" />
+
+  {/* Inward Converging Arrow Guides */}
+  <path class="ex-cue-guide" d="M84 54H138M276 54H222" />
+  <path class="wcp-arrow" d="M132 50L138 54L132 58M228 50L222 54L228 58" />
+
+  {/* Twin Iconic Hanging Overhead Curved White Lever Arms & Pressing Arms */}
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        {/* High Pivot Drum */}
+        <circle class="ex-equip-frame" cx="110" cy="26" r="7" />
+        <circle class="ex-joint" cx="110" cy="26" r="2.2" />
+        {/* Overhead Hanging Curved Steel Arm Swinging Forward (Thickens & Drops Toward Viewer!) */}
+        <g class="wcp-front-lever">
+          <path
+            class="wcp-lever-stroke"
+            d="M110 26L94 96L108 106L122 98"
+            stroke="var(--brand)"
+            stroke-width="6.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.88"
+          />
+          <path
+            d="M110 26L94 96L108 106L122 98"
+            stroke="var(--bg)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.25"
+          />
+        </g>
+
+        {/* Pressing Arm Locked 0.00px From Shoulder (150,82) to Enlarging Forward-Pushed Handle */}
+        <g class="wcp-front-arm">
+          <path class="ex-body wcp-front-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+          <path class="ex-body wcp-front-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+          <circle class="ex-joint wcp-front-elbow" cx="0" cy="0" r="3" />
+          <g class="wcp-front-hand">
+            {/* Subtle Forward Depth Ring Growing as Fists Push Toward Camera */}
+            <circle class="wcp-depth-ring" cx="0" cy="0" r="10" stroke="var(--accent)" stroke-width="1.2" fill="none" />
+            <g class="wcp-front-grip-scale">
+              <path class="ex-bar-shaft" d="M-4 -12L4 12" />
+              <circle class="ex-body" cx="0" cy="0" r="4.8" />
+              <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+            </g>
+          </g>
+        </g>
+        <circle class="ex-joint" cx="150" cy="82" r="2.6" />
+      </g>
+    ))
+  }
+
+  <text class="ex-svg-tag" x="24" y="22" text-anchor="start">WIDE START</text>
+  <text class="ex-svg-tag" x="336" y="22" text-anchor="end">FORWARD &amp; IN</text>
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">WIDE STANCE</text>
+  <text class="ex-svg-tag" x="332" y="182" text-anchor="end">OVERHEAD ARMS</text>
+</svg>
+
+{/* VIEW 2: Side View (Matches Newtech Placard Diagram: Overhead Pivot, Rear Weight Horn, Mid-Chest Press) */}
+<svg
+  class="exercise-svg wcp-svg"
+  data-view-panel="side"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="wcp-side-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="wcp-side-grad" x1="138" y1="84" x2="170" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
+      <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
+    </linearGradient>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
+
+  {/* Newtech Overhead Frame, Base Deck & Upright Backrest */}
+  <path class="ex-equip-frame" d="M84 192H278V200H84Z" opacity="0.52" />
+  <path class="ex-equip-frame" d="M104 192L116 28H210L198 192" stroke-width="3.5" opacity="0.38" />
+  <rect class="ex-equip-frame" x="128" y="76" width="14" height="62" rx="4" />
+  <rect class="ex-equip-frame" x="136" y="138" width="46" height="10" rx="4" />
+
+  {/* Pressing Range Guide Arrow */}
+  <path class="ex-cue-guide" d="M168 62H228" />
+  <path class="wcp-arrow" d="M222 58L228 62L222 66" />
+  <text class="ex-svg-tag" x="24" y="28" text-anchor="start">OVERHEAD PIVOT</text>
+
+  {/* Seated Athlete Facing Right */}
+  <path class="ex-body" d="M196 192H214L228 196C230 197 230 200 227 200H194Z" />
+  <path class="ex-body" d="M196 192L210 192L216 146C212 142 204 143 202 148Z" />
+  <path class="ex-body" d="M148 128L208 138C214 140 214 148 206 149L148 140Z" />
+  <path class="ex-body" d="M142 78H164L162 134H142Z" />
+  <circle class="ex-body" cx="154" cy="58" r="10.5" />
+
+  {/* Glowing Mid Chest */}
+  <g class="wcp-muscle-glow">
+    <path
+      class="ex-muscle-aura"
+      filter="url(#wcp-side-glow)"
+      d="M150 84C158 80 166 84 168 94C164 102 154 104 148 96Z"
+    />
+    <path
+      class="ex-muscle-core"
+      fill="url(#wcp-side-grad)"
+      d="M150 84C158 80 166 84 168 94C164 102 154 104 148 96Z"
+    />
+  </g>
+  <circle class="ex-flash-ring wcp-flash-ring" cx="158" cy="94" r="11" />
+
+  {/* Pivoting Overhead Hanging Curved Arm + Rear Lower Weight Plate Horn */}
+  <g class="wcp-side-lever">
+    <line x1="176" y1="28" x2="104" y2="128" stroke="var(--brand)" stroke-width="4" opacity="0.55" />
+    <circle class="ex-plate" cx="104" cy="128" r="16" />
+    <circle class="ex-joint" cx="104" cy="128" r="2.8" />
+    <path
+      d="M176 28L164 92L174 96"
+      stroke="var(--brand)"
+      stroke-width="6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0.9"
+    />
+  </g>
+  <circle class="ex-equip-frame" cx="176" cy="28" r="6.5" />
+  <circle class="ex-joint" cx="176" cy="28" r="2.3" />
+
+  {/* Articulated Pressing Arm Tracking Mid-Chest Handle */}
+  <g class="wcp-side-arm">
+    <path class="ex-body wcp-side-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+    <path class="ex-body wcp-side-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+    <circle class="ex-joint wcp-side-elbow" cx="0" cy="0" r="3" />
+    <circle class="ex-body wcp-side-hand" cx="0" cy="0" r="4.6" />
+  </g>
+  <circle class="ex-joint" cx="152" cy="88" r="2.6" />
+
+  <text class="ex-svg-tag" x="28" y="182" text-anchor="start">9-POS RANGE · 4-POS PAD</text>
+</svg>
+
+{/* VIEW 3: Top Overhead View (Wide-to-Converging Chest Press Arc) */}
+<svg
+  class="exercise-svg wcp-svg"
+  data-view-panel="top"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <filter id="wcp-top-glow" x="-65%" y="-65%" width="230%" height="230%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    class="canvas-grid"
+    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
+  />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  <rect class="ex-equip-frame" x="150" y="102" width="60" height="44" rx="8" opacity="0.38" />
+  <path class="ex-body" d="M138 112C150 100 210 100 222 112L212 134H148Z" />
+
+  <g class="wcp-muscle-glow">
+    <path class="ex-muscle-aura" filter="url(#wcp-top-glow)" d="M148 106C158 100 172 102 178 110C172 118 156 120 148 114Z" />
+    <path class="ex-muscle-aura" filter="url(#wcp-top-glow)" d="M212 106C202 100 188 102 182 110C188 118 204 120 212 114Z" />
+    <path class="ex-muscle-core" fill="var(--ex-muscle-core-1)" d="M148 106C158 100 172 102 178 110C172 118 156 120 148 114Z" />
+    <path class="ex-muscle-core" fill="var(--ex-muscle-core-1)" d="M212 106C202 100 188 102 182 110C188 118 204 120 212 114Z" />
+  </g>
+  <circle class="ex-flash-ring wcp-flash-ring" cx="162" cy="110" r="10" />
+  <circle class="ex-flash-ring wcp-flash-ring" cx="198" cy="110" r="10" />
+  <circle class="ex-body" cx="180" cy="118" r="12" />
+
+  {/* Converging Arc Guides */}
+  <path class="ex-cue-guide" d="M96 96Q118 52 156 46M264 96Q242 52 204 46" />
+  <path class="wcp-arrow" d="M149 43L156 46L150 51M211 43L204 46L210 51" />
+
+  {
+    sides.map((s) => (
+      <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
+        <g class="wcp-top-arm">
+          <path class="ex-body wcp-top-upper" d="M-3 -5L28 -4V4L-3 5Z" />
+          <path class="ex-body wcp-top-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
+          <circle class="ex-joint wcp-top-elbow" cx="0" cy="0" r="3" />
+          <g class="wcp-top-hand">
+            <g transform="rotate(-18)">
+              <path class="ex-bar-shaft" d="M-12 0H12" />
+            </g>
+            <circle class="ex-body" cx="0" cy="0" r="4.5" />
+          </g>
+        </g>
+        <circle class="ex-joint" cx="144" cy="112" r="2.6" />
+      </g>
+    ))
+  }
+
+  <text class="ex-svg-tag" x="180" y="24" text-anchor="middle">WIDE START → NARROW CONVERGE</text>
+  <text class="ex-svg-tag" x="180" y="192" text-anchor="middle">DRIVE ELBOWS INWARD · SQUEEZE MID-CHEST</text>
+</svg>
+
+<style>
+  @property --mid-wcp {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  @keyframes wcp-rep {
+    0%, 6%, 96%, 100% { --mid-wcp: 0; }
+    42%, 54% { --mid-wcp: 1; }
+  }
+
+  :global([data-anim="newtech-wide-chest-press"] .exercise-svg-frame) {
+    animation: wcp-rep 3.5s ease-in-out infinite;
+  }
+
+  .wcp-svg {
+    --press: var(--mid-wcp, 1);
+  }
+
+  .wcp-arrow {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wcp-muscle-glow {
+    opacity: calc(0.2 + 0.8 * var(--press));
+  }
+
+  .wcp-flash-ring {
+    opacity: calc(0.75 * sin(180deg * var(--press)));
+    transform: scale(calc(0.76 + 0.52 * var(--press)));
+  }
+
+  /* View 1 (Front): Overhead pivot (110,26), forward perspective foreshortening + enlarging grips */
+  .wcp-front-plates {
+    transform: translateY(calc(-16px * var(--press))) scale(calc(1 - 0.1 * var(--press)));
+    transform-origin: 180px 146px;
+  }
+
+  .wcp-front-lever {
+    transform-origin: 110px 26px;
+    transform: translateY(calc(6px * var(--press))) rotate(calc(-32deg * var(--press)));
+  }
+
+  .wcp-lever-stroke {
+    stroke-width: calc(6.5 + 2.4 * var(--press));
+  }
+
+  .wcp-front-arm {
+    --hx: calc(122 + 40 * var(--press));
+    --hy: calc(98 - 2 * var(--press));
+    --ex: calc(106 + 32 * var(--press));
+    --ey: calc(88 + 10 * var(--press));
+    --u1x: calc(var(--ex) - 150);
+    --u1y: calc(var(--ey) - 82);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .wcp-front-grip-scale {
+    transform: scale(calc(1 + 0.36 * var(--press)));
+  }
+
+  .wcp-depth-ring {
+    opacity: calc(0.68 * var(--press));
+    transform: scale(calc(0.85 + 0.55 * var(--press)));
+  }
+
+  .wcp-front-upper {
+    transform: translate(150px, 82px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .wcp-front-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28))
+      scaleY(calc(1 + 0.28 * var(--press)));
+  }
+
+  .wcp-front-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .wcp-front-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 2 (Side): Overhead pivot (176,28) rotates forward CCW ~34 deg */
+  .wcp-side-lever {
+    transform-origin: 176px 28px;
+    transform: rotate(calc(-34deg * var(--press)));
+  }
+
+  .wcp-side-arm {
+    --hx: calc(174 + 44 * var(--press));
+    --hy: calc(96 - 12 * var(--press));
+    --ex: calc(136 + 52 * var(--press));
+    --ey: calc(102 - 14 * var(--press));
+    --u1x: calc(var(--ex) - 152);
+    --u1y: calc(var(--ey) - 88);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .wcp-side-upper {
+    transform: translate(152px, 88px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .wcp-side-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .wcp-side-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .wcp-side-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  /* View 3 (Top): Wide start -> tight converging lockout */
+  .wcp-top-arm {
+    --hx: calc(96 + 62 * var(--press));
+    --hy: calc(92 - 44 * var(--press));
+    --ex: calc(104 + 44 * var(--press));
+    --ey: calc(122 - 42 * var(--press));
+    --u1x: calc(var(--ex) - 144);
+    --u1y: calc(var(--ey) - 112);
+    --u2x: calc(var(--hx) - var(--ex));
+    --u2y: calc(var(--hy) - var(--ey));
+  }
+
+  .wcp-top-upper {
+    transform: translate(144px, 112px) rotate(atan2(var(--u1y), var(--u1x)))
+      scaleX(calc(hypot(var(--u1x), var(--u1y)) / 28));
+  }
+
+  .wcp-top-fore {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)))
+      rotate(atan2(var(--u2y), var(--u2x))) scaleX(calc(hypot(var(--u2x), var(--u2y)) / 28));
+  }
+
+  .wcp-top-elbow {
+    transform: translate(calc(1px * var(--ex)), calc(1px * var(--ey)));
+  }
+
+  .wcp-top-hand {
+    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-anim="newtech-wide-chest-press"] .exercise-svg-frame) {
+      animation: none;
+      --mid-wcp: 1;
+    }
+    .wcp-flash-ring {
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,0 +1,304 @@
+---
+import BrandEmblem from './BrandEmblem.astro';
+import ExerciseAnimation from './fitness/ExerciseAnimation.astro';
+import PageJumpBar from './PageJumpBar.astro';
+import { FITNESS_EXERCISES, MUSCLE_GROUPS } from '../data/fitness';
+import { getDictionary, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/fitness.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+
+// Only show muscle-group filter tabs that currently have exercises (no empty placeholder tabs)
+const activeGroups = MUSCLE_GROUPS.filter((g) =>
+  FITNESS_EXERCISES.some((ex) => ex.group === g.id),
+);
+const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
+---
+
+<BaseLayout locale={locale} page="fitness">
+  <section class="subpage-stage fitness-stage intro-motion" aria-labelledby="fitness-title">
+    <div class="page-kicker">
+      <span class="section-tick" aria-hidden="true"></span>
+      <span>{dict.fitness.kicker}</span>
+      <span class="caption-en">{dict.fitness.captionEn}</span>
+    </div>
+
+    <div class="subpage-hero-panel">
+      <BrandEmblem idPrefix="fitness" labelLeft="MID // FITNESS" labelRight="NODE · 02-A" />
+      <div class="subpage-hero-copy">
+        <h1 class="about-title" id="fitness-title">{dict.fitness.title}</h1>
+        <span class="about-rule" aria-hidden="true"></span>
+        <p class="subpage-subtitle">{dict.fitness.subtitle}</p>
+      </div>
+    </div>
+
+    <div class="fitness-toolbar">
+      <div class="fitness-filters" role="group" aria-label={dict.fitness.kicker}>
+        <button type="button" class="fitness-tab" data-group-filter="all" aria-pressed="true">
+          <span>{dict.fitness.allTab}</span>
+          <span class="fitness-tab-count">{FITNESS_EXERCISES.length}</span>
+        </button>
+        {
+          activeGroups.map((group) => {
+            const count = FITNESS_EXERCISES.filter((ex) => ex.group === group.id).length;
+            return (
+              <button
+                type="button"
+                class="fitness-tab"
+                data-group-filter={group.id}
+                aria-pressed="false"
+              >
+                <span>{group.label[locale]}</span>
+                <span class="fitness-tab-count">{count}</span>
+              </button>
+            );
+          })
+        }
+      </div>
+
+      <div class="fitness-legend">
+        <span class="legend-pulse-dot" aria-hidden="true"></span>
+        <span>{dict.fitness.primaryLabel} · {dict.fitness.glowPhaseLabel}</span>
+      </div>
+    </div>
+
+    <div class="exercise-grid intro-motion-delay">
+      {
+        FITNESS_EXERCISES.map((exercise) => {
+          const groupMeta = groupMap[exercise.group];
+          const viewLabelMap = Object.fromEntries(
+            exercise.views.map((v) => [v.id, v.shortLabel[locale]]),
+          );
+          const initialViewId = exercise.views[0].id;
+          return (
+            <article id={exercise.id} class="exercise-card" data-exercise-group={exercise.group}>
+              <ExerciseAnimation
+                id={exercise.id}
+                locale={locale}
+                groupCode={`${groupMeta.label[locale]} / ${groupMeta.code}`}
+                views={exercise.views}
+                glowPhaseLabel={dict.fitness.glowPhaseLabel}
+                pauseLabel={dict.fitness.pauseLabel}
+                playLabel={dict.fitness.playLabel}
+                autoCycleLabel={dict.fitness.autoCycleLabel}
+                angleSwitchAria={dict.fitness.angleSwitchAria}
+              />
+
+              <div class="exercise-body">
+                <div class="exercise-title-row">
+                  <h2 class="exercise-name">{exercise.name[locale]}</h2>
+                  {locale === 'zh' && <span class="exercise-name-sub">{exercise.name.en}</span>}
+                </div>
+
+                <div class="exercise-muscles">
+                  <span class="muscle-chip-primary">
+                    {dict.fitness.primaryLabel}
+                    {locale === 'zh' ? '：' : ': '}
+                    {exercise.primaryMuscle[locale]}
+                  </span>
+                  {exercise.synergists.map((syn) => (
+                    <span class="muscle-chip-synergist">{syn[locale]}</span>
+                  ))}
+                </div>
+
+                <div class="exercise-cues-block">
+                  <div class="exercise-cues-head">
+                    <span>{dict.fitness.cuesHeading}</span>
+                    <span class="cues-hint-mono">{exercise.views.length} ANGLES</span>
+                  </div>
+                  <ol class="exercise-cues">
+                    {exercise.cues.map((cue, idx) => (
+                      <li>
+                        <button
+                          type="button"
+                          class:list={['cue-row', { 'is-matched': cue.viewId === initialViewId }]}
+                          data-jump-view={cue.viewId}
+                          data-view-match={cue.viewId === initialViewId ? 'true' : 'false'}
+                        >
+                          <span class="cue-index">{String(idx + 1).padStart(2, '0')}</span>
+                          <span class="cue-text">
+                            <strong class="cue-title">{cue.title[locale]}</strong>
+                            <span class="cue-detail">{cue.detail[locale]}</span>
+                          </span>
+                          <span class="cue-view-tag">{viewLabelMap[cue.viewId]}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <PageJumpBar
+      locale={locale}
+      prevPage="interests"
+      prevLabel={dict.fitness.backToInterests}
+      nextPage="explore"
+      nextLabel={dict.fitness.nextExplore}
+    />
+  </section>
+
+  <script is:inline>
+    (() => {
+      const prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const filterButtons = Array.from(document.querySelectorAll('[data-group-filter]'));
+      const cards = Array.from(document.querySelectorAll('[data-exercise-group]'));
+
+      // 1. Muscle Group Filter Tabs
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-group-filter') || 'all';
+          filterButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          cards.forEach((card) => {
+            const match = target === 'all' || card.getAttribute('data-exercise-group') === target;
+            if (card instanceof HTMLElement) card.hidden = !match;
+          });
+        });
+      });
+
+      // 2. Per-Card Multi-Angle View Switcher, Auto-Cycle & Pause/Play
+      const setCardView = (card, viewId, manual) => {
+        const stage = card.querySelector('.exercise-stage');
+        if (!(stage instanceof HTMLElement)) return;
+        stage.dataset.activeView = viewId;
+
+        const panels = Array.from(stage.querySelectorAll('[data-view-panel]'));
+        panels.forEach((svg) => {
+          svg.classList.toggle('is-active-view', svg.getAttribute('data-view-panel') === viewId);
+        });
+
+        const viewBtns = Array.from(stage.querySelectorAll('[data-view-btn]'));
+        let activeCaption = '';
+        viewBtns.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-view-btn') === viewId;
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          btn.classList.toggle('is-active', isMatch);
+          if (isMatch) activeCaption = btn.getAttribute('data-view-caption') || '';
+        });
+
+        const captionEl = stage.querySelector('[data-active-caption]');
+        if (captionEl && activeCaption) captionEl.textContent = activeCaption;
+
+        const cueRows = Array.from(card.querySelectorAll('[data-jump-view]'));
+        cueRows.forEach((row) => {
+          const isMatch = row.getAttribute('data-jump-view') === viewId;
+          row.setAttribute('data-view-match', isMatch ? 'true' : 'false');
+          row.classList.toggle('is-matched', isMatch);
+        });
+
+        if (manual) {
+          stage.dataset.autocycle = 'false';
+          const autoBtn = stage.querySelector('[data-exercise-auto]');
+          if (autoBtn) {
+            autoBtn.setAttribute('aria-pressed', 'false');
+            autoBtn.classList.remove('is-active');
+          }
+        }
+
+        void stage.offsetHeight;
+      };
+
+      cards.forEach((card) => {
+        if (!(card instanceof HTMLElement)) return;
+        const stage = card.querySelector('.exercise-stage');
+        if (!(stage instanceof HTMLElement)) return;
+
+        const viewBtns = Array.from(stage.querySelectorAll('[data-view-btn]'));
+        const viewOrder = viewBtns.map((b) => b.getAttribute('data-view-btn') || '').filter(Boolean);
+        const autoBtn = stage.querySelector('[data-exercise-auto]');
+        const toggleBtn = stage.querySelector('[data-exercise-toggle]');
+
+        if (prefersReduced && autoBtn) {
+          stage.dataset.autocycle = 'false';
+          autoBtn.setAttribute('aria-pressed', 'false');
+          autoBtn.classList.remove('is-active');
+        }
+
+        // Manual view pill click
+        viewBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextView = btn.getAttribute('data-view-btn');
+            if (nextView) setCardView(card, nextView, true);
+          });
+        });
+
+        // Clicking a coaching cue jumps straight to its matching camera angle
+        const cueRows = Array.from(card.querySelectorAll('[data-jump-view]'));
+        cueRows.forEach((row) => {
+          row.addEventListener('click', () => {
+            const targetView = row.getAttribute('data-jump-view');
+            if (targetView) setCardView(card, targetView, true);
+          });
+        });
+
+        // Auto-cycle toggle button
+        if (autoBtn) {
+          autoBtn.addEventListener('click', () => {
+            const nextAuto = stage.dataset.autocycle !== 'true';
+            stage.dataset.autocycle = nextAuto ? 'true' : 'false';
+            autoBtn.setAttribute('aria-pressed', nextAuto ? 'true' : 'false');
+            autoBtn.classList.toggle('is-active', nextAuto);
+          });
+        }
+
+        // Play / Pause toggle button
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            const nextPaused = stage.dataset.paused !== 'true';
+            stage.dataset.paused = nextPaused ? 'true' : 'false';
+            const label = nextPaused
+              ? toggleBtn.getAttribute('data-play-label') || 'Play'
+              : toggleBtn.getAttribute('data-pause-label') || 'Pause';
+            toggleBtn.setAttribute('aria-label', label);
+            const textEl = toggleBtn.querySelector('[data-toggle-text]');
+            if (textEl) textEl.textContent = label;
+          });
+        }
+
+        // Smooth automatic angle switch every 6.8s (= exactly 2 full 3.4s reps)
+        if (viewOrder.length > 1) {
+          window.setInterval(() => {
+            if (
+              card.hidden ||
+              stage.dataset.paused === 'true' ||
+              stage.dataset.offscreen === 'true' ||
+              stage.dataset.autocycle !== 'true'
+            ) {
+              return;
+            }
+            const cur = stage.dataset.activeView || viewOrder[0];
+            const nextIdx = (viewOrder.indexOf(cur) + 1) % viewOrder.length;
+            setCardView(card, viewOrder[nextIdx], false);
+          }, 6800);
+        }
+      });
+
+      // Pause off-screen cards to keep GPU compositing crisp as exercise count grows
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const stage = entry.target.querySelector('.exercise-stage');
+              if (stage instanceof HTMLElement) {
+                stage.dataset.offscreen = entry.isIntersecting ? 'false' : 'true';
+              }
+            });
+          },
+          { rootMargin: '120px 0px' },
+        );
+        cards.forEach((card) => io.observe(card));
+      }
+    })();
+  </script>
+</BaseLayout>

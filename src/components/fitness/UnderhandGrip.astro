@@ -1,0 +1,71 @@
+---
+const sides = [-1, 1];
+---
+
+<svg
+  class="exercise-svg is-active-view underhand-grip"
+  data-view-panel="front"
+  viewBox="0 0 360 220"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id="ur-grip-window">
+      <rect x="12" y="10" width="336" height="200" rx="6" />
+    </clipPath>
+  </defs>
+  <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
+  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+
+  {/* Looking down from the seat. The wrists approach each horizontal
+      grip from below. The thumbs lie on the outside of the two palms. */}
+  <g clip-path="url(#ur-grip-window)">
+    {sides.map(sign => (
+      <g transform={`translate(180 0) scale(${sign} 1)`}>
+        <path class="ex-cue-guide" d="M20 76V127" />
+        <path class="accent" d="M15 121L20 127L25 121" />
+        <g class="grip">
+          <path class="lever" d="M46 -160L59 -25" />
+          <path class="shine" d="M42 -160L55 -25" />
+          <path class="steel" d="M59 -24L57 -9Q56 0 47 0H-39" />
+          <path class="shine" d="M58 -21L55 -9Q54 -3 47 -3H40" />
+
+          <path class="ex-body palm" d="M-14 40L-21 158H31L18 40Z" />
+          <path class="ex-body palm" d="M-14 41Q-24 31 -25 15L-25 -6Q-21 -20 -3 -18L22 -14L27 4Q31 23 18 41Q2 46 -14 41Z" />
+          <path class="crease" d="M-20 14Q-11 11 6 18M-15 28Q-7 19 2 20Q11 21 13 33" />
+          <path class="accent" d="M-14 47Q2 51 19 46M-15 53Q2 57 19 52" />
+
+          <rect class="rubber" x="-40" y="-6" width="80" height="12" rx="3" />
+          <path class="shine" d="M-37 -3H37M-38 3H37" />
+          <path class="accent" d="M-35 -5V5M35 -5V5" />
+          {[-19,-7,5,17].map((x, i) => (
+            <g transform={`translate(${x} ${[3,0,-1,1][i]})`}>
+              <path class="ex-body palm" d="M-6 -5Q-6 -15 0 -15Q6 -15 6 -6V1Q6 7 0 7Q-6 7 -6 1Z" />
+              <path class="crease" d="M-3 -3Q0 -5 3 -3" />
+            </g>
+          ))}
+          <path class="ex-body palm" d="M8 30Q3 20 10 13L23 0Q29 -5 32 1Q34 5 30 11L26 21Q24 31 18 38" />
+          <path class="crease" d="M21 3Q26 4 28 8M14 13Q19 13 21 16" />
+        </g>
+      </g>
+    ))}
+  </g>
+</svg>
+
+<style>
+  /* Project the same 44°–93° lever swing into the seated close-up.
+     The handles get larger as they approach the athlete. */
+  .grip {
+    --depth: calc((cos(44deg) - cos(var(--row-angle))) / (cos(44deg) - cos(93deg)));
+    --scale: calc(.9 + .21 * var(--depth));
+    transform: translate(calc(82px * var(--scale)), calc(65px + 62px * var(--depth))) scale(var(--scale));
+  }
+  .palm { fill: var(--surface-elevated); }
+  .rubber { fill: var(--surface); stroke: var(--ex-bar-stroke); stroke-width: 1.7; }
+  .lever, .steel, .accent, .crease, .shine { stroke-linecap: round; stroke-linejoin: round; }
+  .lever { stroke: color-mix(in srgb, var(--accent) 61%, #1648bb); stroke-width: 14; }
+  .steel { stroke: var(--ex-body-stroke); stroke-width: 8; }
+  .shine { stroke: var(--ex-bar-stroke); stroke-width: 1.2; opacity: .65; }
+  .crease { stroke: var(--ex-body-stroke); stroke-width: 1.1; }
+  .accent { stroke: var(--accent); stroke-width: 1.6; }
+</style>
