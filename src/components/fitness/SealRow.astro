@@ -40,14 +40,15 @@
     <path class="sr-pad-shine" d="M100 100H270" />
 
     {/* Trainee Lying Flat Prone on Bench (Facing Left — Chest Glued to Pad!) */}
-    <circle class="sr-skin" cx="92" cy="84" r="11.5" />
-    <path
-      class="sr-skin"
-      d="M110 96Q118 76 146 78Q174 78 190 86L190 96Z"
-    />
+    <g transform="translate(92 84) rotate(-90) scale(-1 1)">
+      <use href="#sport-side-neck" x="-11.2" y="3.9" width="19.9" height="28.8" />
+      <use href="#sport-side-head" x="-10.6" y="-11.5" width="21.2" height="23" />
+    </g>
+    <use href="#sport-side" x="-13" y="0" width="26" height="80.1" transform="translate(110 88) rotate(-87.1) scale(-1 1)" />
     {/* Straight Extended Hips & Legs Flat Along Bench */}
-    <path class="sr-skin" d="M188 86H246L268 88L270 96H188Z" />
-    <path class="sr-skin" d="M268 88L276 74L282 78L274 96Z" />
+    <use href="#sport-leg" x="-8" y="0" width="16" height="83" transform="translate(186 90) rotate(-89.3)" />
+    <use href="#sport-seated-shorts" x="-15.3" y="-8" width="34" height="16" transform="translate(191 90) rotate(0)" />
+    <use href="#sport-side-shoe" x="-11.5" y="-6" width="23" height="12" transform="translate(275 86) rotate(-57)" />
 
     {/* Glowing Mid/Upper Back & Lats */}
     <g class="sr-back-glow">
@@ -75,13 +76,15 @@
     {/* Exact 2-Link IK Arm Locked Between Fixed Shoulder S=(128, 102) and Hand H=(128, 168-44t), L1=L2=35! */}
     <g class="sr-side-arm">
       <g class="sr-sd-upper">
-        <path class="sr-bone" d="M0 -6.4H35A6.4 6.4 0 0 1 35 6.4H0A6.4 6.4 0 0 1 0 -6.4Z" />
+        <use href="#sport-upper" x="0" y="-6.9" width="35" height="13.8" />
       </g>
       <g class="sr-sd-fore">
-        <path class="sr-bone" d="M0 -5.2H35A4.8 4.8 0 0 1 35 4.8H0A5.2 5.2 0 0 1 0 -5.2Z" />
+        <use href="#sport-forearm" x="0" y="-5.2" width="35" height="10.4" />
       </g>
-      <circle class="ex-joint sr-sd-elbow" cx="0" cy="0" r="2.2" />
-      <circle class="sr-skin sr-sd-hand" cx="0" cy="0" r="4.6" />
+      <circle class="ex-joint sr-sd-elbow" cx="0" cy="0" r="1.7" />
+      <g class="sr-sd-hand">
+        <use href="#sport-grip" x="-5" y="-5.2" width="9.9" height="10.3" />
+      </g>
     </g>
     <circle class="ex-joint" cx="128" cy="102" r="2.3" />
 
@@ -137,8 +140,8 @@
     <rect class="sr-pad" x="150" y="84" width="60" height="14" rx="4" />
 
     {/* Trainee Prone Facing Viewer (Shoulders Flared Wide, Head Centered!) */}
-    <path class="sr-skin" d="M126 88Q180 62 234 88L228 98Q180 86 132 98Z" />
-    <circle class="sr-skin" cx="180" cy="88" r="13" />
+    <use href="#sport-top" x="126" y="75" width="108" height="23" />
+    <use href="#sport-crown" x="168" y="76" width="24" height="24" />
 
     {/* Bilateral Glowing Upper/Mid Back & Rear Delts */}
     <g class="sr-back-glow">
@@ -163,12 +166,12 @@
       <g transform={`translate(180 0) scale(${sign} 1)`}>
         <g class="sr-front-arm">
           <g class="sr-fr-upper">
-            <path class="sr-bone" d="M0 -6.2H38A6.2 6.2 0 0 1 38 6.2H0A6.2 6.2 0 0 1 0 -6.2Z" />
+            <use href="#sport-upper" x="0" y="-6.7" width="38" height="13.4" />
           </g>
           <g class="sr-fr-fore">
-            <path class="sr-bone" d="M0 -5.2H38A4.8 4.8 0 0 1 38 4.8H0A5.2 5.2 0 0 1 0 -5.2Z" />
+            <use href="#sport-forearm" x="0" y="-5.2" width="38" height="10.4" />
           </g>
-          <circle class="ex-joint sr-fr-elbow" cx="0" cy="0" r="2.2" />
+          <circle class="ex-joint sr-fr-elbow" cx="0" cy="0" r="1.7" />
         </g>
       </g>
     ))}
@@ -189,8 +192,8 @@
       <rect class="ex-plate" x="300" y="136" width="10" height="40" rx="2.5" />
       <rect class="ex-plate" x="291" y="141" width="7" height="30" rx="2" />
       {/* Gripping Hands Locked at x=120 / x=240 (180 ± 60) */}
-      <rect class="sr-skin" x="113" y="150" width="14" height="12" rx="4" />
-      <rect class="sr-skin" x="233" y="150" width="14" height="12" rx="4" />
+      <use href="#sport-grip" x="112.4" y="149.3" width="15.1" height="13.4" />
+      <use href="#sport-grip" x="232.4" y="149.3" width="15.1" height="13.4" />
       <path class="sr-crease" d="M116 154H124M236 154H244" />
     </g>
 

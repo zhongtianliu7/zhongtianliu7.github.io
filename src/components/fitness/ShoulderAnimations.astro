@@ -62,19 +62,18 @@ const sides = [1, -1];
         <text class="ex-svg-tag" x="180" y="23" text-anchor="middle">~85° · SHOULDER LEVEL</text>
 
         {/* Standing Athletic Lifter (Stable Core, Soft Knees, Shoulder-Width Stance) */}
-        <path class="ex-body" d="M161 128H199L203 144H157Z" />
-        <path class="ex-body" d="M158 143H175L172 194H157Z" />
-        <path class="ex-body" d="M185 143H202L203 194H188Z" />
-        <path class="ex-body" d="M154 194H174V201H151C151 197 152 194 154 194Z" />
-        <path class="ex-body" d="M186 194H206C208 194 209 197 209 201H186Z" />
+        <use href="#sport-front-shorts" x="157" y="125" width="46" height="20" />
+        <use href="#sport-leg" x="-9" y="0" width="18" height="51" transform="translate(166 143) rotate(0)" />
+        <use href="#sport-leg" x="-9" y="0" width="18" height="51" transform="translate(194 143) rotate(0)" />
+        <use href="#sport-front-shoe" x="151" y="192" width="23" height="9" />
+        <use href="#sport-front-shoe" x="186" y="192" width="23" height="9" />
 
         {/* Upright Tapered Torso, Neck & Head */}
-        <path
-          class="ex-body"
-          d="M154 72C163 65 197 65 206 72C210 86 205 110 199 130H161C155 110 150 86 154 72Z"
-        />
-        <rect class="ex-body" x="174" y="55" width="12" height="11" rx="3" />
-        <circle class="ex-body" cx="180" cy="44" r="11.5" />
+        <use href="#sport-front" x="152.6" y="66.8" width="54.9" height="63.3" />
+        <g transform="translate(180 44) rotate(0)">
+          <use href="#sport-front-neck" x="-10.1" y="4.1" width="18" height="25.6" />
+          <use href="#sport-front-head" x="-9.6" y="-12" width="19.1" height="23.9" />
+        </g>
 
         {/* Mirrored Arms, Dumbbells & TARGET GLOWING MUSCLES: Lateral Deltoid Caps */}
         {sides.map((sign) => (
@@ -82,24 +81,17 @@ const sides = [1, -1];
             {/* Pure Rigid 2-Link Abducting Arm + Dumbbell Locked 0.00px in Hand */}
             <g transform="translate(26 73)">
               <g class="dlr-front-upper">
-                <path
-                  class="ex-body"
-                  d="M-3 -5.5C9 -6.2 26 -5 36 -4.2C38.5 -2 38.5 2 36 4.2C26 5 9 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-                />
+                <use href="#sport-upper" x="0" y="-6.5" width="36" height="13" />
                 <g transform="translate(36 0)">
                   <g class="dlr-front-fore">
-                    <path
-                      class="ex-body"
-                      d="M-2.5 -4.4C8 -5 24 -3.6 33 -2.8C35 -1 35 1 33 2.8C24 3.6 8 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-                    />
+                    <use href="#sport-forearm" x="0" y="-5" width="33" height="10" />
                     <circle class="ex-joint" cx="0" cy="0" r="2.2" />
                     {/* Dumbbell Held Horizontally in Neutral Grip */}
                     <g transform="translate(34 0)">
                       <line class="ex-bar-shaft" x1="-9" y1="0" x2="9" y2="0" />
                       <rect class="ex-plate" x="-13" y="-6.5" width="5.5" height="13" rx="2" />
                       <rect class="ex-plate" x="7.5" y="-6.5" width="5.5" height="13" rx="2" />
-                      <circle class="ex-body" cx="0" cy="0" r="4.6" />
-                      <circle class="ex-joint" cx="0" cy="0" r="1.7" />
+                      <use href="#sport-grip" x="-5" y="-5.2" width="9.9" height="10.3" />
                     </g>
                   </g>
                 </g>
@@ -160,11 +152,8 @@ const sides = [1, -1];
         <text class="ex-svg-tag" x="280" y="160" text-anchor="middle">28° FORWARD</text>
 
         {/* Overhead Athlete Facing Down (+Y) */}
-        <path
-          class="ex-body"
-          d="M150 86C162 79 198 79 210 86C215 95 212 108 202 114H158C148 108 145 95 150 86Z"
-        />
-        <circle class="ex-body" cx="180" cy="96" r="13.5" />
+        <use href="#sport-top" x="147.6" y="80.8" width="64.8" height="33.3" />
+        <use href="#sport-crown" x="166.5" y="82.5" width="27" height="27" />
 
         {sides.map((sign) => (
           <g transform={`translate(180 0) scale(${sign} 1)`}>
@@ -175,18 +164,14 @@ const sides = [1, -1];
             {/* Overhead Projected Arm Extending Along 28 deg Forward Scapular Plane */}
             <g transform="translate(28 96) rotate(28)">
               <g class="dlr-top-arm">
-                <path
-                  class="ex-body"
-                  d="M-2 -5.2C14 -5.8 48 -4.4 64 -3.4C66 -1.5 66 1.5 64 3.4C48 4.4 14 5.8 -2 5.2Z"
-                />
+                <use href="#sport-arm" x="0" y="-6.5" width="64" height="13" />
               </g>
               <g class="dlr-top-hand">
                 {/* Dumbbell Held Along Forearm Axis in Overhead View */}
                 <line class="ex-bar-shaft" x1="0" y1="-11" x2="0" y2="11" />
                 <rect class="ex-plate" x="-5.5" y="-15" width="11" height="5.5" rx="2" />
                 <rect class="ex-plate" x="-5.5" y="9.5" width="11" height="5.5" rx="2" />
-                <circle class="ex-body" cx="0" cy="0" r="4.8" />
-                <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+                <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
               </g>
             </g>
 
@@ -247,17 +232,17 @@ const sides = [1, -1];
         <text class="ex-svg-tag" x="234" y="54" text-anchor="start">8° LEAN · NO SWING</text>
 
         {/* Side-Profile Athlete (Soft Knees, 8 deg Slight Forward Lean, Facing Right) */}
-        <path class="ex-body" d="M161 130L178 130L183 164L168 166Z" />
-        <path class="ex-body" d="M168 164L182 163L176 195H164Z" />
-        <path class="ex-body" d="M163 194H178L189 197C191 198 191 200 189 201H162Z" />
+        <use href="#sport-thigh" x="-8.5" y="0" width="17" height="33.06" transform="translate(168.5 130) rotate(-3.47)" />
+        <use href="#sport-half-shorts" x="160.3" y="128" width="16.5" height="17.6" />
+        <use href="#sport-shin" x="-6.5" y="0" width="13" height="32.4" transform="translate(170.5 163) rotate(-8.9)" />
+        <use href="#sport-side-shoe" x="-14.2" y="-5" width="28.5" height="10" transform="translate(176.3 196) rotate(0)" />
 
         {/* Slightly Forward-Leaning Torso, Neutral Neck & Head */}
-        <path
-          class="ex-body"
-          d="M166 68C178 66 190 73 191 86C191 102 184 118 179 134H159C159 114 160 88 166 68Z"
-        />
-        <path class="ex-body" d="M170 57L180 58L178 69H168Z" />
-        <circle class="ex-body" cx="179" cy="48" r="11.5" />
+        <use href="#sport-side" x="-14.5" y="0" width="29" height="67.6" transform="translate(178 67) rotate(7.7)" />
+        <g transform="translate(179 48) rotate(0)">
+          <use href="#sport-side-neck" x="-11.7" y="4.1" width="20.7" height="25.6" />
+          <use href="#sport-side-head" x="-11" y="-12" width="22" height="23.9" />
+        </g>
 
         {/* TARGET GLOWING MUSCLE: Lateral Deltoid Cap (Side Profile) */}
         <g class="dlr-muscle-glow">
@@ -278,10 +263,7 @@ const sides = [1, -1];
         {/* Side-Projected Arm Raising Slightly Forward Along 28 deg Scapular Plane */}
         <g transform="translate(175 76)">
           <g class="dlr-side-arm">
-            <path
-              class="ex-body"
-              d="M-4 -5.5C12 -6.2 44 -4.6 60 -3.4C62 -1.5 62 1.5 60 3.4C44 4.6 12 6.2 -4 5.5C-6 3 -6 -3 -4 -5.5Z"
-            />
+            <use href="#sport-arm" x="0" y="-6.5" width="60" height="13" />
           </g>
           <g class="dlr-side-hand">
             {/* Dumbbell End-On Profile */}
@@ -346,19 +328,18 @@ const sides = [1, -1];
         <text class="ex-svg-tag" x="180" y="21" text-anchor="middle">GUIDED PRESS ↑</text>
 
         {/* Seated Lifter Facing Forward (Wide Stable Stance on Floor) */}
-        <path class="ex-body" d="M156 144H204L214 158H146Z" />
-        <path class="ex-body" d="M140 156C134 168 134 182 138 194H153C154 182 156 168 160 158Z" />
-        <path class="ex-body" d="M220 156C226 168 226 182 222 194H207C206 182 204 168 200 158Z" />
-        <path class="ex-body" d="M132 194H154V201H129C129 197 130 194 132 194Z" />
-        <path class="ex-body" d="M206 194H228C230 194 231 197 231 201H206Z" />
+        <use href="#sport-front-shorts" x="146" y="141" width="68" height="18" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="39.2" transform="translate(152.5 156) rotate(14.4)" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="39.2" transform="translate(207.5 156) rotate(-14.4)" />
+        <use href="#sport-front-shoe" x="129" y="192" width="25" height="9" />
+        <use href="#sport-front-shoe" x="206" y="192" width="25" height="9" />
 
         {/* Upright Torso, Neck & Head */}
-        <path
-          class="ex-body"
-          d="M154 100C163 93 197 93 206 100C210 112 206 132 200 146H160C154 132 150 112 154 100Z"
-        />
-        <rect class="ex-body" x="174" y="84" width="12" height="11" rx="3" />
-        <circle class="ex-body" cx="180" cy="73" r="11.5" />
+        <use href="#sport-front" x="152.4" y="94.8" width="55.2" height="51.3" />
+        <g transform="translate(180 73) rotate(0)">
+          <use href="#sport-front-neck" x="-10.1" y="4.1" width="18" height="25.6" />
+          <use href="#sport-front-head" x="-9.6" y="-12" width="19.1" height="23.9" />
+        </g>
 
         {/* Guided Smith Barbell + Outer Bumper Plates (Travels Cleanly Along Guide Rails) */}
         <g class="sp-front-bar">
@@ -376,21 +357,17 @@ const sides = [1, -1];
         {sides.map((sign) => (
           <g transform={`translate(180 0) scale(${sign} 1)`}>
             <g class="sp-fr-arm">
-              <path
-                class="ex-body sp-fr-upper"
-                d="M-3 -5.5C10 -6.2 27 -5 38 -4.2C40.5 -2 40.5 2 38 4.2C27 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-              />
-              <path
-                class="ex-body sp-fr-fore"
-                d="M-2.5 -4.4C9 -5 27 -3.6 37 -2.8C39 -1 39 1 37 2.8C27 3.6 9 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-              />
+              <g class="sp-fr-upper">
+                <use href="#sport-upper" x="0" y="-6.5" width="38" height="13" />
+              </g>
+              <g class="sp-fr-fore">
+                <use href="#sport-forearm" x="0" y="-5" width="37" height="10" />
+              </g>
               <g class="sp-fr-elbow">
-                <circle class="ex-body" cx="0" cy="0" r="4.5" />
-                <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+                <use href="#sport-elbow" x="-4.5" y="-4.5" width="9" height="9" />
               </g>
               <g class="sp-fr-hand">
-                <circle class="ex-body" cx="0" cy="0" r="4.8" />
-                <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+                <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
               </g>
             </g>
 
@@ -459,22 +436,16 @@ const sides = [1, -1];
         <text class="ex-svg-tag" x="224" y="62" text-anchor="start">78° BENCH · RAIL ↑</text>
 
         {/* Seated Lifter Facing Right */}
-        <path
-          class="ex-body"
-          d="M144 142C166 141 188 144 206 150C211 152 210 160 202 161C182 160 160 156 142 152Z"
-        />
-        <path
-          class="ex-body"
-          d="M206 152C210 166 213 180 215 194L205 195C202 181 198 167 196 156Z"
-        />
-        <path class="ex-body" d="M204 194H218L229 197C231 198 231 200 229 201H203Z" />
+        <use href="#sport-thigh" x="-9.5" y="0" width="19" height="46.95" transform="translate(154.1 149.9) rotate(-87.44)" />
+        <use href="#sport-seated-shorts" x="-15.3" y="-9.1" width="34" height="18.2" transform="translate(154.1 149.9) rotate(0)" />
+        <use href="#sport-shin" x="-6" y="0" width="12" height="43.9" transform="translate(201 152) rotate(-11.8)" />
+        <use href="#sport-side-shoe" x="-13.7" y="-5" width="27.5" height="10" transform="translate(216.8 196) rotate(0)" />
 
-        <path
-          class="ex-body"
-          d="M136 92C148 89 162 95 166 108C169 120 165 138 162 152H140C137 134 135 112 136 92Z"
-        />
-        <path class="ex-body" d="M142 80L152 81L152 92H142Z" />
-        <circle class="ex-body" cx="149" cy="71" r="11.5" />
+        <use href="#sport-side" x="-15.5" y="0" width="31" height="60.5" transform="translate(149 91) rotate(-7.6)" />
+        <g transform="translate(149 71) rotate(0)">
+          <use href="#sport-side-neck" x="-11.7" y="4.1" width="20.7" height="25.6" />
+          <use href="#sport-side-head" x="-11" y="-12" width="22" height="23.9" />
+        </g>
 
         {/* TARGET GLOWING MUSCLE: Anterior & Lateral Deltoid (Side Profile) */}
         <g class="sp-muscle-glow">
@@ -494,24 +465,20 @@ const sides = [1, -1];
 
         {/* Pure-CSS 2-Link IK Lifter Arm (S=(156,104), L1=L2=36) */}
         <g class="sp-side-arm">
-          <path
-            class="ex-body sp-side-upper"
-            d="M-3 -5.5C9 -6.2 26 -5 36 -4.2C38.5 -2 38.5 2 36 4.2C26 5 9 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-          />
-          <path
-            class="ex-body sp-side-fore"
-            d="M-2.5 -4.4C8 -5 25 -3.6 35 -2.8C37 -1 37 1 35 2.8C25 3.6 8 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-          />
+          <g class="sp-side-upper">
+            <use href="#sport-upper" x="0" y="-6.5" width="36" height="13" />
+          </g>
+          <g class="sp-side-fore">
+            <use href="#sport-forearm" x="0" y="-5" width="35" height="10" />
+          </g>
           <g class="sp-side-elbow">
-            <circle class="ex-body" cx="0" cy="0" r="4.5" />
-            <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+            <use href="#sport-elbow" x="-4.5" y="-4.5" width="9" height="9" />
           </g>
           {/* Guided Barbell End-On Plate Gliding Along Slight 7 deg Rail */}
           <g class="sp-side-bar">
             <circle class="ex-plate" cx="0" cy="0" r="17" />
             <circle class="canvas-orbit" cx="0" cy="0" r="10.5" stroke-dasharray="4 4" />
-            <circle class="ex-body" cx="0" cy="0" r="4.8" />
-            <circle class="ex-joint" cx="0" cy="0" r="1.9" />
+            <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
           </g>
         </g>
         <circle class="ex-joint" cx="156" cy="104" r="2.4" />
@@ -569,18 +536,17 @@ const sides = [1, -1];
         </g>
 
         {/* Seated Athlete Viewed From Behind */}
-        <path class="ex-body" d="M156 144H204L214 158H146Z" />
-        <path class="ex-body" d="M140 156C134 168 134 182 138 194H153C154 182 156 168 160 158Z" />
-        <path class="ex-body" d="M220 156C226 168 226 182 222 194H207C206 182 204 168 200 158Z" />
-        <path class="ex-body" d="M132 194H154V201H129C129 197 130 194 132 194Z" />
-        <path class="ex-body" d="M206 194H228C230 194 231 197 231 201H206Z" />
+        <use href="#sport-front-shorts" x="146" y="141" width="68" height="18" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="39.2" transform="translate(152.5 156) rotate(14.4)" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="39.2" transform="translate(207.5 156) rotate(-14.4)" />
+        <use href="#sport-rear-shoe" x="129" y="192" width="25" height="9" />
+        <use href="#sport-rear-shoe" x="206" y="192" width="25" height="9" />
 
-        <path
-          class="ex-body"
-          d="M154 100C163 93 197 93 206 100C210 112 206 132 200 146H160C154 132 150 112 154 100Z"
-        />
-        <rect class="ex-body" x="174" y="84" width="12" height="11" rx="3" />
-        <circle class="ex-body" cx="180" cy="73" r="11.5" />
+        <use href="#sport-rear" x="152.4" y="94.8" width="55.2" height="51.3" />
+        <g transform="translate(180 73) rotate(0)">
+          <use href="#sport-rear-neck" x="-10.1" y="4.1" width="18" height="25.6" />
+          <use href="#sport-rear-head" x="-9.6" y="-12" width="19.1" height="23.9" />
+        </g>
 
         {/* Upright Bench Backrest Visible Directly Behind Spine (Signature Photo 2 Silhouette!) */}
         <rect class="ex-equip-frame" x="161" y="96" width="38" height="62" rx="6" />
@@ -591,21 +557,17 @@ const sides = [1, -1];
         {sides.map((sign) => (
           <g transform={`translate(180 0) scale(${sign} 1)`}>
             <g class="sp-fr-arm">
-              <path
-                class="ex-body sp-fr-upper"
-                d="M-3 -5.5C10 -6.2 27 -5 38 -4.2C40.5 -2 40.5 2 38 4.2C27 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-              />
-              <path
-                class="ex-body sp-fr-fore"
-                d="M-2.5 -4.4C9 -5 27 -3.6 37 -2.8C39 -1 39 1 37 2.8C27 3.6 9 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-              />
+              <g class="sp-fr-upper">
+                <use href="#sport-upper" x="0" y="-6.5" width="38" height="13" />
+              </g>
+              <g class="sp-fr-fore">
+                <use href="#sport-forearm" x="0" y="-5" width="37" height="10" />
+              </g>
               <g class="sp-fr-elbow">
-                <circle class="ex-body" cx="0" cy="0" r="4.5" />
-                <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+                <use href="#sport-elbow" x="-4.5" y="-4.5" width="9" height="9" />
               </g>
               <g class="sp-fr-hand">
-                <circle class="ex-body" cx="0" cy="0" r="4.8" />
-                <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+                <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
               </g>
             </g>
 
@@ -670,19 +632,18 @@ const sides = [1, -1];
         <text class="ex-svg-tag" x="180" y="23" text-anchor="middle">ELBOWS LEAD HIGH ↑</text>
 
         {/* Standing Athletic Lifter Facing Forward */}
-        <path class="ex-body" d="M160 126H200L205 142H155Z" />
-        <path class="ex-body" d="M156 141H174L171 194H156Z" />
-        <path class="ex-body" d="M186 141H204L204 194H189Z" />
-        <path class="ex-body" d="M153 194H173V201H150C150 197 151 194 153 194Z" />
-        <path class="ex-body" d="M187 194H207C209 194 210 197 210 201H187Z" />
+        <use href="#sport-front-shorts" x="155" y="123" width="50" height="20" />
+        <use href="#sport-leg" x="-9" y="0" width="18" height="53" transform="translate(165 141) rotate(0)" />
+        <use href="#sport-leg" x="-9" y="0" width="18" height="53" transform="translate(195 141) rotate(0)" />
+        <use href="#sport-front-shoe" x="150" y="192" width="23" height="9" />
+        <use href="#sport-front-shoe" x="187" y="192" width="23" height="9" />
 
         {/* Upright Torso, Neck & Head */}
-        <path
-          class="ex-body"
-          d="M154 70C163 63 197 63 206 70C210 84 205 108 199 128H161C155 108 150 84 154 70Z"
-        />
-        <rect class="ex-body" x="174" y="53" width="12" height="11" rx="3" />
-        <circle class="ex-body" cx="180" cy="42" r="11.5" />
+        <use href="#sport-front" x="152.6" y="64.8" width="54.9" height="63.3" />
+        <g transform="translate(180 42) rotate(0)">
+          <use href="#sport-front-neck" x="-10.1" y="4.1" width="18" height="25.6" />
+          <use href="#sport-front-head" x="-9.6" y="-12" width="19.1" height="23.9" />
+        </g>
 
         {/* W-Shaped EZ-Bar (曲杆杠铃) + Fixed Rubber Weight Heads Moving Vertically */}
         <g class="ur-front-bar">
@@ -699,21 +660,17 @@ const sides = [1, -1];
         {sides.map((sign) => (
           <g transform={`translate(180 0) scale(${sign} 1)`}>
             <g class="ur-fr-arm">
-              <path
-                class="ex-body ur-fr-upper"
-                d="M-3 -5.5C8 -6.2 23 -5 33 -4.2C35.5 -2 35.5 2 33 4.2C23 5 8 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-              />
-              <path
-                class="ex-body ur-fr-fore"
-                d="M-2.5 -4.4C10 -5 29 -3.6 40 -2.8C42 -1 42 1 40 2.8C29 3.6 10 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-              />
+              <g class="ur-fr-upper">
+                <use href="#sport-upper" x="0" y="-6.5" width="33" height="13" />
+              </g>
+              <g class="ur-fr-fore">
+                <use href="#sport-forearm" x="0" y="-5" width="40" height="10" />
+              </g>
               <g class="ur-fr-elbow">
-                <circle class="ex-body" cx="0" cy="0" r="4.6" />
-                <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+                <use href="#sport-elbow" x="-4.6" y="-4.6" width="9.2" height="9.2" />
               </g>
               <g class="ur-fr-hand">
-                <circle class="ex-body" cx="0" cy="0" r="4.8" />
-                <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+                <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
               </g>
             </g>
 
@@ -773,16 +730,16 @@ const sides = [1, -1];
         <text class="ex-svg-tag" x="230" y="114" text-anchor="start">CLOSE TO BODY ↑</text>
 
         {/* Upright Standing Athlete (Facing Right, Stable Neutral Spine) */}
-        <path class="ex-body" d="M164 130H182L185 164L170 166Z" />
-        <path class="ex-body" d="M170 164L184 163L178 195H166Z" />
-        <path class="ex-body" d="M165 194H180L191 197C193 198 193 200 191 201H164Z" />
+        <use href="#sport-thigh" x="-8.5" y="0" width="17" height="33.03" transform="translate(172 130) rotate(-2.6)" />
+        <use href="#sport-half-shorts" x="163.2" y="128" width="17.6" height="17.6" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="32.1" transform="translate(173.5 163) rotate(-5.4)" />
+        <use href="#sport-side-shoe" x="-14.2" y="-5" width="28.5" height="10" transform="translate(178.3 196) rotate(0)" />
 
-        <path
-          class="ex-body"
-          d="M165 68C177 66 189 72 190 86C190 102 185 118 182 132H162C161 114 161 88 165 68Z"
-        />
-        <path class="ex-body" d="M169 56L179 57L178 68H168Z" />
-        <circle class="ex-body" cx="176" cy="46" r="11.5" />
+        <use href="#sport-side" x="-15" y="0" width="30" height="66.1" transform="translate(176 67) rotate(2.6)" />
+        <g transform="translate(176 46) rotate(0)">
+          <use href="#sport-side-neck" x="-11.7" y="4.1" width="20.7" height="25.6" />
+          <use href="#sport-side-head" x="-11" y="-12" width="22" height="23.9" />
+        </g>
 
         {/* TARGET GLOWING MUSCLE: Lateral & Anterior Deltoid */}
         <g class="ur-muscle-glow">
@@ -802,22 +759,18 @@ const sides = [1, -1];
 
         {/* Side-Projected High-Elbow Arm + Close-to-Body EZ-Bar Weight Head */}
         <g class="ur-side-arm">
-          <path
-            class="ex-body ur-side-upper"
-            d="M-3 -5.5C9 -6.2 26 -5 36 -4.2C38.5 -2 38.5 2 36 4.2C26 5 9 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-          />
-          <path
-            class="ex-body ur-side-fore"
-            d="M-2.5 -4.4C8 -5 24 -3.6 33 -2.8C35 -1 35 1 33 2.8C24 3.6 8 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-          />
+          <g class="ur-side-upper">
+            <use href="#sport-upper" x="0" y="-6.5" width="36" height="13" />
+          </g>
+          <g class="ur-side-fore">
+            <use href="#sport-forearm" x="0" y="-5" width="33" height="10" />
+          </g>
           <g class="ur-side-elbow">
-            <circle class="ex-body" cx="0" cy="0" r="4.6" />
-            <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+            <use href="#sport-elbow" x="-4.6" y="-4.6" width="9.2" height="9.2" />
           </g>
           <g class="ur-side-bar">
             <circle class="ex-plate" cx="0" cy="0" r="11" />
-            <circle class="ex-body" cx="0" cy="0" r="4.8" />
-            <circle class="ex-joint" cx="0" cy="0" r="1.9" />
+            <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
           </g>
         </g>
         <circle class="ex-joint" cx="176" cy="74" r="2.4" />
@@ -1122,7 +1075,7 @@ const sides = [1, -1];
   }
 
   .ur-skin {
-    fill: var(--surface-elevated);
+    fill: var(--athlete-skin);
   }
 
   .ur-collar {

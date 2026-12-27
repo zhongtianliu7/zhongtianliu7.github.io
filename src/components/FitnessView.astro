@@ -1,6 +1,7 @@
 ---
 import BrandEmblem from './BrandEmblem.astro';
 import ExerciseAnimation from './fitness/ExerciseAnimation.astro';
+import SportFigure from './fitness/SportFigure.astro';
 import PageJumpBar from './PageJumpBar.astro';
 import { FITNESS_EXERCISES, MUSCLE_GROUPS } from '../data/fitness';
 import { getDictionary, type Locale } from '../i18n';
@@ -22,6 +23,7 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
 ---
 
 <BaseLayout locale={locale} page="fitness">
+  <SportFigure />
   <section class="subpage-stage fitness-stage intro-motion" aria-labelledby="fitness-title">
     <div class="page-kicker">
       <span class="section-tick" aria-hidden="true"></span>

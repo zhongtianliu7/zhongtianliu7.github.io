@@ -75,19 +75,19 @@ const labels = {
     <path class="sss-rail-shine" d="M140 186H292" />
 
     {/* Fixed Front Foot (Working Leg Anchored Flat!) */}
-    <path class="sss-skin" d="M98 184H120L122 191H94Q94 186 98 184Z" />
+    <use href="#sport-side-shoe" x="-14" y="-5" width="28" height="10" transform="translate(108 186) rotate(0) scale(-1 1)" />
 
     {/* Sliding Rear Carriage + Rear Foot Sliding Backward Along Chrome Rails */}
     <g class="sss-rear-carriage">
       <rect class="sss-pad" x="164" y="179" width="40" height="9" rx="3" />
       <path class="sss-pad-shine" d="M170 182H198" />
-      <path class="sss-skin" d="M170 172H192L194 180H168Q168 175 170 172Z" />
+      <use href="#sport-side-shoe" x="-13" y="-5.5" width="26" height="11" transform="translate(181 174.5) rotate(0) scale(-1 1)" />
     </g>
 
     {/* Rear Trailing Leg (Stretches Cleanly Back Between Hip H(t) and Sliding Carriage!) */}
     <g class="sss-rear-leg">
       <g class="sss-rl-bone">
-        <path class="sss-rear-bone" d="M0 -7.5H84A6.5 6.5 0 0 1 84 6.5H0A7.5 7.5 0 0 1 0 -7.5Z" />
+        <use href="#sport-leg" x="-8" y="0" width="16" height="84" transform="translate(0 0) rotate(-90)" />
       </g>
     </g>
 
@@ -95,7 +95,7 @@ const labels = {
     <g class="sss-front-leg">
       {/* Thigh With Glowing Solid Coral-Orange Quad! */}
       <g class="sss-fl-thigh">
-        <path class="sss-bone" d="M0 -9.5H42A8.5 8.5 0 0 1 42 8.5H0A9.5 9.5 0 0 1 0 -9.5Z" />
+        <use href="#sport-thigh" x="-9" y="0" width="18" height="42" transform="translate(0 0) rotate(-90)" />
         <g class="sss-muscle-glow">
           <path
             class="ex-muscle-core"
@@ -107,7 +107,7 @@ const labels = {
       </g>
       {/* Shin */}
       <g class="sss-fl-shin">
-        <path class="sss-bone" d="M0 -7.5H42A6 6 0 0 1 42 6H0A7.5 7.5 0 0 1 0 -7.5Z" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="42" transform="translate(0 0) rotate(-90)" />
       </g>
       <circle class="ex-joint sss-fl-knee" cx="0" cy="0" r="2.5" />
     </g>
@@ -135,14 +135,20 @@ const labels = {
           opacity="0.72"
         />
       </g>
-      <path class="sss-skin" d="M120 114L114 68Q126 62 138 68L142 114Z" />
-      <circle class="sss-skin" cx="122" cy="52" r="11" />
+      <use href="#sport-side" x="-13" y="0" width="26" height="51.2" transform="translate(126 65) rotate(-5.6) scale(-1 1)" />
+      <use href="#sport-seated-shorts" x="-13" y="-9" width="29" height="18" transform="translate(131 112) rotate(0) scale(-1 1)" />
+      <g transform="translate(122 52) rotate(0) scale(-1 1)">
+        <use href="#sport-side-neck" x="-11.2" y="3.9" width="19.8" height="21.5" />
+        <use href="#sport-side-head" x="-10.5" y="-11.4" width="21" height="22.9" />
+      </g>
       {/* Shoulder Pad Resting Firmly on Trapezius */}
       <rect class="sss-pad" x="116" y="61" width="22" height="9" rx="4" />
       {/* Forearm Gripping Front Vertical Handle */}
-      <path class="sss-arm-outline" d="M118 76L94 96L74 102" />
-      <path class="sss-arm-fill" d="M118 76L94 96L74 102" />
-      <circle class="sss-skin" cx="74" cy="102" r="4.5" />
+      <use href="#sport-upper" x="0" y="-6" width="31.2" height="12" transform="translate(118 76) rotate(140.2)" />
+      <use href="#sport-forearm" x="0" y="-5" width="20.9" height="10" transform="translate(94 96) rotate(163.3)" />
+      <use href="#sport-elbow" x="90" y="92" width="8" height="8" />
+      <use href="#sport-pivot" x="116" y="74" width="4" height="4" />
+      <use href="#sport-grip" x="69.1" y="97" width="9.7" height="10.1" />
     </g>
 
     <circle class="ex-joint" cx="114" cy="188" r="2.2" />
@@ -202,11 +208,13 @@ const labels = {
       <rect class="sss-pad" x="180" y="148" width="26" height="16" rx="5" />
 
       {/* Rear Trailing Leg (Softly Behind, Viewer Left) */}
-      <path class="sss-rear-bone" d="M160 128L164 176H176L174 128Z" opacity="0.45" />
+      <g opacity="0.45">
+        <use href="#sport-leg" x="-8" y="0" width="16" height="48" transform="translate(168 128) rotate(0)" />
+      </g>
 
       {/* Working Front Leg (Viewer Right = Default Left Leg!) */}
       <g class="sss-front-workleg">
-        <path class="sss-skin" d="M180 126H204L202 188H184Z" />
+        <use href="#sport-leg" x="-12" y="0" width="24" height="62" transform="translate(192 126) rotate(0)" />
         {/* Glowing Working Front Quad */}
         <g class="sss-muscle-glow">
           <path
@@ -218,7 +226,7 @@ const labels = {
         </g>
         <circle class="ex-flash-ring sss-flash-ring" cx="192" cy="144" r="14" />
         {/* Front Foot Planted Flat */}
-        <rect class="sss-skin" x="182" y="186" width="22" height="10" rx="4" />
+        <use href="#sport-front-shoe" x="182" y="184" width="22" height="12" />
       </g>
 
       {/* Descending Upper Body + Twin White Shoulder Pad Yokes + Arms on Handles */}
@@ -228,15 +236,23 @@ const labels = {
         <rect class="sss-pad" x="148" y="64" width="20" height="18" rx="5" />
         <rect class="sss-pad" x="192" y="64" width="20" height="18" rx="5" />
         {/* Torso & Head */}
-        <path class="sss-skin" d="M150 82Q180 72 210 82L206 130H154Z" />
-        <circle class="sss-skin" cx="180" cy="60" r="13.5" />
+        <use href="#sport-front" x="150" y="77" width="60" height="53" />
+        <use href="#sport-front-shorts" x="155" y="122" width="50" height="19" />
+        <g transform="translate(180 60) rotate(0)">
+          <use href="#sport-front-neck" x="-11.9" y="4.8" width="21.1" height="26.4" />
+          <use href="#sport-front-head" x="-11.2" y="-14" width="22.5" height="28.1" />
+        </g>
         {/* Arms Reaching Out to Twin Vertical Support Handles */}
-        <path class="sss-arm-outline" d="M152 86L128 102L110 98" />
-        <path class="sss-arm-fill" d="M152 86L128 102L110 98" />
-        <path class="sss-arm-outline" d="M208 86L232 102L250 98" />
-        <path class="sss-arm-fill" d="M208 86L232 102L250 98" />
-        <circle class="sss-skin" cx="110" cy="98" r="4.8" />
-        <circle class="sss-skin" cx="250" cy="98" r="4.8" />
+        <use href="#sport-upper" x="0" y="-6" width="28.8" height="12" transform="translate(152 86) rotate(146.3)" />
+        <use href="#sport-forearm" x="0" y="-5" width="18.4" height="10" transform="translate(128 102) rotate(-167.5)" />
+        <use href="#sport-elbow" x="124" y="98" width="8" height="8" />
+        <use href="#sport-pivot" x="150" y="84" width="4" height="4" />
+        <use href="#sport-upper" x="0" y="-6" width="28.8" height="12" transform="translate(208 86) rotate(33.7)" />
+        <use href="#sport-forearm" x="0" y="-5" width="18.4" height="10" transform="translate(232 102) rotate(-12.5)" />
+        <use href="#sport-elbow" x="228" y="98" width="8" height="8" />
+        <use href="#sport-pivot" x="206" y="84" width="4" height="4" />
+        <use href="#sport-grip" x="104.8" y="92.6" width="10.4" height="10.8" />
+        <use href="#sport-grip" x="244.8" y="92.6" width="10.4" height="10.8" />
       </g>
     </g>
 
@@ -302,7 +318,7 @@ const labels = {
     <circle class="ex-flash-ring sss-flash-ring" cx="180" cy="116" r="18" />
 
     {/* Grounded Shoe & Whole-Foot Pressure Zone */}
-    <path class="sss-skin" d="M158 166H202L208 178H152Q152 172 158 166Z" />
+    <use href="#sport-front-shoe" x="152" y="164" width="56" height="14" />
     <path class="sss-accent" d="M160 174H200" />
 
     <text class="ex-svg-tag" x="144" y="80" text-anchor="end">80%+ LOAD</text>
@@ -450,19 +466,7 @@ const labels = {
     opacity: 0.65;
   }
 
-  .sss-arm-outline {
-    stroke: var(--ex-body-stroke);
-    stroke-width: 9.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
-  .sss-arm-fill {
-    stroke: var(--surface-elevated);
-    stroke-width: 6.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
   .sss-accent {
     stroke: var(--accent);
@@ -497,9 +501,13 @@ const labels = {
     transform: scale(calc(0.76 + 0.52 * var(--t)));
   }
 
-  /* View 1 (Side): Rear foot carriage slides +74px; Torso/Yoke drop +32px */
+  /* The rear shoe and carriage share a rigid reach from the moving hip. */
+  .sss-svg {
+    --drop: calc(64 - 32 * var(--t));
+    --slide: calc(18 * var(--t) + sqrt(6800 - var(--drop) * var(--drop)) - 52);
+  }
   .sss-rear-carriage {
-    transform: translateX(calc(74px * var(--t)));
+    transform: translateX(calc(var(--slide) * 1px));
   }
 
   .sss-torso-group,
@@ -532,11 +540,11 @@ const labels = {
     transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)));
   }
 
-  /* Rear Trailing Leg connecting Hip H(t) to Sliding Rear Foot (184+74t, 178) */
+  /* Rear Trailing Leg connecting Hip H(t) to Sliding Rear Foot (184 + slide, 178) */
   .sss-rear-leg {
     --hx: calc(132 + 18 * var(--t));
     --hy: calc(114 + 32 * var(--t));
-    --rx: calc(184 + 74 * var(--t));
+    --rx: calc(184 + var(--slide));
     --dx: calc(var(--rx) - var(--hx));
     --dy: calc(178 - var(--hy));
     --len: hypot(var(--dx), var(--dy));

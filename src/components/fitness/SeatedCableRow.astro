@@ -56,15 +56,18 @@ const both = [1, -1];
 
         {/* Hips and feet remain planted. The cable clears the bent knees. */}
         <g class="row-legs">
-          <path class="ex-body" d="M146 134Q151 130 157 134L197 153L193 163Q171 156 149 147Z" />
-          <path class="ex-body" d="M188 153L196 151L202 140Q204 136 210 141L198 170L191 168Q187 166 188 153Z" />
-          <path class="ex-body" d="M83 144Q91 139 108 139L147 132Q157 130 157 141Q157 146 149 148L106 162Q90 165 82 159Z" />
+          <use href="#sport-shin" x="-7.5" y="0" width="15" height="47" transform="translate(151 140) rotate(-66.2)" />
+          <use href="#sport-side-shoe" x="-16" y="-6.5" width="32" height="13" transform="translate(199 154) rotate(-67)" />
+          <use href="#sport-thigh" x="-10.7" y="0" width="21.3" height="56.85" transform="translate(95.5 152.3) rotate(-102.5)" />
+          <use href="#sport-seated-shorts" x="-15.3" y="-11.7" width="34" height="23.3" transform="translate(95.5 152.3) rotate(0)" />
           <path class="ex-equip-line" d="M150 136Q154 137 153 142M195 168L206 142" />
         </g>
         <g class="row-trunk">
-          <path class="ex-body" d="M88 60H100L101 75H87Z" />
-          <path class="ex-body" d="M84 47Q86 38 97 39Q108 40 108 51L110 55L107 56Q107 66 101 66Q85 66 84 47Z" />
-          <path class="ex-body" d="M79 83Q80 69 93 69Q108 69 112 84C117 100 106 112 107 132L111 145Q102 157 83 149C88 126 76 107 79 83Z" />
+          <g transform="translate(97 52.5) rotate(0)">
+            <use href="#sport-side-neck" x="-13.7" y="4.8" width="24.4" height="30.2" />
+            <use href="#sport-side-head" x="-13" y="-14.1" width="25.9" height="28.2" />
+          </g>
+          <use href="#sport-side" x="-17.5" y="0" width="35" height="81" transform="translate(94 69) rotate(-1.4)" />
           <g class="lp-muscle-glow">
             <path class="ex-muscle-aura" filter="url(#row-glow-side)" d="M82 87Q101 91 100 112L91 135Q82 123 82 87Z" />
             <path class="ex-muscle-core" fill="url(#row-lat-side)" d="M82 87Q101 91 100 112L91 135Q82 123 82 87Z" />
@@ -101,9 +104,10 @@ const both = [1, -1];
             <rect class="ex-equip-frame" x="193" y="9" width="23" height="37" rx="3" />
             <path class="ex-equip-line" d="M199 13V42M204 13V42M209 13V42" />
             <g opacity="0.64">
-              <path class="ex-body" d="M146 13L193 19L195 29L147 27Z" />
-              <path class="ex-body" d="M87 2Q116 2 153 13Q160 19 152 27Q116 27 89 21Z" />
-              <path class="ex-body" d="M188 18L206 17Q214 20 209 29Q202 34 190 30Z" />
+              <use href="#sport-shin" x="-7.5" y="0" width="15" height="45.3" transform="translate(148 19) rotate(-83.7)" />
+              <use href="#sport-thigh" x="-8.5" y="0" width="17" height="49.24" transform="translate(99.5 10.5) rotate(-80.06)" />
+              <use href="#sport-seated-shorts" x="-15.3" y="-9.5" width="34" height="19" transform="translate(99.5 10.5) rotate(0)" />
+              <use href="#sport-front-shoe" x="188" y="15" width="22.9" height="16.8" />
               <path class="ex-equip-line" d="M196 18L198 30M201 18L203 30" />
             </g>
             <path class="ex-cue-guide" d="M147 49H66" />
@@ -111,11 +115,11 @@ const both = [1, -1];
           </g>
         ))}
         <g class="row-shoulders">
-          <path class="ex-body" d="M87 83Q99 77 108 87L110 128Q100 143 87 137Q78 127 78 110T87 83Z" />
+          <use href="#sport-top" x="78" y="80" width="32" height="60" />
           <g class="lp-muscle-glow">
             <path class="ex-muscle-core" fill="url(#row-lat-top)" d="M85 87Q76 89 81 104L91 99ZM85 133Q76 131 81 116L91 121Z" />
           </g>
-          <circle class="ex-body" cx="93" cy="110" r="13" />
+          <use href="#sport-crown" x="80" y="97" width="26" height="26" />
         </g>
         <clipPath id="row-top-window"><rect x="110" y="105" width="144" height="10" /></clipPath>
         <g clip-path="url(#row-top-window)">
@@ -134,7 +138,7 @@ const both = [1, -1];
       <>
         <path class="ex-equip-line" d="M103 33H257M103 38V197M257 38V197M110 44V175M250 44V175" opacity=".7" />
         <rect class="ex-equip-frame" x="112" y="189" width="136" height="13" rx="4" />
-        <path class="ex-body" d="M146 167H214L224 187Q180 195 136 187Z" />
+        <use href="#sport-front-shorts" x="136" y="164" width="88" height="28" />
         <path class="ex-cue-guide" d="M57 91H93M303 91H267" />
         <path class="row-arrow" d="M87 87L93 91L87 95M273 87L267 91L273 95" />
       </>
@@ -145,16 +149,18 @@ const both = [1, -1];
       <g transform={view === 'rear' ? `translate(180 -51) scale(${sign * 1.65} 1.65)` :
         view === 'top' ? `translate(0 110) scale(1 ${sign})` : undefined}>
         <g class="row-arm">
-          <path class="ex-body row-upper" d="M-2 -6C11 -9 34 -5 46 -4.6V4.6C34 5 11 9 -2 6Q-9 0 -2 -6Z" />
-          <path class="ex-body row-fore" d="M-2 -4.8C14 -6 26 -4 46 -3V3C26 4 14 6 -2 4.8Q-6 0 -2 -4.8Z" />
-          <circle class="ex-joint row-shoulder" r="2.5" />
+          <g class="row-upper">
+            <use href="#sport-upper" x="0" y="-7.7" width="46" height="15.4" />
+          </g>
+          <g class="row-fore">
+            <use href="#sport-forearm" x="0" y="-5.4" width="46" height="10.8" />
+          </g>
+          <circle class="ex-joint row-shoulder" r="1.7" />
           <g class="row-elbow">
-            <circle class="ex-body" r="4.5" />
-            <circle class="ex-joint" r="2" />
+            <use href="#sport-elbow" x="-4.5" y="-4.5" width="9" height="9" />
           </g>
           <g class="row-hand">
-            <circle class="ex-body" r="5.1" />
-            <circle class="ex-joint" r="1.9" />
+            <use href="#sport-grip" x="-5.5" y="-5.7" width="11" height="11.4" />
           </g>
         </g>
       </g>
@@ -162,9 +168,11 @@ const both = [1, -1];
 
     {view === 'rear' && (
       <g transform="translate(180 -51) scale(1.65)">
-        <path class="ex-body" d="M-6 62H6V78H-6Z" />
-        <circle class="ex-body" cy="53" r="12" />
-        <path class="ex-body row-back" d="M-26 81Q-25 74 -8 71L0 69L8 71Q25 74 26 81C24 110 15 115 18 141Q0 148 -18 141C-15 115 -24 110 -26 81Z" />
+        <g transform="translate(0 53) rotate(0)">
+          <use href="#sport-rear-neck" x="-10.6" y="4.2" width="18.8" height="26.7" />
+          <use href="#sport-rear-head" x="-10" y="-12.5" width="20" height="25" />
+        </g>
+        <use href="#sport-rear" x="-26" y="69" width="52" height="75.5" />
         <path class="ex-spine" d="M0 75V139" />
         {both.map(sign => (
           <g transform={`scale(${sign} 1)`}>

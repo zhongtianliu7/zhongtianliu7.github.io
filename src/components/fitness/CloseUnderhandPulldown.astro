@@ -55,13 +55,12 @@ const sides = [1, -1];
   </g>
 
   {/* Seated Legs & V-Taper Back Torso */}
-  <path class="ex-body" d="M158 156H202L206 166H154Z" />
-  <path class="ex-body" d="M144 162H158V198H142Z" />
-  <path class="ex-body" d="M202 162H216L218 198H202Z" />
-  <path
-    class="ex-body"
-    d="M150 108C160 100 200 100 210 108C214 120 208 140 200 158H160C152 140 146 120 150 108Z"
-  />
+  <use href="#sport-front-shorts" x="154" y="153" width="52" height="14" />
+  <use href="#sport-shin" x="-7.5" y="0" width="15" height="34" transform="translate(151 162) rotate(1.7)" />
+  <use href="#sport-rear-shoe" x="140" y="192" width="18" height="9" />
+  <use href="#sport-shin" x="-7.5" y="0" width="15" height="34" transform="translate(209 162) rotate(-1.7)" />
+  <use href="#sport-rear-shoe" x="202" y="192" width="18" height="9" />
+  <use href="#sport-rear" x="148.7" y="102" width="62.6" height="56" />
   <line class="ex-spine" x1="180" y1="104" x2="180" y2="152" />
 
   {/* TARGET GLOWING MUSCLES: Lower & Mid Latissimus Dorsi */}
@@ -90,17 +89,26 @@ const sides = [1, -1];
   <circle class="ex-flash-ring cup-flash-ring" cx="163" cy="138" r="10.5" />
   <circle class="ex-flash-ring cup-flash-ring" cx="197" cy="138" r="10.5" />
 
-  <circle class="ex-body" cx="180" cy="88" r="11" />
+  <g transform="translate(180 88) rotate(0)">
+    <use href="#sport-rear-neck" x="-9.7" y="3.9" width="17.2" height="21.5" />
+    <use href="#sport-rear-head" x="-9.2" y="-11.4" width="18.3" height="22.9" />
+  </g>
 
   {/* Narrow Tucked Pulling Arms (Hands Tight at 148 / 212) */}
   {
     sides.map((s) => (
       <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
         <g class="cup-rear-arm">
-          <path class="ex-body cup-rear-upper" d="M-3 -5L28 -4V4L-3 5Z" />
-          <path class="ex-body cup-rear-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
-          <circle class="ex-joint cup-rear-elbow" cx="0" cy="0" r="3" />
-          <circle class="ex-body cup-rear-hand" cx="0" cy="0" r="4.5" />
+          <g class="cup-rear-upper">
+            <use href="#sport-upper" x="0" y="-6.5" width="28" height="13" />
+          </g>
+          <g class="cup-rear-fore">
+            <use href="#sport-forearm" x="0" y="-5" width="28" height="10" />
+          </g>
+          <circle class="ex-joint cup-rear-elbow" cx="0" cy="0" r="1.7" />
+          <g class="cup-rear-hand">
+            <use href="#sport-grip" x="-4.9" y="-5" width="9.7" height="10.1" />
+          </g>
         </g>
         <circle class="ex-joint" cx="150" cy="108" r="2.6" />
       </g>
@@ -153,11 +161,15 @@ const sides = [1, -1];
     <line class="ex-cable cup-side-bar" x1="186" y1="-60" x2="186" y2="0" />
   </g>
 
-  <path class="ex-body" d="M196 192H214L228 196C230 197 230 200 227 200H194Z" />
-  <path class="ex-body" d="M196 192L210 192L212 148C208 144 200 145 198 150Z" />
-  <path class="ex-body" d="M140 138L204 142C210 144 210 152 202 153L140 150Z" />
-  <path class="ex-body" d="M130 92C136 86 146 86 154 92L160 144H136Z" />
-  <circle class="ex-body" cx="144" cy="70" r="10.5" />
+  <use href="#sport-side-shoe" x="-17.7" y="-5.5" width="35.4" height="11" transform="translate(211.7 194.5) rotate(0)" />
+  <use href="#sport-shin" x="-8" y="0" width="16" height="46.5" transform="translate(204 145.5) rotate(0)" />
+  <use href="#sport-thigh" x="-6" y="0" width="12" height="51.72" transform="translate(152.3 144) rotate(-88.34)" />
+  <use href="#sport-seated-shorts" x="-15.3" y="-7" width="34" height="14" transform="translate(152.3 144) rotate(0)" />
+  <use href="#sport-side" x="-16" y="0" width="32" height="56.5" transform="translate(145 87.5) rotate(0)" />
+  <g transform="translate(144 70) rotate(0)">
+    <use href="#sport-side-neck" x="-10.6" y="3.7" width="18.9" height="20.5" />
+    <use href="#sport-side-head" x="-10" y="-10.9" width="20.1" height="21.8" />
+  </g>
 
   {/* Glowing Lower Lat */}
   <g class="cup-muscle-glow">
@@ -176,10 +188,16 @@ const sides = [1, -1];
 
   {/* Narrow Underhand Arm Driving Elbow Forward-Down to Ribcage */}
   <g class="cup-side-arm">
-    <path class="ex-body cup-side-upper" d="M-3 -5L28 -4V4L-3 5Z" />
-    <path class="ex-body cup-side-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
-    <circle class="ex-joint cup-side-elbow" cx="0" cy="0" r="3" />
-    <circle class="ex-body cup-side-hand" cx="0" cy="0" r="4.5" />
+    <g class="cup-side-upper">
+      <use href="#sport-upper" x="0" y="-6.5" width="28" height="13" />
+    </g>
+    <g class="cup-side-fore">
+      <use href="#sport-forearm" x="0" y="-5" width="28" height="10" />
+    </g>
+    <circle class="ex-joint cup-side-elbow" cx="0" cy="0" r="1.7" />
+    <g class="cup-side-hand">
+      <use href="#sport-grip" x="-4.9" y="-5" width="9.7" height="10.1" />
+    </g>
   </g>
   <circle class="ex-joint" cx="146" cy="94" r="2.6" />
 
@@ -395,7 +413,7 @@ const sides = [1, -1];
   }
 
   .cup-palm {
-    fill: var(--surface-elevated);
+    fill: var(--athlete-skin);
   }
 
   .cup-bar-body,

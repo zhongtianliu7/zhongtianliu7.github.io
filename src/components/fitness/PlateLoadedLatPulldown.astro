@@ -40,9 +40,10 @@ const sides = [1, -1];
         <path class="ex-equip-frame" d="M146 201L180 193L184 198L161 202Z" />
 
         <g class="pd-seat">
-          <path class="ex-body" d="M149 148L163 147Q168 154 165 169L163 190H152L150 169Z" />
-          <path class="ex-body" d="M152 187L163 186Q166 190 179 190L180 193L151 200Z" />
-          <path class="ex-body" d="M94 138Q107 134 126 136L157 139Q166 139 165 148Q164 155 154 155L106 155Q91 155 94 138Z" />
+          <use href="#sport-shin" x="-8.6" y="0" width="17.1" height="43" transform="translate(157.6 147) rotate(0)" />
+          <use href="#sport-side-shoe" x="-14.5" y="-8.5" width="29" height="17" transform="translate(165.5 191.5) rotate(0)" />
+          <use href="#sport-thigh" x="-8.3" y="0" width="16.7" height="51.31" transform="translate(106.4 143.7) rotate(-86.31)" />
+          <use href="#sport-seated-shorts" x="-15.3" y="-9.3" width="34" height="18.7" transform="translate(106.4 143.7) rotate(0)" />
           <path class="ex-equip-frame" d="M174 185L165 134L133 131L134 125L170 128L180 184Z" />
           <circle class="ex-equip-frame" cx="167" cy="132" r="5" />
           <circle class="ex-joint" cx="167" cy="132" r="1.8" />
@@ -52,9 +53,11 @@ const sides = [1, -1];
         </g>
 
         <g class="pd-trunk">
-          <path class="ex-body" d="M100 81H111L113 97H100Z" />
-          <path class="ex-body" d="M96 73C96 58 119 58 119 74L121 78L118 80Q119 89 111 88Q96 87 96 73Z" />
-          <path class="ex-body" d="M92 105Q91 91 106 90Q121 91 123 106Q125 118 118 135L119 144Q107 151 95 145Q98 130 92 105Z" />
+          <g transform="translate(108.5 75) rotate(0)">
+            <use href="#sport-side-neck" x="-13.3" y="4.6" width="23.6" height="29.2" />
+            <use href="#sport-side-head" x="-12.5" y="-13.6" width="25.1" height="27.3" />
+          </g>
+          <use href="#sport-side" x="-16.8" y="0" width="33.5" height="57.8" transform="translate(107.7 90) rotate(0)" />
           <g class="lp-muscle-glow">
             <path class="ex-muscle-aura" filter="url(#pd-glow-side)" d="M94 103Q113 109 109 123L101 140Q96 129 94 103Z" />
             <path class="ex-muscle-core" fill="url(#pd-muscle-side)" d="M94 103Q113 109 109 123L101 140Q96 129 94 103Z" />
@@ -120,13 +123,13 @@ const sides = [1, -1];
                 <rect class="ex-plate" x="77" y="-23" width="7" height="46" rx="2.5" />
                 <path class="ex-bar-shaft" d="M85 0H94" />
               </g>
-              <path class="ex-body" d="M19 144H33Q37 154 32 190H22Z" />
-              <path class="ex-body" d="M21 188H33L39 196H20Z" />
+              <use href="#sport-shin" x="-7.9" y="0" width="15.8" height="46" transform="translate(26.9 144) rotate(0)" />
+              <use href="#sport-front-shoe" x="20" y="186" width="19" height="10" />
               <rect class="pad" x="4" y="123" width="31" height="13" rx="5" />
             </g>
           ))}
           <rect class="ex-equip-frame" x="-33" y="155" width="66" height="10" rx="4" />
-          <path class="ex-body" d="M-21 136H21L28 154H-28Z" />
+          <use href="#sport-front-shorts" x="-28" y="133" width="56" height="22" />
         </>
       )}
 
@@ -150,9 +153,9 @@ const sides = [1, -1];
               )}
             </g>
           ))}
-          <path class="ex-body" d="M-6 82H6V99H-6Z" />
-          <path class="ex-body" d="M-12 73C-12 57 12 57 12 73Q12 88 0 88Q-12 88 -12 73Z" />
-          <path class="ex-body pd-body" d="M-27 102Q-27 95 -12 93L0 90L12 93Q27 95 27 102C27 118 16 128 18 147Q0 152 -18 147C-16 128 -27 118 -27 102Z" />
+          <use href="#sport-front-neck" x="-11" y="78" width="22" height="20" />
+          <use href={view === 'rear' ? '#sport-rear-head' : '#sport-front-head'} x="-11" y="60" width="22" height="28" />
+          <use href={view === 'rear' ? '#sport-rear' : '#sport-front'} x="-27" y="90" width="54" height="60" />
 
           {view === 'rear' ? (
             <>
@@ -195,16 +198,18 @@ const sides = [1, -1];
             </g>
           )}
           <g class="pd-arm">
-            <path class="ex-body pd-upper" d="M-1 -6C9 -8 25 -6 39 -4V4C25 6 9 8 -1 6Q-10 0 -1 -6Z" />
-            <path class="ex-body pd-fore" d="M-1 -4.4Q11 -6 39 -3V3Q11 6 -1 4.4Q-6 0 -1 -4.4Z" />
-            <circle class="ex-joint pd-shoulder" r="2.5" />
+            <g class="pd-upper">
+              <use href="#sport-upper" x="0" y="-7.4" width="39" height="14.8" />
+            </g>
+            <g class="pd-fore">
+              <use href="#sport-forearm" x="0" y="-5.2" width="39" height="10.3" />
+            </g>
+            <circle class="ex-joint pd-shoulder" r="1.7" />
             <g class="pd-elbow">
-              <circle class="ex-body" r="4" />
-              <circle class="ex-joint" r="1.8" />
+              <use href="#sport-elbow" x="-4" y="-4" width="8" height="8" />
             </g>
             <g class="pd-hand">
-              <circle class="ex-body" r="5" />
-              <circle class="ex-joint" r="2" />
+              <use href="#sport-grip" x="-5.4" y="-5.6" width="10.8" height="11.2" />
             </g>
           </g>
         </g>

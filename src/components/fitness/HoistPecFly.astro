@@ -42,13 +42,17 @@ const sides = [1, -1];
   <rect class="ex-equip-frame" x="194" y="168" width="32" height="12" rx="5" />
 
   {/* Seated Athlete With Both Feet Braced Firmly on Twin Footrests */}
-  <path class="ex-body" d="M148 124H174V162H144Z" />
-  <path class="ex-body" d="M186 124H212L216 162H186Z" />
-  <rect class="ex-body" x="138" y="158" width="24" height="12" rx="4" />
-  <rect class="ex-body" x="198" y="158" width="24" height="12" rx="4" />
+  <use href="#sport-leg" x="-9.5" y="0" width="19" height="39.6" transform="translate(164.5 124) rotate(16.1)" />
+  <use href="#sport-leg" x="-9.5" y="0" width="19" height="39.6" transform="translate(195.5 124) rotate(-16.1)" />
+  <use href="#sport-front-shoe" x="138" y="156" width="24" height="14" />
+  <use href="#sport-front-shoe" x="198" y="156" width="24" height="14" />
 
-  <path class="ex-body" d="M150 72C160 66 200 66 210 72L204 128H156Z" />
-  <circle class="ex-body" cx="180" cy="52" r="11" />
+  <use href="#sport-front" x="150" y="68" width="60" height="61" />
+  <use href="#sport-front-shorts" x="151" y="119" width="58" height="19" />
+  <g transform="translate(180 52) rotate(0)">
+    <use href="#sport-front-neck" x="-9.7" y="3.9" width="17.2" height="21.5" />
+    <use href="#sport-front-head" x="-9.2" y="-11.4" width="18.3" height="22.9" />
+  </g>
 
   {/* TARGET GLOWING MUSCLES: Bilateral Pectoralis Major */}
   <g class="hpf-muscle-glow">
@@ -88,12 +92,16 @@ const sides = [1, -1];
         {/* Curved Lower Machine Arm Link */}
         <path class="ex-lever hpf-front-bar" d="M138 118Q108 106 82 78" />
         <g class="hpf-front-arm">
-          <path class="ex-body hpf-front-upper" d="M-3 -5L28 -4V4L-3 5Z" />
-          <path class="ex-body hpf-front-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
-          <circle class="ex-joint hpf-front-elbow" cx="0" cy="0" r="3" />
+          <g class="hpf-front-upper">
+            <use href="#sport-upper" x="0" y="-6.5" width="28" height="13" />
+          </g>
+          <g class="hpf-front-fore">
+            <use href="#sport-forearm" x="0" y="-5" width="28" height="10" />
+          </g>
+          <circle class="ex-joint hpf-front-elbow" cx="0" cy="0" r="1.7" />
           <g class="hpf-front-hand">
             <rect class="ex-equip-frame" x="-4" y="-12" width="8" height="24" rx="3" />
-            <circle class="ex-body" cx="0" cy="0" r="4.5" />
+            <use href="#sport-grip" x="-4.9" y="-5" width="9.7" height="10.1" />
           </g>
         </g>
         <circle class="ex-joint" cx="152" cy="82" r="2.6" />
@@ -156,11 +164,16 @@ const sides = [1, -1];
     <rect class="ex-equip-frame" x="82" y="170" width="28" height="8" rx="3" />
 
     {/* Seated Athlete Anchored on Rocking Unit */}
-    <path class="ex-body" d="M148 80H168V136H146Z" />
-    <circle class="ex-body" cx="158" cy="58" r="10.5" />
-    <path class="ex-body" d="M148 122H120C114 126 114 138 122 140H152Z" />
-    <path class="ex-body" d="M116 136L100 170H88L108 130Z" />
-    <rect class="ex-body" x="84" y="162" width="22" height="9" rx="3" />
+    <use href="#sport-side" x="-13.5" y="0" width="27" height="58" transform="translate(158 78) rotate(1) scale(-1 1)" />
+    <use href="#sport-seated-shorts" x="-11.2" y="-9.5" width="25" height="19" transform="translate(155 129) rotate(0) scale(-1 1)" />
+    <g transform="translate(158 58) rotate(0) scale(-1 1)">
+      <use href="#sport-side-neck" x="-10.6" y="3.7" width="18.9" height="20.5" />
+      <use href="#sport-side-head" x="-10" y="-10.9" width="20.1" height="21.8" />
+    </g>
+    <use href="#sport-thigh" x="-9" y="0" width="18" height="34" transform="translate(145.5 129.5) rotate(89.16)" />
+    <use href="#sport-seated-shorts" x="-9.8" y="-8.5" width="21.8" height="17" transform="translate(145.5 129.5) rotate(0) scale(-1 1)" />
+    <use href="#sport-shin" x="-6" y="0" width="12" height="44.3" transform="translate(111.5 130) rotate(25.4)" />
+    <use href="#sport-side-shoe" x="-11" y="-6" width="22" height="12" transform="translate(95 165) rotate(0) scale(-1 1)" />
 
     {/* Glowing Chest */}
     <g class="hpf-muscle-glow">
@@ -171,12 +184,16 @@ const sides = [1, -1];
 
     {/* Arm Swinging Forward Across Chest */}
     <g class="hpf-side-arm">
-      <path class="ex-body hpf-side-upper" d="M-3 -5L28 -4V4L-3 5Z" />
-      <path class="ex-body hpf-side-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
-      <circle class="ex-joint hpf-side-elbow" cx="0" cy="0" r="3" />
+      <g class="hpf-side-upper">
+        <use href="#sport-upper" x="0" y="-6.5" width="28" height="13" />
+      </g>
+      <g class="hpf-side-fore">
+        <use href="#sport-forearm" x="0" y="-5" width="28" height="10" />
+      </g>
+      <circle class="ex-joint hpf-side-elbow" cx="0" cy="0" r="1.7" />
       <g class="hpf-side-hand">
         <rect class="ex-equip-frame" x="-4" y="-12" width="8" height="24" rx="3" />
-        <circle class="ex-body" cx="0" cy="0" r="4.5" />
+        <use href="#sport-grip" x="-4.9" y="-5" width="9.7" height="10.1" />
       </g>
     </g>
     <circle class="ex-joint" cx="152" cy="90" r="2.6" />
@@ -212,7 +229,7 @@ const sides = [1, -1];
   <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
 
   <rect class="ex-equip-frame" x="150" y="102" width="60" height="44" rx="8" opacity="0.38" />
-  <path class="ex-body" d="M138 112C150 100 210 100 222 112L212 134H148Z" />
+  <use href="#sport-top" x="138" y="103" width="84" height="31" />
 
   <g class="hpf-muscle-glow">
     <path class="ex-muscle-aura" filter="url(#hpf-top-glow)" d="M148 106C158 100 172 102 178 110C172 118 156 120 148 114Z" />
@@ -222,7 +239,7 @@ const sides = [1, -1];
   </g>
   <circle class="ex-flash-ring hpf-flash-ring" cx="162" cy="110" r="10" />
   <circle class="ex-flash-ring hpf-flash-ring" cx="198" cy="110" r="10" />
-  <circle class="ex-body" cx="180" cy="118" r="12" />
+  <use href="#sport-crown" x="168" y="106" width="24" height="24" />
 
   <path class="ex-cue-guide" d="M84 106A64 64 0 0 1 158 46M276 106A64 64 0 0 0 202 46" />
 
@@ -230,10 +247,16 @@ const sides = [1, -1];
     sides.map((s) => (
       <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
         <g class="hpf-top-arm">
-          <path class="ex-body hpf-top-upper" d="M-3 -5L28 -4V4L-3 5Z" />
-          <path class="ex-body hpf-top-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
-          <circle class="ex-joint hpf-top-elbow" cx="0" cy="0" r="3" />
-          <circle class="ex-body hpf-top-hand" cx="0" cy="0" r="4.5" />
+          <g class="hpf-top-upper">
+            <use href="#sport-upper" x="0" y="-6.5" width="31" height="13" />
+          </g>
+          <g class="hpf-top-fore">
+            <use href="#sport-forearm" x="0" y="-5" width="31" height="10" />
+          </g>
+          <circle class="ex-joint hpf-top-elbow" cx="0" cy="0" r="1.7" />
+          <g class="hpf-top-hand">
+            <use href="#sport-grip" x="-4.9" y="-5" width="9.7" height="10.1" />
+          </g>
         </g>
         <circle class="ex-joint" cx="144" cy="112" r="2.6" />
       </g>

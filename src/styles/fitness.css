@@ -509,8 +509,8 @@
 :root {
   --ex-equip-stroke: #466177;
   --ex-equip-fill: rgba(24, 38, 52, 0.72);
-  --ex-body-fill: rgba(30, 48, 66, 0.88);
-  --ex-body-stroke: #9ab9d1;
+  --ex-body-fill: var(--athlete-skin);
+  --ex-body-stroke: var(--athlete-ink);
   --ex-joint-dot: #6bc4f0;
   --ex-bar-stroke: #cfe7f7;
   --ex-plate-fill: rgba(107, 196, 240, 0.14);
@@ -531,8 +531,8 @@
 :root[data-theme="light"] {
   --ex-equip-stroke: #7b96ac;
   --ex-equip-fill: rgba(212, 227, 239, 0.65);
-  --ex-body-fill: rgba(224, 236, 246, 0.92);
-  --ex-body-stroke: #1b4464;
+  --ex-body-fill: var(--athlete-skin);
+  --ex-body-stroke: var(--athlete-ink);
   --ex-joint-dot: #1369ad;
   --ex-bar-stroke: #133b59;
   --ex-plate-fill: rgba(19, 105, 173, 0.11);
@@ -595,12 +595,64 @@
 }
 
 .ex-body {
-  fill: var(--ex-body-fill);
-  stroke: var(--ex-body-stroke);
-  stroke-width: 1.5;
+  fill: var(--athlete-skin);
+  stroke: var(--athlete-ink);
+  stroke-width: 1.32;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* B 运动版. The same palette serves silhouettes, hands and anatomical close-ups. */
+:root {
+  --athlete-skin: #284257;
+  --athlete-shade: #1a3246;
+  --athlete-light: #3e5a70;
+  --athlete-ink: #abcce3;
+  --athlete-detail: #7497b1;
+  --athlete-shorts: #132b41;
+  --athlete-belt: #0a1e31;
+  --athlete-trim: #76daff;
+  --athlete-shoe: #314e67;
+}
+
+:root[data-theme="light"] {
+  --athlete-skin: #deebf6;
+  --athlete-shade: #b9d2e6;
+  --athlete-light: #f5fbff;
+  --athlete-ink: #184665;
+  --athlete-detail: #7496ae;
+  --athlete-shorts: #244f70;
+  --athlete-belt: #153953;
+  --athlete-trim: #70cdfb;
+  --athlete-shoe: #f8fcff;
+}
+
+.sport-library { position: absolute; overflow: hidden; pointer-events: none; }
+.ath-skin, .ath-shorts, .ath-grip, .ath-shoe {
+  fill: var(--athlete-skin);
+  stroke: var(--athlete-ink);
+  stroke-width: 1.32;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ath-shorts { fill: var(--athlete-shorts); }
+.ath-shoe { fill: var(--athlete-shoe); stroke-width: 1.16; }
+.ath-grip { stroke-width: 1.15; }
+.ath-shade { fill: var(--athlete-shade); stroke: none; }
+.ath-light { fill: var(--athlete-light); stroke: none; }
+.ath-belt { fill: var(--athlete-belt); stroke: none; }
+.ath-flesh { fill: var(--athlete-skin); stroke: none; }
+.ath-stroke, .ath-fold, .ath-trim, .ath-seam {
+  fill: none;
+  stroke: var(--athlete-detail);
+  stroke-width: .78;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ath-fold { stroke: var(--athlete-ink); stroke-width: .86; }
+.ath-trim { stroke: var(--athlete-trim); stroke-width: 1.15; }
+.ath-seam { stroke: var(--athlete-light); stroke-width: .72; opacity: .58; }
+.ath-pivot { fill: var(--accent); stroke: var(--athlete-light); stroke-width: .65; }
 
 .ex-spine {
   fill: none;
@@ -1967,4 +2019,16 @@
   .lp-flash-ring {
     opacity: 0;
   }
+}
+
+/* Side projections of a two-link leg. The ankle stays planted, and the
+   intersection of the hip and ankle circles gives the working knee. */
+.ath-leg-ik {
+  --leg-dx: calc(var(--hx) - var(--ax));
+  --leg-dy: calc(var(--hy) - var(--ay));
+  --reach: hypot(var(--leg-dx), var(--leg-dy));
+  --along: calc((var(--reach) * var(--reach) + var(--tibia) * var(--tibia) - var(--femur) * var(--femur)) / (2 * var(--reach)));
+  --offset: sqrt(max(0, var(--tibia) * var(--tibia) - var(--along) * var(--along)));
+  --kx: calc(var(--ax) + (var(--along) * var(--leg-dx) - var(--offset) * var(--leg-dy)) / var(--reach));
+  --ky: calc(var(--ay) + (var(--along) * var(--leg-dy) + var(--offset) * var(--leg-dx)) / var(--reach));
 }

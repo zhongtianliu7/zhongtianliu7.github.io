@@ -42,9 +42,10 @@
     <rect class="sac-pad" x="196" y="128" width="12" height="28" rx="4" />
 
     {/* Fixed Lower Body: Seated Hips, Thighs, Shins Locked Behind Twin Front Rollers */}
-    <path class="sac-skin" d="M138 140H194L198 152H140Z" />
-    <path class="sac-skin" d="M136 142L149 144L142 192H128Z" />
-    <path class="sac-skin" d="M126 190L142 188L142 196L114 200Q114 193 126 190Z" />
+    <use href="#sport-thigh" x="-10" y="0" width="20" height="48.76" transform="translate(187.2 144.5) rotate(92.94)" />
+    <use href="#sport-seated-shorts" x="-15.3" y="-7" width="34" height="14" transform="translate(187.2 144.5) rotate(0) scale(-1 1)" />
+    <use href="#sport-shin" x="-8.5" y="0" width="17" height="50" transform="translate(138.5 142) rotate(0)" />
+    <use href="#sport-side-shoe" x="-14" y="-7.5" width="28" height="15" transform="translate(128 192.5) rotate(0) scale(-1 1)" />
     {/* Thick front shin/ankle roller pad */}
     <circle class="sac-pad" cx="122" cy="176" r="10" />
     <circle class="ex-joint" cx="122" cy="176" r="2.6" />
@@ -70,11 +71,12 @@
       <circle class="sac-pad" cx="170" cy="70" r="5.5" />
 
       {/* Upper Torso + Head Curling Forward-Downward */}
-      <path
-        class="sac-skin"
-        d="M170 146Q166 116 172 90Q188 86 196 92Q198 118 192 146Z"
-      />
-      <circle class="sac-skin" cx="176" cy="71" r="12.5" />
+      <use href="#sport-side" x="-14.5" y="0" width="29" height="60" transform="translate(183 87) rotate(0) scale(-1 1)" />
+      <use href="#sport-seated-shorts" x="-14.4" y="-9.5" width="32" height="19" transform="translate(183 146) rotate(0) scale(-1 1)" />
+      <g transform="translate(176 71) rotate(0) scale(-1 1)">
+        <use href="#sport-side-neck" x="-12.7" y="4.4" width="22.5" height="24.4" />
+        <use href="#sport-side-head" x="-12" y="-13" width="23.9" height="26" />
+      </g>
 
       {/* Glowing Sculpted Rectus Abdominis (3 Stacked Segments!) */}
       <g class="sac-abs-glow">
@@ -100,11 +102,13 @@
       <circle class="ex-flash-ring sac-flash-ring" cx="176" cy="122" r="14" />
 
       {/* Working Arm Glued to Elbow Pad & Bulbous Overhead Handle */}
-      <path class="sac-arm-outline" d="M180 96L158 101L168 74" />
-      <path class="sac-arm-fill" d="M180 96L158 101L168 74" />
+      <use href="#sport-upper" x="0" y="-6" width="22.6" height="12" transform="translate(180 96) rotate(167.2)" />
+      <use href="#sport-forearm" x="0" y="-5" width="28.8" height="10" transform="translate(158 101) rotate(-69.7)" />
+      <use href="#sport-elbow" x="154" y="97" width="8" height="8" />
+      <use href="#sport-pivot" x="178" y="94" width="4" height="4" />
       <circle class="ex-joint" cx="158" cy="101" r="2.2" />
       {/* Sculpted hand wrapping grip */}
-      <circle class="sac-skin" cx="170" cy="70" r="5" />
+      <use href="#sport-grip" x="164.6" y="64.4" width="10.8" height="11.2" />
     </g>
 
     {/* Fixed Lumbar Crunch Pivot Axle Hub */}
@@ -170,10 +174,12 @@
     <path class="sac-red-lever" d="M172 158Q180 164 188 158" />
 
     {/* Fixed Lower Legs Behind Twin Black Ankle Roller Pads */}
-    <path class="sac-skin" d="M150 134H177L174 176H152Z" />
-    <path class="sac-skin" d="M183 134H210L208 176H186Z" />
-    <path class="sac-skin" d="M151 174H174L175 192H149Z" />
-    <path class="sac-skin" d="M186 174H209L211 192H185Z" />
+    <use href="#sport-thigh" x="-9.5" y="0" width="19" height="42.8" transform="translate(167.5 134) rotate(10.8)" />
+    <use href="#sport-half-shorts" x="157.1" y="132" width="20.9" height="18" />
+    <use href="#sport-thigh" x="-9.5" y="0" width="19" height="42.8" transform="translate(192.5 134) rotate(-10.8)" />
+    <use href="#sport-half-shorts" x="182.1" y="132" width="20.9" height="18" />
+    <use href="#sport-front-shoe" x="149" y="172" width="26" height="20" />
+    <use href="#sport-front-shoe" x="185" y="172" width="26" height="20" />
     {/* Dual Thick Black Ankle Roller Pads */}
     <rect class="sac-pad" x="142" y="164" width="35" height="16" rx="7" />
     <path class="sac-pad-shine" d="M148 168H171" />
@@ -183,12 +189,13 @@
     {/* Moving Upper Torso, Dual Elbow Pads & Overhead Bulbous Grips */}
     <g class="sac-front-crunch">
       {/* Torso */}
-      <path
-        class="sac-skin"
-        d="M152 84Q180 76 208 84L204 136Q180 140 156 136Z"
-      />
+      <use href="#sport-front" x="152" y="80" width="56" height="58" />
+      <use href="#sport-front-shorts" x="152.5" y="131" width="55" height="17" />
       {/* Head Dipping Forward */}
-      <circle class="sac-skin" cx="180" cy="64" r="14" />
+      <g transform="translate(180 64) rotate(0)">
+        <use href="#sport-front-neck" x="-12.3" y="5" width="21.9" height="27.4" />
+        <use href="#sport-front-head" x="-11.6" y="-14.6" width="23.3" height="29.1" />
+      </g>
 
       {/* 6-Pack Sculpted Glowing Rectus Abdominis (3×2 Grid!) */}
       <g class="sac-abs-glow">
@@ -208,15 +215,19 @@
       <path class="sac-pad-shine" d="M219 102H237" />
 
       {/* Bilateral Bent Arms on Elbow Pads Reaching Up to Bulbous Overhead Handles */}
-      <path class="sac-arm-outline" d="M153 88L132 101L146 66" />
-      <path class="sac-arm-fill" d="M153 88L132 101L146 66" />
-      <path class="sac-arm-outline" d="M207 88L228 101L214 66" />
-      <path class="sac-arm-fill" d="M207 88L228 101L214 66" />
+      <use href="#sport-upper" x="0" y="-6" width="24.7" height="12" transform="translate(153 88) rotate(148.2)" />
+      <use href="#sport-forearm" x="0" y="-5" width="37.7" height="10" transform="translate(132 101) rotate(-68.2)" />
+      <use href="#sport-elbow" x="128" y="97" width="8" height="8" />
+      <use href="#sport-pivot" x="151" y="86" width="4" height="4" />
+      <use href="#sport-upper" x="0" y="-6" width="24.7" height="12" transform="translate(207 88) rotate(31.8)" />
+      <use href="#sport-forearm" x="0" y="-5" width="37.7" height="10" transform="translate(228 101) rotate(-111.8)" />
+      <use href="#sport-elbow" x="224" y="97" width="8" height="8" />
+      <use href="#sport-pivot" x="205" y="86" width="4" height="4" />
       {/* Bulbous Rounded Grip Ends & Hands */}
       <circle class="sac-pad" cx="148" cy="64" r="6" />
       <circle class="sac-pad" cx="212" cy="64" r="6" />
-      <circle class="sac-skin" cx="146" cy="66" r="4.8" />
-      <circle class="sac-skin" cx="214" cy="66" r="4.8" />
+      <use href="#sport-grip" x="140.8" y="60.6" width="10.4" height="10.8" />
+      <use href="#sport-grip" x="208.8" y="60.6" width="10.4" height="10.8" />
       <path class="sac-crease" d="M143 65H149M211 65H217" />
     </g>
 
@@ -366,25 +377,13 @@
   }
 
   .sac-skin {
-    fill: var(--surface-elevated);
+    fill: var(--athlete-skin);
     stroke: var(--ex-body-stroke);
     stroke-width: 1.5;
     stroke-linejoin: round;
   }
 
-  .sac-arm-outline {
-    stroke: var(--ex-body-stroke);
-    stroke-width: 11;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
-  .sac-arm-fill {
-    stroke: var(--surface-elevated);
-    stroke-width: 8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
   .sac-crease {
     stroke: var(--ex-body-stroke);

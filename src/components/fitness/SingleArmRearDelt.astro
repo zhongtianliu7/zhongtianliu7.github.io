@@ -55,25 +55,25 @@
   <path class="ex-cable sard-rear-cable" d="M0 0H100" />
 
   {/* Standing Athlete Seen From Behind (Slightly Angled, Right Hand Bracing Rail) */}
-  <path class="ex-body" d="M138 140H188L192 152H134Z" />
-  <path class="ex-body" d="M142 150H160L158 194H144Z" />
-  <path class="ex-body" d="M166 150H184L182 194H168Z" />
-  <path class="ex-body" d="M141 194H159L161 200H137C137 196 139 194 141 194Z" />
-  <path class="ex-body" d="M167 194H185C187 194 189 196 189 200H165Z" />
+  <use href="#sport-front-shorts" x="134" y="137" width="58" height="16" />
+  <use href="#sport-leg" x="-9" y="0" width="18" height="44" transform="translate(151 150) rotate(0)" />
+  <use href="#sport-leg" x="-9" y="0" width="18" height="44" transform="translate(175 150) rotate(0)" />
+  <use href="#sport-rear-shoe" x="137" y="192" width="24" height="8" />
+  <use href="#sport-rear-shoe" x="165" y="192" width="24" height="8" />
 
   {/* Bracing Right Arm Locked Solidly Onto Tower Upright Rail (252,92) */}
-  <path class="ex-body" d="M190 87L222 91L221 100L189 96Z" />
-  <path class="ex-body" d="M220 91L252 88L252 96L220 100Z" />
+  <use href="#sport-upper" x="0" y="-6" width="31.3" height="12" transform="translate(190 92) rotate(7.4)" />
+  <use href="#sport-forearm" x="0" y="-5" width="31.3" height="10" transform="translate(221 96) rotate(-7.4)" />
   <circle class="ex-joint" cx="221" cy="95" r="2.6" />
-  <circle class="ex-body" cx="252" cy="92" r="4.6" />
+  <use href="#sport-grip" x="247" y="86.8" width="9.9" height="10.3" />
 
   {/* Broad V-Taper Back Torso & Head */}
-  <path
-    class="ex-body"
-    d="M132 90C143 82 153 80 163 80C173 80 183 82 194 90C199 102 193 122 185 142H141C133 122 127 102 132 90Z"
-  />
+  <use href="#sport-rear" x="130.2" y="80" width="65.7" height="62" />
   <line class="ex-spine" x1="163" y1="84" x2="163" y2="138" />
-  <circle class="ex-body" cx="163" cy="67" r="11" />
+  <g transform="translate(163 67) rotate(0)">
+    <use href="#sport-rear-neck" x="-9.7" y="3.9" width="17.2" height="21.5" />
+    <use href="#sport-rear-head" x="-9.2" y="-11.4" width="18.3" height="22.9" />
+  </g>
 
   {/* Synergist Mid-Trap / Rhomboid Accent */}
   <path class="ex-synergist" d="M150 88L161 94L160 110L148 104Z" />
@@ -96,13 +96,17 @@
 
   {/* Working Left Arm Sweeping Wide Across Body -> Shoulder Plane */}
   <g class="sard-rear-arm">
-    <path class="ex-body sard-rear-upper" d="M-3 -5L31 -4V4L-3 5Z" />
-    <path class="ex-body sard-rear-fore" d="M-2.5 -4L31 -3V3L-2.5 4Z" />
-    <circle class="ex-joint sard-rear-elbow" cx="0" cy="0" r="3" />
+    <g class="sard-rear-upper">
+      <use href="#sport-upper" x="0" y="-6.5" width="31" height="13" />
+    </g>
+    <g class="sard-rear-fore">
+      <use href="#sport-forearm" x="0" y="-5" width="31" height="10" />
+    </g>
+    <circle class="ex-joint sard-rear-elbow" cx="0" cy="0" r="1.7" />
     <g class="sard-rear-hand">
       {/* Red D-Handle Stirrup Accent */}
       <path d="M-4 -4L4 -4L4 4L-4 4Z" stroke="var(--ex-muscle-dot)" stroke-width="1.8" fill="none" />
-      <circle class="ex-body" cx="0" cy="0" r="4.4" />
+      <use href="#sport-grip" x="-4.8" y="-4.9" width="9.5" height="9.9" />
     </g>
   </g>
   <circle class="ex-joint" cx="134" cy="92" r="2.6" />
@@ -153,11 +157,11 @@
   <path class="ex-cable sard-top-cable" d="M0 0H100" />
 
   {/* Bracing Right Arm Onto Tower Rail */}
-  <path class="ex-body" d="M192 99H248V107H192Z" />
-  <circle class="ex-body" cx="250" cy="103" r="4.5" />
+  <use href="#sport-arm" x="0" y="-6" width="58" height="12" transform="translate(192 103) rotate(0)" />
+  <use href="#sport-grip" x="245.1" y="98" width="9.7" height="10.1" />
 
   {/* Top-View Torso & Head */}
-  <path class="ex-body" d="M132 102C136 90 152 86 166 86C180 86 196 90 200 102L192 122H140Z" />
+  <use href="#sport-top" x="132" y="86" width="68" height="36" />
 
   {/* TARGET GLOWING MUSCLE: Left Rear Deltoid Cap */}
   <g class="sard-muscle-glow">
@@ -173,16 +177,20 @@
     />
   </g>
   <circle class="ex-flash-ring sard-flash-ring" cx="143" cy="108" r="10" />
-  <circle class="ex-body" cx="166" cy="94" r="11.5" />
+  <use href="#sport-crown" x="154.5" y="82.5" width="23" height="23" />
 
   {/* Sweeping Working Arm (162 deg Soft-Locked Elbow) */}
   <g class="sard-top-arm">
-    <path class="ex-body sard-top-upper" d="M-3 -5L31 -4V4L-3 5Z" />
-    <path class="ex-body sard-top-fore" d="M-2.5 -4L31 -3V3L-2.5 4Z" />
-    <circle class="ex-joint sard-top-elbow" cx="0" cy="0" r="3" />
+    <g class="sard-top-upper">
+      <use href="#sport-upper" x="0" y="-6.5" width="31" height="13" />
+    </g>
+    <g class="sard-top-fore">
+      <use href="#sport-forearm" x="0" y="-5" width="31" height="10" />
+    </g>
+    <circle class="ex-joint sard-top-elbow" cx="0" cy="0" r="1.7" />
     <g class="sard-top-hand">
       <path d="M-4 -4L4 -4L4 4L-4 4Z" stroke="var(--ex-muscle-dot)" stroke-width="1.8" fill="none" />
-      <circle class="ex-body" cx="0" cy="0" r="4.5" />
+      <use href="#sport-grip" x="-4.9" y="-5" width="9.7" height="10.1" />
     </g>
   </g>
   <circle class="ex-joint" cx="138" cy="104" r="2.6" />
@@ -406,7 +414,7 @@
   }
 
   .sard-palm {
-    fill: var(--surface-elevated);
+    fill: var(--athlete-skin);
   }
 
   .sard-rubber {

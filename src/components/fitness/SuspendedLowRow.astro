@@ -41,13 +41,15 @@
     <rect class="slr-pad" x="172" y="102" width="12" height="36" rx="4" transform="rotate(-14 178 120)" />
 
     {/* Seated Trainee Facing Left (Chest Firmly Against Pad!) */}
-    <path class="slr-skin" d="M192 152L224 152L218 164L168 188L154 182Z" />
-    <path class="slr-skin" d="M150 182L164 176L164 188L138 198Q136 190 150 182Z" />
-    <path
-      class="slr-skin"
-      d="M182 104Q198 96 218 106L218 152H192L180 124Z"
-    />
-    <circle class="slr-skin" cx="192" cy="84" r="12" />
+    <use href="#sport-leg" x="-11.5" y="0" width="23" height="53.2" transform="translate(205 157) rotate(62)" />
+    <use href="#sport-seated-shorts" x="-15.3" y="-9.5" width="34" height="19" transform="translate(205 156) rotate(0) scale(-1 1)" />
+    <use href="#sport-side-shoe" x="-14" y="-6" width="28" height="12" transform="translate(151 189) rotate(-19) scale(-1 1)" />
+    <use href="#sport-side" x="-17.5" y="0" width="35" height="53.8" transform="translate(196 101) rotate(-9.6) scale(-1 1)" />
+    <use href="#sport-seated-shorts" x="-14.8" y="-9.5" width="33" height="19" transform="translate(206 153) rotate(0) scale(-1 1)" />
+    <g transform="translate(192 84) rotate(0) scale(-1 1)">
+      <use href="#sport-side-neck" x="-12.2" y="4.2" width="21.6" height="23.5" />
+      <use href="#sport-side-head" x="-11.5" y="-12.5" width="23" height="25" />
+    </g>
 
     {/* Glowing Unilateral Mid/Lower Lat */}
     <g class="slr-lat-glow">
@@ -82,14 +84,14 @@
     {/* Exact 2-Link IK Arm Locked Between S=(196, 108) and Handle H(t), L1=L2=43! */}
     <g class="slr-side-arm">
       <g class="slr-sd-upper">
-        <path class="slr-bone" d="M0 -6.4H43A6.4 6.4 0 0 1 43 6.4H0A6.4 6.4 0 0 1 0 -6.4Z" />
+        <use href="#sport-upper" x="0" y="-6.9" width="43" height="13.8" />
       </g>
       <g class="slr-sd-fore">
-        <path class="slr-bone" d="M0 -5.2H43A4.8 4.8 0 0 1 43 4.8H0A5.2 5.2 0 0 1 0 -5.2Z" />
+        <use href="#sport-forearm" x="0" y="-5.2" width="43" height="10.4" />
       </g>
-      <circle class="ex-joint slr-sd-elbow" cx="0" cy="0" r="2.2" />
+      <circle class="ex-joint slr-sd-elbow" cx="0" cy="0" r="1.7" />
       <g class="slr-sd-hand">
-        <rect class="slr-skin" x="-6" y="-5.5" width="12" height="11" rx="4" />
+        <use href="#sport-grip" x="-6.5" y="-6.2" width="13" height="12.3" />
         <path class="slr-crease" d="M-4 -2H4M-4 2H4" />
       </g>
     </g>
@@ -154,11 +156,12 @@
     ))}
 
     {/* Seated Back Facing Away From Viewer */}
-    <path
-      class="slr-skin"
-      d="M148 98Q180 86 212 98L206 158H154Z"
-    />
-    <circle class="slr-skin" cx="180" cy="76" r="13" />
+    <use href="#sport-rear" x="148" y="92" width="64" height="66" />
+    <use href="#sport-front-shorts" x="153" y="148" width="54" height="16" />
+    <g transform="translate(180 76) rotate(0)">
+      <use href="#sport-rear-neck" x="-11.5" y="4.6" width="20.3" height="25.4" />
+      <use href="#sport-rear-head" x="-10.8" y="-13.5" width="21.6" height="27" />
+    </g>
     <path class="slr-crease" d="M180 96V152" opacity="0.45" />
 
     {/* Bilateral Glowing Mid/Lower Lats */}
@@ -183,8 +186,11 @@
     {[-1, 1].map((sign) => (
       <g transform={`translate(180 0) scale(${sign} 1)`}>
         <g class="slr-rear-elbow">
-          <path class="slr-arm-outline" d="M32 104L46 138L30 132" />
-          <path class="slr-arm-fill" d="M32 104L46 138L30 132" />
+          <use href="#sport-upper" x="0" y="-6" width="36.8" height="12" transform="translate(32 104) rotate(67.6)" />
+          <use href="#sport-forearm" x="0" y="-5" width="17.1" height="10" transform="translate(46 138) rotate(-159.4)" />
+          <use href="#sport-elbow" x="42" y="134" width="8" height="8" />
+          <use href="#sport-pivot" x="30" y="102" width="4" height="4" />
+          <use href="#sport-grip" x="25" y="127" width="10" height="10" />
           <circle class="ex-joint" cx="46" cy="138" r="2.2" />
         </g>
       </g>
@@ -331,19 +337,7 @@
     stroke-linejoin: round;
   }
 
-  .slr-arm-outline {
-    stroke: var(--ex-body-stroke);
-    stroke-width: 10.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
-  .slr-arm-fill {
-    stroke: var(--surface-elevated);
-    stroke-width: 7.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
   .slr-crease {
     stroke: var(--ex-body-stroke);

@@ -55,15 +55,16 @@
   <text class="ex-svg-tag" x="28" y="34" text-anchor="start">ALIGN KNEE WITH PIVOT · QUADS ↑</text>
 
   {/* Seated Athlete Anchored on Backrest & Holding Side Handles */}
-  <path class="ex-body" d="M116 78L134 80L138 134H118Z" />
-  <path class="ex-body" d="M116 68L128 68L130 80H116Z" />
-  <circle class="ex-body" cx="122" cy="56" r="10.5" />
+  <use href="#sport-side" x="-12" y="0" width="24" height="57.3" transform="translate(124 77) rotate(-6)" />
+  <g transform="translate(122 56) rotate(0)">
+    <use href="#sport-side-neck" x="-10.6" y="3.7" width="18.9" height="23.4" />
+    <use href="#sport-side-head" x="-10" y="-10.9" width="20.1" height="21.8" />
+  </g>
   {/* Anchor Arm Holding Side Seat Handle */}
-  <path class="ex-body" d="M122 86L134 118L142 144L134 146L124 120L114 90Z" />
-  <circle class="ex-body" cx="138" cy="146" r="4.4" />
 
   {/* Horizontal Thigh Resting Solidly on Seat */}
-  <path class="ex-body" d="M118 122C134 116 158 118 174 126C180 132 178 142 170 142H120C114 138 114 128 118 122Z" />
+  <use href="#sport-thigh" x="-10" y="0" width="20" height="48.14" transform="translate(126.4 128.8) rotate(-81.4)" />
+  <use href="#sport-seated-shorts" x="-15.3" y="-11.2" width="34" height="22.5" transform="translate(126.4 128.8) rotate(0)" />
 
   {/* TARGET GLOWING MUSCLE: Quadriceps Femoris (Top of Thigh) */}
   <g class="sle-muscle-glow">
@@ -79,6 +80,9 @@
     />
     <path class="ex-muscle-fiber" d="M130 126H164" />
   </g>
+  <use href="#sport-arm" x="0" y="-6.5" width="61" height="13" transform="translate(119 87) rotate(71.9)" />
+  <use href="#sport-grip" x="133.2" y="141.1" width="9.5" height="9.9" />
+
   <circle class="ex-flash-ring sle-flash-ring" cx="148" cy="126" r="12" />
 
   {/* Pivoting Lower Leg & Ankle Roller Pad (Locked 0.00px Around Knee Pivot 174,136) */}
@@ -86,9 +90,9 @@
     {/* Machine Swing Lever Arm */}
     <path class="ex-lever" d="M170 136H178V184H170Z" />
     {/* Lower Leg / Shin */}
-    <path class="ex-body" d="M168 136H182L180 182H166Z" />
+    <use href="#sport-shin" x="-8" y="0" width="16" height="46" transform="translate(174 136) rotate(0)" />
     {/* Foot Pointing Up/Out */}
-    <path class="ex-body" d="M166 180H182L196 184C198 186 198 190 194 190H164Z" />
+    <use href="#sport-side-shoe" x="-16.7" y="-6.5" width="33.3" height="13" transform="translate(180.7 183.5) rotate(0)" />
     {/* Padded Front Ankle Roller Sitting Above Foot */}
     <circle class="ex-equip-frame" cx="185" cy="174" r="6.5" />
     <circle class="ex-joint" cx="185" cy="174" r="2.2" />
@@ -137,16 +141,22 @@
   <path class="ex-bar-shaft" d="M132 134H146M214 134H228" />
 
   {/* Seated Athlete Front View */}
-  <path class="ex-body" d="M152 68C162 62 198 62 208 68L202 120H158Z" />
-  <path class="ex-body" d="M148 72L136 132H144L154 78Z" />
-  <path class="ex-body" d="M212 72L224 132H216L206 78Z" />
-  <circle class="ex-body" cx="138" cy="134" r="4.5" />
-  <circle class="ex-body" cx="222" cy="134" r="4.5" />
-  <circle class="ex-body" cx="180" cy="48" r="11" />
+  <use href="#sport-front" x="152" y="64" width="56" height="57" />
+  <use href="#sport-front-shorts" x="154" y="115" width="52" height="16" />
+  <use href="#sport-arm" x="0" y="-7" width="60.9" height="14" transform="translate(153 75) rotate(104.3)" />
+  <use href="#sport-arm" x="0" y="-7" width="60.9" height="14" transform="translate(207 75) rotate(75.7)" />
+  <use href="#sport-grip" x="133.1" y="129" width="9.7" height="10.1" />
+  <use href="#sport-grip" x="217.1" y="129" width="9.7" height="10.1" />
+  <g transform="translate(180 48) rotate(0)">
+    <use href="#sport-front-neck" x="-9.7" y="3.9" width="17.2" height="21.5" />
+    <use href="#sport-front-head" x="-9.2" y="-11.4" width="18.3" height="22.9" />
+  </g>
 
   {/* Thighs (Left & Right) */}
-  <path class="ex-body" d="M154 118H176V144H152Z" />
-  <path class="ex-body" d="M184 118H206L208 144H184Z" />
+  <use href="#sport-thigh" x="-9.5" y="0" width="19" height="24.02" transform="translate(166.5 118) rotate(-2.39)" />
+  <use href="#sport-half-shorts" x="156.1" y="116" width="20.9" height="13" />
+  <use href="#sport-thigh" x="-9.5" y="0" width="19" height="24.02" transform="translate(193.5 118) rotate(2.39)" />
+  <use href="#sport-half-shorts" x="183.1" y="116" width="20.9" height="13" />
 
   {/* TARGET GLOWING MUSCLES: Bilateral Quadriceps */}
   <g class="sle-muscle-glow">
@@ -177,10 +187,10 @@
 
   {/* Moving Shins, Feet & Horizontal Padded Roller Bar */}
   <g class="sle-front-shins">
-    <path class="ex-body" d="M153 142H175L173 184H155Z" />
-    <path class="ex-body" d="M185 142H207L205 184H187Z" />
-    <rect class="ex-body" x="152" y="180" width="22" height="12" rx="4" />
-    <rect class="ex-body" x="186" y="180" width="22" height="12" rx="4" />
+    <use href="#sport-shin" x="-7.5" y="0" width="15" height="42.6" transform="translate(167.5 142) rotate(9.5)" />
+    <use href="#sport-shin" x="-7.5" y="0" width="15" height="42.6" transform="translate(192.5 142) rotate(-9.5)" />
+    <use href="#sport-front-shoe" x="152" y="178" width="22" height="14" />
+    <use href="#sport-front-shoe" x="186" y="178" width="22" height="14" />
     {/* Iconic Black Padded Roller Bar Across Front of Shins */}
     <rect class="ex-equip-frame" x="142" y="168" width="76" height="12" rx="6" />
     <path class="ex-bar-shaft" d="M134 174H142M218 174H226" />
@@ -258,10 +268,7 @@
       <path class="sle-crease" d="M175 116Q178 138 174 166" />
       {/* Ankle crease & foot / shoe silhouette */}
       <path class="sle-crease" d="M161 164Q170 167 179 164" />
-      <path
-        class="sle-skin"
-        d="M159 170H182L204 176Q209 178 208 184H157Q154 180 159 170Z"
-      />
+      <use href="#sport-side-shoe" x="-26.1" y="-8.5" width="52.3" height="17" transform="translate(182 175.5) rotate(0)" />
       <path class="sle-crease" d="M158 180H207" />
       {/* Cylindrical foam ankle roller pad + inner axle & strap end-cap */}
       <circle class="sle-pad" cx="189" cy="156" r="11" />
@@ -349,7 +356,7 @@
   }
 
   .sle-skin {
-    fill: var(--surface-elevated);
+    fill: var(--athlete-skin);
     stroke: var(--ex-body-stroke);
     stroke-width: 1.6;
     stroke-linejoin: round;

@@ -68,17 +68,14 @@ const sides = [1, -1];
   {/* Narrow Bench Seat + Seated Wide-Stance Legs & Grounded Shoes */}
   <rect class="ex-equip-frame" x="158" y="154" width="44" height="10" rx="4" />
   <path class="ex-equip-line" d="M180 164V198" />
-  <path class="ex-body" d="M154 146H206L210 156H150Z" />
-  <path class="ex-body" d="M140 152L158 152L153 194H139Z" />
-  <path class="ex-body" d="M202 152L220 152L221 194H207Z" />
-  <path class="ex-body" d="M137 194H154L156 200H132C132 196 134 194 137 194Z" />
-  <path class="ex-body" d="M206 194H223C226 194 228 196 228 200H204Z" />
+  <use href="#sport-front-shorts" x="150" y="143" width="60" height="14" />
+  <use href="#sport-shin" x="-7.5" y="0" width="15" height="42.2" transform="translate(150.5 152) rotate(5.4)" />
+  <use href="#sport-shin" x="-7.5" y="0" width="15" height="42.2" transform="translate(209.5 152) rotate(-5.4)" />
+  <use href="#sport-rear-shoe" x="132" y="192" width="24" height="8" />
+  <use href="#sport-rear-shoe" x="204" y="192" width="24" height="8" />
 
   {/* Broad V-Taper Seated Back Torso */}
-  <path
-    class="ex-body"
-    d="M145 96C157 88 168 86 180 86C192 86 203 88 215 96C220 108 213 130 203 152H157C147 130 140 108 145 96Z"
-  />
+  <use href="#sport-rear" x="143.3" y="86" width="73.3" height="66" />
   <line class="ex-spine" x1="180" y1="90" x2="180" y2="146" />
   <path class="ex-synergist" d="M180 112L188 126L180 140L172 126Z" />
 
@@ -135,17 +132,26 @@ const sides = [1, -1];
   <circle class="ex-flash-ring rpd-flash-ring" cx="205" cy="102" r="12" />
 
   {/* Head Facing Chest Pad */}
-  <circle class="ex-body" cx="180" cy="74" r="11" />
+  <g transform="translate(180 74) rotate(0)">
+    <use href="#sport-rear-neck" x="-9.7" y="3.9" width="17.2" height="21.5" />
+    <use href="#sport-rear-head" x="-9.2" y="-11.4" width="18.3" height="22.9" />
+  </g>
 
   {/* Symmetrical Straight/Soft-Bent Sweeping Arms Locked to Horizontal Handles */}
   {
     sides.map((s) => (
       <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
         <g class="rpd-rear-arm">
-          <path class="ex-body rpd-rear-upper" d="M-3 -5L26 -4V4L-3 5Z" />
-          <path class="ex-body rpd-rear-fore" d="M-2.5 -4L26 -3V3L-2.5 4Z" />
-          <circle class="ex-joint rpd-rear-elbow" cx="0" cy="0" r="3" />
-          <circle class="ex-body rpd-rear-hand" cx="0" cy="0" r="4.6" />
+          <g class="rpd-rear-upper">
+            <use href="#sport-upper" x="0" y="-6.5" width="26" height="13" />
+          </g>
+          <g class="rpd-rear-fore">
+            <use href="#sport-forearm" x="0" y="-5" width="26" height="10" />
+          </g>
+          <circle class="ex-joint rpd-rear-elbow" cx="0" cy="0" r="1.7" />
+          <g class="rpd-rear-hand">
+            <use href="#sport-grip" x="-5" y="-5.2" width="9.9" height="10.3" />
+          </g>
         </g>
         <circle class="ex-joint" cx="146" cy="102" r="2.6" />
       </g>
@@ -225,18 +231,15 @@ const sides = [1, -1];
   </g>
 
   {/* Seated Lifter Facing Right Against Chest Pad */}
-  <path class="ex-body" d="M122 192H138L152 196C154 197 154 200 151 200H120Z" />
-  <path class="ex-body" d="M123 192L137 192L152 152C148 148 139 149 138 154Z" />
-  <path
-    class="ex-body"
-    d="M116 138C122 134 142 137 150 143C154 147 151 154 145 153L118 150C113 148 113 141 116 138Z"
-  />
-  <path
-    class="ex-body"
-    d="M116 138C120 118 126 94 134 78C144 74 160 76 165 82V124C158 134 146 142 138 144L116 138Z"
-  />
-  <path class="ex-body" d="M142 78L148 68L158 70L154 80Z" />
-  <circle class="ex-body" cx="152" cy="58" r="10.5" />
+  <use href="#sport-side-shoe" x="-16.7" y="-5.5" width="33.4" height="11" transform="translate(136.7 194.5) rotate(0)" />
+  <use href="#sport-shin" x="-8.5" y="0" width="17" height="44.1" transform="translate(143.5 149.5) rotate(15.8)" />
+  <use href="#sport-thigh" x="-9.5" y="0" width="19" height="23.58" transform="translate(120.8 143.1) rotate(-74.25)" />
+  <use href="#sport-seated-shorts" x="-10.2" y="-8" width="22.7" height="15.9" transform="translate(120.8 143.1) rotate(0)" />
+  <use href="#sport-side" x="-17" y="0" width="34" height="69.9" transform="translate(148 77) rotate(16.6)" />
+  <g transform="translate(152 58) rotate(10)">
+    <use href="#sport-side-neck" x="-11.2" y="3.9" width="19.9" height="23" />
+    <use href="#sport-side-head" x="-10.6" y="-11.5" width="21.2" height="23" />
+  </g>
 
   {/* TARGET GLOWING MUSCLES: Rear Deltoid Cap & Upper-Mid Back */}
   <g class="rpd-muscle-glow">
@@ -256,10 +259,16 @@ const sides = [1, -1];
 
   {/* Near-Side Arm Sweeping Horizontally at Shoulder Height */}
   <g class="rpd-side-arm">
-    <path class="ex-body rpd-side-upper" d="M-3 -5L28 -4V4L-3 5Z" />
-    <path class="ex-body rpd-side-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
-    <circle class="ex-joint rpd-side-elbow" cx="0" cy="0" r="3.2" />
-    <circle class="ex-body rpd-side-hand" cx="0" cy="0" r="4.6" />
+    <g class="rpd-side-upper">
+      <use href="#sport-upper" x="0" y="-6.5" width="28" height="13" />
+    </g>
+    <g class="rpd-side-fore">
+      <use href="#sport-forearm" x="0" y="-5" width="28" height="10" />
+    </g>
+    <circle class="ex-joint rpd-side-elbow" cx="0" cy="0" r="1.7" />
+    <g class="rpd-side-hand">
+      <use href="#sport-grip" x="-5" y="-5.2" width="9.9" height="10.3" />
+    </g>
   </g>
   <circle class="ex-joint" cx="146" cy="94" r="2.6" />
 
@@ -316,7 +325,7 @@ const sides = [1, -1];
   }
 
   {/* Top-View Seated Shoulders, Torso & Head */}
-  <path class="ex-body" d="M138 106C140 94 160 88 180 88C200 88 220 94 222 106L212 126H148Z" />
+  <use href="#sport-top" x="138" y="88" width="84" height="38" />
 
   {/* TARGET GLOWING MUSCLES: Top View Rear Deltoids + Mid Traps */}
   <g class="rpd-muscle-glow">
@@ -354,19 +363,23 @@ const sides = [1, -1];
   <circle class="ex-flash-ring rpd-flash-ring" cx="151" cy="110" r="10" />
   <circle class="ex-flash-ring rpd-flash-ring" cx="209" cy="110" r="10" />
 
-  <circle class="ex-body" cx="180" cy="96" r="12" />
+  <use href="#sport-crown" x="168" y="84" width="24" height="24" />
 
   {/* Symmetrical 170 deg Soft-Locked Arms Locked to Handles */}
   {
     sides.map((s) => (
       <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
         <g class="rpd-top-arm">
-          <path class="ex-body rpd-top-upper" d="M-3 -5L31 -4V4L-3 5Z" />
-          <path class="ex-body rpd-top-fore" d="M-2.5 -4L31 -3V3L-2.5 4Z" />
-          <circle class="ex-joint rpd-top-elbow" cx="0" cy="0" r="3.2" />
+          <g class="rpd-top-upper">
+            <use href="#sport-upper" x="0" y="-6.5" width="31" height="13" />
+          </g>
+          <g class="rpd-top-fore">
+            <use href="#sport-forearm" x="0" y="-5" width="31" height="10" />
+          </g>
+          <circle class="ex-joint rpd-top-elbow" cx="0" cy="0" r="1.7" />
           <g class="rpd-top-hand">
             <path class="ex-bar-shaft" d="M-5 5L5 -5" />
-            <circle class="ex-body" cx="0" cy="0" r="4.6" />
+            <use href="#sport-grip" x="-5" y="-5.2" width="9.9" height="10.3" />
           </g>
         </g>
         <circle class="ex-joint" cx="144" cy="108" r="2.6" />
@@ -637,7 +650,7 @@ const sides = [1, -1];
   }
 
   .rpd-palm {
-    fill: var(--surface-elevated);
+    fill: var(--athlete-skin);
   }
 
   .rpd-bar-metal,

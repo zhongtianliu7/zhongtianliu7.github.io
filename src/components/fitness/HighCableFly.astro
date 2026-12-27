@@ -53,16 +53,14 @@ const cameras = [
 
     {view === 'side' ? (
       <>
-        <path class="ex-body" d="M174 111Q163 119 172 137L181 159L175 193H187L195 159L193 117Z" />
-        <path class="ex-body" d="M175 190H186Q188 195 197 197Q200 198 199 203H173Z" />
-        <path class="ex-body" d="M183 41L180 55H195L196 42Z" />
-        <path class="ex-body" d="M180 37Q177 19 193 19Q205 19 205 33L208 38L205 39Q205 50 195 48Q183 47 180 37Z" />
-        <path class="ex-body" d="M189 30Q184 28 187 36L190 37" />
-        <path class="ex-body" d="M174 64Q179 48 192 52Q211 57 204 79L198 93L196 115Q183 120 169 112Q178 89 174 77Z" />
-        <path class="ex-equip-line" d="M172 113L195 115M178 156L189 156M178 200H197" />
-        <g class="pec">
-          <path class="ex-muscle-core" fill="url(#fly-chest-side)" d="M186 61Q204 53 205 72Q201 83 191 77Z" />
-          <path class="ex-muscle-fiber" d="M190 64L201 64M190 67L202 72M191 70L198 76" />
+        <use href="#sport-side-legs" x="173" y="122" width="26" height="81" />
+        <use href="#sport-side-neck" x="178" y="33" width="16" height="22" />
+        <use href="#sport-side-head" x="178" y="18" width="23" height="25" />
+        <use href="#sport-side" x="169" y="48" width="34" height="68" />
+        <use href="#sport-side-shorts" x="168" y="104" width="30" height="27" />
+        <g class="pec" transform="translate(185 0)">
+          <path class="ex-muscle-core" fill="url(#fly-chest-side)" d="M6 57Q17 59 16 70Q16 77 7 76L4 65Z" />
+          <path class="ex-muscle-fiber" d="M7 61L14 63M8 65L15 69M8 69L13 73" />
         </g>
         <path class="ex-cue-guide" d="M220 79Q238 92 231 114" />
         <path class="arrow" d="M227 108L231 114L237 110" />
@@ -72,29 +70,25 @@ const cameras = [
     ) : (
       <>
         <text class="ex-svg-tag" x="72" y="23">{label}</text>
-        <path class="ex-body" d="M172 39L171 55H189L188 39Z" />
-        <path class="ex-body" d="M168 34Q166 18 180 18Q194 18 192 34Q190 47 180 47Q170 47 168 34Z" />
+        <use href={`#sport-${view}-legs`} x="161" y="121" width="38" height="82" />
+        <use href={`#sport-${view}-neck`} x="168" y="34" width="24" height="21" />
+        <use href={`#sport-${view}-head`} x="170" y="18" width="20" height="25" />
         {[-1, 1].map(sign => (
           <g transform={`translate(180 0) scale(${sign} 1)`}>
-            <path class="ex-body" d="M0 114H17Q21 126 16 143L14 158Q17 168 11 192H2L1 160Z" />
-            <path class="ex-body" d="M2 191L11 190L15 198Q16 203 12 203H2Q0 203 0 200Z" />
-            <path class="ex-equip-line" d="M4 156Q8 159 12 156M3 199H12" />
             <path class="ex-cue-guide" d={view === 'front' ? 'M87 86Q76 118 39 123' : 'M39 123Q76 118 87 86'} />
             <path class="arrow" d={view === 'front' ? 'M44 117L39 123L46 127' : 'M80 89L87 86L89 93'} />
           </g>
         ))}
-        <path class="ex-body" d="M163 109Q180 113 197 109L198 125L182 128L180 124L178 128L162 125Z" />
         {view === 'front' && (
           <>
-            <path class="ex-body" d="M151 62Q151 53 169 50L180 53L191 50Q209 53 209 62L197 97V111Q180 115 163 111V97Z" />
-            <path class="ex-spine" d="M180 56V100" />
+            <use href="#sport-front" x="151" y="46" width="58" height="66" />
+            <use href="#sport-front-shorts" x="159" y="105" width="42" height="27" />
             {[-1, 1].map(sign => (
               <g class="pec" transform={`translate(180 0) scale(${sign} 1)`}>
-                <path class="ex-muscle-core" fill="url(#fly-chest-front)" d="M2 59Q12 54 23 59L21 70Q16 81 2 77Q0 69 2 59Z" />
-                <path class="ex-muscle-fiber" d="M4 63L17 61M4 68L18 64M4 73Q13 72 18 67" />
+                <path class="ex-muscle-core" fill="url(#fly-chest-front)" d="M1.5 57Q12 53 21 58L22 64Q20 76 9 76Q2 76 1.4 73Z" />
+                <path class="ex-muscle-fiber" d="M4 60L16 59M4 65L18 62M4 70Q12 70 18 65" />
               </g>
             ))}
-            <path class="ex-equip-line" d="M167 82L174 85M193 82L186 85M169 89L174 91M191 89L186 91" />
           </>
         )}
       </>
@@ -103,12 +97,15 @@ const cameras = [
     {/* The handle, sling and moving cable all share the same hand position. */}
     {sides.map(sign => (
       <g transform={`translate(${view === 'side' ? 185 : 180} 0) scale(${sign} 1)`}>
-        <path class="ex-body upper" d="M0 -7Q13 -8 33 -4V4Q15 8 0 7Q-10 0 0 -7Z" />
-        <path class="ex-body fore" d="M0 -4Q8 -7 32 -3V3Q8 7 0 4Z" />
-        <circle class="ex-joint shoulder" r="2.4" />
+        <g class="upper">
+          <use href="#sport-upper" x="0" y="-8" width="33" height="16" />
+        </g>
+        <g class="fore">
+          <use href="#sport-forearm" x="0" y="-6" width="32" height="12" />
+        </g>
+        <circle class="ath-pivot shoulder" r="1.9" />
         <g class="elbow">
-          <circle class="ex-body" r="4.4" />
-          <circle class="ex-joint" r="1.9" />
+          <use href="#sport-elbow" x="-4" y="-4" width="8" height="8" />
         </g>
         <g class="hand">
           <g class="sling">
@@ -117,8 +114,7 @@ const cameras = [
             <path class="strap" d="M0 -7L12 0L0 7" />
             <path class="ex-bar-shaft" d="M0 -7V7" />
             <path class="caps" d="M-1.5 -7H1.5M-1.5 7H1.5" />
-            <rect class="ex-body" x="-4" y="-5" width="8" height="10" rx="2.6" />
-            <path class="fingers" d="M0 -2H3M0 0H3M0 2H3M-3 -4L-1 -1" />
+            <use href="#sport-grip" x="-5" y="-5" width="9" height="10" />
           </g>
         </g>
       </g>
@@ -127,11 +123,10 @@ const cameras = [
     {/* The hands pass in front of the waist, so the back hides them on closure. */}
     {view === 'rear' && (
       <>
-        <path class="ex-body back" d="M157 55L171 49Q180 52 189 49L203 55L201 76L196 97L197 111Q180 115 163 111L164 97L159 76Z" />
-        <circle class="ex-joint" cx="157" cy="60" r="2.4" />
-        <circle class="ex-joint" cx="203" cy="60" r="2.4" />
-        <path class="ex-spine" d="M180 53V107" />
-        <path class="ex-equip-line" d="M161 61L175 68L171 78M199 61L185 68L189 78M164 81L174 96M196 81L186 96" />
+        <use href="#sport-rear" x="151" y="46" width="58" height="66" />
+        <use href="#sport-rear-shorts" x="159" y="105" width="42" height="27" />
+        <circle class="ath-pivot" cx="157" cy="60" r="1.9" />
+        <circle class="ath-pivot" cx="203" cy="60" r="1.9" />
       </>
     )}
   </svg>
@@ -202,11 +197,10 @@ const cameras = [
   .stack { transform: translateY(calc(-1px * var(--lift))); }
   .return { transform-origin: 25px 22px; transform: scaleY(calc(1 - var(--lift) / 112)); }
   .pec {
-    opacity: calc(.27 + .73 * var(--t));
-    filter: drop-shadow(0 0 3px var(--ex-muscle-aura));
+    opacity: calc(.46 + .54 * var(--t));
+    filter: drop-shadow(0 0 1.4px color-mix(in srgb, var(--ex-muscle-aura) 42%, transparent));
   }
-  .back { fill: var(--surface-elevated); }
-  .arrow, .strap, .caps, .fingers, .clip {
+  .arrow, .strap, .caps, .clip {
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke: var(--ex-bar-stroke);
@@ -214,5 +208,4 @@ const cameras = [
   .arrow { stroke: var(--accent); stroke-width: 1.6; }
   .caps { stroke: var(--ex-muscle-dot); stroke-width: 2.4; }
   .strap { stroke-width: 2.2; }
-  .fingers { stroke-width: .8; }
 </style>

@@ -66,38 +66,33 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="180" y="21" text-anchor="middle">CONVERGING OVERHEAD ↑</text>
 
   {/* Seated Athlete Facing Forward */}
-  <path class="ex-body" d="M156 144H204L214 158H146Z" />
-  <path class="ex-body" d="M142 156C138 168 138 182 142 194H156C157 182 158 168 160 158Z" />
-  <path class="ex-body" d="M218 156C222 168 222 182 218 194H204C203 182 202 168 200 158Z" />
-  <path class="ex-body" d="M138 194H157V201H135C135 197 136 194 138 194Z" />
-  <path class="ex-body" d="M203 194H222C224 194 225 197 225 201H203Z" />
+  <use href="#sport-front-shorts" x="146" y="141" width="68" height="18" />
+  <use href="#sport-shin" x="-7.5" y="0" width="15" height="38.5" transform="translate(152.5 156) rotate(9)" />
+  <use href="#sport-shin" x="-7.5" y="0" width="15" height="38.5" transform="translate(207.5 156) rotate(-9)" />
+  <use href="#sport-front-shoe" x="135" y="192" width="22" height="9" />
+  <use href="#sport-front-shoe" x="203" y="192" width="22" height="9" />
 
-  <path
-    class="ex-body"
-    d="M154 102C163 95 197 95 206 102C210 114 206 134 200 146H160C154 134 150 114 154 102Z"
-  />
-  <rect class="ex-body" x="174" y="86" width="12" height="11" rx="3" />
-  <circle class="ex-body" cx="180" cy="75" r="11.5" />
+  <use href="#sport-front" x="152.4" y="96.8" width="55.2" height="49.3" />
+  <g transform="translate(180 75) rotate(0)">
+    <use href="#sport-front-neck" x="-10.1" y="4.1" width="18" height="25.6" />
+    <use href="#sport-front-head" x="-9.6" y="-12" width="19.1" height="23.9" />
+  </g>
 
   {/* Mirrored Pure-CSS 2-Link IK Arms + TARGET GLOWING MUSCLES: Anterior & Lateral Deltoids */}
   {sides.map((sign) => (
     <g transform={`translate(180 0) scale(${sign} 1)`}>
       <g class="csp-fr-arm">
-        <path
-          class="ex-body csp-fr-upper"
-          d="M-3 -5.5C10 -6.2 28 -5 40 -4.2C42.5 -2 42.5 2 40 4.2C28 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-        />
-        <path
-          class="ex-body csp-fr-fore"
-          d="M-2.5 -4.4C10 -5 28 -3.6 39 -2.8C41 -1 41 1 39 2.8C28 3.6 10 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-        />
+        <g class="csp-fr-upper">
+          <use href="#sport-upper" x="0" y="-6.5" width="40" height="13" />
+        </g>
+        <g class="csp-fr-fore">
+          <use href="#sport-forearm" x="0" y="-5" width="39" height="10" />
+        </g>
         <g class="csp-fr-elbow">
-          <circle class="ex-body" cx="0" cy="0" r="4.5" />
-          <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+          <use href="#sport-elbow" x="-4.5" y="-4.5" width="9" height="9" />
         </g>
         <g class="csp-fr-hand">
-          <circle class="ex-body" cx="0" cy="0" r="4.8" />
-          <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+          <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
         </g>
       </g>
 
@@ -161,22 +156,16 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="208" y="64" text-anchor="start">ARC OVERHEAD ↑</text>
 
   {/* Seated Athlete Facing Right */}
-  <path
-    class="ex-body"
-    d="M144 144C166 143 188 146 206 152C211 154 210 162 202 163C182 162 160 158 142 154Z"
-  />
-  <path
-    class="ex-body"
-    d="M206 154C210 168 213 182 215 194L205 195C202 181 198 168 196 158Z"
-  />
-  <path class="ex-body" d="M204 194H218L229 197C231 198 231 200 229 201H203Z" />
+  <use href="#sport-thigh" x="-8.1" y="0" width="16.2" height="46.95" transform="translate(154.1 151.9) rotate(-87.44)" />
+  <use href="#sport-seated-shorts" x="-15.3" y="-9.1" width="34" height="18.2" transform="translate(154.1 151.9) rotate(0)" />
+  <use href="#sport-shin" x="-6" y="0" width="12" height="42" transform="translate(201 154) rotate(-12.4)" />
+  <use href="#sport-side-shoe" x="-13.7" y="-5" width="27.5" height="10" transform="translate(216.8 196) rotate(0)" />
 
-  <path
-    class="ex-body"
-    d="M136 94C148 91 162 97 166 110C169 122 165 140 162 154H140C137 136 135 114 136 94Z"
-  />
-  <path class="ex-body" d="M142 82L152 83L152 94H142Z" />
-  <circle class="ex-body" cx="149" cy="73" r="11.5" />
+  <use href="#sport-side" x="-15" y="0" width="30" height="58.5" transform="translate(150 93) rotate(-7.9)" />
+  <g transform="translate(149 73) rotate(0)">
+    <use href="#sport-side-neck" x="-11.7" y="4.1" width="20.7" height="25.6" />
+    <use href="#sport-side-head" x="-11" y="-12" width="22" height="23.9" />
+  </g>
 
   {/* TARGET GLOWING MUSCLE: Anterior & Lateral Deltoid */}
   <g class="csp-muscle-glow">
@@ -197,21 +186,17 @@ const sides = [1, -1];
   {/* Overhead Pivoting Blue Lever Arm + Handle */}
   <g class="csp-side-arm">
     <path class="csp-lever-blue csp-side-lever" d="M0 0L46 0" />
-    <path
-      class="ex-body csp-side-upper"
-      d="M-3 -5.5C10 -6.2 27 -5 38 -4.2C40.5 -2 40.5 2 38 4.2C27 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-    />
-    <path
-      class="ex-body csp-side-fore"
-      d="M-2.5 -4.4C9 -5 27 -3.6 37 -2.8C39 -1 39 1 37 2.8C27 3.6 9 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-    />
+    <g class="csp-side-upper">
+      <use href="#sport-upper" x="0" y="-6.5" width="38" height="13" />
+    </g>
+    <g class="csp-side-fore">
+      <use href="#sport-forearm" x="0" y="-5" width="37" height="10" />
+    </g>
     <g class="csp-side-elbow">
-      <circle class="ex-body" cx="0" cy="0" r="4.5" />
-      <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+      <use href="#sport-elbow" x="-4.5" y="-4.5" width="9" height="9" />
     </g>
     <g class="csp-side-hand">
-      <circle class="ex-body" cx="0" cy="0" r="4.8" />
-      <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+      <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
     </g>
   </g>
   <circle class="ex-equip-frame" cx="122" cy="54" r="5" />
@@ -255,11 +240,8 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="180" y="23" text-anchor="middle">SCAPULAR PLANE · CONVERGE</text>
 
   {/* Athlete Overhead (Facing Down +Y) */}
-  <path
-    class="ex-body"
-    d="M150 96C162 89 198 89 210 96C215 105 212 118 202 124H158C148 118 145 105 150 96Z"
-  />
-  <circle class="ex-body" cx="180" cy="102" r="13" />
+  <use href="#sport-top" x="147.6" y="90.8" width="64.8" height="33.3" />
+  <use href="#sport-crown" x="167" y="89" width="26" height="26" />
 
   {sides.map((sign) => (
     <g transform={`translate(180 0) scale(${sign} 1)`}>
@@ -267,10 +249,10 @@ const sides = [1, -1];
       <g class="csp-top-group">
         <path class="csp-lever-blue" d="M84 102L58 118" />
         <path class="ex-bar-shaft" d="M62 118H40" />
-        <path
-          class="ex-body csp-top-arm"
-          d="M28 102L56 118"
-        />
+        <g class="csp-top-arm">
+          <use href="#sport-arm" x="0" y="-6" width="32.2" height="12" transform="translate(28 102) rotate(29.7)" />
+          <use href="#sport-grip" x="51" y="113" width="10" height="10" />
+        </g>
       </g>
 
       <g class="csp-muscle-glow">

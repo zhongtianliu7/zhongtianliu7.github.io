@@ -74,13 +74,12 @@ const { id } = Astro.props;
 
         {/* Lifter Overhead Silhouette */}
         <PressLegSupport />
-        <path
-          class="ex-body"
-          d="M152 78C162 72 198 72 208 78C215 85 214 104 205 121L202 136H158L155 121C146 104 145 85 152 78Z"
-        />
+        <use href="#sport-front" x="147.4" y="73.5" width="65.2" height="62.5" />
         <line class="ex-spine" x1="180" y1="78" x2="180" y2="132" />
-        <rect class="ex-body" x="174" y="65" width="12" height="10" rx="3" />
-        <circle class="ex-body" cx="180" cy="55" r="12" />
+        <g transform="translate(180 55) rotate(0)">
+          <use href="#sport-front-neck" x="-10.6" y="4.2" width="18.8" height="26.7" />
+          <use href="#sport-front-head" x="-10" y="-12.5" width="20" height="25" />
+        </g>
         <circle class="ex-synergist" cx="150" cy="86" r="7" />
         <circle class="ex-synergist" cx="210" cy="86" r="7" />
 
@@ -122,19 +121,13 @@ const { id } = Astro.props;
         <g>
           <g transform="translate(210 86)">
             <g class="plcp-top-upper">
-              <path
-                class="ex-body"
-                d="M-2 -5.5C10 -6 26 -5 36 -4.5C38 -2 38 2 36 4.5C26 5 10 6 -2 5.5C-4 2.5 -4 -2.5 -2 -5.5Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.5" width="36" height="13" />
             </g>
             <circle class="ex-joint" cx="0" cy="0" r="2.5" />
           </g>
           <g class="plcp-top-elbow">
             <g class="plcp-top-fore">
-              <path
-                class="ex-body"
-                d="M-2 -4.5C7 -4.8 16 -3.8 22 -3.2C24 -1.5 24 1.5 22 3.2C16 3.8 7 4.8 -2 4.5C-4 2 -4 -2 -2 -4.5Z"
-              />
+              <use href="#sport-forearm" x="0" y="-5" width="22" height="10" />
             </g>
             <circle class="ex-joint" cx="0" cy="0" r="2.3" />
           </g>
@@ -143,19 +136,13 @@ const { id } = Astro.props;
         <g transform="translate(360 0) scale(-1 1)">
           <g transform="translate(210 86)">
             <g class="plcp-top-upper">
-              <path
-                class="ex-body"
-                d="M-2 -5.5C10 -6 26 -5 36 -4.5C38 -2 38 2 36 4.5C26 5 10 6 -2 5.5C-4 2.5 -4 -2.5 -2 -5.5Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.5" width="36" height="13" />
             </g>
             <circle class="ex-joint" cx="0" cy="0" r="2.5" />
           </g>
           <g class="plcp-top-elbow">
             <g class="plcp-top-fore">
-              <path
-                class="ex-body"
-                d="M-2 -4.5C7 -4.8 16 -3.8 22 -3.2C24 -1.5 24 1.5 22 3.2C16 3.8 7 4.8 -2 4.5C-4 2 -4 -2 -2 -4.5Z"
-              />
+              <use href="#sport-forearm" x="0" y="-5" width="22" height="10" />
             </g>
             <circle class="ex-joint" cx="0" cy="0" r="2.3" />
           </g>
@@ -175,8 +162,7 @@ const { id } = Astro.props;
         </g>
         <g class="plcp-top-hand">
           <line class="ex-bar-shaft" x1="-15" y1="0" x2="9" y2="0" />
-          <circle class="ex-body" cx="0" cy="0" r="4.8" />
-          <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+          <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
         </g>
 
         <g transform="translate(360 0) scale(-1 1)">
@@ -193,8 +179,7 @@ const { id } = Astro.props;
           </g>
           <g class="plcp-top-hand">
             <line class="ex-bar-shaft" x1="-15" y1="0" x2="9" y2="0" />
-            <circle class="ex-body" cx="0" cy="0" r="4.8" />
-            <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+            <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
           </g>
         </g>
       </svg>
@@ -253,9 +238,9 @@ const { id } = Astro.props;
           <path class="ex-equip-frame" d="M223 146L266 153V161L223 154Z" />
           <path class="ex-equip-line" d="M230 147V143M227 143H233" />
           <circle class="ex-joint" cx="238" cy="152" r="1.5" />
-          <path class="ex-body" d="M252 111Q263 106 264 116L253 166L243 164C246 152 245 144 248 135Z" />
-          <path class="ex-body" d="M244 161L253 163Q255 168 269 170Q272 175 266 176L243 172Q239 171 244 161Z" />
-          <path class="ex-body" d="M204 117C219 114 242 105 254 105Q265 105 264 116Q262 123 253 118Q249 115 243 118L209 131Z" />
+          <use href="#sport-shin" x="-7" y="0" width="14" height="51.8" transform="translate(257 113) rotate(10)" />
+          <use href="#sport-side-shoe" x="-14.5" y="-6.5" width="29" height="13" transform="translate(255 169) rotate(10)" />
+          <use href="#sport-thigh" x="-7.5" y="0" width="15" height="52.17" transform="translate(206 124) rotate(-102.17)" />
           <path class="ex-equip-line" d="M255 109Q260 109 260 114" />
           <circle cx="265" cy="157" r="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6" />
           <circle class="ex-equip-frame" cx="265" cy="157" r="8" />
@@ -263,12 +248,12 @@ const { id } = Astro.props;
           <path class="ex-cue-guide" d="M275 147L294 128H328" />
           <text class="ex-svg-tag" x="328" y="122" text-anchor="end">LEG LOCK</text>
         </g>
-        <circle class="ex-body" cx="106" cy="120" r="12" />
-        <path class="ex-body" d="M116 123L125 122V132H115Z" />
-        <path
-          class="ex-body"
-          d="M123 132C125 116 133 104 152 103C167 102 176 111 190 115Q200 117 210 115Q216 125 208 130L201 132H194C182 127 172 127 160 132Z"
-        />
+        <g transform="translate(106 120) rotate(-90)">
+          <use href="#sport-side-neck" x="-11.7" y="4.1" width="20.8" height="26.4" />
+          <use href="#sport-side-head" x="-11" y="-12" width="22.1" height="24" />
+        </g>
+        <use href="#sport-side" x="-14.5" y="0" width="29" height="82.2" transform="translate(125 118) rotate(-86.5)" />
+        <use href="#sport-seated-shorts" x="-12.6" y="-9.5" width="28" height="19" transform="translate(205 123) rotate(0)" />
         <circle class="ex-synergist" cx="132" cy="119" r="7" />
 
         <g class="bp-muscle-glow">
@@ -291,19 +276,13 @@ const { id } = Astro.props;
 
         <g transform="translate(132 120)">
           <g class="plcp-side-upper">
-            <path
-              class="ex-body"
-              d="M-4 -6C10 -7 27 -5 39 -4C42 -2 42 2 39 4C27 5 10 7 -4 6C-7 3 -7 -3 -4 -6Z"
-            />
+            <use href="#sport-upper" x="0" y="-6.8" width="38" height="13.6" />
             <circle class="ex-joint" cx="0" cy="0" r="2.6" />
             <g transform="translate(38 0)">
               <g class="plcp-side-fore">
-                <path
-                  class="ex-body"
-                  d="M-3 -4.5C10 -5 27 -3.5 37 -2.8C39 -1 39 1 37 2.8C27 3.5 10 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                />
+                <use href="#sport-forearm" x="0" y="-5" width="37" height="10" />
                 <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                <circle class="ex-body" cx="38" cy="0" r="4.8" />
+                <use href="#sport-grip" x="32.8" y="-5.4" width="10.4" height="10.8" />
               </g>
             </g>
           </g>
@@ -370,11 +349,8 @@ const { id } = Astro.props;
               </g>
             </g>
           ))}
-          <circle class="ex-body" cx="180" cy="105" r="13" />
-          <path
-            class="ex-body"
-            d="M144 130C146 114 160 108 180 108C200 108 214 114 216 130L205 148H155Z"
-          />
+          <use href="#sport-crown" x="167" y="92" width="26" height="26" />
+          <use href="#sport-front" x="144" y="108" width="72" height="40" />
           <g class="bp-muscle-glow">
             <path
               class="ex-muscle-aura"
@@ -406,20 +382,13 @@ const { id } = Astro.props;
 
           <g transform="translate(210 128)">
             <g class="plcp-head-upper">
-              <path
-                class="ex-body"
-                d="M-4 -6C10 -7 30 -5 43 -4C46 -2 46 2 43 4C30 5 10 7 -4 6C-7 3 -7 -3 -4 -6Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.8" width="42" height="13.6" />
               <circle class="ex-joint" cx="0" cy="0" r="2.6" />
               <g transform="translate(42 0)">
                 <g class="plcp-head-fore">
-                  <path
-                    class="ex-body"
-                    d="M-3 -4.5C11 -5 30 -3.5 41 -2.8C43 -1 43 1 41 2.8C30 3.5 11 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                  />
+                  <use href="#sport-forearm" x="0" y="-5" width="41" height="10" />
                   <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                  <circle class="ex-body" cx="42" cy="0" r="4.8" />
-                  <circle class="ex-joint" cx="42" cy="0" r="1.7" />
+                  <use href="#sport-grip" x="36.8" y="-5.4" width="10.4" height="10.8" />
                 </g>
               </g>
             </g>
@@ -428,20 +397,13 @@ const { id } = Astro.props;
           <g transform="translate(360 0) scale(-1 1)">
             <g transform="translate(210 128)">
               <g class="plcp-head-upper">
-                <path
-                  class="ex-body"
-                  d="M-4 -6C10 -7 30 -5 43 -4C46 -2 46 2 43 4C30 5 10 7 -4 6C-7 3 -7 -3 -4 -6Z"
-                />
+                <use href="#sport-upper" x="0" y="-6.8" width="42" height="13.6" />
                 <circle class="ex-joint" cx="0" cy="0" r="2.6" />
                 <g transform="translate(42 0)">
                   <g class="plcp-head-fore">
-                    <path
-                      class="ex-body"
-                      d="M-3 -4.5C11 -5 30 -3.5 41 -2.8C43 -1 43 1 41 2.8C30 3.5 11 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                    />
+                    <use href="#sport-forearm" x="0" y="-5" width="41" height="10" />
                     <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                    <circle class="ex-body" cx="42" cy="0" r="4.8" />
-                    <circle class="ex-joint" cx="42" cy="0" r="1.7" />
+                    <use href="#sport-grip" x="36.8" y="-5.4" width="10.4" height="10.8" />
                   </g>
                 </g>
               </g>
@@ -528,23 +490,17 @@ const { id } = Astro.props;
         </g>
 
         {/* Seated Upright Athlete (Facing Right) */}
-        <path
-          class="ex-body"
-          d="M126 138C146 137 168 140 186 146C191 148 190 156 182 157C164 156 142 152 124 148Z"
-        />
-        <path
-          class="ex-body"
-          d="M188 148C194 162 199 175 204 186L194 189C188 176 182 164 179 154Z"
-        />
-        <path class="ex-body" d="M193 188L206 183L216 187C217 189 216 191 213 192L194 195Z" />
+        <use href="#sport-thigh" x="-8.1" y="0" width="16.2" height="47.85" transform="translate(135.7 145.9) rotate(-87.48)" />
+        <use href="#sport-seated-shorts" x="-15.3" y="-9.1" width="34" height="18.2" transform="translate(135.7 145.9) rotate(0)" />
+        <use href="#sport-shin" x="-6" y="0" width="12" height="44" transform="translate(183.5 148) rotate(-21.3)" />
+        <use href="#sport-side-shoe" x="-11.7" y="-7.5" width="23.4" height="15" transform="translate(204.7 187.5) rotate(0)" />
 
         {/* Upright Torso Against Vertical Pad */}
-        <path
-          class="ex-body"
-          d="M117 80C128 77 142 82 147 93C150 105 147 126 144 148H120C117 126 116 102 117 80Z"
-        />
-        <path class="ex-body" d="M122 69L132 70V80H121Z" />
-        <circle class="ex-body" cx="129" cy="60" r="11.5" />
+        <use href="#sport-side" x="-15.5" y="0" width="31" height="67.6" transform="translate(130 79) rotate(-7.7)" />
+        <g transform="translate(129 60) rotate(0)">
+          <use href="#sport-side-neck" x="-11.7" y="4.1" width="20.7" height="25.6" />
+          <use href="#sport-side-head" x="-11" y="-12" width="22" height="23.9" />
+        </g>
         <circle class="ex-synergist" cx="134" cy="92" r="6.8" />
 
         {/* TARGET GLOWING MUSCLE: Mid Pectoralis Major */}
@@ -569,19 +525,13 @@ const { id } = Astro.props;
         {/* Exact 2-Link IK Lifter Arm (S=(134,92), L1=44, L2=44, 0.00px Handle Lock) */}
         <g transform="translate(134 92)">
           <g class="scp-side-upper">
-            <path
-              class="ex-body"
-              d="M-4 -6C11 -7 31 -5 45 -4C48 -2 48 2 45 4C31 5 11 7 -4 6C-7 3 -7 -3 -4 -6Z"
-            />
+            <use href="#sport-upper" x="0" y="-6.8" width="44" height="13.6" />
             <circle class="ex-joint" cx="0" cy="0" r="2.6" />
             <g transform="translate(44 0)">
               <g class="scp-side-fore">
-                <path
-                  class="ex-body"
-                  d="M-3 -4.5C11 -5 31 -3.5 43 -2.8C45 -1 45 1 43 2.8C31 3.5 11 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                />
+                <use href="#sport-forearm" x="0" y="-5" width="43" height="10" />
                 <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                <circle class="ex-body" cx="44" cy="0" r="4.8" />
+                <use href="#sport-grip" x="38.8" y="-5.4" width="10.4" height="10.8" />
               </g>
             </g>
           </g>
@@ -645,13 +595,10 @@ const { id } = Astro.props;
         <text class="ex-svg-tag" x="302" y="72" text-anchor="middle">45°–60°</text>
 
         {/* Seated Lifter Overhead (Compact Seated Knees Leave Forward Pressing Zone Wide Open) */}
-        <path class="ex-body" d="M154 98H206L205 124H155Z" />
-        <rect class="ex-body" x="155" y="114" width="16" height="18" rx="6" />
-        <rect class="ex-body" x="189" y="114" width="16" height="18" rx="6" />
-        <path
-          class="ex-body"
-          d="M150 62C160 57 200 57 210 62C215 70 214 88 206 100H154C146 88 145 70 150 62Z"
-        />
+        <use href="#sport-front-shorts" x="154" y="95" width="52" height="30" />
+        <use href="#sport-thigh" x="-8" y="0" width="16" height="18" transform="translate(163 114) rotate(0)" />
+        <use href="#sport-thigh" x="-8" y="0" width="16" height="18" transform="translate(197 114) rotate(0)" />
+        <use href="#sport-front" x="146.9" y="58.3" width="66.1" height="41.8" />
 
         {/* TARGET GLOWING MUSCLES: Bilateral Mid Pectoralis Major */}
         <g class="bp-muscle-glow">
@@ -684,7 +631,7 @@ const { id } = Astro.props;
         <circle class="ex-flash-ring bp-flash-ring" cx="195" cy="83" r="12" />
 
         {/* Head Above Backrest */}
-        <circle class="ex-body" cx="180" cy="56" r="11.5" />
+        <use href="#sport-crown" x="168.5" y="44.5" width="23" height="23" />
 
         {/* Twin Horizontal Converging Machine Handles Gliding Along Arc (0.00px Locked to Hands) */}
         <g transform="translate(254 92)">
@@ -708,20 +655,13 @@ const { id } = Astro.props;
         {/* Exact Mirrored Pure-Rigid 2-Link IK Lifter Arms (S_R=(206,68), L1=42, L2=42, 145deg Peak Extension) */}
         <g transform="translate(206 68)">
           <g class="scp-top-upper">
-            <path
-              class="ex-body"
-              d="M-4 -5.5C10 -6.5 30 -5 43 -4C46 -2 46 2 43 4C30 5 10 6.5 -4 5.5C-7 3 -7 -3 -4 -5.5Z"
-            />
+            <use href="#sport-upper" x="0" y="-6.5" width="42" height="13" />
             <circle class="ex-joint" cx="0" cy="0" r="2.5" />
             <g transform="translate(42 0)">
               <g class="scp-top-fore">
-                <path
-                  class="ex-body"
-                  d="M-3 -4.5C10 -5 30 -3.5 41 -2.8C43 -1 43 1 41 2.8C30 3.5 10 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                />
+                <use href="#sport-forearm" x="0" y="-5" width="41" height="10" />
                 <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                <circle class="ex-body" cx="42" cy="0" r="4.8" />
-                <circle class="ex-joint" cx="42" cy="0" r="1.7" />
+                <use href="#sport-grip" x="36.8" y="-5.4" width="10.4" height="10.8" />
               </g>
             </g>
           </g>
@@ -730,20 +670,13 @@ const { id } = Astro.props;
         <g transform="translate(360 0) scale(-1 1)">
           <g transform="translate(206 68)">
             <g class="scp-top-upper">
-              <path
-                class="ex-body"
-                d="M-4 -5.5C10 -6.5 30 -5 43 -4C46 -2 46 2 43 4C30 5 10 6.5 -4 5.5C-7 3 -7 -3 -4 -5.5Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.5" width="42" height="13" />
               <circle class="ex-joint" cx="0" cy="0" r="2.5" />
               <g transform="translate(42 0)">
                 <g class="scp-top-fore">
-                  <path
-                    class="ex-body"
-                    d="M-3 -4.5C10 -5 30 -3.5 41 -2.8C43 -1 43 1 41 2.8C30 3.5 10 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                  />
+                  <use href="#sport-forearm" x="0" y="-5" width="41" height="10" />
                   <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                  <circle class="ex-body" cx="42" cy="0" r="4.8" />
-                  <circle class="ex-joint" cx="42" cy="0" r="1.7" />
+                  <use href="#sport-grip" x="36.8" y="-5.4" width="10.4" height="10.8" />
                 </g>
               </g>
             </g>
@@ -794,11 +727,11 @@ const { id } = Astro.props;
         <text class="ex-svg-tag" x="180" y="24" text-anchor="middle">DUAL GRIP · CONVERGE</text>
 
         {/* Seated Lifter Facing Straight Forward */}
-        <path class="ex-body" d="M155 124H205L212 140H148Z" />
-        <path class="ex-body" d="M140 138C136 154 134 170 136 188H152C154 172 156 156 158 140Z" />
-        <path class="ex-body" d="M220 138C224 154 226 170 224 188H208C206 172 204 156 202 140Z" />
-        <path class="ex-body" d="M132 188H152V196H130C130 191 131 188 132 188Z" />
-        <path class="ex-body" d="M208 188H228C229 188 230 191 230 196H208Z" />
+        <use href="#sport-front-shorts" x="148" y="121" width="64" height="20" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="50.6" transform="translate(150.5 138) rotate(8.8)" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="50.6" transform="translate(209.5 138) rotate(-8.8)" />
+        <use href="#sport-front-shoe" x="130" y="186" width="22" height="10" />
+        <use href="#sport-front-shoe" x="208" y="186" width="22" height="10" />
 
         {/* Prominent Foreground Central T-Shaped Silver Foot-Assist Pedal (Matches Photo 1) */}
         <rect class="ex-equip-frame" x="176" y="176" width="8" height="24" rx="2" />
@@ -808,12 +741,11 @@ const { id } = Astro.props;
         <text class="ex-svg-tag" x="180" y="213" text-anchor="middle">PEDAL</text>
 
         {/* Broad Athletic Upright Torso, Neck & Head */}
-        <path
-          class="ex-body"
-          d="M150 70C160 63 200 63 210 70C215 82 212 106 204 126H156C148 106 145 82 150 70Z"
-        />
-        <rect class="ex-body" x="174" y="56" width="12" height="10" rx="3" />
-        <circle class="ex-body" cx="180" cy="46" r="11.5" />
+        <use href="#sport-front" x="147.6" y="64.8" width="64.9" height="61.3" />
+        <g transform="translate(180 46) rotate(0)">
+          <use href="#sport-front-neck" x="-10.1" y="4.1" width="18" height="25.6" />
+          <use href="#sport-front-head" x="-9.6" y="-12" width="19.1" height="23.9" />
+        </g>
 
         {/* TARGET GLOWING MUSCLES: Bilateral Mid Pectoralis Major (100% Clear Above Fists) */}
         <g class="bp-muscle-glow">
@@ -860,24 +792,17 @@ const { id } = Astro.props;
           {/* Upper Arm (S_R=(208,70) -> E(u), Full-Proportion Wide Start -> Clean Forward Press) */}
           <g transform="translate(208 70)">
             <g class="scp-front-upper">
-              <path
-                class="ex-body"
-                d="M-3 -6C12 -7 40 -5.5 55 -4.2C57 -2 57 2 55 4.2C40 5.5 12 7 -3 6C-5 3 -5 -3 -3 -6Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.8" width="54" height="13.7" />
             </g>
           </g>
           <circle class="ex-joint" cx="208" cy="70" r="2.5" />
 
           {/* Round Elbow Joint & Forearm Sweeping Forward-Inward to Horizontal Grip */}
           <g class="scp-front-elbow">
-            <circle class="ex-body" cx="0" cy="0" r="5" />
-            <circle class="ex-joint" cx="0" cy="0" r="2.2" />
+            <use href="#sport-elbow" x="-5" y="-5" width="10" height="10" />
           </g>
           <g class="scp-front-fore">
-            <path
-              class="ex-body"
-              d="M-2 -4.8C5 -5.4 15 -4.4 21 -3.4C23 -1.5 23 1.5 21 3.4C15 4.4 5 5.4 -2 4.8C-4 2.2 -4 -2.2 -2 -4.8Z"
-            />
+            <use href="#sport-forearm" x="0" y="-5.2" width="21" height="10.4" />
           </g>
 
           {/* Iconic Photo 1 Wide Dual Horizontal Black Grips (Curved Upper + Straight Lower) */}
@@ -889,8 +814,7 @@ const { id } = Astro.props;
 
           {/* Gripping Fist Locked 0.00px on Horizontal Handle + Realistic 3D Forward Depth Scale */}
           <g class="scp-front-hand">
-            <circle class="ex-body" cx="0" cy="0" r="5.2" />
-            <circle class="ex-joint" cx="0" cy="0" r="1.9" />
+            <use href="#sport-grip" x="-5.6" y="-5.8" width="11.2" height="11.6" />
           </g>
         </g>
 
@@ -906,22 +830,15 @@ const { id } = Astro.props;
           </g>
           <g transform="translate(208 70)">
             <g class="scp-front-upper">
-              <path
-                class="ex-body"
-                d="M-3 -6C12 -7 40 -5.5 55 -4.2C57 -2 57 2 55 4.2C40 5.5 12 7 -3 6C-5 3 -5 -3 -3 -6Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.8" width="54" height="13.7" />
             </g>
           </g>
           <circle class="ex-joint" cx="208" cy="70" r="2.5" />
           <g class="scp-front-elbow">
-            <circle class="ex-body" cx="0" cy="0" r="5" />
-            <circle class="ex-joint" cx="0" cy="0" r="2.2" />
+            <use href="#sport-elbow" x="-5" y="-5" width="10" height="10" />
           </g>
           <g class="scp-front-fore">
-            <path
-              class="ex-body"
-              d="M-2 -4.8C5 -5.4 15 -4.4 21 -3.4C23 -1.5 23 1.5 21 3.4C15 4.4 5 5.4 -2 4.8C-4 2.2 -4 -2.2 -2 -4.8Z"
-            />
+            <use href="#sport-forearm" x="0" y="-5.2" width="21" height="10.4" />
           </g>
           <g class="scp-front-grip">
             <path class="ex-bar-shaft" d="M0 0Q0 -7 -8 -7H-52M-2 0H-52" />
@@ -929,8 +846,7 @@ const { id } = Astro.props;
             <circle class="ex-joint" cx="0" cy="0" r="1.8" />
           </g>
           <g class="scp-front-hand">
-            <circle class="ex-body" cx="0" cy="0" r="5.2" />
-            <circle class="ex-joint" cx="0" cy="0" r="1.9" />
+            <use href="#sport-grip" x="-5.6" y="-5.8" width="11.2" height="11.6" />
           </g>
         </g>
       </svg>
@@ -984,19 +900,18 @@ const { id } = Astro.props;
         <text class="ex-svg-tag" x="180" y="21" text-anchor="middle">CONVERGE · FLAT PRESS</text>
 
         {/* Seated Athlete Facing Forward, Wide Athletic Stance on Front Footplate */}
-        <path class="ex-body" d="M154 124H206L216 140H144Z" />
-        <path class="ex-body" d="M138 138C130 152 128 168 132 186H148C148 172 150 154 156 140Z" />
-        <path class="ex-body" d="M222 138C230 152 232 168 228 186H212C212 172 210 154 204 140Z" />
-        <path class="ex-body" d="M128 186H150V195H125C125 190 126 186 128 186Z" />
-        <path class="ex-body" d="M210 186H232C234 186 235 190 235 195H210Z" />
+        <use href="#sport-front-shorts" x="144" y="121" width="72" height="20" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="49.2" transform="translate(148.5 138) rotate(12.9)" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="49.2" transform="translate(211.5 138) rotate(-12.9)" />
+        <use href="#sport-front-shoe" x="125" y="184" width="25" height="11" />
+        <use href="#sport-front-shoe" x="210" y="184" width="25" height="11" />
 
         {/* Broad Athletic Torso, Neck & Head */}
-        <path
-          class="ex-body"
-          d="M150 70C160 63 200 63 210 70C215 82 212 106 204 126H156C148 106 145 82 150 70Z"
-        />
-        <rect class="ex-body" x="174" y="56" width="12" height="10" rx="3" />
-        <circle class="ex-body" cx="180" cy="46" r="11.5" />
+        <use href="#sport-front" x="147.6" y="64.8" width="64.9" height="61.3" />
+        <g transform="translate(180 46) rotate(0)">
+          <use href="#sport-front-neck" x="-10.1" y="4.1" width="18" height="25.6" />
+          <use href="#sport-front-head" x="-9.6" y="-12" width="19.1" height="23.9" />
+        </g>
 
         {/* TARGET GLOWING MUSCLES: Bilateral Mid Pectoralis Major (100% Clear Above Fists) */}
         <g class="bp-muscle-glow">
@@ -1049,23 +964,16 @@ const { id } = Astro.props;
           {/* Full-Proportion Upper Arm, Round Elbow & Forearm Matching Real Action Photo */}
           <g transform="translate(208 70)">
             <g class="scp-front-upper">
-              <path
-                class="ex-body"
-                d="M-3 -6C12 -7 40 -5.5 55 -4.2C57 -2 57 2 55 4.2C40 5.5 12 7 -3 6C-5 3 -5 -3 -3 -6Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.8" width="54" height="13.7" />
             </g>
           </g>
           <circle class="ex-joint" cx="208" cy="70" r="2.5" />
 
           <g class="scp-front-elbow">
-            <circle class="ex-body" cx="0" cy="0" r="5" />
-            <circle class="ex-joint" cx="0" cy="0" r="2.2" />
+            <use href="#sport-elbow" x="-5" y="-5" width="10" height="10" />
           </g>
           <g class="scp-front-fore">
-            <path
-              class="ex-body"
-              d="M-2 -4.8C5 -5.4 15 -4.4 21 -3.4C23 -1.5 23 1.5 21 3.4C15 4.4 5 5.4 -2 4.8C-4 2.2 -4 -2.2 -2 -4.8Z"
-            />
+            <use href="#sport-forearm" x="0" y="-5.2" width="21" height="10.4" />
           </g>
 
           {/* Long Curved Horizontal Chrome Handle + Signature Red Endcap */}
@@ -1077,8 +985,7 @@ const { id } = Astro.props;
 
           {/* Gripping Fist Locked 0.00px Just Outside Red Endcap + 3D Forward Scale */}
           <g class="scp-front-hand">
-            <circle class="ex-body" cx="0" cy="0" r="5.2" />
-            <circle class="ex-joint" cx="0" cy="0" r="1.9" />
+            <use href="#sport-grip" x="-5.6" y="-5.8" width="11.2" height="11.6" />
           </g>
         </g>
 
@@ -1098,22 +1005,15 @@ const { id } = Astro.props;
           </g>
           <g transform="translate(208 70)">
             <g class="scp-front-upper">
-              <path
-                class="ex-body"
-                d="M-3 -6C12 -7 40 -5.5 55 -4.2C57 -2 57 2 55 4.2C40 5.5 12 7 -3 6C-5 3 -5 -3 -3 -6Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.8" width="54" height="13.7" />
             </g>
           </g>
           <circle class="ex-joint" cx="208" cy="70" r="2.5" />
           <g class="scp-front-elbow">
-            <circle class="ex-body" cx="0" cy="0" r="5" />
-            <circle class="ex-joint" cx="0" cy="0" r="2.2" />
+            <use href="#sport-elbow" x="-5" y="-5" width="10" height="10" />
           </g>
           <g class="scp-front-fore">
-            <path
-              class="ex-body"
-              d="M-2 -4.8C5 -5.4 15 -4.4 21 -3.4C23 -1.5 23 1.5 21 3.4C15 4.4 5 5.4 -2 4.8C-4 2.2 -4 -2.2 -2 -4.8Z"
-            />
+            <use href="#sport-forearm" x="0" y="-5.2" width="21" height="10.4" />
           </g>
           <g class="scp-front-grip">
             <path class="ex-bar-shaft" d="M0 5Q0 0 -6 0H-54" />
@@ -1121,8 +1021,7 @@ const { id } = Astro.props;
             <circle class="ex-equip-frame" cx="0" cy="0" r="4" />
           </g>
           <g class="scp-front-hand">
-            <circle class="ex-body" cx="0" cy="0" r="5.2" />
-            <circle class="ex-joint" cx="0" cy="0" r="1.9" />
+            <use href="#sport-grip" x="-5.6" y="-5.8" width="11.2" height="11.6" />
           </g>
         </g>
       </svg>
@@ -1180,22 +1079,16 @@ const { id } = Astro.props;
         </g>
 
         {/* Slightly Reclined Seated Lifter Pressing Horizontally Forward */}
-        <path
-          class="ex-body"
-          d="M126 138C148 137 172 140 192 146C197 148 196 156 188 157C168 156 144 152 124 148Z"
-        />
-        <path
-          class="ex-body"
-          d="M194 148C199 162 204 176 208 188L198 189C193 176 188 164 185 154Z"
-        />
-        <path class="ex-body" d="M198 188H212L223 191C225 192 226 194 225 196H197Z" />
+        <use href="#sport-thigh" x="-8.1" y="0" width="16.2" height="52.74" transform="translate(136.8 145.9) rotate(-87.72)" />
+        <use href="#sport-seated-shorts" x="-15.3" y="-9.1" width="34" height="18.2" transform="translate(136.8 145.9) rotate(0)" />
+        <use href="#sport-shin" x="-6" y="0" width="12" height="43.3" transform="translate(189.5 148) rotate(-18.9)" />
+        <use href="#sport-side-shoe" x="-14.2" y="-5.5" width="28.4" height="11" transform="translate(211.2 190.5) rotate(0)" />
 
-        <path
-          class="ex-body"
-          d="M108 78C120 75 138 82 146 95C151 107 148 128 145 148H120C114 126 109 102 108 78Z"
-        />
-        <path class="ex-body" d="M111 66L121 67L123 78L113 78Z" />
-        <circle class="ex-body" cx="116" cy="57" r="11.5" />
+        <use href="#sport-side" x="-16" y="0" width="32" height="73.8" transform="translate(124 76) rotate(-12.5)" />
+        <g transform="translate(116 57) rotate(0)">
+          <use href="#sport-side-neck" x="-11.7" y="4.1" width="20.7" height="25.6" />
+          <use href="#sport-side-head" x="-11" y="-12" width="22" height="23.9" />
+        </g>
         <circle class="ex-synergist" cx="126" cy="90" r="6.8" />
 
         {/* TARGET GLOWING MUSCLE: Mid Pectoralis Major */}
@@ -1220,19 +1113,13 @@ const { id } = Astro.props;
         {/* Exact Pure-Rigid 2-Link IK Lifter Arm (S=(126,90), L1=46, L2=46, 0.00px Handle Lock) */}
         <g transform="translate(126 90)">
           <g class="dcp-side-upper">
-            <path
-              class="ex-body"
-              d="M-4 -6C11 -7 33 -5 47 -4C50 -2 50 2 47 4C33 5 11 7 -4 6C-7 3 -7 -3 -4 -6Z"
-            />
+            <use href="#sport-upper" x="0" y="-6.8" width="46" height="13.6" />
             <circle class="ex-joint" cx="0" cy="0" r="2.6" />
             <g transform="translate(46 0)">
               <g class="dcp-side-fore">
-                <path
-                  class="ex-body"
-                  d="M-3 -4.5C11 -5 33 -3.5 45 -2.8C47 -1 47 1 45 2.8C33 3.5 11 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                />
+                <use href="#sport-forearm" x="0" y="-5" width="45" height="10" />
                 <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                <circle class="ex-body" cx="46" cy="0" r="4.8" />
+                <use href="#sport-grip" x="40.8" y="-5.4" width="10.4" height="10.8" />
               </g>
             </g>
           </g>
@@ -1287,13 +1174,10 @@ const { id } = Astro.props;
         <text class="ex-svg-tag" x="180" y="21" text-anchor="middle">CONVERGE ↓</text>
 
         {/* Seated Lifter Overhead (Compact Knees Leave Forward Pressing Space Clean) */}
-        <path class="ex-body" d="M154 98H206L205 124H155Z" />
-        <rect class="ex-body" x="155" y="114" width="16" height="18" rx="6" />
-        <rect class="ex-body" x="189" y="114" width="16" height="18" rx="6" />
-        <path
-          class="ex-body"
-          d="M150 62C160 57 200 57 210 62C215 70 214 88 206 100H154C146 88 145 70 150 62Z"
-        />
+        <use href="#sport-front-shorts" x="154" y="95" width="52" height="30" />
+        <use href="#sport-thigh" x="-8" y="0" width="16" height="18" transform="translate(163 114) rotate(0)" />
+        <use href="#sport-thigh" x="-8" y="0" width="16" height="18" transform="translate(197 114) rotate(0)" />
+        <use href="#sport-front" x="146.9" y="58.3" width="66.1" height="41.8" />
 
         {/* TARGET GLOWING MUSCLES: Bilateral Mid Pectoralis Major */}
         <g class="bp-muscle-glow">
@@ -1324,7 +1208,7 @@ const { id } = Astro.props;
         </g>
         <circle class="ex-flash-ring bp-flash-ring" cx="165" cy="83" r="12" />
         <circle class="ex-flash-ring bp-flash-ring" cx="195" cy="83" r="12" />
-        <circle class="ex-body" cx="180" cy="56" r="11.5" />
+        <use href="#sport-crown" x="168.5" y="44.5" width="23" height="23" />
 
         {/* Twin Horizontal Chrome Grips + Red Endcaps + Outer Side Bumper Plates Gliding Along Arc */}
         <g transform="translate(254 92)">
@@ -1354,20 +1238,13 @@ const { id } = Astro.props;
         {/* Exact Mirrored Pure-Rigid 2-Link IK Lifter Arms (S_R=(206,68), L1=42, L2=42, 0.00px Lock) */}
         <g transform="translate(206 68)">
           <g class="scp-top-upper">
-            <path
-              class="ex-body"
-              d="M-4 -5.5C10 -6.5 30 -5 43 -4C46 -2 46 2 43 4C30 5 10 6.5 -4 5.5C-7 3 -7 -3 -4 -5.5Z"
-            />
+            <use href="#sport-upper" x="0" y="-6.5" width="42" height="13" />
             <circle class="ex-joint" cx="0" cy="0" r="2.5" />
             <g transform="translate(42 0)">
               <g class="scp-top-fore">
-                <path
-                  class="ex-body"
-                  d="M-3 -4.5C10 -5 30 -3.5 41 -2.8C43 -1 43 1 41 2.8C30 3.5 10 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                />
+                <use href="#sport-forearm" x="0" y="-5" width="41" height="10" />
                 <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                <circle class="ex-body" cx="42" cy="0" r="4.8" />
-                <circle class="ex-joint" cx="42" cy="0" r="1.7" />
+                <use href="#sport-grip" x="36.8" y="-5.4" width="10.4" height="10.8" />
               </g>
             </g>
           </g>
@@ -1376,20 +1253,13 @@ const { id } = Astro.props;
         <g transform="translate(360 0) scale(-1 1)">
           <g transform="translate(206 68)">
             <g class="scp-top-upper">
-              <path
-                class="ex-body"
-                d="M-4 -5.5C10 -6.5 30 -5 43 -4C46 -2 46 2 43 4C30 5 10 6.5 -4 5.5C-7 3 -7 -3 -4 -5.5Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.5" width="42" height="13" />
               <circle class="ex-joint" cx="0" cy="0" r="2.5" />
               <g transform="translate(42 0)">
                 <g class="scp-top-fore">
-                  <path
-                    class="ex-body"
-                    d="M-3 -4.5C10 -5 30 -3.5 41 -2.8C43 -1 43 1 41 2.8C30 3.5 10 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                  />
+                  <use href="#sport-forearm" x="0" y="-5" width="41" height="10" />
                   <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                  <circle class="ex-body" cx="42" cy="0" r="4.8" />
-                  <circle class="ex-joint" cx="42" cy="0" r="1.7" />
+                  <use href="#sport-grip" x="36.8" y="-5.4" width="10.4" height="10.8" />
                 </g>
               </g>
             </g>
@@ -1445,22 +1315,16 @@ const { id } = Astro.props;
           <circle class="canvas-orbit" cx="138" cy="54" r="15.5" stroke-dasharray="4 4" />
         </g>
 
-        <path
-          class="ex-body"
-          d="M210 120C226 119 248 124 261 132C265 135 264 143 257 143C242 141 224 135 208 132Z"
-        />
-        <path
-          class="ex-body"
-          d="M261 134C265 149 262 172 259 187L249 187C250 170 250 149 251 137Z"
-        />
-        <path class="ex-body" d="M248 186H262L275 191C277 192 276 194 273 194H246Z" />
+        <use href="#sport-thigh" x="-7.6" y="0" width="15.1" height="40.54" transform="translate(218 127.4) rotate(-80.63)" />
+        <use href="#sport-shin" x="-6" y="0" width="12" height="53.2" transform="translate(258 134) rotate(4.3)" />
+        <use href="#sport-side-shoe" x="-15" y="-5.5" width="30" height="11" transform="translate(261 188.5) rotate(0)" />
 
-        <circle class="ex-body" cx="96" cy="119" r="12.5" />
-        <path class="ex-body" d="M107 123L116 122V132H105Z" />
-        <path
-          class="ex-body"
-          d="M114 132C116 116 124 103 144 102C160 101 168 111 182 115C195 118 208 115 218 122C222 125 222 132 214 132L188 132C176 127 166 127 154 132Z"
-        />
+        <g transform="translate(96 119) rotate(-90)">
+          <use href="#sport-side-neck" x="-12.2" y="4.3" width="21.6" height="25" />
+          <use href="#sport-side-head" x="-11.5" y="-12.5" width="23" height="25" />
+        </g>
+        <use href="#sport-side" x="-15" y="0" width="30" height="97.1" transform="translate(115 117) rotate(-87)" />
+        <use href="#sport-seated-shorts" x="-13.5" y="-10.5" width="30" height="21" transform="translate(208 123) rotate(0)" />
         <path class="ex-cue-guide" d="M155 130Q171 124 187 130" />
         <text class="ex-svg-tag" x="171" y="156" text-anchor="middle">ARCH</text>
         <text class="ex-svg-tag" x="266" y="176" text-anchor="start">DRIVE</text>
@@ -1487,19 +1351,13 @@ const { id } = Astro.props;
 
         <g transform="translate(124 118)">
           <g class="bp-upper">
-            <path
-              class="ex-body"
-              d="M-4 -6C8 -7 24 -5 34 -4C37 -2 37 2 34 4C24 5 8 7 -4 6C-7 3 -7 -3 -4 -6Z"
-            />
+            <use href="#sport-upper" x="0" y="-6.8" width="33" height="13.6" />
             <circle class="ex-joint" cx="0" cy="0" r="2.6" />
             <g transform="translate(33 0)">
               <g class="bp-fore">
-                <path
-                  class="ex-body"
-                  d="M-3 -4.5C9 -5 24 -3.5 32 -2.8C34 -1 34 1 32 2.8C24 3.5 9 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                />
+                <use href="#sport-forearm" x="0" y="-5" width="32" height="10" />
                 <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                <circle class="ex-body" cx="33" cy="0" r="4.8" />
+                <use href="#sport-grip" x="27.8" y="-5.4" width="10.4" height="10.8" />
               </g>
             </g>
           </g>
@@ -1553,18 +1411,17 @@ const { id } = Astro.props;
         <path class="ex-cue-guide" d="M148 100A24 24 0 0 1 131 93" />
         <text class="ex-svg-tag" x="108" y="122" text-anchor="end">45°–60°</text>
 
-        <path class="ex-body" d="M150 184L139 201L152 204L162 187Z" />
-        <path class="ex-body" d="M210 184L221 201L208 204L198 187Z" />
-        <path class="ex-body" d="M156 150C152 164 148 176 149 187H165C169 175 172 164 175 152Z" />
-        <path class="ex-body" d="M204 150C208 164 212 176 211 187H195C191 175 188 164 185 152Z" />
-        <path class="ex-body" d="M156 124H204L206 153H154Z" />
-        <path
-          class="ex-body"
-          d="M152 67C162 62 198 62 208 67C216 74 215 94 205 112L202 126H158L155 112C145 94 144 74 152 67Z"
-        />
+        <use href="#sport-front-shoe" x="139" y="182" width="23" height="22" />
+        <use href="#sport-front-shoe" x="198" y="182" width="23" height="22" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="38.6" transform="translate(167.5 150) rotate(16.8)" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="38.6" transform="translate(192.5 150) rotate(-16.8)" />
+        <use href="#sport-front-shorts" x="154" y="121" width="52" height="33" />
+        <use href="#sport-front" x="146.7" y="63.3" width="66.7" height="62.8" />
         <line class="ex-spine" x1="180" y1="70" x2="180" y2="122" />
-        <rect class="ex-body" x="174" y="55" width="12" height="10" rx="3" />
-        <circle class="ex-body" cx="180" cy="44" r="12.5" />
+        <g transform="translate(180 44) rotate(0)">
+          <use href="#sport-front-neck" x="-11" y="4.4" width="19.6" height="27.8" />
+          <use href="#sport-front-head" x="-10.4" y="-13" width="20.8" height="26" />
+        </g>
         <circle class="ex-synergist" cx="149" cy="76" r="7.5" />
         <circle class="ex-synergist" cx="211" cy="76" r="7.5" />
 
@@ -1604,19 +1461,13 @@ const { id } = Astro.props;
         <g>
           <g transform="translate(212 76)">
             <g class="bp-top-upper">
-              <path
-                class="ex-body"
-                d="M-2 -5.5C10 -6 26 -5 36 -4.5C38 -2 38 2 36 4.5C26 5 10 6 -2 5.5C-4 2.5 -4 -2.5 -2 -5.5Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.5" width="36" height="13" />
             </g>
             <circle class="ex-joint" cx="0" cy="0" r="2.6" />
           </g>
           <g class="bp-top-elbow">
             <g class="bp-top-fore">
-              <path
-                class="ex-body"
-                d="M-2 -4.5C8 -4.8 18 -3.8 24 -3.2C26 -1.5 26 1.5 24 3.2C18 3.8 8 4.8 -2 4.5C-4 2 -4 -2 -2 -4.5Z"
-              />
+              <use href="#sport-forearm" x="0" y="-5" width="24" height="10" />
             </g>
             <circle class="ex-joint" cx="0" cy="0" r="2.4" />
           </g>
@@ -1625,19 +1476,13 @@ const { id } = Astro.props;
         <g transform="translate(360 0) scale(-1 1)">
           <g transform="translate(212 76)">
             <g class="bp-top-upper">
-              <path
-                class="ex-body"
-                d="M-2 -5.5C10 -6 26 -5 36 -4.5C38 -2 38 2 36 4.5C26 5 10 6 -2 5.5C-4 2.5 -4 -2.5 -2 -5.5Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.5" width="36" height="13" />
             </g>
             <circle class="ex-joint" cx="0" cy="0" r="2.6" />
           </g>
           <g class="bp-top-elbow">
             <g class="bp-top-fore">
-              <path
-                class="ex-body"
-                d="M-2 -4.5C8 -4.8 18 -3.8 24 -3.2C26 -1.5 26 1.5 24 3.2C18 3.8 8 4.8 -2 4.5C-4 2 -4 -2 -2 -4.5Z"
-              />
+              <use href="#sport-forearm" x="0" y="-5" width="24" height="10" />
             </g>
             <circle class="ex-joint" cx="0" cy="0" r="2.4" />
           </g>
@@ -1649,10 +1494,8 @@ const { id } = Astro.props;
           <rect class="ex-plate" x="69" y="64" width="7" height="28" rx="2" />
           <rect class="ex-plate" x="293" y="59" width="11" height="38" rx="3" />
           <rect class="ex-plate" x="284" y="64" width="7" height="28" rx="2" />
-          <circle class="ex-body" cx="114" cy="78" r="5" />
-          <circle class="ex-joint" cx="114" cy="78" r="1.8" />
-          <circle class="ex-body" cx="246" cy="78" r="5" />
-          <circle class="ex-joint" cx="246" cy="78" r="1.8" />
+          <use href="#sport-grip" x="108.6" y="72.4" width="10.8" height="11.2" />
+          <use href="#sport-grip" x="240.6" y="72.4" width="10.8" height="11.2" />
         </g>
       </svg>
 
@@ -1693,18 +1536,18 @@ const { id } = Astro.props;
         <text class="ex-svg-tag" x="107" y="150" text-anchor="end">90°</text>
 
         <path class="ex-equip-line" d="M98 72V194M262 72V194M98 176H262M88 194H108M252 194H272" opacity="0.7" />
+        <use href="#sport-thigh" x="-10" y="0" width="20" height="31.11" transform="translate(164 130) rotate(45)" />
+        <use href="#sport-thigh" x="-10" y="0" width="20" height="31.11" transform="translate(196 130) rotate(-45)" />
+        <use href="#sport-front-shorts" x="153" y="126" width="54" height="20" />
         <rect class="ex-equip-frame" x="150" y="138" width="60" height="12" rx="4" />
         <path class="ex-equip-line" d="M180 150V194M164 194H196" />
 
-        <path class="ex-body" d="M138 152L149 152L147 188L135 188Z" />
-        <path class="ex-body" d="M222 152L211 152L213 188L225 188Z" />
-        <path class="ex-body" d="M126 188H149V194H123C123 190 124 188 126 188Z" />
-        <path class="ex-body" d="M211 188H234C236 188 237 190 237 194H211Z" />
+        <use href="#sport-shin" x="-7" y="0" width="14" height="36" transform="translate(142 152) rotate(0)" />
+        <use href="#sport-shin" x="-7" y="0" width="14" height="36" transform="translate(218 152) rotate(0)" />
+        <use href="#sport-front-shoe" x="123" y="186" width="26" height="8" />
+        <use href="#sport-front-shoe" x="211" y="186" width="26" height="8" />
 
-        <path
-          class="ex-body"
-          d="M144 128C146 112 160 105 180 105C200 105 214 112 216 128L212 138H148Z"
-        />
+        <use href="#sport-front" x="144" y="105" width="72" height="33" />
 
         <g class="bp-muscle-glow">
           <path
@@ -1734,23 +1577,17 @@ const { id } = Astro.props;
         </g>
         <circle class="ex-flash-ring bp-flash-ring" cx="163" cy="116" r="11" />
         <circle class="ex-flash-ring bp-flash-ring" cx="197" cy="116" r="11" />
-        <circle class="ex-body" cx="180" cy="129" r="13" />
+        <use href="#sport-crown" x="167" y="116" width="26" height="26" />
 
         <g transform="translate(210 124)">
           <g class="bp-head-upper">
-            <path
-              class="ex-body"
-              d="M-4 -6C10 -7 30 -5 43 -4C46 -2 46 2 43 4C30 5 10 7 -4 6C-7 3 -7 -3 -4 -6Z"
-            />
+            <use href="#sport-upper" x="0" y="-6.8" width="42" height="13.6" />
             <circle class="ex-joint" cx="0" cy="0" r="2.6" />
             <g transform="translate(42 0)">
               <g class="bp-head-fore">
-                <path
-                  class="ex-body"
-                  d="M-3 -4.5C11 -5 30 -3.5 41 -2.8C43 -1 43 1 41 2.8C30 3.5 11 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                />
+                <use href="#sport-forearm" x="0" y="-5" width="41" height="10" />
                 <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                <circle class="ex-body" cx="42" cy="0" r="4.8" />
+                <use href="#sport-grip" x="36.8" y="-5.4" width="10.4" height="10.8" />
               </g>
             </g>
           </g>
@@ -1759,19 +1596,13 @@ const { id } = Astro.props;
         <g transform="translate(360 0) scale(-1 1)">
           <g transform="translate(210 124)">
             <g class="bp-head-upper">
-              <path
-                class="ex-body"
-                d="M-4 -6C10 -7 30 -5 43 -4C46 -2 46 2 43 4C30 5 10 7 -4 6C-7 3 -7 -3 -4 -6Z"
-              />
+              <use href="#sport-upper" x="0" y="-6.8" width="42" height="13.6" />
               <circle class="ex-joint" cx="0" cy="0" r="2.6" />
               <g transform="translate(42 0)">
                 <g class="bp-head-fore">
-                  <path
-                    class="ex-body"
-                    d="M-3 -4.5C11 -5 30 -3.5 41 -2.8C43 -1 43 1 41 2.8C30 3.5 11 5 -3 4.5C-5 2 -5 -2 -3 -4.5Z"
-                  />
+                  <use href="#sport-forearm" x="0" y="-5" width="41" height="10" />
                   <circle class="ex-joint" cx="0" cy="0" r="2.3" />
-                  <circle class="ex-body" cx="42" cy="0" r="4.8" />
+                  <use href="#sport-grip" x="36.8" y="-5.4" width="10.4" height="10.8" />
                 </g>
               </g>
             </g>

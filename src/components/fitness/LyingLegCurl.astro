@@ -53,14 +53,20 @@
     <path class="llc-handle" d="M266 126L278 152" />
 
     {/* Fixed Prone Trainee: Torso, Head, Arms Gripping Handles & Thighs */}
-    <circle class="llc-skin" cx="288" cy="106" r="11.5" />
-    <path class="llc-skin" d="M210 102Q242 94 276 106L274 118L210 108Z" />
-    <path class="llc-arm-outline" d="M266 108L274 134L276 148" />
-    <path class="llc-arm-fill" d="M266 108L274 134L276 148" />
-    <circle class="llc-skin" cx="276" cy="148" r="4.5" />
+    <g transform="translate(288 106) rotate(90)">
+      <use href="#sport-side-neck" x="-11.2" y="3.9" width="19.9" height="23" />
+      <use href="#sport-side-head" x="-10.6" y="-11.5" width="21.2" height="23" />
+    </g>
+    <use href="#sport-side" x="-10.5" y="0" width="21" height="66.3" transform="translate(275 109) rotate(95.2)" />
+    <use href="#sport-upper" x="0" y="-6" width="27.2" height="12" transform="translate(266 108) rotate(72.9)" />
+    <use href="#sport-forearm" x="0" y="-5" width="14.1" height="10" transform="translate(274 134) rotate(81.9)" />
+    <use href="#sport-elbow" x="270" y="130" width="8" height="8" />
+    <use href="#sport-pivot" x="264" y="106" width="4" height="4" />
+    <use href="#sport-grip" x="271.1" y="143" width="9.7" height="10.1" />
 
     {/* Thigh Resting Along Rear Angled Pad */}
-    <path class="llc-skin" d="M146 118L204 98Q218 100 214 112L152 130Q142 126 146 118Z" />
+    <use href="#sport-thigh" x="-10" y="0" width="20" height="62.36" transform="translate(208 105) rotate(74.18)" />
+    <use href="#sport-seated-shorts" x="-13.9" y="-9" width="31" height="18" transform="translate(207 105) rotate(-14) scale(-1 1)" />
     {/* Glowing Solid Coral-Orange Hamstrings Along Top/Back of Thigh */}
     <g class="llc-ham-glow">
       <path
@@ -82,9 +88,9 @@
       {/* Machine Lever Arm */}
       <path class="llc-frame-heavy" d="M148 122L96 144" />
       {/* Shin Extending Out From Knee */}
-      <path class="llc-skin" d="M146 114L96 136L102 148L152 128Z" />
+      <use href="#sport-shin" x="-7.5" y="0" width="15" height="54.2" transform="translate(148 122) rotate(68.2)" />
       {/* Foot */}
-      <path class="llc-skin" d="M98 134L86 144L90 154L104 146Z" />
+      <use href="#sport-side-shoe" x="-11" y="-6" width="22" height="12" transform="translate(95 144) rotate(-32) scale(-1 1)" />
       {/* Ankle Roller Pad Resting Above Achilles */}
       <circle class="llc-pad" cx="102" cy="128" r="8" />
       <circle class="ex-joint" cx="102" cy="128" r="2.2" />
@@ -138,24 +144,35 @@
     <path class="llc-frame" d="M116 202L126 128M244 202L234 128" opacity="0.65" />
     <rect class="llc-pad" x="132" y="114" width="96" height="16" rx="6" />
     {/* Upper Back & Head Extending Forward */}
-    <path class="llc-skin" d="M148 76Q180 66 212 76L208 114H152Z" />
-    <circle class="llc-skin" cx="180" cy="58" r="12" />
+    <use href="#sport-rear" x="148" y="71" width="64" height="43" />
+    <use href="#sport-front-shorts" x="150.5" y="107" width="59" height="19" />
+    <g transform="translate(180 58) rotate(0)">
+      <use href="#sport-rear-neck" x="-10.6" y="4.2" width="18.8" height="23.5" />
+      <use href="#sport-rear-head" x="-10" y="-12.5" width="20" height="25" />
+    </g>
     {/* Arms Gripping Front Side Handles */}
-    <path class="llc-arm-outline" d="M150 82L128 100L122 114" />
-    <path class="llc-arm-fill" d="M150 82L128 100L122 114" />
-    <path class="llc-arm-outline" d="M210 82L232 100L238 114" />
-    <path class="llc-arm-fill" d="M210 82L232 100L238 114" />
+    <use href="#sport-upper" x="0" y="-6" width="28.4" height="12" transform="translate(150 82) rotate(140.7)" />
+    <use href="#sport-forearm" x="0" y="-5" width="15.2" height="10" transform="translate(128 100) rotate(113.2)" />
+    <use href="#sport-elbow" x="124" y="96" width="8" height="8" />
+    <use href="#sport-pivot" x="148" y="80" width="4" height="4" />
+    <use href="#sport-grip" x="117" y="109" width="10" height="10" />
+    <use href="#sport-upper" x="0" y="-6" width="28.4" height="12" transform="translate(210 82) rotate(39.3)" />
+    <use href="#sport-forearm" x="0" y="-5" width="15.2" height="10" transform="translate(232 100) rotate(66.8)" />
+    <use href="#sport-elbow" x="228" y="96" width="8" height="8" />
+    <use href="#sport-pivot" x="208" y="80" width="4" height="4" />
+    <use href="#sport-grip" x="233" y="109" width="10" height="10" />
 
     {/* Bilateral Thighs & Glowing Coral-Orange Hamstrings */}
     {[-1, 1].map((sign) => (
       <g transform={`translate(180 0) scale(${sign} 1)`}>
-        <path class="llc-skin" d="M6 112H36L34 164H8Z" />
+        <use href="#sport-thigh" x="-9.5" y="0" width="19" height="27.51" transform="translate(26.5 112) rotate(19.09)" />
+        <use href="#sport-half-shorts" x="16" y="110" width="20.9" height="18" />
         <g class="llc-ham-glow">
           <path
             class="ex-muscle-core"
             fill="url(#llc-rear-grad)"
             filter="url(#llc-rear-glow)"
-            d="M10 116H32L30 156Q21 162 12 156Z"
+            d="M18 119Q24 115 32 118L24 135Q18 139 12 134Z"
           />
           <path class="ex-muscle-fiber" d="M21 120V154" />
         </g>
@@ -165,8 +182,12 @@
 
     {/* Rising Dual Shins + Wide Ankle Roller Bar */}
     <g class="llc-rear-curl">
-      <rect class="llc-skin" x="148" y="138" width="22" height="44" rx="9" />
-      <rect class="llc-skin" x="190" y="138" width="22" height="44" rx="9" />
+      <use href="#sport-shin" x="-7.5" y="0" width="15" height="44.6" transform="translate(162.5 138) rotate(9)" />
+      <use href="#sport-shin" x="-7.5" y="0" width="15" height="44.6" transform="translate(197.5 138) rotate(-9)" />
+    </g>
+    <g class="llc-roller">
+      <use href="#sport-front-shoe" x="146" y="177" width="19" height="12" />
+      <use href="#sport-front-shoe" x="195" y="177" width="19" height="12" />
       <rect class="llc-pad" x="128" y="160" width="104" height="14" rx="6" />
       <path class="llc-pad-shine" d="M136 164H224" />
     </g>
@@ -229,7 +250,7 @@
     <g class="llc-cue-shin">
       <path class="llc-frame-heavy" d="M174 114H106" />
       <path class="llc-skin" d="M174 100H102V126H174Z" />
-      <path class="llc-skin" d="M104 100H88V130H104Z" />
+      <use href="#sport-side-shoe" x="-15.5" y="-8" width="31" height="16" transform="translate(96 115) rotate(90)" />
       <circle class="llc-pad" cx="110" cy="96" r="10.5" />
       <circle class="ex-joint" cx="110" cy="96" r="3" />
     </g>
@@ -323,25 +344,13 @@
   }
 
   .llc-skin {
-    fill: var(--surface-elevated);
+    fill: var(--athlete-skin);
     stroke: var(--ex-body-stroke);
     stroke-width: 1.5;
     stroke-linejoin: round;
   }
 
-  .llc-arm-outline {
-    stroke: var(--ex-body-stroke);
-    stroke-width: 9.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
-  .llc-arm-fill {
-    stroke: var(--surface-elevated);
-    stroke-width: 6.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
   .llc-axis-line {
     stroke: var(--accent);
@@ -399,9 +408,10 @@
   }
 
   /* View 2 (Rear): Dual shins & roller bar compress cleanly up toward glutes */
+  .llc-roller { transform: translateY(calc(-34px * var(--t))); }
   .llc-rear-curl {
     transform-origin: 180px 138px;
-    transform: translateY(calc(-16px * var(--t))) scaleY(calc(1 - 0.52 * var(--t)));
+    transform: scaleY(calc(1 - 0.77 * var(--t)));
   }
 
   /* View 3 (Setup Cue): Rotate shin cleanly around knee bearing (174, 114) */

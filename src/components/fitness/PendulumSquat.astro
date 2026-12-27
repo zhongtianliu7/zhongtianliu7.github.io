@@ -39,7 +39,7 @@ const sides = [1, -1];
   <path class="ex-equip-frame" d="M82 154L176 178L172 190L78 166Z" />
 
   {/* Static Feet Braced Flat With Heels Grounded */}
-  <path class="ex-body" d="M106 150L138 158L135 167L102 159Z" />
+  <use href="#sport-side-shoe" x="-17" y="-6" width="34" height="12" transform="translate(148 164) rotate(15)" />
 
   {/* Sliding Sled + Front Pad + Shoulder Pads + Side-Mounted Plate + Facing Athlete */}
   <g class="hs-poster-sled">
@@ -49,15 +49,25 @@ const sides = [1, -1];
     <circle class="ex-plate" cx="222" cy="96" r="18" />
     <circle class="ex-joint" cx="222" cy="96" r="3" />
     {/* Athlete Torso Facing Right Into Pad, Hands Gripping Handles */}
-    <path class="ex-body" d="M144 68L176 76L160 120L128 110Z" />
-    <path class="ex-body" d="M166 78L192 64L198 72L172 86Z" />
-    <circle class="ex-body" cx="164" cy="50" r="10.5" />
+    <use href="#sport-side" x="-16" y="0" width="32" height="48.5" transform="translate(161 69) rotate(21.8)" />
+    <use href="#sport-seated-shorts" x="-13" y="-8.5" width="29" height="17" transform="translate(145 111) rotate(18)" />
+    <use href="#sport-arm" x="0" y="-6" width="30.4" height="12" transform="translate(168 82) rotate(-27.4)" />
+    <use href="#sport-grip" x="190" y="63" width="10" height="10" />
+    <g transform="translate(164 50) rotate(0)">
+      <use href="#sport-side-neck" x="-10.6" y="3.7" width="18.9" height="20.5" />
+      <use href="#sport-side-head" x="-10" y="-10.9" width="20.1" height="21.8" />
+    </g>
   </g>
 
   {/* Articulated Legs: Hip Sits Back Deeply -> Straightens Up Along Rail */}
-  <g class="hs-poster-legs">
-    <path class="ex-body hs-p-shin" d="M-6 0H6V44H-6Z" />
-    <path class="ex-body hs-p-thigh" d="M-8 0H8V44H-8Z" />
+  <g class="hs-poster-legs ath-leg-ik">
+    <g class="hs-p-shin">
+      <use href="#sport-shin" x="-7" y="0" width="14" height="44" transform="rotate(180 0 22)" />
+    </g>
+    <g class="hs-p-thigh">
+      <use href="#sport-thigh" x="-9" y="0" width="18" height="44" transform="rotate(180 0 22)" />
+      <use href="#sport-half-shorts" x="-9" y="28.2" width="18" height="15.8" />
+    </g>
     {/* Glowing Glutes & Hamstrings/Quads (Matches Poster Red Muscle Map!) */}
     <g class="hs-p-glute pms-muscle-glow">
       <circle class="ex-muscle-aura" filter="url(#hs-side-glow)" cx="0" cy="0" r="12" />
@@ -67,7 +77,9 @@ const sides = [1, -1];
       <rect class="ex-muscle-aura" filter="url(#hs-side-glow)" x="-6" y="8" width="12" height="24" rx="5" />
       <rect class="ex-muscle-core" fill="var(--ex-muscle-core-1)" x="-5" y="10" width="10" height="20" rx="4" />
     </g>
-    <circle class="ex-body hs-p-knee" cx="0" cy="0" r="5.5" />
+    <g class="hs-p-knee">
+      <use href="#sport-knee" x="-5.5" y="-5.5" width="11" height="11" />
+    </g>
     <circle class="ex-joint hs-p-knee" cx="0" cy="0" r="2.1" />
   </g>
 
@@ -110,17 +122,23 @@ const sides = [1, -1];
   <path class="ex-equip-frame" d="M92 170H268L254 192H106Z" opacity="0.58" />
 
   {/* Static Wide Feet (Toes Slightly Out) */}
-  <path class="ex-body" d="M132 172H158L162 184H126Z" />
-  <path class="ex-body" d="M202 172H228L234 184H198Z" />
+  <use href="#sport-rear-shoe" x="126" y="170" width="36" height="14" />
+  <use href="#sport-rear-shoe" x="198" y="170" width="36" height="14" />
 
   {/* Articulated Bilateral Legs Sitting Back & Knees Flaring Out Over Toes */}
   {
     sides.map((s) => (
       <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
         <g class="hs-bi-leg">
-          <path class="ex-body hs-bi-shin" d="M-6 0H6V40H-6Z" />
-          <path class="ex-body hs-bi-thigh" d="M-8 0H8V40H-8Z" />
-          <circle class="ex-body hs-bi-knee" cx="0" cy="0" r="6" />
+          <g class="hs-bi-shin">
+            <use href="#sport-shin" x="-7" y="0" width="14" height="40" transform="rotate(180 0 20)" />
+          </g>
+          <g class="hs-bi-thigh">
+            <use href="#sport-thigh" x="-9" y="0" width="18" height="40" transform="rotate(180 0 20)" />
+          </g>
+          <g class="hs-bi-knee">
+            <use href="#sport-knee" x="-6" y="-6" width="12" height="12" />
+          </g>
           <circle class="ex-joint hs-bi-knee" cx="0" cy="0" r="2.2" />
         </g>
       </g>
@@ -132,19 +150,22 @@ const sides = [1, -1];
     <path class="ex-bar-shaft" d="M72 92H288" />
     <rect class="ex-plate" x="80" y="72" width="12" height="40" rx="3" />
     <rect class="ex-plate" x="268" y="72" width="12" height="40" rx="3" />
-    <path class="ex-body" d="M148 112H212L216 132H144Z" />
+    <use href="#sport-front-shorts" x="144" y="109" width="72" height="24" />
     <g class="pms-muscle-glow">
       <circle class="ex-muscle-aura" filter="url(#hs-rear-glow)" cx="164" cy="124" r="12" />
       <circle class="ex-muscle-aura" filter="url(#hs-rear-glow)" cx="196" cy="124" r="12" />
       <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="164" cy="124" r="10" />
       <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="196" cy="124" r="10" />
     </g>
-    <path class="ex-body" d="M146 68C158 60 202 60 214 68L208 116H152Z" />
+    <use href="#sport-rear" x="146" y="62" width="68" height="54" />
     <line class="ex-spine" x1="180" y1="68" x2="180" y2="110" />
     {/* Dual Shoulder Pads Seen Framing Shoulders */}
     <rect class="ex-equip-frame" x="140" y="56" width="20" height="24" rx="5" />
     <rect class="ex-equip-frame" x="200" y="56" width="20" height="24" rx="5" />
-    <circle class="ex-body" cx="180" cy="50" r="11" />
+    <g transform="translate(180 50) rotate(0)">
+      <use href="#sport-rear-neck" x="-9.7" y="3.9" width="17.2" height="21.5" />
+      <use href="#sport-rear-head" x="-9.2" y="-11.4" width="18.3" height="22.9" />
+    </g>
   </g>
 
   <text class="ex-svg-tag" x="180" y="20" text-anchor="middle">FACE PAD · DEEP GLUTE STRETCH</text>
@@ -183,21 +204,31 @@ const sides = [1, -1];
     <path class="ex-equip-line" d="M168 186L238 28M188 192L258 34" stroke-width="3.2" opacity="0.55" />
     <path class="ex-equip-line" d="M242 192L254 88" stroke-width="2.6" opacity="0.42" />
     <path class="ex-equip-frame" d="M82 154L176 178L172 190L78 166Z" />
-    <path class="ex-body" d="M106 150L138 158L135 167L102 159Z" />
+    <use href="#sport-side-shoe" x="-17" y="-6" width="34" height="12" transform="translate(148 164) rotate(15)" />
 
     <g class="hs-poster-sled">
       <path class="ex-equip-frame" d="M180 68L198 76L176 128L158 120Z" />
       <rect class="ex-equip-frame" x="166" y="54" width="26" height="14" rx="5" transform="rotate(24 179 61)" />
       <circle class="ex-plate" cx="222" cy="96" r="18" />
       <circle class="ex-joint" cx="222" cy="96" r="3" />
-      <path class="ex-body" d="M144 68L176 76L160 120L128 110Z" />
-      <path class="ex-body" d="M166 78L192 64L198 72L172 86Z" />
-      <circle class="ex-body" cx="164" cy="50" r="10.5" />
+      <use href="#sport-side" x="-16" y="0" width="32" height="48.5" transform="translate(161 69) rotate(21.8)" />
+      <use href="#sport-seated-shorts" x="-13" y="-8.5" width="29" height="17" transform="translate(145 111) rotate(18)" />
+      <use href="#sport-arm" x="0" y="-6" width="30.4" height="12" transform="translate(168 82) rotate(-27.4)" />
+      <use href="#sport-grip" x="190" y="63" width="10" height="10" />
+      <g transform="translate(164 50) rotate(0)">
+        <use href="#sport-side-neck" x="-10.6" y="3.7" width="18.9" height="20.5" />
+        <use href="#sport-side-head" x="-10" y="-10.9" width="20.1" height="21.8" />
+      </g>
     </g>
 
-    <g class="hs-poster-legs">
-      <path class="ex-body hs-p-shin" d="M-6 0H6V44H-6Z" />
-      <path class="ex-body hs-p-thigh" d="M-8 0H8V44H-8Z" />
+    <g class="hs-poster-legs ath-leg-ik">
+      <g class="hs-p-shin">
+        <use href="#sport-shin" x="-7" y="0" width="14" height="44" transform="rotate(180 0 22)" />
+      </g>
+      <g class="hs-p-thigh">
+        <use href="#sport-thigh" x="-9" y="0" width="18" height="44" transform="rotate(180 0 22)" />
+        <use href="#sport-half-shorts" x="-9" y="28.2" width="18" height="15.8" />
+      </g>
       <g class="hs-p-glute pms-muscle-glow">
         <circle class="ex-muscle-aura" filter="url(#hs-front-glow)" cx="0" cy="0" r="12" />
         <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="0" cy="0" r="10" />
@@ -206,7 +237,9 @@ const sides = [1, -1];
         <rect class="ex-muscle-aura" filter="url(#hs-front-glow)" x="-6" y="8" width="12" height="24" rx="5" />
         <rect class="ex-muscle-core" fill="var(--ex-muscle-core-1)" x="-5" y="10" width="10" height="20" rx="4" />
       </g>
-      <circle class="ex-body hs-p-knee" cx="0" cy="0" r="5.5" />
+      <g class="hs-p-knee">
+        <use href="#sport-knee" x="-5.5" y="-5.5" width="11" height="11" />
+      </g>
       <circle class="ex-joint hs-p-knee" cx="0" cy="0" r="2.1" />
     </g>
   </g>
@@ -248,16 +281,16 @@ const sides = [1, -1];
 
   /* Views 1 & 3 (Left/Right Side Facing Machine — Matches Reference Poster!) */
   .hs-poster-sled {
-    transform: translate(calc(16px * var(--sq)), calc(-34px * var(--sq)));
+    transform: translate(calc(-6px + 22px * var(--sq)), calc(-6px - 28px * var(--sq)));
   }
 
   .hs-poster-legs {
-    --ax: 122;
-    --ay: 158;
-    --hx: calc(134 + 16 * var(--sq));
-    --hy: calc(114 - 34 * var(--sq));
-    --kx: calc(146 - 4 * var(--sq));
-    --ky: calc(132 - 14 * var(--sq));
+    --ax: 144;
+    --ay: 161;
+    --tibia: 41;
+    --femur: 43;
+    --hx: calc(128 + 22 * var(--sq));
+    --hy: calc(108 - 28 * var(--sq));
     --s1x: calc(var(--kx) - var(--ax));
     --s1y: calc(var(--ky) - var(--ay));
     --t1x: calc(var(--hx) - var(--kx));

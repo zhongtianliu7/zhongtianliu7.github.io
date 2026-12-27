@@ -83,8 +83,9 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
 
       {/* Seated Hips & Thighs Straddling Center Beam */}
       <path class="upp-skin" d="M150 156H210L224 188H198L180 172L162 188H136Z" />
-      <path class="upp-skin" d="M134 186L158 190L156 204H132Z" />
-      <path class="upp-skin" d="M202 190L226 186L228 204H204Z" />
+      <use href="#sport-front-shorts" x="147.5" y="150" width="65" height="22" />
+      <use href="#sport-front-shoe" x="132" y="184" width="26" height="20" />
+      <use href="#sport-front-shoe" x="202" y="184" width="26" height="20" />
 
       {/* Center Seat Beam + Dual Thick Black Thigh Roller Pads */}
       <rect class="upp-machine-dark" x="171" y="142" width="18" height="62" rx="6" />
@@ -94,11 +95,11 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
       <path class="upp-pad-shine" d="M198 174H230" />
 
       {/* Head & Torso (Braced Firmly Against Chest Pad) */}
-      <circle class="upp-skin" cx="180" cy="86" r="14" />
-      <path
-        class="upp-skin"
-        d="M154 106Q180 99 206 106L203 158Q180 162 157 158Z"
-      />
+      <g transform="translate(180 86) rotate(0)">
+        <use href="#sport-front-neck" x="-12.3" y="5" width="21.9" height="27.4" />
+        <use href="#sport-front-head" x="-11.6" y="-14.6" width="23.3" height="29.1" />
+      </g>
+      <use href="#sport-front" x="154" y="102.5" width="52" height="57.5" />
       {/* Resting side (viewer right) subtle shoulder contour */}
       <path class="upp-crease" d="M180 105V148" opacity="0.28" />
 
@@ -115,8 +116,11 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
       <circle class="ex-flash-ring upp-flash-ring" cx="158" cy="134" r="14" />
 
       {/* Resting Arm Bracing on Curved Side Support Handle (Viewer Right) */}
-      <path class="upp-arm-outline" d="M206 108L226 138L210 128" />
-      <path class="upp-arm-fill" d="M206 108L226 138L210 128" />
+      <use href="#sport-upper" x="0" y="-6" width="36.1" height="12" transform="translate(206 108) rotate(56.3)" />
+      <use href="#sport-forearm" x="0" y="-5" width="18.9" height="10" transform="translate(226 138) rotate(-148)" />
+      <use href="#sport-elbow" x="222" y="134" width="8" height="8" />
+      <use href="#sport-pivot" x="204" y="106" width="4" height="4" />
+      <use href="#sport-grip" x="205" y="123" width="10" height="10" />
       <circle class="ex-joint" cx="226" cy="138" r="2.1" />
 
       {/* Center Angled Chest Support Pad + Twin Curved Black Support Handles (In Front of Torso) */}
@@ -147,12 +151,12 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
       {/* Working-Side Arm (Exact 2-Link IK to Rotating Dial Handle!) */}
       <g class="upp-front-arm">
         <g class="upp-fr-upper">
-          <path class="upp-limb-bone" d="M0 -6.2H41A6.2 6.2 0 0 1 41 6.2H0A6.2 6.2 0 0 1 0 -6.2Z" />
+          <use href="#sport-upper" x="0" y="-6.7" width="41" height="13.4" />
         </g>
         <g class="upp-fr-fore">
-          <path class="upp-limb-bone" d="M0 -5.2H41A4.8 4.8 0 0 1 41 4.8H0A5.2 5.2 0 0 1 0 -5.2Z" />
+          <use href="#sport-forearm" x="0" y="-5.2" width="41" height="10.4" />
         </g>
-        <circle class="ex-joint upp-fr-elbow" cx="0" cy="0" r="2.3" />
+        <circle class="ex-joint upp-fr-elbow" cx="0" cy="0" r="1.7" />
       </g>
 
       {/* Working-Side Independent White Curved Overhead Boom + Signature Multi-Hole Indexing Dial */}
@@ -234,8 +238,13 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
     <circle class="ex-joint" cx="182" cy="154" r="2.6" />
 
     {/* Resting Far Arm Holding Curved Support Handle */}
-    <path class="upp-arm-outline" d="M210 112L178 126L156 116" opacity="0.48" />
-    <path class="upp-arm-fill" d="M210 112L178 126L156 116" opacity="0.48" />
+    <g opacity="0.48">
+      <use href="#sport-upper" x="0" y="-6" width="34.9" height="12" transform="translate(210 112) rotate(156.4)" />
+      <use href="#sport-forearm" x="0" y="-5" width="24.2" height="10" transform="translate(178 126) rotate(-155.6)" />
+      <use href="#sport-elbow" x="174" y="122" width="8" height="8" />
+      <use href="#sport-pivot" x="208" y="110" width="4" height="4" />
+      <use href="#sport-grip" x="151" y="111" width="10" height="10" />
+    </g>
 
     {/* Pull Arc Guide */}
     <path class="ex-cue-guide" d="M167 40.5A78 78 0 0 0 196.2 125.1" />
@@ -266,12 +275,13 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
     {/* Seated Trainee Facing Left Against Chest Pad */}
     <path class="upp-skin" d="M196 164L224 164L220 198H206L196 178Z" />
     <path class="upp-skin" d="M174 164H212L216 174H178L174 200H162L164 170Z" />
-    <path class="upp-skin" d="M160 198H176L177 204H152Q152 199 160 198Z" />
-    <circle class="upp-skin" cx="204" cy="86" r="13" />
-    <path
-      class="upp-skin"
-      d="M190 110Q206 100 226 110L224 164H198L192 140Z"
-    />
+    <use href="#sport-side-shoe" x="-12.5" y="-4.5" width="25" height="9" transform="translate(164.5 199.5) rotate(0) scale(-1 1)" />
+    <g transform="translate(204 86) rotate(0) scale(-1 1)">
+      <use href="#sport-side-neck" x="-13.2" y="4.6" width="23.4" height="25.4" />
+      <use href="#sport-side-head" x="-12.4" y="-13.5" width="24.9" height="27" />
+    </g>
+    <use href="#sport-side" x="-17" y="0" width="34" height="61.2" transform="translate(206 104) rotate(-4.7) scale(-1 1)" />
+    <use href="#sport-seated-shorts" x="-13.5" y="-10" width="30" height="20" transform="translate(211 165) rotate(0) scale(-1 1)" />
 
     {/* Glowing Unilateral Lat */}
     <g class="upp-lat-glow">
@@ -288,12 +298,12 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
     {/* Exact 2-Link IK Working Arm Locked to (167,40.5) Rotated by -70° around (242,62) */}
     <g class="upp-side-arm">
       <g class="upp-sd-upper">
-        <path class="upp-limb-bone" d="M0 -6.4H45A6.4 6.4 0 0 1 45 6.4H0A6.4 6.4 0 0 1 0 -6.4Z" />
+        <use href="#sport-upper" x="0" y="-6.9" width="45" height="13.8" />
       </g>
       <g class="upp-sd-fore">
-        <path class="upp-limb-bone" d="M0 -5.2H45A4.8 4.8 0 0 1 45 4.8H0A5.2 5.2 0 0 1 0 -5.2Z" />
+        <use href="#sport-forearm" x="0" y="-5.2" width="45" height="10.4" />
       </g>
-      <circle class="ex-joint upp-sd-elbow" cx="0" cy="0" r="2.3" />
+      <circle class="ex-joint upp-sd-elbow" cx="0" cy="0" r="1.7" />
       <g class="upp-sd-hand">
         <rect class="upp-skin" x="-6.5" y="-5.5" width="13" height="11" rx="4" />
         <path class="upp-crease" d="M-4 -2H4M-4 2H4" />
@@ -463,7 +473,7 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
   }
 
   .upp-skin {
-    fill: var(--surface-elevated);
+    fill: var(--athlete-skin);
     stroke: var(--ex-body-stroke);
     stroke-width: 1.5;
     stroke-linejoin: round;
@@ -475,19 +485,7 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
     stroke-width: 1.5;
   }
 
-  .upp-arm-outline {
-    stroke: var(--ex-body-stroke);
-    stroke-width: 11;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
-  .upp-arm-fill {
-    stroke: var(--surface-elevated);
-    stroke-width: 8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
   .upp-machine-dark {
     fill: var(--surface);

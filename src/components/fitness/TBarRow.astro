@@ -43,18 +43,15 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="246" y="84" text-anchor="start">ELBOWS OUT · TRAPS ↑</text>
 
   {/* Prone Athlete on 40 deg Chest Pad (Continuous Hip-Thigh-Knee-Foot Alignment) */}
-  <path class="ex-body" d="M88 168L99 170L101 173.5L78 179.3C76 178 77 174 80 172Z" />
-  <path class="ex-body" d="M102 140C106 136 113 138 114 144L98 172C94 175 88 173 88 168Z" />
-  <path
-    class="ex-body"
-    d="M124 102C120 112 111 126 102 138C99 143 108 150 114 146C123 135 131 126 136 118C134 111 129 105 124 102Z"
-  />
-  <path
-    class="ex-body"
-    d="M124 102C136 86 156 74 175 72C184 72 189 78 184 84L136 118C128 117 122 110 124 102Z"
-  />
-  <path class="ex-body" d="M178 72L188 66L194 75L183 80Z" />
-  <circle class="ex-body" cx="194" cy="62" r="11" />
+  <use href="#sport-side-shoe" x="-12" y="-7.1" width="24" height="14.3" transform="translate(89 172.2) rotate(0)" />
+  <use href="#sport-shin" x="-6.5" y="0" width="13" height="37.8" transform="translate(107.5 137.9) rotate(20.1)" />
+  <use href="#sport-thigh" x="-8.5" y="0" width="17" height="41.95" transform="translate(129.2 102) rotate(31.15)" />
+  <use href="#sport-half-shorts" x="121.7" y="100" width="15" height="18" />
+  <use href="#sport-side" x="-11.5" y="0" width="23" height="59.1" transform="translate(179 77) rotate(56)" />
+  <g transform="translate(194 62) rotate(39)">
+    <use href="#sport-side-neck" x="-11.2" y="3.9" width="19.9" height="23" />
+    <use href="#sport-side-head" x="-10.6" y="-11.5" width="21.2" height="23" />
+  </g>
 
   {/* TARGET GLOWING MUSCLE: Mid & Lower Trapezius + Rhomboids (Upper-Mid Back Strip) */}
   <g class="tb-muscle-glow">
@@ -89,21 +86,17 @@ const sides = [1, -1];
 
   {/* Exact Pure-CSS 2-Link IK Wide-Flared Rowing Arm (S=(176,86), L1=L2=40, 0.00px Handle Lock) */}
   <g class="tb-side-arm">
-    <path
-      class="ex-body tb-side-upper"
-      d="M-3 -5.5C10 -6.2 28 -5 40 -4.2C42.5 -2 42.5 2 40 4.2C28 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-    />
-    <path
-      class="ex-body tb-side-fore"
-      d="M-2.5 -4.4C10 -5 28 -3.6 39 -2.8C41 -1 41 1 39 2.8C28 3.6 10 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-    />
+    <g class="tb-side-upper">
+      <use href="#sport-upper" x="0" y="-6.5" width="40" height="13" />
+    </g>
+    <g class="tb-side-fore">
+      <use href="#sport-forearm" x="0" y="-5" width="39" height="10" />
+    </g>
     <g class="tb-side-elbow">
-      <circle class="ex-body" cx="0" cy="0" r="4.5" />
-      <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+      <use href="#sport-elbow" x="-4.5" y="-4.5" width="9" height="9" />
     </g>
     <g class="tb-side-hand">
-      <circle class="ex-body" cx="0" cy="0" r="4.8" />
-      <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+      <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
     </g>
   </g>
   <circle class="ex-joint" cx="176" cy="86" r="2.4" />
@@ -145,13 +138,16 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="180" y="21" text-anchor="middle">WIDE PRONATED · HIGH ROW</text>
 
   {/* Leaning Athlete Behind Chest Pad */}
-  <path class="ex-body" d="M156 124H204L208 188H190L184 146H176L170 188H152Z" />
-  <path
-    class="ex-body"
-    d="M150 66C160 58 200 58 210 66C215 78 210 100 203 116H157C150 100 145 78 150 66Z"
-  />
-  <rect class="ex-body" x="174" y="50" width="12" height="10" rx="3" />
-  <circle class="ex-body" cx="180" cy="40" r="11.5" />
+  <use href="#sport-leg" x="-9.5" y="0" width="19" height="67.1" transform="translate(164 122) rotate(3.4)" />
+  <use href="#sport-leg" x="-9.5" y="0" width="19" height="67.1" transform="translate(196 122) rotate(-3.4)" />
+  <use href="#sport-front-shoe" x="147" y="185" width="22" height="11" />
+  <use href="#sport-front-shoe" x="191" y="185" width="22" height="11" />
+  <use href="#sport-front-shorts" x="152" y="116" width="56" height="22" />
+  <use href="#sport-front" x="148" y="60" width="64.1" height="56" />
+  <g transform="translate(180 40) rotate(0)">
+    <use href="#sport-front-neck" x="-10.1" y="4.1" width="18" height="25.6" />
+    <use href="#sport-front-head" x="-9.6" y="-12" width="19.1" height="23.9" />
+  </g>
 
   {/* Centered Inclined Chest Pad Supporting Torso */}
   <path class="ex-equip-frame" d="M162 84Q180 79 198 84L194 134Q180 139 166 134Z" />
@@ -160,21 +156,17 @@ const sides = [1, -1];
   {sides.map((sign) => (
     <g transform={`translate(180 0) scale(${sign} 1)`}>
       <g class="tb-fr-arm">
-        <path
-          class="ex-body tb-fr-upper"
-          d="M-3 -5.5C10 -6.2 26 -5 36 -4.2C38.5 -2 38.5 2 36 4.2C26 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-        />
-        <path
-          class="ex-body tb-fr-fore"
-          d="M-2.5 -4.4C8 -5 22 -3.6 31 -2.8C33 -1 33 1 31 2.8C22 3.6 8 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-        />
+        <g class="tb-fr-upper">
+          <use href="#sport-upper" x="0" y="-6.5" width="36" height="13" />
+        </g>
+        <g class="tb-fr-fore">
+          <use href="#sport-forearm" x="0" y="-5" width="31" height="10" />
+        </g>
         <g class="tb-fr-elbow">
-          <circle class="ex-body" cx="0" cy="0" r="4.6" />
-          <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+          <use href="#sport-elbow" x="-4.6" y="-4.6" width="9.2" height="9.2" />
         </g>
         <g class="tb-fr-hand">
-          <circle class="ex-body" cx="0" cy="0" r="4.8" />
-          <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+          <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
         </g>
       </g>
 
@@ -252,14 +244,17 @@ const sides = [1, -1];
   </g>
 
   {/* Rear Athlete Silhouette */}
-  <path class="ex-body" d="M158 134H202L206 190H188L182 152H178L172 190H154Z" />
-  <path
-    class="ex-body"
-    d="M148 70C160 62 200 62 212 70C216 86 208 116 201 136H159C152 116 144 86 148 70Z"
-  />
+  <use href="#sport-leg" x="-9.5" y="0" width="19" height="55.1" transform="translate(164 134) rotate(4.2)" />
+  <use href="#sport-leg" x="-9.5" y="0" width="19" height="55.1" transform="translate(196 134) rotate(-4.2)" />
+  <use href="#sport-front-shoe" x="147" y="185" width="22" height="11" />
+  <use href="#sport-front-shoe" x="191" y="185" width="22" height="11" />
+  <use href="#sport-front-shorts" x="154" y="128" width="52" height="22" />
+  <use href="#sport-rear" x="146.9" y="64" width="66.1" height="72" />
   <path class="ex-spine" d="M180 72V132" />
-  <rect class="ex-body" x="174" y="54" width="12" height="10" rx="3" />
-  <circle class="ex-body" cx="180" cy="43" r="11.5" />
+  <g transform="translate(180 43) rotate(0)">
+    <use href="#sport-rear-neck" x="-10.1" y="4.1" width="18" height="25.6" />
+    <use href="#sport-rear-head" x="-9.6" y="-12" width="19.1" height="23.9" />
+  </g>
 
   {/* TARGET GLOWING MUSCLES: Classic Kite-Shaped Mid & Lower Trapezius + Rhomboids! */}
   <g class="tb-muscle-glow">
@@ -288,21 +283,17 @@ const sides = [1, -1];
       <path class="tb-arrow" d="M23 82L18 86L23 90" />
 
       <g class="tb-rear-arm">
-        <path
-          class="ex-body tb-rear-upper"
-          d="M-3 -5.5C10 -6.2 26 -5 36 -4.2C38.5 -2 38.5 2 36 4.2C26 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-        />
-        <path
-          class="ex-body tb-rear-fore"
-          d="M-2.5 -4.4C8 -5 22 -3.6 31 -2.8C33 -1 33 1 31 2.8C22 3.6 8 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-        />
+        <g class="tb-rear-upper">
+          <use href="#sport-upper" x="0" y="-6.5" width="36" height="13" />
+        </g>
+        <g class="tb-rear-fore">
+          <use href="#sport-forearm" x="0" y="-5" width="31" height="10" />
+        </g>
         <g class="tb-rear-elbow">
-          <circle class="ex-body" cx="0" cy="0" r="4.6" />
-          <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+          <use href="#sport-elbow" x="-4.6" y="-4.6" width="9.2" height="9.2" />
         </g>
         <g class="tb-rear-hand">
-          <circle class="ex-body" cx="0" cy="0" r="4.8" />
-          <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+          <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
         </g>
       </g>
       <circle class="ex-joint" cx="30" cy="72" r="2.4" />

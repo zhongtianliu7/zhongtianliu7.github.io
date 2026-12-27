@@ -37,18 +37,32 @@ const sides = [1, -1];
   <line class="ex-cue-guide" x1="176" y1="36" x2="176" y2="196" />
   <text class="ex-svg-tag" x="28" y="34" text-anchor="start">BAR OVER MID-FOOT</text>
 
-  <path class="ex-body" d="M164 192H180L196 196C198 197 198 200 195 200H162Z" />
+  <use href="#sport-side-shoe" x="-17.7" y="-5.5" width="35.4" height="11" transform="translate(179.7 194.5) rotate(0)" />
 
-  <g class="bbs-side-rig">
-    <path class="ex-body bbs-side-shin" d="M-6 0H6V46H-6Z" />
-    <path class="ex-body bbs-side-thigh" d="M-7 0H7V46H-7Z" />
-    <path class="ex-body bbs-side-torso" d="M-9 0H9V52H-9Z" />
+  <g class="bbs-side-rig ath-leg-ik">
+    <g class="bbs-side-shin">
+      <use href="#sport-shin" x="-7" y="0" width="14" height="46" transform="rotate(180 0 23)" />
+    </g>
+    <g class="bbs-side-thigh">
+      <use href="#sport-thigh" x="-8" y="0" width="16" height="46" transform="rotate(180 0 23)" />
+      <use href="#sport-half-shorts" x="-8" y="29.4" width="16" height="16.6" />
+    </g>
+    <g class="bbs-side-torso">
+      <use href="#sport-side" x="-13.5" y="0" width="27" height="58" transform="translate(0 55) rotate(-180) scale(-1 1)" />
+      <use href="#sport-seated-shorts" x="-10.8" y="-9" width="24" height="18" transform="translate(0 0) rotate(0)" />
+    </g>
     <g class="bbs-muscle-glow">
       <circle class="ex-muscle-aura" filter="url(#bbs-side-glow)" cx="0" cy="0" r="10" />
       <circle class="ex-muscle-core" fill="url(#bbs-side-grad)" cx="0" cy="0" r="9" />
     </g>
-    <circle class="ex-body bbs-side-head" cx="0" cy="0" r="10" />
+    <g class="bbs-side-head"><g transform="translate(0 0) rotate(0)"><use href="#sport-side-neck" x="-10.1" y="3.5" width="18" height="19.6" />
+    <use href="#sport-side-head" x="-9.6" y="-10.4" width="19.1" height="20.8" /></g></g>
     <g class="bbs-side-bar">
+      {/* Viewed along the bar, the bent elbow projects behind the shoulder. */}
+      <use href="#sport-upper" x="0" y="-6.5" width="23.35" height="13" transform="translate(0 7) rotate(143.71)" />
+      <use href="#sport-forearm" x="0" y="-5" width="25.81" height="10" transform="translate(-18.82 20.82) rotate(-54.36)" />
+      <use href="#sport-elbow" x="-22.82" y="16.82" width="8" height="8" />
+      <use href="#sport-grip" x="-8" y="-5" width="10" height="10" />
       <circle class="ex-plate" cx="0" cy="0" r="16" />
       <circle class="ex-joint" cx="0" cy="0" r="3" />
     </g>
@@ -91,17 +105,23 @@ const sides = [1, -1];
   <rect class="ex-equip-frame" x="118" y="194" width="124" height="6" rx="2" opacity="0.45" />
 
   {/* Static Planted Feet (Shoulder Width, Toes Out 15 deg) */}
-  <path class="ex-body" d="M140 190H162L164 198H136Z" />
-  <path class="ex-body" d="M198 190H220L224 198H196Z" />
+  <use href="#sport-rear-shoe" x="136" y="188" width="28" height="10" />
+  <use href="#sport-rear-shoe" x="196" y="188" width="28" height="10" />
 
   {/* Articulated Bilateral Legs (Hip -> Knee Flare -> Ankle, 0.00px Connected!) */}
   {
     sides.map((s) => (
       <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
         <g class="bbs-bilat-leg">
-          <path class="ex-body bbs-bi-shin" d="M-6 0H6V42H-6Z" />
-          <path class="ex-body bbs-bi-thigh" d="M-8 0H8V42H-8Z" />
-          <circle class="ex-body bbs-bi-knee" cx="0" cy="0" r="6" />
+          <g class="bbs-bi-shin">
+            <use href="#sport-shin" x="-7" y="0" width="14" height="42" transform="rotate(180 0 21)" />
+          </g>
+          <g class="bbs-bi-thigh">
+            <use href="#sport-thigh" x="-9" y="0" width="18" height="42" transform="rotate(180 0 21)" />
+          </g>
+          <g class="bbs-bi-knee">
+            <use href="#sport-knee" x="-6" y="-6" width="12" height="12" />
+          </g>
           <circle class="ex-joint bbs-bi-knee" cx="0" cy="0" r="2.2" />
         </g>
       </g>
@@ -110,21 +130,26 @@ const sides = [1, -1];
 
   {/* Moving Pelvis, Torso, High-Bar Arms & Barbell */}
   <g class="bbs-bi-body">
-    <path class="ex-body" d="M154 114H206L210 132H150Z" />
+    <use href="#sport-front-shorts" x="150" y="111" width="60" height="22" />
     <g class="bbs-muscle-glow">
       <circle class="ex-muscle-aura" filter="url(#bbs-rear-glow)" cx="166" cy="124" r="10" />
       <circle class="ex-muscle-aura" filter="url(#bbs-rear-glow)" cx="194" cy="124" r="10" />
       <circle class="ex-muscle-core" fill="url(#bbs-rear-grad)" cx="166" cy="124" r="8.5" />
       <circle class="ex-muscle-core" fill="url(#bbs-rear-grad)" cx="194" cy="124" r="8.5" />
     </g>
-    <path class="ex-body" d="M148 70C160 62 200 62 212 70L206 118H154Z" />
+    <use href="#sport-rear" x="148" y="64" width="64" height="54" />
     <line class="ex-spine" x1="180" y1="68" x2="180" y2="112" />
-    <circle class="ex-body" cx="180" cy="52" r="11" />
+    <g transform="translate(180 52) rotate(0)">
+      <use href="#sport-rear-neck" x="-9.7" y="3.9" width="17.2" height="21.5" />
+      <use href="#sport-rear-head" x="-9.2" y="-11.4" width="18.3" height="22.9" />
+    </g>
     {
       sides.map((s) => (
         <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
-          <path class="ex-body" d="M148 70L128 86L118 70L126 64L132 76L144 66Z" />
-          <circle class="ex-body" cx="118" cy="64" r="4.5" />
+          <use href="#sport-upper" x="0" y="-6.5" width="22.5" height="13" transform="translate(149 71) rotate(147.7)" />
+          <use href="#sport-forearm" x="0" y="-5" width="20.6" height="10" transform="translate(130 83) rotate(-119.1)" />
+          <use href="#sport-pivot" x="128" y="81" width="4" height="4" />
+          <use href="#sport-grip" x="113.1" y="59" width="9.7" height="10.1" />
         </g>
       ))
     }
@@ -168,21 +193,27 @@ const sides = [1, -1];
   <path class="bbs-arrow" d="M122 146L116 150L122 154M238 146L244 150L238 154" />
 
   {/* Static Planted Feet */}
-  <path class="ex-body" d="M140 190H162L164 198H136Z" />
-  <path class="ex-body" d="M198 190H220L224 198H196Z" />
+  <use href="#sport-front-shoe" x="136" y="188" width="28" height="10" />
+  <use href="#sport-front-shoe" x="196" y="188" width="28" height="10" />
 
   {/* Articulated Bilateral Legs With Solid Quad Glow */}
   {
     sides.map((s) => (
       <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
         <g class="bbs-bilat-leg">
-          <path class="ex-body bbs-bi-shin" d="M-6 0H6V42H-6Z" />
-          <path class="ex-body bbs-bi-thigh" d="M-8 0H8V42H-8Z" />
+          <g class="bbs-bi-shin">
+            <use href="#sport-shin" x="-7" y="0" width="14" height="42" transform="rotate(180 0 21)" />
+          </g>
+          <g class="bbs-bi-thigh">
+            <use href="#sport-thigh" x="-9" y="0" width="18" height="42" transform="rotate(180 0 21)" />
+          </g>
           <g class="bbs-bi-quad-glow bbs-muscle-glow">
             <rect class="ex-muscle-aura" filter="url(#bbs-front-glow)" x="-6" y="8" width="12" height="24" rx="5" />
             <rect class="ex-muscle-core" fill="var(--ex-muscle-core-1)" x="-5" y="10" width="10" height="20" rx="4" />
           </g>
-          <circle class="ex-body bbs-bi-knee" cx="0" cy="0" r="6" />
+          <g class="bbs-bi-knee">
+            <use href="#sport-knee" x="-6" y="-6" width="12" height="12" />
+          </g>
           <circle class="ex-joint bbs-bi-knee" cx="0" cy="0" r="2.2" />
         </g>
       </g>
@@ -190,14 +221,19 @@ const sides = [1, -1];
   }
 
   <g class="bbs-bi-body">
-    <path class="ex-body" d="M154 114H206L210 132H150Z" />
-    <path class="ex-body" d="M148 70C160 62 200 62 212 70L206 118H154Z" />
-    <circle class="ex-body" cx="180" cy="52" r="11" />
+    <use href="#sport-front-shorts" x="150" y="111" width="60" height="22" />
+    <use href="#sport-front" x="148" y="64" width="64" height="54" />
+    <g transform="translate(180 52) rotate(0)">
+      <use href="#sport-front-neck" x="-9.7" y="3.9" width="17.2" height="21.5" />
+      <use href="#sport-front-head" x="-9.2" y="-11.4" width="18.3" height="22.9" />
+    </g>
     {
       sides.map((s) => (
         <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
-          <path class="ex-body" d="M148 70L128 86L118 70L126 64L132 76L144 66Z" />
-          <circle class="ex-body" cx="118" cy="64" r="4.5" />
+          <use href="#sport-upper" x="0" y="-6.5" width="22.5" height="13" transform="translate(149 71) rotate(147.7)" />
+          <use href="#sport-forearm" x="0" y="-5" width="20.6" height="10" transform="translate(130 83) rotate(-119.1)" />
+          <use href="#sport-pivot" x="128" y="81" width="4" height="4" />
+          <use href="#sport-grip" x="113.1" y="59" width="9.7" height="10.1" />
         </g>
       ))
     }
@@ -244,8 +280,10 @@ const sides = [1, -1];
 
   /* View 1 (Side): Ankle=(174,192) */
   .bbs-side-rig {
-    --kx: calc(192 - 16 * var(--sq));
-    --ky: calc(150 - 6 * var(--sq));
+    --ax: 174;
+    --ay: 192;
+    --tibia: 45;
+    --femur: 48;
     --hx: calc(144 + 28 * var(--sq));
     --hy: calc(150 - 50 * var(--sq));
     --sx: calc(174 + 2 * var(--sq));

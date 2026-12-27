@@ -62,17 +62,20 @@ const sideLat = 'M99 108Q114 114 118 127L113 143Q101 134 99 108Z';
             <path class="ex-equip-frame" d="M115 167H128V195H115ZM194 132H202V195H194Z" />
             <path class="ex-equip-line" d="M105 194H139M198 164H233M198 170L233 186" />
             <rect class="cg-pad" x="93" y="158" width="67" height="11" rx="5" />
-            <path class="ex-body" d="M170 149H184Q187 166 183 193H172Q169 170 170 149Z" />
-            <path class="ex-body" d="M171 191H183Q189 196 198 197Q203 198 202 203H170Z" />
-            <path class="ex-body" d="M108 146Q114 137 132 139L178 142Q187 143 185 152Q184 156 176 156L123 158Q107 160 108 146Z" />
+            <use href="#sport-shin" x="-7.8" y="0" width="15.5" height="44" transform="translate(177.5 149) rotate(0)" />
+            <use href="#sport-side-shoe" x="-16.1" y="-7.5" width="32.2" height="15" transform="translate(186.1 195.5) rotate(0)" />
+            <use href="#sport-thigh" x="-8.3" y="0" width="16.6" height="55.64" transform="translate(121.9 146.9) rotate(-87.84)" />
+            <use href="#sport-seated-shorts" x="-15.3" y="-9.3" width="34" height="18.6" transform="translate(121.9 146.9) rotate(0)" />
             <path class="ex-equip-frame" d="M159 130H199Q202 130 202 134V149H194V136H159Z" />
             <circle class="cg-pad" cx="159" cy="132" r="9" />
             <circle class="ex-equip-frame" cx="159" cy="132" r="5" />
             <circle class="ex-joint" cx="159" cy="132" r="2" />
           </g>
-          <path class="ex-body" d="M103 88H114L117 101L104 102Z" />
-          <path class="ex-body cg-solid" d="M94 79Q94 65 108 65Q119 66 119 78L122 82L119 84Q118 94 111 93Q95 91 94 79Z" />
-          <path class="ex-body cg-solid" d="M97 110Q96 97 110 96Q124 96 130 111C135 122 130 133 137 144Q127 153 109 147C110 137 99 127 97 110Z" />
+          <g transform="translate(108 79) rotate(0)">
+            <use href="#sport-side-neck" x="-14.2" y="5" width="25.3" height="31.3" />
+            <use href="#sport-side-head" x="-13.4" y="-14.6" width="26.9" height="29.2" />
+          </g>
+          <use href="#sport-side" x="-16" y="0" width="32" height="53.6" transform="translate(111 96) rotate(-14)" />
           <g class="cg-muscle">
             <path class="ex-muscle-aura" d={sideLat} filter="url(#cg-glow-side)" />
             <path class="ex-muscle-core" d={sideLat} fill="url(#cg-lat-side)" />
@@ -103,13 +106,16 @@ const sideLat = 'M99 108Q114 114 118 127L113 143Q101 134 99 108Z';
               <rect class="ex-equip-frame" x="-5" y="9" width="10" height="12" rx="3" />
               <circle class="ex-joint" cy="16" r="2.1" />
               <rect class="cg-pad" x="-32" y="157" width="64" height="10" rx="4" />
-              <path class="ex-body" d="M-17 138H17L26 155Q0 161 -26 155Z" />
+              <use href="#sport-front-shorts" x="-26" y="135" width="52" height="24" />
             </>
           ) : (
             <>
-              <path class="ex-body" d="M-6 86H6V103H-6Z" />
-              <path class="ex-body cg-solid" d="M-12 77C-12 60 12 60 12 77Q11 93 0 93Q-11 93 -12 77Z" />
-              <path class="ex-body cg-solid" d="M-24 106Q-23 97 -6 96L0 100L6 96Q23 97 24 106Q22 121 16 140H-16Q-22 121 -24 106Z" />
+              <g transform="translate(0 78.6) rotate(0)">
+                <use href="#sport-front-neck" x="-12.7" y="5.1" width="22.5" height="32" />
+                <use href="#sport-front-head" x="-12" y="-14.9" width="23.9" height="29.9" />
+              </g>
+              <use href="#sport-front" x="-25" y="95" width="50" height="47" />
+              <use href="#sport-front-shorts" x="-20.5" y="136" width="41" height="12" />
               <path class="ex-equip-line" d="M-19 106Q-6 101 0 106Q6 101 19 106M-19 115Q-9 121 0 116Q9 121 19 115" />
               <path class="ex-spine" d="M0 119V136" />
             </>
@@ -137,12 +143,15 @@ const sideLat = 'M99 108Q114 114 118 127L113 143Q101 134 99 108Z';
 
       {(view === 'side' ? [1] : both).map(sign => (
         <g transform={`scale(${sign} 1)`}>
-          <path class="ex-body cg-upper" d="M-1 -6Q10 -8 34 -4.3V4.3Q10 8 -1 6Q-10 0 -1 -6Z" />
-          <path class="ex-body cg-fore" d="M0 -4.4Q10 -6 38 -3V3Q10 6 0 4.4Q-6 0 0 -4.4Z" />
-          <circle class="ex-joint cg-shoulder" r="2.35" />
+          <g class="cg-upper">
+            <use href="#sport-upper" x="0" y="-7.2" width="34" height="14.5" />
+          </g>
+          <g class="cg-fore">
+            <use href="#sport-forearm" x="0" y="-5.2" width="38" height="10.3" />
+          </g>
+          <circle class="ex-joint cg-shoulder" r="1.7" />
           <g class="cg-elbow">
-            <circle class="ex-body cg-solid" r="4.25" />
-            <circle class="ex-joint" r="1.9" />
+            <use href="#sport-elbow" x="-4.2" y="-4.2" width="8.5" height="8.5" />
           </g>
           {/* Parallel grips run fore and aft. The side camera sees the
               back of the hand, the other cameras see the grip ends. */}
@@ -150,12 +159,12 @@ const sideLat = 'M99 108Q114 114 118 127L113 143Q101 134 99 108Z';
             {view === 'side' ? (
               <g class="cg-parallel">
                 <rect class="cg-wing" x="-8" y="-1.8" width="16" height="3.6" rx="1.4" />
-                <path class="ex-body cg-solid" d="M-3 5L-5 0L-4.5 -3Q-3 -5 3 -4Q5 -4 5 -1L3 5Z" />
+                <path class="ex-body" d="M-3 5L-5 0L-4.5 -3Q-3 -5 3 -4Q5 -4 5 -1L3 5Z" />
                 <path class="cg-trim" d="M-2 -4V-2M.4 -4V-2M2.8 -4V-2" />
               </g>
             ) : (
               <g>
-                <path class="ex-body cg-solid" d="M4 5Q6 0 4 -4Q2 -6 -2 -5Q-5 -5 -5 -2L-4 2Q-3 4 0 5Z" />
+                <path class="ex-body" d="M4 5Q6 0 4 -4Q2 -6 -2 -5Q-5 -5 -5 -2L-4 2Q-3 4 0 5Z" />
                 <path class="cg-trim" d="M-4 -2Q-3 -4 1 -4M-4 1H-2" />
                 <g class="cg-end">
                   <circle class="cg-wing" r="2.3" />
@@ -170,9 +179,11 @@ const sideLat = 'M99 108Q114 114 118 127L113 143Q101 134 99 108Z';
       {/* Seen from behind, the grip passes in front of the head and chest. */}
       {view === 'rear' && (
         <>
-          <path class="ex-body cg-solid" d="M-6 86H6V101H-6Z" />
-          <path class="ex-body cg-solid" d="M-12 77C-12 60 12 60 12 77Q11 93 0 93Q-11 93 -12 77Z" />
-          <path class="ex-body cg-solid" d="M-23 106Q-22 99 -6 96H6Q22 99 23 106C25 120 15 134 17 148Q0 152 -17 148C-15 134 -25 120 -23 106Z" />
+          <g transform="translate(0 78.6) rotate(0)">
+            <use href="#sport-rear-neck" x="-12.7" y="5.1" width="22.5" height="32" />
+            <use href="#sport-rear-head" x="-12" y="-14.9" width="23.9" height="29.9" />
+          </g>
+          <use href="#sport-rear" x="-23.3" y="96" width="46.5" height="54" />
           <path class="ex-spine" d="M0 100V145" />
           {both.map(sign => (
             <g transform={`scale(${sign} 1)`}>
@@ -196,7 +207,7 @@ const sideLat = 'M99 108Q114 114 118 127L113 143Q101 134 99 108Z';
         <rect class="cg-pad" x="-5" y="-67" width="10" height="18" rx="4" />
         {both.map(sign => (
           <g transform={`scale(${sign} 1)`}>
-            <path class="ex-body cg-solid" d="M42 32Q36 23 32 8L29 -16Q29 -29 41 -28Q51 -28 57 -10Q64 1 61 18L64 27Q75 50 80 80L47 89Q46 61 42 32Z" />
+            <path class="ex-body" d="M42 32Q36 23 32 8L29 -16Q29 -29 41 -28Q51 -28 57 -10Q64 1 61 18L64 27Q75 50 80 80L47 89Q46 61 42 32Z" />
             <path class="cg-trim" d="M42 31Q54 31 64 25M43 36Q55 36 66 30" />
             <path class="cg-wing" d="M29 -29Q35 -34 41 -30L48 12Q42 18 31 15Z" />
           </g>
@@ -208,9 +219,9 @@ const sideLat = 'M99 108Q114 114 118 127L113 143Q101 134 99 108Z';
         {both.map(sign => (
           <g transform={`scale(${sign} 1)`}>
             <path class="cg-trim" d="M5 1Q19 15 43 13" />
-            <path class="ex-body cg-solid" d="M51 -16Q48 -26 40 -26Q36 -26 34 -24Q28 -25 25 -20Q20 -20 18 -15Q14 -15 13 -9L12 -4Q12 1 16 1Q19 1 20 -3Q25 -1 27 -6Q32 -4 34 -11L42 -14" />
+            <path class="ex-body" d="M51 -16Q48 -26 40 -26Q36 -26 34 -24Q28 -25 25 -20Q20 -20 18 -15Q14 -15 13 -9L12 -4Q12 1 16 1Q19 1 20 -3Q25 -1 27 -6Q32 -4 34 -11L42 -14" />
             <path class="cg-fold" d="M34 -24Q30 -19 34 -11M25 -20Q23 -14 27 -6M18 -15Q17 -10 20 -3" />
-            <path class="ex-body cg-solid" d="M57 -10L46 -21Q41 -26 36 -23L28 -17Q24 -13 28 -10Q31 -8 35 -11L41 -14Q42 -8 46 -5Q41 6 48 13" />
+            <path class="ex-body" d="M57 -10L46 -21Q41 -26 36 -23L28 -17Q24 -13 28 -10Q31 -8 35 -11L41 -14Q42 -8 46 -5Q41 6 48 13" />
             <path class="cg-fold" d="M41 -14L45 -15M29 -17Q32 -17 34 -13" />
             <path class="cg-arrow" d="M21 33H4M10 28L4 33L10 38" />
           </g>

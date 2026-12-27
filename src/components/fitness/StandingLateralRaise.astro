@@ -63,40 +63,35 @@ const sides = [1, -1];
   ))}
 
   {/* Standing Athletic Lifter Viewed From Behind (Matching User Photos!) */}
-  <path class="ex-body" d="M161 126H199L202 142H158Z" />
-  <path class="ex-body" d="M159 141H176L174 190H161Z" />
-  <path class="ex-body" d="M184 141H201L199 190H186Z" />
-  <path class="ex-body" d="M158 189H175V196H156C156 192 157 189 158 189Z" />
-  <path class="ex-body" d="M185 189H202C203 189 204 192 204 196H185Z" />
+  <use href="#sport-front-shorts" x="158" y="123" width="44" height="20" />
+  <use href="#sport-leg" x="-8.5" y="0" width="17" height="49" transform="translate(167.5 141) rotate(0)" />
+  <use href="#sport-leg" x="-8.5" y="0" width="17" height="49" transform="translate(192.5 141) rotate(0)" />
+  <use href="#sport-rear-shoe" x="156" y="187" width="19" height="9" />
+  <use href="#sport-rear-shoe" x="185" y="187" width="19" height="9" />
 
   {/* Tapered Athletic Back, Spine, Neck & Head */}
-  <path
-    class="ex-body"
-    d="M153 72C162 65 198 65 207 72C211 86 205 110 199 128H161C155 110 149 86 153 72Z"
-  />
+  <use href="#sport-rear" x="151.7" y="66.8" width="56.6" height="61.3" />
   <path class="ex-spine" d="M180 74V124" />
-  <rect class="ex-body" x="174" y="55" width="12" height="11" rx="3" />
-  <circle class="ex-body" cx="180" cy="44" r="11.5" />
+  <g transform="translate(180 44) rotate(0)">
+    <use href="#sport-rear-neck" x="-10.1" y="4.1" width="18" height="25.6" />
+    <use href="#sport-rear-head" x="-9.6" y="-12" width="19.1" height="23.9" />
+  </g>
 
   {/* Mirrored Pure-CSS 2-Link IK Arms Locked 0.00px to White Lever Handles + Glowing Lateral Delts */}
   {sides.map((sign) => (
     <g transform={`translate(180 0) scale(${sign} 1)`}>
       <g class="smlr-rear-arm">
-        <path
-          class="ex-body smlr-rear-upper"
-          d="M-3 -5.5C10 -6.2 28 -5 39 -4.2C41.5 -2 41.5 2 39 4.2C28 5 10 6.2 -3 5.5C-5 3 -5 -3 -3 -5.5Z"
-        />
-        <path
-          class="ex-body smlr-rear-fore"
-          d="M-2.5 -4.4C10 -5 28 -3.6 38 -2.8C40 -1 40 1 38 2.8C28 3.6 10 5 -2.5 4.4C-4.5 2 -4.5 -2 -2.5 -4.4Z"
-        />
+        <g class="smlr-rear-upper">
+          <use href="#sport-upper" x="0" y="-6.5" width="39" height="13" />
+        </g>
+        <g class="smlr-rear-fore">
+          <use href="#sport-forearm" x="0" y="-5" width="38" height="10" />
+        </g>
         <g class="smlr-rear-elbow">
-          <circle class="ex-body" cx="0" cy="0" r="4.5" />
-          <circle class="ex-joint" cx="0" cy="0" r="2.1" />
+          <use href="#sport-elbow" x="-4.5" y="-4.5" width="9" height="9" />
         </g>
         <g class="smlr-rear-hand">
-          <circle class="ex-body" cx="0" cy="0" r="4.8" />
-          <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+          <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
         </g>
       </g>
 
@@ -174,16 +169,16 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="148" y="34" text-anchor="middle">CONSTANT TENSION</text>
 
   {/* Standing Athlete Facing Machine Tower (Right) */}
-  <path class="ex-body" d="M150 128H168L171 160L156 162Z" />
-  <path class="ex-body" d="M156 160L170 159L165 186H153Z" />
-  <path class="ex-body" d="M152 185H167L178 188C180 189 180 191 178 192H151Z" />
+  <use href="#sport-thigh" x="-8.5" y="0" width="17" height="31.06" transform="translate(157 128) rotate(-3.69)" />
+  <use href="#sport-shin" x="-6" y="0" width="12" height="27.5" transform="translate(159 159) rotate(-10.5)" />
+  <use href="#sport-side-shoe" x="-14.2" y="-5" width="28.5" height="10" transform="translate(165.3 187) rotate(0)" />
 
-  <path
-    class="ex-body"
-    d="M153 68C165 66 177 72 178 86C178 102 173 116 170 130H150C149 112 149 88 153 68Z"
-  />
-  <path class="ex-body" d="M157 56L167 57L166 68H156Z" />
-  <circle class="ex-body" cx="164" cy="46" r="11.5" />
+  <use href="#sport-side" x="-15.3" y="0" width="30.6" height="62.4" transform="translate(163.7 67.6) rotate(0)" />
+  <use href="#sport-side-shorts" x="149" y="122" width="29" height="21" />
+  <g transform="translate(164 46) rotate(0)">
+    <use href="#sport-side-neck" x="-11.7" y="4.1" width="20.7" height="25.6" />
+    <use href="#sport-side-head" x="-11" y="-12" width="22" height="23.9" />
+  </g>
 
   {/* TARGET GLOWING MUSCLE: Lateral Deltoid Cap */}
   <g class="smlr-muscle-glow">
@@ -206,15 +201,11 @@ const sides = [1, -1];
   <path class="smlr-arrow" d="M188 83L192 78L196 84" />
   <g transform="translate(164 76)">
     <g class="smlr-side-arm">
-      <path
-        class="ex-body"
-        d="M-4 -5.5C12 -6.2 44 -4.6 60 -3.4C62 -1.5 62 1.5 60 3.4C44 4.6 12 6.2 -4 5.5C-6 3 -6 -3 -4 -5.5Z"
-      />
+      <use href="#sport-arm" x="0" y="-6.5" width="60" height="13" />
     </g>
     <g class="smlr-side-hand">
       <rect class="ex-equip-frame" x="-5" y="-5" width="10" height="10" rx="3" />
-      <circle class="ex-body" cx="0" cy="0" r="4.6" />
-      <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+      <use href="#sport-grip" x="-5" y="-5.2" width="9.9" height="10.3" />
     </g>
     <circle class="ex-joint" cx="0" cy="0" r="2.4" />
   </g>
@@ -254,26 +245,19 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="180" y="23" text-anchor="middle">GUIDED LATERAL ARC</text>
 
   {/* Overhead Athlete Facing Up (-Y, Toward Machine) */}
-  <path
-    class="ex-body"
-    d="M150 104C162 97 198 97 210 104C215 113 212 126 202 132H158C148 126 145 113 150 104Z"
-  />
-  <circle class="ex-body" cx="180" cy="114" r="13.5" />
+  <use href="#sport-top" x="147.6" y="98.8" width="64.8" height="33.3" />
+  <use href="#sport-crown" x="166.5" y="100.5" width="27" height="27" />
 
   {sides.map((sign) => (
     <g transform={`translate(180 0) scale(${sign} 1)`}>
       <path class="ex-cue-guide" d="M28 114L104 86" />
       <g transform="translate(28 114) rotate(-20)">
         <g class="smlr-top-arm">
-          <path
-            class="ex-body"
-            d="M-2 -5.2C14 -5.8 48 -4.4 64 -3.4C66 -1.5 66 1.5 64 3.4C48 4.4 14 5.8 -2 5.2Z"
-          />
+          <use href="#sport-arm" x="0" y="-6.5" width="64" height="13" />
         </g>
         <g class="smlr-top-hand">
           <rect class="ex-equip-frame" x="-4" y="-9" width="8" height="18" rx="3" />
-          <circle class="ex-body" cx="0" cy="0" r="4.8" />
-          <circle class="ex-joint" cx="0" cy="0" r="1.8" />
+          <use href="#sport-grip" x="-5.2" y="-5.4" width="10.4" height="10.8" />
         </g>
       </g>
 

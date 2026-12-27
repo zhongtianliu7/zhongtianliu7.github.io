@@ -49,20 +49,20 @@ const sides = [1, -1];
     <circle class="ex-joint" cx="158" cy="144" r="2.6" />
 
     {/* Crossed Bent Legs Floating Above Floor */}
-    <path class="ex-body" d="M134 114L154 108L164 142L144 148Z" />
-    <path class="ex-body" d="M144 144L160 140L138 164L126 156Z" />
-    <path class="ex-body" d="M124 154L138 164L126 170L118 162Z" />
+    <use href="#sport-thigh" x="-9" y="0" width="18" height="34.53" transform="translate(145 108) rotate(-10.01)" />
+    <use href="#sport-half-shorts" x="132.9" y="106" width="24.2" height="18" />
+    <use href="#sport-shin" x="-7" y="0" width="14" height="27.6" transform="translate(151 142) rotate(46.5)" />
+    <use href="#sport-side-shoe" x="-10" y="-6" width="20" height="12" transform="translate(130 162) rotate(42)" />
 
     {/* Forward-Leaning Torso (~25 deg Chest Dip Posture) */}
-    <path
-      class="ex-body"
-      d="M132 108C136 86 146 66 164 60C176 58 184 68 180 80L156 116C146 118 134 115 132 108Z"
-    />
+    <use href="#sport-side" x="-15" y="0" width="30" height="58.6" transform="translate(171 61) rotate(27.4)" />
     {/* Iconic Yellow Dip Belt */}
     <path d="M132 105L158 111L156 119L130 113Z" fill="#E8C547" opacity="0.88" />
     {/* Neck & Head Looking Slightly Forward-Down */}
-    <path class="ex-body" d="M168 58L178 50L186 58L176 66Z" />
-    <circle class="ex-body" cx="186" cy="48" r="10.5" />
+    <g transform="translate(186 48) rotate(25)">
+      <use href="#sport-side-neck" x="-10.7" y="3.7" width="19" height="22" />
+      <use href="#sport-side-head" x="-10.1" y="-11" width="20.2" height="22" />
+    </g>
 
     {/* TARGET GLOWING MUSCLE: Lower Pectoralis Major */}
     <g class="dip-muscle-glow">
@@ -83,12 +83,16 @@ const sides = [1, -1];
 
   {/* Near-Side Arm Connecting Moving Shoulder to Static Dip Handle (154,110) */}
   <g class="dip-side-arm">
-    <path class="ex-body dip-side-upper" d="M-3 -5L28 -4V4L-3 5Z" />
-    <path class="ex-body dip-side-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
-    <circle class="ex-joint dip-side-elbow" cx="0" cy="0" r="3.2" />
-    <circle class="ex-body" cx="154" cy="110" r="4.6" />
+    <g class="dip-side-upper">
+      <use href="#sport-upper" x="0" y="-6.5" width="28" height="13" />
+    </g>
+    <g class="dip-side-fore">
+      <use href="#sport-forearm" x="0" y="-5" width="28" height="10" />
+    </g>
+    <circle class="ex-joint dip-side-elbow" cx="0" cy="0" r="1.7" />
+    <use href="#sport-grip" x="149" y="104.8" width="9.9" height="10.3" />
   </g>
-  <circle class="ex-joint dip-side-shoulder" cx="0" cy="0" r="2.6" />
+  <circle class="ex-joint dip-side-shoulder" cx="0" cy="0" r="1.7" />
 
   <text class="ex-svg-tag" x="332" y="182" text-anchor="end">WEIGHTED DIP BELT</text>
 </svg>
@@ -133,20 +137,24 @@ const sides = [1, -1];
   <g class="dip-rear-shift">
     {/* Hanging Weight Plate Between Crossed Legs */}
     <rect class="ex-plate" x="174" y="132" width="12" height="36" rx="3" />
-    <path class="ex-body" d="M158 116H174V166L164 176L156 164Z" />
-    <path class="ex-body" d="M186 116H202V164L194 176L186 166Z" />
+    <use href="#sport-thigh" x="-9.5" y="0" width="19" height="30.02" transform="translate(165 116) rotate(-1.91)" />
+    <use href="#sport-thigh" x="-9.5" y="0" width="19" height="30.02" transform="translate(195 116) rotate(1.91)" />
+    <use href="#sport-shin" x="-7" y="0" width="14" height="27.6" transform="translate(166 146) rotate(-43.5)" />
+    <use href="#sport-front-shoe" x="177" y="162" width="19" height="12" />
+    <use href="#sport-shin" x="-7" y="0" width="14" height="27.6" transform="translate(194 146) rotate(43.5)" />
+    <use href="#sport-front-shoe" x="164" y="162" width="19" height="12" />
     {/* Crossed Shoes */}
-    <path class="ex-body" d="M164 170L188 180L184 186L160 176Z" />
 
     {/* V-Taper Back Torso & Head */}
-    <path
-      class="ex-body"
-      d="M148 64C158 56 169 54 180 54C191 54 202 56 212 64C217 78 210 98 202 118H158C150 98 143 78 148 64Z"
-    />
+    <use href="#sport-rear" x="148" y="58" width="64" height="63" />
+    <use href="#sport-front-shorts" x="155.5" y="110" width="49" height="21" />
     <line class="ex-spine" x1="180" y1="58" x2="180" y2="108" />
     {/* Iconic Yellow Dip Belt */}
     <rect x="155" y="102" width="50" height="10" rx="3" fill="#E8C547" opacity="0.88" />
-    <circle class="ex-body" cx="180" cy="48" r="10.5" />
+    <g transform="translate(180 48) rotate(0)">
+      <use href="#sport-rear-neck" x="-9.3" y="3.7" width="16.4" height="20.5" />
+      <use href="#sport-rear-head" x="-8.7" y="-10.9" width="17.5" height="21.8" />
+    </g>
 
     {/* Synergist Back/Tricep Tension Cue */}
     <g class="dip-muscle-glow">
@@ -178,12 +186,16 @@ const sides = [1, -1];
     sides.map((s) => (
       <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
         <g class="dip-rear-arm">
-          <path class="ex-body dip-rear-upper" d="M-3 -5L28 -4V4L-3 5Z" />
-          <path class="ex-body dip-rear-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
-          <circle class="ex-joint dip-rear-elbow" cx="0" cy="0" r="3" />
-          <circle class="ex-body" cx="128" cy="110" r="4.6" />
+          <g class="dip-rear-upper">
+            <use href="#sport-upper" x="0" y="-6.5" width="28" height="13" />
+          </g>
+          <g class="dip-rear-fore">
+            <use href="#sport-forearm" x="0" y="-5" width="28" height="10" />
+          </g>
+          <circle class="ex-joint dip-rear-elbow" cx="0" cy="0" r="1.7" />
+          <use href="#sport-grip" x="123" y="104.8" width="9.9" height="10.3" />
         </g>
-        <circle class="ex-joint dip-rear-shoulder" cx="0" cy="0" r="2.5" />
+        <circle class="ex-joint dip-rear-shoulder" cx="0" cy="0" r="1.7" />
       </g>
     ))
   }
@@ -225,14 +237,19 @@ const sides = [1, -1];
 
   <g class="dip-rear-shift">
     <rect class="ex-plate" x="174" y="132" width="12" height="36" rx="3" />
-    <path class="ex-body" d="M158 116H174V166L164 176L156 164Z" />
-    <path class="ex-body" d="M186 116H202V164L194 176L186 166Z" />
-    <path
-      class="ex-body"
-      d="M148 64C158 56 169 54 180 54C191 54 202 56 212 64C217 78 210 98 202 118H158C150 98 143 78 148 64Z"
-    />
+    <use href="#sport-thigh" x="-9.5" y="0" width="19" height="30.02" transform="translate(165 116) rotate(-1.91)" />
+    <use href="#sport-thigh" x="-9.5" y="0" width="19" height="30.02" transform="translate(195 116) rotate(1.91)" />
+    <use href="#sport-shin" x="-7" y="0" width="14" height="27.6" transform="translate(166 146) rotate(-43.5)" />
+    <use href="#sport-front-shoe" x="177" y="162" width="19" height="12" />
+    <use href="#sport-shin" x="-7" y="0" width="14" height="27.6" transform="translate(194 146) rotate(43.5)" />
+    <use href="#sport-front-shoe" x="164" y="162" width="19" height="12" />
+    <use href="#sport-front" x="148" y="58" width="64" height="63" />
+    <use href="#sport-front-shorts" x="155.5" y="110" width="49" height="21" />
     <rect x="155" y="102" width="50" height="10" rx="3" fill="#E8C547" opacity="0.88" />
-    <circle class="ex-body" cx="180" cy="48" r="10.5" />
+    <g transform="translate(180 48) rotate(0)">
+      <use href="#sport-front-neck" x="-9.3" y="3.7" width="16.4" height="20.5" />
+      <use href="#sport-front-head" x="-8.7" y="-10.9" width="17.5" height="21.8" />
+    </g>
 
     {/* Bilateral Glowing Lower Pec Crescents */}
     <g class="dip-muscle-glow">
@@ -265,12 +282,16 @@ const sides = [1, -1];
     sides.map((s) => (
       <g transform={s === -1 ? 'translate(360,0) scale(-1,1)' : undefined}>
         <g class="dip-rear-arm">
-          <path class="ex-body dip-rear-upper" d="M-3 -5L28 -4V4L-3 5Z" />
-          <path class="ex-body dip-rear-fore" d="M-2.5 -4L28 -3V3L-2.5 4Z" />
-          <circle class="ex-joint dip-rear-elbow" cx="0" cy="0" r="3" />
-          <circle class="ex-body" cx="128" cy="110" r="4.6" />
+          <g class="dip-rear-upper">
+            <use href="#sport-upper" x="0" y="-6.5" width="28" height="13" />
+          </g>
+          <g class="dip-rear-fore">
+            <use href="#sport-forearm" x="0" y="-5" width="28" height="10" />
+          </g>
+          <circle class="ex-joint dip-rear-elbow" cx="0" cy="0" r="1.7" />
+          <use href="#sport-grip" x="123" y="104.8" width="9.9" height="10.3" />
         </g>
-        <circle class="ex-joint dip-rear-shoulder" cx="0" cy="0" r="2.5" />
+        <circle class="ex-joint dip-rear-shoulder" cx="0" cy="0" r="1.7" />
       </g>
     ))
   }

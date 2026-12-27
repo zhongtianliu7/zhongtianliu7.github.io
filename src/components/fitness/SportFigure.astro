@@ -1,0 +1,247 @@
+<!-- The B athlete is defined once per page. The use sites keep the original
+     projections and joint transforms, including non-uniform foreshortening. -->
+<svg class="sport-library" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    {/* Let the inner deltoid and flexion creases fade into the adjoining
+        surface. Keep the outer edges of the limb crisp in both themes. */}
+    <linearGradient id="sport-deltoid" gradientUnits="userSpaceOnUse" x1="-8" x2="7">
+      <stop stop-color="var(--athlete-detail)" stop-opacity=".46"/>
+      <stop offset="1" stop-color="var(--athlete-ink)"/>
+    </linearGradient>
+    <linearGradient id="sport-calf" gradientUnits="userSpaceOnUse" x1="0" y1="-5" x2="0" y2="5">
+      <stop stop-color="var(--athlete-detail)" stop-opacity=".28"/>
+      <stop offset="1" stop-color="var(--athlete-ink)"/>
+    </linearGradient>
+    <symbol id="sport-front-head" viewBox="-10 18 20 25" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-9.9 29C-11 13.9 11 13.9 9.9 29L9.6 34Q9.2 37 7 39L3.8 42.1Q0 44.2 -3.8 42.1L-7 39Q-9.2 37 -9.6 34Z"/>
+      <path class="ath-shade" d="M-8.9 30Q-10 21 -3 19Q-7 24 -6 31Q-5.8 38 0 42Q-9 38 -8.9 30Z"/>
+      <path class="ath-light" d="M-2 20Q5 18.3 8 24Q3 20 -2 21.8Z"/>
+    </symbol>
+    <symbol id="sport-front-neck" viewBox="-12 34 24 21" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-6 34L-7.2 46L-11 49Q0 54 11 49L7.2 46L6 34Z"/>
+      <path class="ath-shade" d="M-6 37L6 38L6.6 46Q1 49 -6 40Z"/>
+    </symbol>
+    <symbol id="sport-front" viewBox="-29 46 58 66" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-23 52Q-14 50 -8 46Q0 50 8 46Q14 50 23 52C31 55 30 62 26 69C24 77 18 82 16 94L16.5 109Q0 115 -16.5 109L-16 94C-18 82 -24 77 -26 69C-30 62 -31 55 -23 52Z"/>
+      <path class="ath-shade" d="M16 51L25 55L24 72Q19 82 15 95L15.5 107L10 108Q14 97 11 92Q15 87 17 76L20 65Z"/>
+      <path class="ath-light" d="M1 52L9 48L18 52Q12 51 1 54Z"/>
+      <g transform="scale(-1 1)">
+        <path class="ath-shade" d="M16 51L25 55L24 72Q19 82 15 95L15.5 107L10 108Q14 97 11 92Q15 87 17 76L20 65Z"/>
+        <path class="ath-light" d="M1 52L9 48L18 52Q12 51 1 54Z"/>
+      </g>
+      <path class="ath-stroke" d="M1 55Q7 52 17 54M20 67Q18 77 7 77L2 76M17 79L12 82M16 84L12 86M15 90L12 92M3 82Q7 81 9 82M3 89L8 89M5 104L12 98"/>
+      <g transform="scale(-1 1)">
+        <path class="ath-stroke" d="M1 55Q7 52 17 54M20 67Q18 77 7 77L2 76M17 79L12 82M16 84L12 86M15 90L12 92M3 82Q7 81 9 82M3 89L8 89M5 104L12 98"/>
+      </g>
+      <path class="ath-stroke" d="M0 58V75M0 80V91M0 96V97"/>
+    </symbol>
+    <symbol id="sport-front-shorts" viewBox="-21 105 42 27" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-shorts" d="M-16 105Q0 108 16 105Q21 113 20.5 130L2.5 132L0 125L-2.5 132L-20.5 130Q-21 113 -16 105Z"/>
+      <path class="ath-belt" d="M-16 106Q0 109 16 106L17.2 110Q0 113 -17.2 110Z"/>
+      <path class="ath-trim" d="M15 112Q17.5 118 17.5 127"/>
+      <path class="ath-seam" d="M4 129L17 127M17 113L11 119"/>
+      <g transform="scale(-1 1)">
+        <path class="ath-trim" d="M15 112Q17.5 118 17.5 127"/>
+        <path class="ath-seam" d="M4 129L17 127M17 113L11 119"/>
+      </g>
+      <path class="ath-trim" d="M-2 111H2"/>
+    </symbol>
+    <symbol id="sport-front-shoe" viewBox="-6 -2 13 13" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-shoe" d="M-4 -2Q0 0 4 -2L7 6Q8 11 4 11H-4Q-7 11 -6 6Z"/>
+      <path class="ath-fold" d="M-5 8Q0 9 6 8M-2 1H2M-2 4H3"/>
+      <path class="ath-shade" d="M-3 0L-4 7H-1Z"/>
+    </symbol>
+    <symbol id="sport-front-legs" viewBox="-19 121 38 82" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M1 121H19C21 134 16 144 15 151L15 157Q18 166 14 177L12 193H4L4 180Q-0.5 171 2 160L2.5 152C0.6 143 0.5 132 1 121Z"/>
+      <path class="ath-shade" d="M1.6 130Q2 145 4 151L3 160C1 171 6 177 5 191H7L6.8 178L6 160Q4 154 6 148Z"/>
+      <path class="ath-light" d="M12 132Q14 141 9 147L10 132ZM11 163L12 171L10 179Z"/>
+      <path class="ath-stroke" d="M6 136L6 144M15 137L11 147M5 152Q9 156 12 152M6 157Q8 159 11 157M11 163L9 178"/>
+      <g transform="translate(8 192) rotate(0)">
+        <path class="ath-shoe" d="M-4 -2Q0 0 4 -2L7 6Q8 11 4 11H-4Q-7 11 -6 6Z"/>
+        <path class="ath-fold" d="M-5 8Q0 9 6 8M-2 1H2M-2 4H3"/>
+        <path class="ath-shade" d="M-3 0L-4 7H-1Z"/>
+      </g>
+      <g transform="scale(-1 1)">
+        <path class="ath-skin" d="M1 121H19C21 134 16 144 15 151L15 157Q18 166 14 177L12 193H4L4 180Q-0.5 171 2 160L2.5 152C0.6 143 0.5 132 1 121Z"/>
+        <path class="ath-shade" d="M1.6 130Q2 145 4 151L3 160C1 171 6 177 5 191H7L6.8 178L6 160Q4 154 6 148Z"/>
+        <path class="ath-light" d="M12 132Q14 141 9 147L10 132ZM11 163L12 171L10 179Z"/>
+        <path class="ath-stroke" d="M6 136L6 144M15 137L11 147M5 152Q9 156 12 152M6 157Q8 159 11 157M11 163L9 178"/>
+        <g transform="translate(8 192) rotate(0)">
+          <path class="ath-shoe" d="M-4 -2Q0 0 4 -2L7 6Q8 11 4 11H-4Q-7 11 -6 6Z"/>
+          <path class="ath-fold" d="M-5 8Q0 9 6 8M-2 1H2M-2 4H3"/>
+          <path class="ath-shade" d="M-3 0L-4 7H-1Z"/>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="sport-rear-head" viewBox="-10 18 20 25" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-10 28C-10 14 10 14 10 28L9.7 35Q7 42 0 42Q-7 42 -9.7 35Z"/>
+      <path class="ath-shade" d="M-8.9 30Q-10 21 -3 19Q-7 24 -6 31Q-5.8 38 0 42Q-9 38 -8.9 30Z"/>
+      <path class="ath-light" d="M-2 20Q5 18.3 8 24Q3 20 -2 21.8Z"/>
+    </symbol>
+    <symbol id="sport-rear-neck" viewBox="-12 34 24 21" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-6 34L-7.2 46L-11 49Q0 54 11 49L7.2 46L6 34Z"/>
+      <path class="ath-shade" d="M-6 37L6 38L6.6 46Q1 49 -6 40Z"/>
+    </symbol>
+    <symbol id="sport-rear" viewBox="-29 46 58 66" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-23 52Q-14 50 -8 46Q0 48 8 46Q14 50 23 52C31 55 30 62 26 69C24 77 18 82 16 94L16.5 109Q0 115 -16.5 109L-16 94C-18 82 -24 77 -26 69C-30 62 -31 55 -23 52Z"/>
+      <path class="ath-shade" d="M16 51L25 55L24 72Q19 82 15 95L15.5 107L10 108Q14 97 11 92Q15 87 17 76L20 65Z"/>
+      <path class="ath-light" d="M1 52L9 48L18 52Q12 51 1 54Z"/>
+      <g transform="scale(-1 1)">
+        <path class="ath-shade" d="M16 51L25 55L24 72Q19 82 15 95L15.5 107L10 108Q14 97 11 92Q15 87 17 76L20 65Z"/>
+        <path class="ath-light" d="M1 52L9 48L18 52Q12 51 1 54Z"/>
+      </g>
+      <path class="ath-stroke" d="M3 54L16 63L12 73L7 78M21 65Q19 76 13 81M17 83Q12 87 7 97M5 93L3 103"/>
+      <path class="ath-light" d="M3 57L13 64L9 72Z"/>
+      <g transform="scale(-1 1)">
+        <path class="ath-stroke" d="M3 54L16 63L12 73L7 78M21 65Q19 76 13 81M17 83Q12 87 7 97M5 93L3 103"/>
+        <path class="ath-light" d="M3 57L13 64L9 72Z"/>
+      </g>
+      <path class="ath-stroke" d="M0 50V67M0 71V91M0 96V103"/>
+    </symbol>
+    <symbol id="sport-rear-shorts" viewBox="-21 105 42 27" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-shorts" d="M-16 105Q0 108 16 105Q21 113 20.5 130L2.5 132L0 125L-2.5 132L-20.5 130Q-21 113 -16 105Z"/>
+      <path class="ath-belt" d="M-16 106Q0 109 16 106L17.2 110Q0 113 -17.2 110Z"/>
+      <path class="ath-trim" d="M15 112Q17.5 118 17.5 127"/>
+      <path class="ath-seam" d="M4 129L17 127M17 113L11 119"/>
+      <g transform="scale(-1 1)">
+        <path class="ath-trim" d="M15 112Q17.5 118 17.5 127"/>
+        <path class="ath-seam" d="M4 129L17 127M17 113L11 119"/>
+      </g>
+      <path class="ath-seam" d="M0 112V123"/>
+    </symbol>
+    <symbol id="sport-rear-shoe" viewBox="-6 -2 13 13" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-shoe" d="M-4 -2Q0 0 4 -2L7 6Q8 11 4 11H-4Q-7 11 -6 6Z"/>
+      <path class="ath-fold" d="M-5 7H6M-2 0V4H2V0"/>
+      <path class="ath-shade" d="M-3 0L-4 7H-1Z"/>
+    </symbol>
+    <symbol id="sport-rear-legs" viewBox="-19 121 38 82" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M1 121H19C21 134 16 144 15 151L15 157Q18 166 14 177L12 193H4L4 180Q-0.5 171 2 160L2.5 152C0.6 143 0.5 132 1 121Z"/>
+      <path class="ath-shade" d="M1.6 130Q2 145 4 151L3 160C1 171 6 177 5 191H7L6.8 178L6 160Q4 154 6 148Z"/>
+      <path class="ath-light" d="M12 132Q14 141 9 147L10 132ZM11 163L12 171L10 179Z"/>
+      <path class="ath-stroke" d="M4 147L7 155M13 149L10 155M5 171Q10 166 13 171M8 169V160"/>
+      <g transform="translate(8 192) rotate(0)">
+        <path class="ath-shoe" d="M-4 -2Q0 0 4 -2L7 6Q8 11 4 11H-4Q-7 11 -6 6Z"/>
+        <path class="ath-fold" d="M-5 7H6M-2 0V4H2V0"/>
+        <path class="ath-shade" d="M-3 0L-4 7H-1Z"/>
+      </g>
+      <g transform="scale(-1 1)">
+        <path class="ath-skin" d="M1 121H19C21 134 16 144 15 151L15 157Q18 166 14 177L12 193H4L4 180Q-0.5 171 2 160L2.5 152C0.6 143 0.5 132 1 121Z"/>
+        <path class="ath-shade" d="M1.6 130Q2 145 4 151L3 160C1 171 6 177 5 191H7L6.8 178L6 160Q4 154 6 148Z"/>
+        <path class="ath-light" d="M12 132Q14 141 9 147L10 132ZM11 163L12 171L10 179Z"/>
+        <path class="ath-stroke" d="M4 147L7 155M13 149L10 155M5 171Q10 166 13 171M8 169V160"/>
+        <g transform="translate(8 192) rotate(0)">
+          <path class="ath-shoe" d="M-4 -2Q0 0 4 -2L7 6Q8 11 4 11H-4Q-7 11 -6 6Z"/>
+          <path class="ath-fold" d="M-5 7H6M-2 0V4H2V0"/>
+          <path class="ath-shade" d="M-3 0L-4 7H-1Z"/>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="sport-side-head" viewBox="-7 18 23 25" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-5 34C-11 25 -5 17 4 18Q14 18 14 28L13.7 30L16 34Q16.5 35 14 35.5L13 41Q12 44 6 42L-1 38Z"/>
+      <path class="ath-shade" d="M-5 32Q-9 22 2 19C-6 24 -3 34 5 40L-1 37Z"/>
+      <path class="ath-stroke" d="M2 30Q-2 27 -1 32L1 34Q2 34 2 32"/>
+    </symbol>
+    <symbol id="sport-side-neck" viewBox="-7 33 16 22" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-4 32Q-4 46 -7 49Q0 53 5 51L7 39Z"/>
+      <path class="ath-shade" d="M-4 38L7 39L6 48Q2 47 -4 38"/>
+    </symbol>
+    <symbol id="sport-side" viewBox="-16 48 34 68" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-8 48Q0 51 6 50C13 54 17 58 17.5 66Q18 71 15.5 77C12 87 14 93 12 106L10 116H-15L-14 102Q-10 92 -14 79Q-20 58 -8 48Z"/>
+      <path class="ath-shade" d="M-9 50C-21 69 -7 78 -11 98L-13 107L-6 107Q-2 101 -4 90Q-7 77 -6 67Z"/>
+      <path class="ath-stroke" d="M5 56Q14 58 16 65M15 74Q12 78 7 78M9 82L6 85M8 88L6 90"/>
+    </symbol>
+    <symbol id="sport-side-shorts" viewBox="-17 104 30 27" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-shorts" d="M-14 104L12 106Q16 116 12 131L-10 131C-18 125 -19 119 -14 104Z"/>
+      <path class="ath-belt" d="M-13.5 105L12 107L12 110L-14 108Z"/>
+      <path class="ath-trim" d="M-9 110Q-12 120 -7 128"/>
+      <path class="ath-seam" d="M-7 128H12M-5 111L1 118"/>
+    </symbol>
+    <symbol id="sport-side-shoe" viewBox="-5 -2 23 13" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-shoe" d="M-4 -2Q-1 0 4 -2L10 3L16 5Q19 6 18 10Q12 12 -5 10Q-6 4 -4 -2Z"/>
+      <path class="ath-fold" d="M-5 7Q3 9 18 7M3 3L6 1M6 5L9 3"/>
+      <path class="ath-shade" d="M-4 1L-1 2L3 6L-4 5Z"/>
+    </symbol>
+    <symbol id="sport-side-legs" viewBox="-12 122 26 81" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-12 122Q-11 133 -5 144L-2 156C-9 170 -5 178 -9 193H0Q0 182 6 164L8 154Q9 151 8 145L6 124Z"/>
+      <path class="ath-shade" d="M-10 126Q-8 140 1 153Q-3 174 -7 190Q-4 178 -4 168Q-4 162 -1 156Z"/>
+      <path class="ath-stroke" d="M3 135L4 144L3 149M4 151Q8 153 5 158M-1 164L-1 173"/>
+      <g transform="translate(-4 192) rotate(0)">
+        <path class="ath-shoe" d="M-4 -2Q-1 0 4 -2L10 3L16 5Q19 6 18 10Q12 12 -5 10Q-6 4 -4 -2Z"/>
+        <path class="ath-fold" d="M-5 7Q3 9 18 7M3 3L6 1M6 5L9 3"/>
+        <path class="ath-shade" d="M-4 1L-1 2L3 6L-4 5Z"/>
+      </g>
+    </symbol>
+    <symbol id="sport-crown" viewBox="-11 -11 22 22" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-11 0Q-11 -11 0 -11T11 0Q11 11 0 11T-11 0Z"/>
+      <path class="ath-shade" d="M-9 -4Q-7 5 4 9Q-10 11 -9 -4Z"/>
+      <path class="ath-light" d="M-4 -8Q3 -10 7 -4Q2 -7 -4 -6Z"/>
+    </symbol>
+    <symbol id="sport-top" viewBox="-32 -16 64 32" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-27 -10Q-15 -17 0 -16Q15 -17 27 -10C36 -4 32 8 25 11Q15 17 0 15Q-15 17 -25 11C-32 8 -36 -4 -27 -10Z"/>
+      <path class="ath-shade" d="M-26 -9L-19 -11Q-24 -3 -20 12Q-38 7 -26 -9Z"/>
+      <path class="ath-stroke" d="M-24 -9Q-18 -7 -18 1L-9 9"/>
+      <g transform="scale(-1 1)">
+        <path class="ath-shade" d="M-26 -9L-19 -11Q-24 -3 -20 12Q-38 7 -26 -9Z"/>
+        <path class="ath-stroke" d="M-24 -9Q-18 -7 -18 1L-9 9"/>
+      </g>
+    </symbol>
+    <symbol id="sport-grip" viewBox="-5 -5 9 10" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-grip" d="M-5 -1Q-4 -4 -2 -4.7L2 -5.1Q4 -5.1 4 -3.1L4 2.8Q3.6 4.2 1.9 4.7L-2.7 4.6Q-5 3.5 -5 -1Z"/>
+      <path class="ath-fold" d="M-.5 -2.3L3.6 -2.5M-.2 0L3.8 -.35M-.5 2.3L3.6 2M-4 1Q-3 -2 -1 -3L.4 -1.4Q1.2 -.4 -.3 .4L-1.6 .9"/>
+    </symbol>
+    <symbol id="sport-upper" viewBox="0 -8 33 16" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" style="stroke:url(#sport-deltoid)" d="M-1 -8.4C4 -9.4 8 -7.6 12 -7.2C19 -7.5 24 -5.2 29 -4.8L33 -4.6C39 -4.6 39 4.6 33 4.6Q26 4.7 22 6Q16 7.9 10 6.8C3 9.3 -4 9.2 -7 4C-10 -1 -7 -7.6 -1 -8.4Z"/>
+      <path class="ath-shade" d="M-4 3Q6 6 14 4Q23 5 30 2L32 3.6Q28 3.6 23 5.4L10 5.9Q1 9 -4 3Z"/>
+      <path class="ath-light" d="M-2 -6Q5 -9 13 -6L7 -5Z"/>
+      <path class="ath-stroke" d="M3 -6Q9 -6 12 -1M14 4Q20 4 24 2"/>
+    </symbol>
+    <symbol id="sport-forearm" viewBox="0 -6 32 12" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M0 -4.6C6 -5 8 -6.8 16 -5.2Q25 -3.7 32 -3.25L32 3.1C23 3.4 15 6.8 8 5.9L0 4.6C-6 4.6 -6 -4.6 0 -4.6Z"/>
+      <path class="ath-flesh" d="M-4.5 0Q-4 -4 0 -4L7 -4V4H0Q-4 4 -4.5 0Z"/>
+      <path class="ath-shade" d="M2 2Q10 4 26 2.4Q13 6.6 6 5Z"/>
+      <path class="ath-stroke" d="M5 -2Q10 -4 19 -2M26 -2L26 2"/>
+    </symbol>
+    <symbol id="sport-arm" viewBox="0 -8 65 16" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" style="stroke:url(#sport-deltoid)" d="M-1 -8.4C4 -9.4 8 -7.6 12 -7.2C19 -7.5 24 -5.2 29 -4.8L33 -4.6Q41 -7 48 -5L65 -3V3Q47 5 42 6L33 4.25Q26 4.7 22 6Q16 7.9 10 6.8C3 9.3 -4 9.2 -7 4C-10 -1 -7 -7.6 -1 -8.4Z"/>
+      <path class="ath-stroke" d="M3 -6Q9 -6 12 -1M14 4Q20 4 24 2M38 -2Q43 -4 52 -2M59 -2V2"/>
+      <circle class="ath-pivot" cx="33" cy="0" r="1.7"/>
+    </symbol>
+    <symbol id="sport-knee" viewBox="-7 -6 14 12" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-flesh" d="M-5 0C-5 -6 5 -6 5 0C5 6 -5 6 -5 0Z"/>
+      <path class="ath-stroke" d="M-2 -2Q0 0 3 -2"/>
+    </symbol>
+    <symbol id="sport-shin" viewBox="-7 0 14 37" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" style="stroke:url(#sport-calf)" d="M-5.6 0C-5.8 6 -9.4 10 -6.2 20Q-4.3 27 -4 37H3.7Q4.3 29 6 20Q8 11 5.6 0C5.6 -7.4 -5.6 -7.4 -5.6 0Z"/>
+      <path class="ath-shade" d="M-6 3Q-6 14 -2 20L-2 35L-4 27Q-8 7 -6 3Z"/>
+      <path class="ath-stroke" d="M3 7Q4 15 1 26"/>
+    </symbol>
+    <symbol id="sport-thigh" viewBox="-10 0 20 39" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-9.5 0C-11 14 -9 20 -7.2 30L-6.3 39C-6.1 47.3 6.1 47.3 6.3 39C7.2 29 12.8 16 9.5 0Q0 -7 -9.5 0Z"/>
+      <path class="ath-shade" d="M-9 5L-4 30Q-9 24 -9 5Z"/>
+      <path class="ath-stroke" d="M5 11L3 26M-4 17L-2 28"/>
+    </symbol>
+    <symbol id="sport-leg" viewBox="-10 0 20 78" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-skin" d="M-9 0Q-11 20 -6 36L-6 40Q-10 50 -5 65L-4 78H4L5 65Q9 50 6 40V35Q11 12 9 0Z"/>
+      <path class="ath-shade" d="M-8 3L-6 19L-3 36L-4 44L-2 68Q-4 64 -6 50L-4 39Z"/>
+      <path class="ath-stroke" d="M4 13L3 28M-4 34Q0 38 4 34M-3 40Q0 43 3 40M3 47L1 63"/>
+    </symbol>
+    <symbol id="sport-half-shorts" viewBox="-10 0 20 16" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-shorts" d="M-9 0H9L10 14L-10 16Z"/>
+      <path class="ath-trim" d="M7 2L8 12"/>
+      <path class="ath-seam" d="M-8 14L8 12"/>
+    </symbol>
+    <symbol id="sport-seated-shorts" viewBox="-16 -11 35 23" preserveAspectRatio="none" overflow="visible">
+      <path class="ath-shorts" d="M-15 -11L13 -10L18 -9L19 10Q-1 14 -12 10Q-18 8 -15 -11Z"/>
+      <path class="ath-belt" d="M-14 -10L10 -9V-6H-14Z"/>
+      <path class="ath-trim" d="M-12 -6Q-14 7 -8 8H16"/>
+      <path class="ath-seam" d="M-9 -3L-3 3"/>
+    </symbol>
+    <symbol id="sport-elbow" viewBox="-4 -4 8 8" preserveAspectRatio="none" overflow="visible">
+      <circle class="ath-flesh" r="3.5"/>
+      <circle class="ath-pivot" cx="0" cy="0" r="1.65"/>
+    </symbol>
+    <symbol id="sport-pivot" viewBox="-2 -2 4 4" preserveAspectRatio="none" overflow="visible">
+      <circle class="ath-pivot" cx="0" cy="0" r="1.9"/>
+    </symbol>
+  </defs>
+</svg>

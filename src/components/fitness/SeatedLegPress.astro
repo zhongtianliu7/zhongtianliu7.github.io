@@ -55,13 +55,6 @@
     <path class="slp-plate" d="M62 96L76 92L92 162L78 166Z" />
     <path class="slp-tread" d="M68 106L78 104M70 118L80 116M73 130L83 128M76 142L86 140M79 154L89 152" />
 
-    {/* Fixed Foot / Shoe Planted Flat on Diamond Plate at Ankle Anchor (86, 128) */}
-    <path
-      class="slp-skin"
-      d="M72 104L82 102L92 132Q92 138 82 140L79 138Z"
-    />
-    <path class="slp-crease" d="M74 108L80 136" />
-
     {/* Rail Push Arrow Guide */}
     <path class="ex-cue-guide" d="M168 190L244 176" />
     <path class="slp-arrow" d="M237 173L244 176L239 181" />
@@ -73,16 +66,16 @@
       <path class="slp-red-latch" d="M162 169L176 166" />
       {/* Seat & tall reclined backrest pad */}
       <rect class="slp-pad" x="150" y="148" width="48" height="10" rx="4" />
-      <rect class="slp-pad" x="196" y="72" width="12" height="86" rx="5" transform="rotate(14 202 115)" />
+      <rect class="slp-pad" x="182" y="68" width="14" height="86" rx="5" transform="rotate(13 189 115)" />
       {/* Side grab handle mounted beside seat */}
       <path class="slp-handle" d="M158 158H188" />
 
       {/* Torso Leaning Firmly Back Against Backrest + Head */}
-      <path
-        class="slp-skin"
-        d="M160 144L176 86Q188 82 198 88L188 150Q172 154 160 144Z"
-      />
-      <circle class="slp-skin" cx="192" cy="68" r="12.5" />
+      <g transform="translate(185 65) rotate(4) scale(-1 1)">
+        <use href="#sport-side-neck" x="-10" y="4.4" width="18" height="22" />
+        <use href="#sport-side-head" x="-12" y="-13" width="23.9" height="26" />
+      </g>
+      <use href="#sport-side" x="-14" y="0" width="28" height="62" transform="translate(182 80) rotate(13.5) scale(-1 1)" />
 
       {/* Glute Glow Subtle Highlight */}
       <g class="slp-muscle-glow">
@@ -95,35 +88,50 @@
         />
       </g>
 
-      {/* Arm Gripping Side Seat Handle Firmly */}
-      <path class="slp-arm-outline" d="M180 96L188 128L172 156" />
-      <path class="slp-arm-fill" d="M180 96L188 128L172 156" />
-      <circle class="slp-skin" cx="172" cy="156" r="4.8" />
     </g>
 
-    {/* Exact 2-Link IK Leg Locked Between Sliding Hip H(t) and Fixed Ankle A=(86, 128)! */}
+    {/* Hip follows the seat. The two bones meet above the rail. */}
     <g class="slp-side-leg">
       {/* Thigh (with Glowing Sculpted Quadriceps Along Top Edge!) */}
       <g class="slp-sd-thigh">
-        <path class="slp-bone" d="M0 -11H68A9.5 9.5 0 0 1 68 9.5H0A11 11 0 0 1 0 -11Z" />
+        <use href="#sport-thigh" x="-11" y="0" width="22" height="54" transform="translate(0 0) rotate(-90)" />
         <g class="slp-muscle-glow">
           <path
             class="ex-muscle-core"
             fill="url(#slp-quad-grad)"
             filter="url(#slp-side-glow)"
-            d="M10 -10Q36 -13 58 -7Q60 0 46 2Q22 2 10 -4Z"
+            d="M14 8Q30 11 45 5Q41 0 31 0Q22 0 14 3Z"
           />
         </g>
       </g>
       {/* Shin */}
       <g class="slp-sd-shin">
-        <path class="slp-bone" d="M0 -8.5H68A6.5 6.5 0 0 1 68 6.5H0A8.5 8.5 0 0 1 0 -8.5Z" />
-        <path class="slp-crease" d="M14 -4L54 -3" />
+        <use href="#sport-shin" x="-8.5" y="0" width="17" height="51" transform="translate(0 0) rotate(-90)" />
+        <path class="slp-crease" d="M11 -4L38 -3" />
       </g>
-      <circle class="ex-joint slp-sd-knee" cx="0" cy="0" r="2.6" />
-      <circle class="ex-joint slp-sd-hip" cx="0" cy="0" r="2.5" />
+      {/* Repaint the two interiors above both contours, keeping the knee continuous. */}
+      <g class="slp-sd-thigh">
+        <path class="ath-flesh" d="M42 -6.6L54 -6.1A6.1 6.1 0 0 1 54 6.1L48 6L43 1Z" />
+      </g>
+      <g class="slp-sd-shin">
+        <path class="ath-flesh" d="M0 -5.9L10 -6.4L10 6.5L0 5.9Z" />
+      </g>
+      <g class="slp-sd-knee">
+        <path class="ath-stroke" d="M-4 -2Q-3 -4 1 -4" />
+      </g>
     </g>
-    <circle class="ex-joint" cx="86" cy="128" r="2.4" />
+    <g class="slp-carriage">
+      <path class="ath-shorts" d="M155 123L178 128Q183 144 175 147Q164 150 155 146L146 139L149 124Z"/>
+      <path class="ath-trim" d="M149 137Q161 148 175 144"/>
+      {/* Arm Gripping Side Seat Handle Firmly */}
+      <use href="#sport-upper" x="0" y="-6" width="31.78" height="12" transform="translate(179 91) rotate(77.27)" />
+      <use href="#sport-forearm" x="0" y="-5" width="36.77" height="10" transform="translate(186 122) rotate(112.38)" />
+      <use href="#sport-elbow" x="182" y="118" width="8" height="8" />
+      <use href="#sport-pivot" x="177" y="89" width="4" height="4" />
+      <use href="#sport-grip" x="166.8" y="150.6" width="10.4" height="10.8" />
+    </g>
+    {/* Heel and toe share the plate's 16:70 slope. */}
+    <use href="#sport-side-shoe" x="-8" y="-2" width="32" height="14" transform="translate(94 128) rotate(77.12) scale(-1 1)" />
 
     <text class="ex-svg-tag" x="24" y="26" text-anchor="start">FIXED FOOTPLATE</text>
     <text class="ex-svg-tag" x="336" y="26" text-anchor="end">SOFT LOCKOUT</text>
@@ -171,35 +179,49 @@
     <path class="slp-rail" d="M78 82H296M78 138H296" />
     <path class="slp-rail-shine" d="M80 80H294M80 136H294" />
 
-    {/* Fixed Shoulder-Width Feet Planted Symmetrically on Footplate */}
-    <rect class="slp-skin" x="76" y="68" width="20" height="24" rx="8" />
-    <rect class="slp-skin" x="76" y="128" width="20" height="24" rx="8" />
-    <path class="ex-cue-guide" d="M98 80H194M98 140H194" opacity="0.45" />
-
-    {/* Bilateral Legs Stretching Smoothly Toward Sliding Seat */}
-    <g class="slp-top-legs">
-      <rect class="slp-bone" x="92" y="68" width="90" height="24" rx="11" />
-      <rect class="slp-bone" x="92" y="128" width="90" height="24" rx="11" />
-      <g class="slp-muscle-glow">
-        <rect class="ex-muscle-core" fill="url(#slp-top-quad)" filter="url(#slp-top-glow)" x="118" y="72" width="52" height="16" rx="7" />
-        <rect class="ex-muscle-core" fill="url(#slp-top-quad)" filter="url(#slp-top-glow)" x="118" y="132" width="52" height="16" rx="7" />
-      </g>
-    </g>
-
     {/* Sliding Seat Carriage + Shoulders + Side Grab Handles */}
     <g class="slp-top-carriage">
       <rect class="slp-pad" x="172" y="54" width="56" height="112" rx="10" />
       <rect class="slp-pad" x="218" y="64" width="16" height="92" rx="6" />
       {/* Side Grab Handles + Hands */}
       <path class="slp-handle" d="M180 50H210M180 170H210" />
-      <circle class="slp-skin" cx="195" cy="50" r="5" />
-      <circle class="slp-skin" cx="195" cy="170" r="5" />
+      <use href="#sport-upper" x="0" y="-6" width="27.5" height="12" transform="translate(207 79) rotate(-56.9)" />
+      <use href="#sport-forearm" x="0" y="-5" width="27.7" height="10" transform="translate(222 56) rotate(-167.5)" />
+      <use href="#sport-elbow" x="218" y="52" width="8" height="8" />
+      <use href="#sport-pivot" x="205" y="77" width="4" height="4" />
+      <use href="#sport-upper" x="0" y="-6" width="27.5" height="12" transform="translate(207 141) rotate(56.9)" />
+      <use href="#sport-forearm" x="0" y="-5" width="27.7" height="10" transform="translate(222 164) rotate(167.5)" />
+      <use href="#sport-elbow" x="218" y="160" width="8" height="8" />
+      <use href="#sport-pivot" x="205" y="139" width="4" height="4" />
+      <use href="#sport-grip" x="189.6" y="44.4" width="10.8" height="11.2" />
+      <use href="#sport-grip" x="189.6" y="164.4" width="10.8" height="11.2" />
       {/* Trainee Shoulders & Head */}
-      <path class="slp-skin" d="M188 74Q214 66 226 78V142Q214 154 188 146Z" />
-      <circle class="slp-skin" cx="210" cy="110" r="14" />
-      <circle class="ex-flash-ring slp-flash-ring" cx="182" cy="80" r="12" />
-      <circle class="ex-flash-ring slp-flash-ring" cx="182" cy="140" r="12" />
+      <use href="#sport-top" x="188" y="72" width="38" height="76" />
+      <use href="#sport-crown" x="196" y="96" width="28" height="28" />
+      <path class="ath-skin" d="M194 84Q176 94 160 91V129Q176 126 194 136Q207 110 194 84Z" />
+      <path class="ath-shorts" d="M175 84V136L151 139L147 116L157 110L147 104L151 81Z" />
     </g>
+
+    {/* Project the same knee onto the plate axis. Clothing and shoes stay rigid. */}
+    {[88, 132].map(y => (
+      <g transform={`translate(0 ${y})`}>
+        <g class="slp-top-shin">
+          <use href="#sport-shin" x="-8" y="0" width="16" height="51" transform="rotate(90)" />
+        </g>
+        <g class="slp-top-thigh">
+          <use href="#sport-thigh" x="-11" y="0" width="22" height="54" transform="rotate(90)" />
+          <ellipse class="ex-muscle-core slp-muscle-glow" cx="-32" cy="0" rx="15" ry="6" fill="url(#slp-top-quad)" filter="url(#slp-top-glow)"/>
+        </g>
+        <g class="slp-top-knee">
+          <use href="#sport-knee" x="-7" y="-6" width="14" height="12" />
+        </g>
+        <g class="slp-top-carriage">
+          <path class="ath-shorts" d="M174 -10Q162 -14 149 -11L148 10Q160 14 174 10Z"/>
+          <path class="ath-trim" d="M152 -10L151 10"/>
+        </g>
+        <use href="#sport-front-shoe" x="-12" y="-10" width="24" height="20" transform="translate(88 0) rotate(90)" />
+      </g>
+    ))}
 
     <text class="ex-svg-tag" x="24" y="26" text-anchor="start">NEUTRAL STANCE</text>
     <text class="ex-svg-tag" x="336" y="26" text-anchor="end">KNEES OVER TOES</text>
@@ -309,9 +331,6 @@
     animation: slp-rep 3.5s ease-in-out infinite;
   }
 
-  .slp-svg {
-    --t: var(--mid-slp, 1);
-  }
 
   .slp-tower {
     fill: var(--surface);
@@ -392,19 +411,7 @@
     stroke-linejoin: round;
   }
 
-  .slp-arm-outline {
-    stroke: var(--ex-body-stroke);
-    stroke-width: 10;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
-  .slp-arm-fill {
-    stroke: var(--surface-elevated);
-    stroke-width: 7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
 
   .slp-crease {
     stroke: var(--ex-body-stroke);
@@ -435,26 +442,31 @@
     transform: scale(calc(0.76 + 0.52 * var(--t)));
   }
 
-  /* View 1 (Side): Seat carriage slides along rail (+54, -9.7); Stack lifts -24px */
+  /* The stack moves vertically while the carriage follows the rail. */
   .slp-stack {
     transform: translateY(calc(-24px * var(--t)));
   }
 
   .slp-carriage {
-    transform: translate(calc(54px * var(--t)), calc(-9.7px * var(--t)));
+    transform: translate(calc(var(--travel) * 1px), calc(var(--rise) * -1px));
   }
 
-  /* Exact 2-Link IK: Hip H=(164+54t, 150-9.7t) to Fixed Ankle A=(86, 128), L1=L2=68 */
-  .slp-side-leg {
-    --hx: calc(164 + 54 * var(--t));
-    --hy: calc(150 - 9.7 * var(--t));
-    --dx: calc(86 - var(--hx));
+  /* Law of cosines with fixed femur (54) and tibia (51). Both views use
+     this knee. Stop before full extension instead of locking the knee. */
+  .slp-svg {
+    --t: var(--mid-slp, 1);
+    --travel: calc(33.5 * var(--t));
+    --rise: calc(var(--travel) * 32 / 180);
+    --hx: calc(164 + var(--travel));
+    --hy: calc(138 - var(--rise));
+    --dx: calc(94 - var(--hx));
     --dy: calc(128 - var(--hy));
     --d: hypot(var(--dx), var(--dy));
-    --th1: calc(atan2(var(--dy), var(--dx)) + acos(var(--d) / 136));
-    --kx: calc(var(--hx) + 68 * cos(var(--th1)));
-    --ky: calc(var(--hy) + 68 * sin(var(--th1)));
-    --th2: atan2(128 - var(--ky), 86 - var(--kx));
+    --cos-hip: calc((var(--d) * var(--d) + 54 * 54 - 51 * 51) / (108 * var(--d)));
+    --th1: calc(atan2(var(--dy), var(--dx)) + acos(clamp(-1, var(--cos-hip), 1)));
+    --kx: calc(var(--hx) + 54 * cos(var(--th1)));
+    --ky: calc(var(--hy) + 54 * sin(var(--th1)));
+    --th2: atan2(128 - var(--ky), 94 - var(--kx));
   }
 
   .slp-sd-thigh {
@@ -469,18 +481,13 @@
     transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)));
   }
 
-  .slp-sd-hip {
-    transform: translate(calc(1px * var(--hx)), calc(1px * var(--hy)));
+  .slp-top-carriage { transform: translateX(calc(var(--travel) * 1px)); }
+  .slp-top-knee { transform: translateX(calc(var(--kx) * 1px)); }
+  .slp-top-shin {
+    transform: translateX(calc(var(--kx) * 1px)) scaleX(calc((var(--kx) - 94) / 51));
   }
-
-  /* View 2 (Top): Seat slides right while legs lengthen proportionally */
-  .slp-top-carriage {
-    transform: translateX(calc(50px * var(--t)));
-  }
-
-  .slp-top-legs {
-    transform-origin: 92px 110px;
-    transform: scaleX(calc(1 + 0.56 * var(--t)));
+  .slp-top-thigh {
+    transform: translateX(calc(var(--hx) * 1px)) scaleX(calc((var(--hx) - var(--kx)) / 54));
   }
 
   @media (prefers-reduced-motion: reduce) {

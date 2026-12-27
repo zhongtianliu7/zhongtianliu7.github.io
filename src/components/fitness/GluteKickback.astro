@@ -27,18 +27,26 @@
   <rect class="ex-equip-frame" x="234" y="28" width="14" height="164" rx="2" opacity="0.45" />
   <path class="ex-equip-line" d="M96 112V192M152 146V192" stroke-width="2.4" opacity="0.55" />
   <rect class="ex-equip-frame" x="86" y="108" width="44" height="10" rx="4" />
-  <path class="ex-bar-shaft" d="M84 94V112" />
+  <path class="ex-bar-shaft" d="M80 99V115" />
   <rect class="ex-equip-frame" x="142" y="142" width="44" height="10" rx="4" />
 
-  <path class="ex-cue-guide" d="M214 134V62" />
-  <path class="gkb-arrow" d="M210 68L214 62L218 68" />
+  <path class="ex-cue-guide" d="M222 116V62" />
+  <path class="gkb-arrow" d="M218 68L222 62L226 68" />
   <text class="ex-svg-tag" x="28" y="34" text-anchor="start">GLUTE KICKBACK · NEUTRAL SPINE</text>
 
-  <path class="ex-body" d="M104 94C128 92 162 94 182 102L178 122C152 118 124 114 102 108Z" />
-  <path class="ex-body" d="M94 94L112 96L108 110L90 108Z" />
-  <circle class="ex-body" cx="84" cy="96" r="10" />
-  <path class="ex-body" d="M158 116H176L170 146H152Z" />
-  <path class="ex-body" d="M152 144H170L198 152L196 160L150 152Z" />
+  <use href="#sport-side" x="-13" y="0" width="26" height="74.4" transform="translate(104 103) rotate(-83.8) scale(-1 1)" />
+  <use href="#sport-seated-shorts" x="-10.8" y="-8.5" width="24" height="17" transform="translate(174 110) rotate(0) scale(-1 1)" />
+  <g transform="translate(85 90) rotate(-63) scale(-1 1)">
+    <use href="#sport-side-neck" x="-10.2" y="3.6" width="18.2" height="25.2" />
+    <use href="#sport-side-head" x="-9.7" y="-10.5" width="19.3" height="21" />
+  </g>
+  <use href="#sport-upper" x="0" y="-6" width="24" height="12" transform="translate(110 100) rotate(148)" />
+  <use href="#sport-forearm" x="0" y="-5" width="16" height="10" transform="translate(90 113) rotate(-128)" />
+  <use href="#sport-grip" x="75" y="95" width="10" height="10" />
+  <use href="#sport-thigh" x="-8.5" y="0" width="17" height="33.54" transform="translate(166 114) rotate(10.3)" />
+  <use href="#sport-half-shorts" x="157" y="109" width="20" height="16" />
+  <use href="#sport-shin" x="-7" y="0" width="14" height="37.1" transform="translate(160 147) rotate(-76)" />
+  <use href="#sport-side-shoe" x="-9" y="-5.5" width="18" height="11" transform="translate(197 156) rotate(28)" />
 
   <g class="gkb-muscle-glow">
     <circle class="ex-muscle-aura" filter="url(#gkb-side-glow)" cx="176" cy="108" r="12" />
@@ -47,13 +55,19 @@
   <circle class="ex-flash-ring gkb-flash-ring" cx="176" cy="108" r="14" />
 
   <g class="gkb-plate-group">
-    <rect class="ex-equip-frame" x="196" y="128" width="42" height="8" rx="3" />
-    <circle class="ex-plate" cx="242" cy="116" r="12" />
+    <rect class="ex-equip-frame" x="200" y="100" width="42" height="8" rx="3" />
+    <use href="#sport-side-shoe" x="-7" y="-2" width="26" height="12" transform="translate(218 116) scale(-1 -1)" />
+    <circle class="ex-plate" cx="242" cy="102" r="12" />
   </g>
 
   <g class="gkb-leg">
-    <path class="ex-body gkb-thigh" d="M-6 0H6V36H-6Z" />
-    <path class="ex-body gkb-shin" d="M-5.5 0H5.5V36H-5.5Z" />
+    <g class="gkb-thigh">
+      <use href="#sport-thigh" x="-8.5" y="0" width="17" height="38" transform="translate(0 0) rotate(0)" />
+      <use href="#sport-half-shorts" x="-9.2" y="-2" width="18.4" height="17.6" />
+    </g>
+    <g class="gkb-shin">
+      <use href="#sport-shin" x="-7" y="0" width="14" height="36" transform="translate(0 0) rotate(0)" />
+    </g>
   </g>
 
   <text class="ex-svg-tag" x="28" y="182" text-anchor="start">BRACE CORE · DON'T ARCH</text>
@@ -94,24 +108,29 @@
 
   {/* Overhead Sliding Weighted Footplate */}
   <g class="gkb-rear-sled">
-    <path class="ex-bar-shaft" d="M98 112H262" />
-    <rect class="ex-plate" x="102" y="96" width="10" height="32" rx="2" />
-    <rect class="ex-plate" x="248" y="96" width="10" height="32" rx="2" />
-    <rect class="ex-equip-frame" x="124" y="114" width="112" height="10" rx="3" />
+    <path class="ex-bar-shaft" d="M98 95H262" />
+    <rect class="ex-plate" x="102" y="79" width="10" height="32" rx="2" />
+    <rect class="ex-plate" x="248" y="79" width="10" height="32" rx="2" />
+    <rect class="ex-equip-frame" x="124" y="94" width="112" height="10" rx="3" />
   </g>
 
   {/* Supported Prone Torso, Forearms Gripping Forward Handles & Head */}
-  <path class="ex-body" d="M144 128L138 158H154L158 134Z" />
-  <path class="ex-body" d="M216 128L222 158H206L202 134Z" />
-  <path class="ex-body" d="M150 116C162 108 198 108 210 116L206 144H154Z" />
-  <circle class="ex-body" cx="180" cy="144" r="11" />
+  <use href="#sport-arm" x="0" y="-6" width="28.4" height="12" transform="translate(151 130) rotate(100.1)" />
+  <use href="#sport-arm" x="0" y="-6" width="28.4" height="12" transform="translate(209 130) rotate(79.9)" />
+  <use href="#sport-rear" x="150" y="110" width="60" height="34" />
+  <use href="#sport-front-shorts" x="154.5" y="105" width="51" height="17" />
+  <use href="#sport-crown" x="169" y="133" width="22" height="22" />
 
   {/* Supporting Left Leg Kneeling Solidly on Pad */}
-  <rect class="ex-body" x="158" y="124" width="16" height="22" rx="5" />
+  <use href="#sport-thigh" x="-8.5" y="0" width="17" height="23" transform="translate(166 124) rotate(0)" />
 
   {/* Working Right Leg Driving Straight Up to Overhead Plate */}
-  <rect class="ex-body gkb-rear-leg" x="188" y="88" width="16" height="38" rx="6" />
-  <circle class="ex-body gkb-rear-foot" cx="196" cy="88" r="7" />
+  <g class="gkb-rear-leg">
+    <use href="#sport-leg" x="188" y="84" width="16" height="40" transform="rotate(180 196 104)" />
+  </g>
+  <g class="gkb-rear-foot">
+    <use href="#sport-rear-shoe" x="187" y="104" width="18" height="14" transform="rotate(180 196 111)" />
+  </g>
 
   {/* Glowing Working Right Glute */}
   <g class="gkb-muscle-glow">
@@ -163,14 +182,18 @@
 
   /* View 1 (Side) */
   .gkb-plate-group {
-    transform: translateY(calc(-68px * var(--kick)));
+    transform: translateY(calc(-51px * var(--kick)));
   }
 
   .gkb-leg {
-    --fx: 214;
-    --fy: calc(128 - 68 * var(--kick));
-    --kx: calc(204 - 4 * var(--kick));
-    --ky: calc(136 - 46 * var(--kick));
+    --fx: 218;
+    --fy: calc(116 - 51 * var(--kick));
+    --dx: calc(var(--fx) - 178);
+    --dy: calc(var(--fy) - 112);
+    --d: hypot(var(--dx), var(--dy));
+    --a: calc(atan2(var(--dy), var(--dx)) + acos((var(--d) * var(--d) + 148) / (76 * var(--d))));
+    --kx: calc(178 + 38 * cos(var(--a)));
+    --ky: calc(112 + 38 * sin(var(--a)));
     --t1x: calc(var(--kx) - 178);
     --t1y: calc(var(--ky) - 112);
     --s1x: calc(var(--fx) - var(--kx));
@@ -178,28 +201,26 @@
   }
 
   .gkb-thigh {
-    transform: translate(178px, 112px) rotate(calc(atan2(var(--t1y), var(--t1x)) - 90deg))
-      scaleY(calc(hypot(var(--t1x), var(--t1y)) / 36));
+    transform: translate(178px, 112px) rotate(calc(atan2(var(--t1y), var(--t1x)) - 90deg));
   }
 
   .gkb-shin {
     transform: translate(calc(1px * var(--kx)), calc(1px * var(--ky)))
-      rotate(calc(atan2(var(--s1y), var(--s1x)) - 90deg))
-      scaleY(calc(hypot(var(--s1x), var(--s1y)) / 36));
+      rotate(calc(atan2(var(--s1y), var(--s1x)) - 90deg));
   }
 
   /* View 2 (Rear): Plate & Right Working Leg Rise Cleanly Upward */
   .gkb-rear-sled {
-    transform: translateY(calc(-48px * var(--kick)));
+    transform: translateY(calc(-46px * var(--kick)));
   }
 
   .gkb-rear-leg {
     transform-origin: 196px 124px;
-    transform: scaleY(calc(0.55 + 0.95 * var(--kick)));
+    transform: scaleY(calc(0.35 + 1.15 * var(--kick)));
   }
 
   .gkb-rear-foot {
-    transform: translateY(calc(-48px * var(--kick) + 14px * (1 - var(--kick))));
+    transform: translateY(calc(-46px * var(--kick)));
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -18,21 +18,28 @@ const sides = [-1, 1];
         <path class="ex-floor" d="M35 202H325" />
         <path class="ex-equip-frame" d="M95 142H251V151H95ZM116 151L109 198H116L126 151ZM219 151L231 198H239L230 151Z" />
         <path class="ex-equip-line" d="M99 200H136M216 200H254M123 174H226" />
-        <path class="ex-body" d="M223 131L248 134Q255 134 264 155L282 185L273 193L251 163L236 152L216 148Z" />
-        <path class="ex-body" d="M273 188L283 183L289 191L302 194Q306 199 300 202H273Z" />
-        <path class="ex-body" d="M158 114Q171 108 197 120L225 126Q238 135 227 143L169 141L150 133Z" />
-        <path class="ex-body" d="M134 115L155 115L158 130H136Z" />
-        <path class="ex-body" d="M109 119Q103 104 118 101Q133 98 137 113L140 116L137 119Q137 131 125 134Q111 135 109 119Z" />
+        <use href="#sport-thigh" x="-10" y="0" width="20" height="41.05" transform="translate(221 137) rotate(-92.79)" />
+        <use href="#sport-shin" x="-7.5" y="0" width="15" height="56.3" transform="translate(262 135) rotate(-17)" />
+        <use href="#sport-side-shoe" x="-15.3" y="-11" width="30.6" height="22" transform="translate(288.3 191) rotate(0)" />
+        <use href="#sport-side" x="-14.5" y="0" width="29" height="74.3" transform="translate(151 121) rotate(-79.1)" />
+        <use href="#sport-seated-shorts" x="-14.4" y="-10.5" width="32" height="21" transform="translate(221 136) rotate(0)" />
+        <g transform="translate(124 119) rotate(-86)">
+          <use href="#sport-side-neck" x="-14.1" y="4.9" width="25.1" height="37.7" />
+          <use href="#sport-side-head" x="-13.3" y="-14.5" width="26.7" height="29" />
+        </g>
         <path class="ex-equip-line" d="M112 141H146" />
-        <path class="ex-body upper" d="M0 -7Q18 -9 44 -5V5Q18 9 0 7Q-9 0 0 -7Z" />
+        <g class="upper">
+          <use href="#sport-upper" x="0" y="-8.3" width="44" height="16.6" />
+        </g>
         <g class="triceps">
           <path class="ex-muscle-core upper" fill="url(#ez-triceps-side)" d="M6 2Q23 3 38 1L39 5Q24 9 7 6Z" />
           <path class="ex-muscle-fiber upper" d="M10 5L34 4" />
         </g>
-        <path class="ex-body fore" d="M0 -5Q14 -7 40 -3.5V3.5Q14 7 0 5Z" />
+        <g class="fore">
+          <use href="#sport-forearm" x="0" y="-6" width="40" height="11.9" />
+        </g>
         <circle class="ex-joint" cx="158" cy="123" r="2.7" />
-        <circle class="ex-body" cx="148" cy="80" r="4.7" />
-        <circle class="ex-joint" cx="148" cy="80" r="2" />
+        <use href="#sport-elbow" x="143.3" y="75.3" width="9.4" height="9.4" />
         <g class="side-bar">
           <path class="ex-bar-shaft" d="M-11 -3L13 3" />
           <ellipse class="ex-plate plate" cx="-7" cy="-2" rx="8" ry="11" />
@@ -52,22 +59,27 @@ const sides = [-1, 1];
         <path class="ex-equip-line" d="M140 191H220M147 63H213" />
         {sides.map(sign => (
           <g transform={`translate(180 0) scale(${sign} 1)`}>
-            <path class="ex-body" d="M1 157L17 155L29 179L36 192L27 198L12 182L2 177Z" />
-            <path class="ex-body" d="M27 194L37 188L43 201L40 205H26Z" />
+            <use href="#sport-leg" x="-8.5" y="0" width="17" height="43.3" transform="translate(8 159) rotate(-33.7)" />
+            <use href="#sport-front-shoe" x="26" y="186" width="17" height="19" />
           </g>
         ))}
-        <path class="ex-body" d="M156 107Q180 99 204 107L198 135L202 160Q180 169 158 160L162 135Z" />
-        <path class="ex-body" d="M172 92H188V108H172Z" />
-        <ellipse class="ex-body" cx="180" cy="82.5" rx="14" ry="15" />
+        <use href="#sport-front" x="154" y="103" width="52" height="59" />
+        <use href="#sport-front-shorts" x="158.5" y="150" width="43" height="19" />
+        <g transform="translate(180 82.5) rotate(0)">
+          <use href="#sport-front-neck" x="-13.2" y="5.3" width="23.5" height="33.4" />
+          <use href="#sport-front-head" x="-12.5" y="-15.6" width="25" height="31.2" />
+        </g>
         <path class="ex-equip-line" d="M174 82Q180 78 186 82M178 88H182" />
         {sides.map(sign => (
           <g transform={`translate(180 0) scale(${sign} 1)`}>
-            <path class="ex-body" d="M24 114L21 104.5" stroke-width="13" />
+            <use href="#sport-upper" x="0" y="-7" width="10" height="14" transform="translate(24 114) rotate(-107.5)" />
             <g class="triceps">
               <path class="ex-muscle-core" fill="url(#ez-triceps-top)" d="M26 113L25 103L19 101L20 114Z" />
               <path class="ex-muscle-fiber" d="M22 111L22 105" />
             </g>
-            <path class="ex-body top-fore" d="M0 -4Q10 -6 40 -3V3Q12 6 0 4Z" />
+            <g class="top-fore">
+              <use href="#sport-forearm" x="0" y="-5" width="40" height="10" />
+            </g>
             <circle class="ex-joint" cx="21" cy="104.5" r="2.4" />
           </g>
         ))}
@@ -94,9 +106,9 @@ const sides = [-1, 1];
 <svg class="exercise-svg ez-grip" data-view-panel="grip" viewBox="0 0 360 220" fill="none" aria-hidden="true">
   <defs>
     <linearGradient id="ez-grip-hand" x1="0" y1="0" x2="1" y2=".3">
-      <stop stop-color="var(--surface-elevated)" />
-      <stop offset=".55" stop-color="var(--surface-elevated)" />
-      <stop offset="1" stop-color="var(--surface)" />
+      <stop stop-color="var(--athlete-light)" />
+      <stop offset=".55" stop-color="var(--athlete-skin)" />
+      <stop offset="1" stop-color="var(--athlete-shade)" />
     </linearGradient>
     <linearGradient id="ez-grip-steel" x1="0" y1="0" x2="0" y2="1">
       <stop stop-color="var(--ex-equip-stroke)" />
