@@ -24,5 +24,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# local review prototypes
+# local review prototypes & private workflow docs
 prototypes/
+AGENTS.md
+PROGRESS.md
+PROJECT_REQUIREMENTS.md
+MAINTENANCE.md
