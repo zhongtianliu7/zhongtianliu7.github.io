@@ -33,6 +33,11 @@ const toAbsoluteUrl = (path: string) =>
 const canonicalUrl = toAbsoluteUrl(currentPath);
 const zhUrl = toAbsoluteUrl(zhPath);
 const enUrl = toAbsoluteUrl(enPath);
+const ogImageUrl = toAbsoluteUrl(withBase('/images/og-cover.png'));
+const ogImageAlt =
+  locale === 'zh'
+    ? 'MID — 学习、探索与生活的个人空间'
+    : 'MID — Personal Space for Learning, Exploration & Life';
 const faviconHref = withBase('/favicon.svg');
 const themeStorageKey = siteConfig.themeStorageKey;
 const darkColor = siteConfig.themeColors.dark;
@@ -55,11 +60,18 @@ const enableBoot = !isNotFound;
     {!isNotFound && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={meta.title} />
     <meta property="og:description" content={meta.description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
     <meta property="og:locale:alternate" content={locale === 'zh' ? 'en_US' : 'zh_CN'} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={meta.title} />
     <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
     {!isNotFound && <link rel="canonical" href={canonicalUrl} />}
     {!isNotFound && <link rel="alternate" hreflang="zh-CN" href={zhUrl} />}
