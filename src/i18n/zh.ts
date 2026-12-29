@@ -133,5 +133,7 @@ export const zh: SiteDictionary = {
   },
   footer: {
     tagline: '学习、探索与生活的个人空间。',
+    copyEmailAria: '复制邮箱地址',
+    copyEmailCopied: '已复制',
   },
 };

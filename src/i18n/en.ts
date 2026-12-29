@@ -140,5 +140,7 @@ export const en: SiteDictionary = {
   },
   footer: {
     tagline: 'A personal space for learning, exploration, and life.',
+    copyEmailAria: 'Copy email address',
+    copyEmailCopied: 'Copied',
   },
 };

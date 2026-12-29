@@ -77,18 +77,6 @@ p {
   margin: 0;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* Synchronized Theme Switch Crossfade (View Transitions + Fallback) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -777,7 +765,6 @@ main {
   fill: none;
 }
 
-.canvas-detail,
 .canvas-corner {
   stroke: var(--line);
   stroke-width: 1.2;
@@ -1813,6 +1800,99 @@ html[lang="zh-CN"] .lead-copy {
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.footer-email-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.footer-copy-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--faint);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.footer-copy-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer-copy-btn .icon-check {
+  display: none;
+}
+
+.footer-copy-btn:hover,
+.footer-copy-btn.is-copied {
+  color: var(--accent);
+  background: var(--control-bg);
+  border-color: var(--line);
+}
+
+.footer-copy-btn.is-copied {
+  background: var(--control-active-bg);
+  border-color: var(--accent);
+}
+
+.footer-copy-btn.is-copied .icon-copy {
+  display: none;
+}
+
+.footer-copy-btn.is-copied .icon-check {
+  display: block;
+}
+
+.footer-copy-tip {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 3px 9px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  color: var(--brand);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: 0 6px 18px rgba(4, 10, 16, 0.28);
+  transition:
+    opacity var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out),
+    visibility var(--duration-fast) ease;
+}
+
+:root[data-theme="light"] .footer-copy-tip {
+  box-shadow: 0 6px 16px rgba(16, 32, 45, 0.12);
+}
+
+.footer-copy-btn.is-copied .footer-copy-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
 }
 
 .footer-copy {

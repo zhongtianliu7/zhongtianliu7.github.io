@@ -9,6 +9,12 @@ export const siteConfig = {
     dark: '#0B1117',
     light: '#F4F8FB',
   },
+  /** Optional search engine ownership verification tokens (leave empty until verified). */
+  searchVerification: {
+    google: '',
+    bing: '',
+    baidu: '',
+  },
 } as const;
 
 export const PAGE_SLUGS: Record<PageKey, string> = {

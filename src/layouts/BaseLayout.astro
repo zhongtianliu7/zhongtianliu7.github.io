@@ -39,6 +39,10 @@ const ogImageAlt =
   locale === 'zh'
     ? 'MID — 学习、探索与生活的个人空间'
     : 'MID — Personal Space for Learning, Exploration & Life';
+const seoKeywords =
+  locale === 'zh'
+    ? 'MID, mid, MID 个人网站, MID 个人空间, 电子信息, 信号处理, ISAC, AFDM, MIMO, AI 工具, 健身动作图鉴'
+    : 'MID, mid, MID personal website, personal space, signal processing, ISAC, AFDM, MIMO, AI tools, fitness movement guide';
 const faviconHref = withBase('/favicon.svg');
 const appleTouchIconHref = withBase('/apple-touch-icon.png');
 const manifestHref = withBase('/site.webmanifest');
@@ -52,6 +56,7 @@ const structuredDataJson = !isNotFound
           '@id': `${siteRootUrl}#website`,
           url: siteRootUrl,
           name: siteConfig.brandName,
+          alternateName: ['mid', 'MID.', 'MID 个人网站', 'MID Personal Website'],
           description: dict.meta.home.description,
           inLanguage: ['zh-CN', 'en'],
           publisher: { '@id': `${siteRootUrl}#person` },
@@ -60,9 +65,20 @@ const structuredDataJson = !isNotFound
           '@type': 'Person',
           '@id': `${siteRootUrl}#person`,
           name: profile.publicName,
+          alternateName: ['mid', 'MID.'],
           url: siteRootUrl,
           image: ogImageUrl,
           description: dict.meta.about.description,
+          knowsAbout: [
+            'Electronic Information',
+            'Signal Processing',
+            'ISAC',
+            'AFDM',
+            'MIMO',
+            'MATLAB',
+            'Python',
+            'AI Tools',
+          ],
           sameAs: profile.contacts.filter((contact) => contact.external).map((contact) => contact.href),
         },
       ],
@@ -82,7 +98,18 @@ const enableBoot = !isNotFound;
     <meta name="color-scheme" content="dark light" />
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
+    <meta name="author" content={siteConfig.brandName} />
+    {!isNotFound && <meta name="keywords" content={seoKeywords} />}
     {isNotFound && <meta name="robots" content="noindex, follow" />}
+    {siteConfig.searchVerification.google && (
+      <meta name="google-site-verification" content={siteConfig.searchVerification.google} />
+    )}
+    {siteConfig.searchVerification.bing && (
+      <meta name="msvalidate.01" content={siteConfig.searchVerification.bing} />
+    )}
+    {siteConfig.searchVerification.baidu && (
+      <meta name="baidu-site-verification" content={siteConfig.searchVerification.baidu} />
+    )}
     <meta name="theme-color" content={darkColor} data-dark={darkColor} data-light={lightColor} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.brandName} />
@@ -278,6 +305,48 @@ const enableBoot = !isNotFound;
             media.addEventListener('change', handleSystemChange);
           }
         }
+
+        document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+          if (!(btn instanceof HTMLButtonElement)) return;
+          let copyTimer;
+          btn.addEventListener('click', () => {
+            const email = btn.dataset.copyEmail;
+            if (!email) return;
+            const tip = btn.querySelector('.footer-copy-tip');
+            const finish = () => {
+              const copiedLabel = btn.dataset.copiedLabel || 'Copied';
+              btn.classList.add('is-copied');
+              btn.setAttribute('aria-label', copiedLabel);
+              if (tip) tip.textContent = copiedLabel;
+              clearTimeout(copyTimer);
+              copyTimer = window.setTimeout(() => {
+                btn.classList.remove('is-copied');
+                const origLabel = btn.dataset.copyLabel || 'Copy email address';
+                btn.setAttribute('aria-label', origLabel);
+                if (tip) tip.textContent = '';
+              }, 1600);
+            };
+            const fallbackCopy = () => {
+              try {
+                const area = document.createElement('textarea');
+                area.value = email;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.append(area);
+                area.select();
+                const execCopy = Reflect.get(document, 'execCommand');
+                if (typeof execCopy === 'function' && execCopy.call(document, 'copy')) finish();
+                area.remove();
+              } catch {}
+            };
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              navigator.clipboard.writeText(email).then(finish, fallbackCopy);
+            } else {
+              fallbackCopy();
+            }
+          });
+        });
       })();
     </script>
   </body>

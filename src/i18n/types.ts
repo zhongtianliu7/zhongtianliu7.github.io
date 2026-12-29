@@ -113,5 +113,7 @@ export interface SiteDictionary {
   };
   footer: {
     tagline: string;
+    copyEmailAria: string;
+    copyEmailCopied: string;
   };
 }

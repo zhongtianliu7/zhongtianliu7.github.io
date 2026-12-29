@@ -23,31 +23,62 @@ const homeHref = getPagePath('home', locale);
       {
         profile.contacts.length > 0 && (
           <div class="footer-contacts">
-            {profile.contacts.map((contact) => (
-              <a
-                class="footer-contact-link"
-                href={contact.href}
-                aria-label={contact.ariaLabel[locale]}
-                title={contact.ariaLabel[locale]}
-                target={contact.external ? '_blank' : undefined}
-                rel={contact.external ? 'noopener noreferrer' : undefined}
-              >
-                <span class="footer-contact-icon" aria-hidden="true">
-                  {contact.icon === 'github' && (
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M9 19c-4.3 1.3-4.3-2.2-6-2.8m12 5.6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.6 5.4 2.9 5.4 2.9a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.3c0 4.6 2.7 5.7 5.5 6-.6.5-.6 1.2-.5 2v3.5" />
+            {profile.contacts.map((contact) =>
+              contact.icon === 'email' ? (
+                <span class="footer-email-group">
+                  <a
+                    class="footer-contact-link"
+                    href={contact.href}
+                    aria-label={contact.ariaLabel[locale]}
+                    title={contact.ariaLabel[locale]}
+                  >
+                    <span class="footer-contact-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                        <path d="m3.8 6.5 8.2 6.2 8.2-6.2" />
+                      </svg>
+                    </span>
+                    <span>{contact.label[locale]}</span>
+                  </a>
+                  <button
+                    type="button"
+                    class="footer-copy-btn"
+                    data-copy-email={contact.label[locale]}
+                    data-copy-label={dict.footer.copyEmailAria}
+                    data-copied-label={dict.footer.copyEmailCopied}
+                    aria-label={dict.footer.copyEmailAria}
+                    title={dict.footer.copyEmailAria}
+                  >
+                    <svg class="icon-copy" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="9" y="9" width="11" height="11" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                     </svg>
-                  )}
-                  {contact.icon === 'email' && (
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                      <path d="m3.8 6.5 8.2 6.2 8.2-6.2" />
+                    <svg class="icon-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 13l4 4L19 7" />
                     </svg>
-                  )}
+                    <span class="footer-copy-tip" role="status" aria-live="polite"></span>
+                  </button>
                 </span>
-                <span>{contact.label[locale]}</span>
-              </a>
-            ))}
+              ) : (
+                <a
+                  class="footer-contact-link"
+                  href={contact.href}
+                  aria-label={contact.ariaLabel[locale]}
+                  title={contact.ariaLabel[locale]}
+                  target={contact.external ? '_blank' : undefined}
+                  rel={contact.external ? 'noopener noreferrer' : undefined}
+                >
+                  <span class="footer-contact-icon" aria-hidden="true">
+                    {contact.icon === 'github' && (
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M9 19c-4.3 1.3-4.3-2.2-6-2.8m12 5.6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.6 5.4 2.9 5.4 2.9a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.3c0 4.6 2.7 5.7 5.5 6-.6.5-.6 1.2-.5 2v3.5" />
+                      </svg>
+                    )}
+                  </span>
+                  <span>{contact.label[locale]}</span>
+                </a>
+              ),
+            )}
           </div>
         )
       }

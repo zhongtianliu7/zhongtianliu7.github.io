@@ -111,7 +111,7 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
                   <h2 class="exercise-name">{exercise.name[locale]}</h2>
                   {locale === 'zh' && <span class="exercise-name-sub">{exercise.name.en}</span>}
                 </div>
-                <a class="exercise-link" href={'#' + exercise.id} aria-label={dict.fitness.link + ' · ' + exercise.name[locale]} title={dict.fitness.link}>
+                <a class="exercise-link" href={'#' + exercise.id} data-astro-prefetch="false" aria-label={dict.fitness.link + ' · ' + exercise.name[locale]} title={dict.fitness.link}>
                   <svg class="icon-link" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
                     <path d="m9 15 6-6M8 12l-2 2a4 4 0 0 0 6 6l4-4a4 4 0 0 0 0-6M16 12l2-2a4 4 0 0 0-6-6l-4 4a4 4 0 0 0 0 6" />
                   </svg>
@@ -648,7 +648,21 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
           (prefersReduced ? close : toggleBtn).focus({preventScroll:true});
         });
         dialog.addEventListener('keydown', event => {
-          if (!dialog.open || prefersReduced || event.ctrlKey || event.metaKey || event.altKey) return;
+          if (!dialog.open || event.ctrlKey || event.metaKey || event.altKey) return;
+          if (/^[1-4]$/.test(event.key)) {
+            const targetView = viewOrder[Number(event.key) - 1];
+            if (targetView) {
+              event.preventDefault();
+              setCardView(card, targetView, true);
+            }
+            return;
+          }
+          if (event.key === 'm' || event.key === 'M') {
+            event.preventDefault();
+            muscles.click();
+            return;
+          }
+          if (prefersReduced) return;
           if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && duration > 0) {
             event.preventDefault();
             ensureTracks();

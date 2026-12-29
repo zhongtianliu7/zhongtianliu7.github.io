@@ -5,11 +5,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const homeZh = getPagePath('home', 'zh');
 const aboutZh = getPagePath('about', 'zh');
 const interestsZh = getPagePath('interests', 'zh');
+const fitnessZh = getPagePath('fitness', 'zh');
 const exploreZh = getPagePath('explore', 'zh');
 
 const homeEn = getPagePath('home', 'en');
 const aboutEn = getPagePath('about', 'en');
 const interestsEn = getPagePath('interests', 'en');
+const fitnessEn = getPagePath('fitness', 'en');
 const exploreEn = getPagePath('explore', 'en');
 
 const ticks = Array.from({ length: 19 }, (_, i) => 60 + i * 16);
@@ -150,6 +152,7 @@ const ticks = Array.from({ length: 19 }, (_, i) => 60 + i * 16);
           <div class="not-found-quick-links" aria-label="快捷页面入口" data-nf-quick-aria>
             <a href={aboutZh} data-nf-about>关于我</a>
             <a href={interestsZh} data-nf-interests>兴趣爱好</a>
+            <a href={fitnessZh} data-nf-fitness>健身图鉴</a>
             <a href={exploreZh} data-nf-explore>当前探索</a>
           </div>
         </div>
@@ -159,7 +162,7 @@ const ticks = Array.from({ length: 19 }, (_, i) => 60 + i * 16);
 
   <script
     is:inline
-    define:vars={{ homeEn, aboutEn, interestsEn, exploreEn }}
+    define:vars={{ homeZh, homeEn, aboutEn, interestsEn, fitnessEn, exploreEn }}
   >
     (() => {
       try {
@@ -189,6 +192,88 @@ const ticks = Array.from({ length: 19 }, (_, i) => 60 + i * 16);
           }
         };
 
+        // Sync skip-link, header navigation, controls, and footer to English
+        setText('.skip-link', 'Skip to content');
+        const brandLink = document.querySelector('.site-header .brand');
+        if (brandLink instanceof HTMLAnchorElement) {
+          brandLink.href = homeEn;
+          brandLink.setAttribute('aria-label', 'MID Home');
+        }
+        const pageNav = document.querySelector('.page-nav');
+        if (pageNav) {
+          pageNav.setAttribute('aria-label', 'Primary navigation');
+          const navLinks = pageNav.querySelectorAll('a');
+          const enNav = [
+            [homeEn, 'Home'],
+            [aboutEn, 'About'],
+            [interestsEn, 'Interests'],
+            [exploreEn, 'Explore'],
+          ];
+          enNav.forEach(([href, label], idx) => {
+            const a = navLinks[idx];
+            if (a instanceof HTMLAnchorElement) {
+              a.href = href;
+              a.textContent = label;
+            }
+          });
+        }
+        const langBtn = document.querySelector('.language-button');
+        if (langBtn instanceof HTMLAnchorElement) {
+          langBtn.href = homeZh;
+          langBtn.hreflang = 'zh-CN';
+          langBtn.setAttribute('aria-label', '切换至中文');
+          langBtn.setAttribute('title', '切换至中文');
+          const zhOpt = langBtn.querySelector('[data-lang-opt="zh"]');
+          const enOpt = langBtn.querySelector('[data-lang-opt="en"]');
+          if (zhOpt) zhOpt.setAttribute('data-active', 'false');
+          if (enOpt) enOpt.setAttribute('data-active', 'true');
+        }
+        const themeBtn = document.querySelector('[data-theme-toggle]');
+        if (themeBtn instanceof HTMLElement) {
+          themeBtn.dataset.ariaToLight = 'Switch to light mode';
+          themeBtn.dataset.ariaToDark = 'Switch to dark mode';
+          const toLight = themeBtn.querySelector('.theme-label-to-light');
+          const toDark = themeBtn.querySelector('.theme-label-to-dark');
+          if (toLight) toLight.textContent = 'Light';
+          if (toDark) toDark.textContent = 'Dark';
+          const currentLabel =
+            document.documentElement.dataset.theme === 'light'
+              ? 'Switch to dark mode'
+              : 'Switch to light mode';
+          themeBtn.setAttribute('aria-label', currentLabel);
+          themeBtn.setAttribute('title', currentLabel);
+        }
+        const syncFooter = () => {
+          const footerBrand = document.querySelector('.footer-brand');
+          if (footerBrand instanceof HTMLAnchorElement) {
+            footerBrand.href = homeEn;
+            footerBrand.setAttribute('aria-label', 'MID Home');
+          }
+          setText('.footer-main > p', 'A personal space for learning, exploration, and life.');
+          document.querySelectorAll('.footer-contact-link').forEach((link) => {
+            if (!(link instanceof HTMLAnchorElement)) return;
+            if (link.href.startsWith('mailto:')) {
+              link.setAttribute('aria-label', 'Send an email to zhongtianliu7@gmail.com');
+              link.setAttribute('title', 'Send an email to zhongtianliu7@gmail.com');
+            } else {
+              link.setAttribute('aria-label', 'Visit MID on GitHub');
+              link.setAttribute('title', 'Visit MID on GitHub');
+            }
+          });
+          const copyEmailBtn = document.querySelector('[data-copy-email]');
+          if (copyEmailBtn instanceof HTMLElement) {
+            copyEmailBtn.dataset.copyLabel = 'Copy email address';
+            copyEmailBtn.dataset.copiedLabel = 'Copied';
+            copyEmailBtn.setAttribute('aria-label', 'Copy email address');
+            copyEmailBtn.setAttribute('title', 'Copy email address');
+          }
+        };
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', syncFooter, { once: true });
+        } else {
+          syncFooter();
+        }
+
         setText('[data-nf-kicker]', '404 · Signal Not Found');
         setText('[data-nf-title]', 'Page not found');
         setText(
@@ -199,6 +284,7 @@ const ticks = Array.from({ length: 19 }, (_, i) => 60 + i * 16);
         setHref('[data-nf-home]', homeEn);
         setHref('[data-nf-about]', aboutEn, 'About');
         setHref('[data-nf-interests]', interestsEn, 'Interests');
+        setHref('[data-nf-fitness]', fitnessEn, 'Fitness Guide');
         setHref('[data-nf-explore]', exploreEn, 'Explorations');
 
         const quickWrap = document.querySelector('[data-nf-quick-aria]');
