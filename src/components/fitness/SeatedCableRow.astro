@@ -12,16 +12,12 @@ const both = [1, -1];
     aria-hidden="true"
   >
     <defs>
-      <filter id={`row-glow-${view}`} x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="3.2" />
-      </filter>
       <linearGradient id={`row-lat-${view}`} x1="0" y1="0" x2="0.6" y2="1">
         <stop stop-color="var(--ex-muscle-core-1)" />
         <stop offset="1" stop-color="var(--ex-muscle-core-2)" />
       </linearGradient>
     </defs>
-    <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
-    <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+    <use href="#ex-canvas-bg" />
 
     {view === 'side' && (
       <>
@@ -69,7 +65,7 @@ const both = [1, -1];
           </g>
           <use href="#sport-side" x="-17.5" y="0" width="35" height="81" transform="translate(94 69) rotate(-1.4)" />
           <g class="lp-muscle-glow">
-            <path class="ex-muscle-aura" filter="url(#row-glow-side)" d="M82 87Q101 91 100 112L91 135Q82 123 82 87Z" />
+            <path class="ex-muscle-aura" filter="url(#ex-blur-32)" d="M82 87Q101 91 100 112L91 135Q82 123 82 87Z" />
             <path class="ex-muscle-core" fill="url(#row-lat-side)" d="M82 87Q101 91 100 112L91 135Q82 123 82 87Z" />
             <path class="ex-muscle-fiber" d="M86 95L97 104M86 105L97 115M88 116L94 123" />
           </g>
@@ -178,7 +174,7 @@ const both = [1, -1];
           <g transform={`scale(${sign} 1)`}>
             <path class="ex-synergist row-blade" d="M4 78L19 82L9 97L4 91Z" />
             <g class="lp-muscle-glow">
-              <path class="ex-muscle-aura" filter="url(#row-glow-rear)" d="M3 99Q13 94 23 88Q19 119 4 131Z" />
+              <path class="ex-muscle-aura" filter="url(#ex-blur-32)" d="M3 99Q13 94 23 88Q19 119 4 131Z" />
               <path class="ex-muscle-core" fill="url(#row-lat-rear)" d="M3 99Q13 94 23 88Q19 119 4 131Z" />
               <path class="ex-muscle-fiber" d="M6 104L20 95M6 112L17 103M6 120L14 111" />
             </g>

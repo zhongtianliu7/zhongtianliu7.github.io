@@ -7,13 +7,6 @@
   aria-hidden="true"
 >
   <defs>
-    <filter id="sard-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="sard-rear-grad" x1="126" y1="84" x2="152" y2="104" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -23,11 +16,7 @@
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Right-Side Nautilus Cable Tower & High-Slot Pulley Wheel */}
@@ -82,7 +71,7 @@
   <g class="sard-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#sard-rear-glow)"
+      filter="url(#ex-glow-5)"
       d="M128 86C136 81 146 84 148 93C146 102 137 105 129 99C125 94 125 89 128 86Z"
     />
     <path
@@ -125,24 +114,13 @@
   aria-hidden="true"
 >
   <defs>
-    <filter id="sard-top-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="sard-top-grad" x1="130" y1="100" x2="156" y2="118" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   {/* Right Tower & Overhead Pulley Hub */}
   <rect class="ex-equip-frame" x="248" y="42" width="44" height="82" rx="4" opacity="0.38" />
@@ -167,7 +145,7 @@
   <g class="sard-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#sard-top-glow)"
+      filter="url(#ex-glow-5)"
       d="M132 102C135 112 144 116 153 112C149 103 140 99 132 102Z"
     />
     <path
@@ -207,23 +185,12 @@
   aria-hidden="true"
 >
   <defs>
-    <filter id="sard-grip-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <clipPath id="sard-grip-window">
       <rect x="12" y="12" width="336" height="196" rx="6" />
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#sard-grip-window)">
     <path class="ex-cue-guide" d="M136 52H78" />
@@ -274,7 +241,7 @@
         <rect
           class="ex-muscle-core"
           fill="var(--ex-muscle-core-1)"
-          filter="url(#sard-grip-glow)"
+          filter="url(#ex-glow-45)"
           x="140"
           y="71"
           width="48"
@@ -290,7 +257,7 @@
   <text class="ex-svg-tag" x="180" y="192" text-anchor="middle">PALM DOWN · NEUTRAL WRIST ON D-HANDLE</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-sard {
     syntax: "<number>";
     inherits: true;
@@ -302,7 +269,7 @@
     42%, 54% { --mid-sard: 1; }
   }
 
-  :global([data-anim="single-arm-cable-rear-delt"] .exercise-svg-frame) {
+  [data-anim="single-arm-cable-rear-delt"] .exercise-svg-frame {
     animation: sard-rep 3.5s ease-in-out infinite;
   }
 
@@ -443,7 +410,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="single-arm-cable-rear-delt"] .exercise-svg-frame) {
+    [data-anim="single-arm-cable-rear-delt"] .exercise-svg-frame {
       animation: none;
       --mid-sard: 1;
     }

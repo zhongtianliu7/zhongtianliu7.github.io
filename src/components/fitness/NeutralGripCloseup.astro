@@ -20,11 +20,7 @@ const sides = [-1, 1];
       <rect x="12" y="10" width="336" height="200" rx="6" />
     </clipPath>
   </defs>
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   {/* First-person seated view looking toward the twin independent neutral-grip handles.
       Palms face inward toward each other with neutral wrists and thumbs on top/inside. */}
@@ -96,7 +92,7 @@ const sides = [-1, 1];
   </g>
 </svg>
 
-<style>
+<style is:global>
   .neutral-grip {
     --p: var(--mid-pulldown, 1);
   }

@@ -11,8 +11,7 @@ const sides = [-1, 1];
         <stop offset="1" stop-color="var(--ex-muscle-core-2)" />
       </linearGradient>
     </defs>
-    <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
-    <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+    <use href="#ex-canvas-bg" />
     {view === 'side' ? (
       <>
         <path class="ex-floor" d="M35 202H325" />
@@ -121,8 +120,7 @@ const sides = [-1, 1];
       <path d="M-1 1L1 -1M0 4L4 0M3 5L5 3M-1 3L1 5M0 0L4 4M3 -1L5 1" />
     </pattern>
   </defs>
-  <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <text class="ex-svg-tag" x="180" y="29" text-anchor="middle">LYING FIRST-PERSON VIEW</text>
   {/* Seen from beneath the bar. The palm supports the shaft, the curled
       fingers cover its near face, and the thumb closes on the inner side.

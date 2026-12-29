@@ -52,13 +52,6 @@ const { id, locale } = Astro.props;
         aria-hidden="true"
       >
         <defs>
-          <filter id="lp-rear-glow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="5.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="lp-rear-grad" x1="152" y1="118" x2="208" y2="158" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -68,11 +61,7 @@ const { id, locale } = Astro.props;
           </clipPath>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
         <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
         {/* Vertical Pull-Range Guides */}
@@ -126,7 +115,7 @@ const { id, locale } = Astro.props;
         <g class="lp-muscle-glow">
           <path
             class="ex-muscle-aura"
-            filter="url(#lp-rear-glow)"
+            filter="url(#ex-glow-55)"
             d="M177 127C170 123 161 117 154 121C151 129 154 144 163 156C169 159 175 156 177 151Z"
           />
           <path
@@ -140,7 +129,7 @@ const { id, locale } = Astro.props;
           />
           <path
             class="ex-muscle-aura"
-            filter="url(#lp-rear-glow)"
+            filter="url(#ex-glow-55)"
             d="M183 127C190 123 199 117 206 121C209 129 206 144 197 156C191 159 185 156 183 151Z"
           />
           <path
@@ -203,13 +192,6 @@ const { id, locale } = Astro.props;
         aria-hidden="true"
       >
         <defs>
-          <filter id="lp-side-glow" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="5.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="lp-side-grad" x1="122" y1="112" x2="144" y2="150" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -222,11 +204,7 @@ const { id, locale } = Astro.props;
           </clipPath>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
         <line class="ex-floor" x1="28" y1="200" x2="332" y2="200" />
 
         {/* Machine Tower, Boom, Dual Pulleys & Animated Weight Stack */}
@@ -287,7 +265,7 @@ const { id, locale } = Astro.props;
         <g class="lp-muscle-glow">
           <path
             class="ex-muscle-aura"
-            filter="url(#lp-side-glow)"
+            filter="url(#ex-glow-55)"
             d="M124 113C132 111 142 118 143 130C143 141 138 149 131 151C125 145 122 130 124 113Z"
           />
           <path

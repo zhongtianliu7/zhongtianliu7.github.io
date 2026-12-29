@@ -14,20 +14,9 @@
       <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
     </linearGradient>
-    <filter id="slp-side-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <g clip-path="url(#slp-side-window)">
@@ -82,7 +71,7 @@
         <path
           class="ex-muscle-core"
           fill="url(#slp-quad-grad)"
-          filter="url(#slp-side-glow)"
+          filter="url(#ex-glow-45)"
           d="M160 140Q170 132 184 138Q184 149 170 150Q160 148 160 140Z"
           opacity="0.72"
         />
@@ -99,7 +88,7 @@
           <path
             class="ex-muscle-core"
             fill="url(#slp-quad-grad)"
-            filter="url(#slp-side-glow)"
+            filter="url(#ex-glow-45)"
             d="M14 8Q30 11 45 5Q41 0 31 0Q22 0 14 3Z"
           />
         </g>
@@ -155,20 +144,9 @@
       <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
     </linearGradient>
-    <filter id="slp-top-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#slp-top-window)">
     {/* Fixed Wide Diamond-Plate Footplate (Left) */}
@@ -210,7 +188,7 @@
         </g>
         <g class="slp-top-thigh">
           <use href="#sport-thigh" x="-11" y="0" width="22" height="54" transform="rotate(90)" />
-          <ellipse class="ex-muscle-core slp-muscle-glow" cx="-32" cy="0" rx="15" ry="6" fill="url(#slp-top-quad)" filter="url(#slp-top-glow)"/>
+          <ellipse class="ex-muscle-core slp-muscle-glow" cx="-32" cy="0" rx="15" ry="6" fill="url(#slp-top-quad)" filter="url(#ex-glow-4)"/>
         </g>
         <g class="slp-top-knee">
           <use href="#sport-knee" x="-7" y="-6" width="14" height="12" />
@@ -245,20 +223,9 @@
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
-    <filter id="slp-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#slp-grip-window)">
     {/* Wide Diamond-Plate Footplate Face */}
@@ -293,7 +260,7 @@
             <ellipse
               class="ex-muscle-core"
               fill="url(#slp-foot-glow)"
-              filter="url(#slp-cue-glow)"
+              filter="url(#ex-glow-4)"
               cx="0"
               cy="22"
               rx="9"
@@ -315,7 +282,7 @@
   </g>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-slp {
     syntax: "<number>";
     inherits: true;
@@ -327,7 +294,7 @@
     42%, 54% { --mid-slp: 1; }
   }
 
-  :global([data-anim="seated-leg-press"] .exercise-svg-frame) {
+  [data-anim="seated-leg-press"] .exercise-svg-frame {
     animation: slp-rep 3.5s ease-in-out infinite;
   }
 
@@ -491,7 +458,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="seated-leg-press"] .exercise-svg-frame) {
+    [data-anim="seated-leg-press"] .exercise-svg-frame {
       animation: none;
       --mid-slp: 1;
     }

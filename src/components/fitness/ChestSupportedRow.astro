@@ -29,12 +29,8 @@ const sideLat = 'M125 105Q141 109 140 120L127 141Q122 131 125 105Z';
         <stop stop-color="var(--ex-muscle-core-1)" />
         <stop offset="1" stop-color="var(--ex-muscle-core-2)" />
       </linearGradient>
-      <filter id={`${prefix}-glow-${view}`} x="-70%" y="-70%" width="240%" height="240%">
-        <feGaussianBlur stdDeviation="3.2" />
-      </filter>
     </defs>
-    <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
-    <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+    <use href="#ex-canvas-bg" />
     {view !== 'top' && <path class="ex-floor" d="M18 203H342" />}
 
     <g transform={view === 'rear' ? 'translate(180 0)' : view === 'side' ? 'translate(17 0)' : 'translate(24 110)'}>
@@ -163,7 +159,7 @@ const sideLat = 'M125 105Q141 109 140 120L127 141Q122 131 125 105Z';
             <g transform={`scale(${sign} 1)`}>
               <path class="ex-synergist hr-blade" d="M2 96L16 98L11 106L3 110Z" />
               <g class="lp-muscle-glow">
-                <path class="ex-muscle-aura" d={lat} filter={`url(#${prefix}-glow-rear)`} />
+                <path class="ex-muscle-aura" d={lat} filter="url(#ex-blur-32)" />
                 <path class="ex-muscle-core" d={lat} fill={`url(#${prefix}-muscle-rear)`} />
                 <path class="ex-muscle-fiber" d="M6 118L21 111M6 126L18 118M6 135L13 127" />
               </g>
@@ -181,7 +177,7 @@ const sideLat = 'M125 105Q141 109 140 120L127 141Q122 131 125 105Z';
           </g>
           <use href="#sport-side" x="-16" y="0" width="32" height="57.1" transform="translate(140 92) rotate(11.1)" />
           <g class="lp-muscle-glow">
-            <path class="ex-muscle-aura" d={sideLat} filter={`url(#${prefix}-glow-side)`} />
+            <path class="ex-muscle-aura" d={sideLat} filter="url(#ex-blur-32)" />
             <path class="ex-muscle-core" d={sideLat} fill={`url(#${prefix}-muscle-side)`} />
             <path class="ex-muscle-fiber" d="M128 111L137 118M127 120L135 125M126 128L131 132" />
           </g>

@@ -14,20 +14,9 @@
       <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
     </linearGradient>
-    <filter id="llc-side-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <g clip-path="url(#llc-side-window)">
@@ -72,7 +61,7 @@
       <path
         class="ex-muscle-core"
         fill="url(#llc-ham-grad)"
-        filter="url(#llc-side-glow)"
+        filter="url(#ex-glow-45)"
         d="M156 114Q180 99 202 100Q202 109 182 114Q164 118 156 114Z"
       />
       <path class="ex-muscle-fiber" d="M162 113L196 103M168 115L198 107" />
@@ -123,20 +112,9 @@
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
-    <filter id="llc-rear-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <g clip-path="url(#llc-rear-window)">
@@ -171,7 +149,7 @@
           <path
             class="ex-muscle-core"
             fill="url(#llc-rear-grad)"
-            filter="url(#llc-rear-glow)"
+            filter="url(#ex-glow-45)"
             d="M18 119Q24 115 32 118L24 135Q18 139 12 134Z"
           />
           <path class="ex-muscle-fiber" d="M21 120V154" />
@@ -214,20 +192,9 @@
       <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
     </linearGradient>
-    <filter id="llc-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#llc-grip-window)">
     {/* Bench Pad Edge & Crosshair Axis */}
@@ -241,7 +208,7 @@
       <path
         class="ex-muscle-core"
         fill="url(#llc-cue-grad)"
-        filter="url(#llc-cue-glow)"
+        filter="url(#ex-glow-45)"
         d="M188 97H268Q264 110 242 110H188Z"
       />
     </g>
@@ -278,7 +245,7 @@
   </g>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-llc {
     syntax: "<number>";
     inherits: true;
@@ -290,7 +257,7 @@
     42%, 54% { --mid-llc: 1; }
   }
 
-  :global([data-anim="lying-leg-curl"] .exercise-svg-frame) {
+  [data-anim="lying-leg-curl"] .exercise-svg-frame {
     animation: llc-rep 3.5s ease-in-out infinite;
   }
 
@@ -421,7 +388,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="lying-leg-curl"] .exercise-svg-frame) {
+    [data-anim="lying-leg-curl"] .exercise-svg-frame {
       animation: none;
       --mid-llc: 1;
     }

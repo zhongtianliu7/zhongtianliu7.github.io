@@ -42,13 +42,6 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
   aria-hidden="true"
 >
   <defs>
-    <filter id="upp-front-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="upp-front-lat" x1="146" y1="112" x2="174" y2="164" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -58,11 +51,7 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="204" x2="332" y2="204" />
 
   <g clip-path="url(#upp-front-window)">
@@ -108,7 +97,7 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
         <path
           class="ex-muscle-core"
           fill="url(#upp-front-lat)"
-          filter="url(#upp-front-glow)"
+          filter="url(#ex-glow-5)"
           d="M154 110Q145 128 156 154L168 156Q165 134 166 112Z"
         />
         <path class="ex-muscle-fiber" d="M156 119L164 128M157 132L165 140M159 144L166 150" />
@@ -202,13 +191,6 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
   aria-hidden="true"
 >
   <defs>
-    <filter id="upp-side-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="upp-side-lat" x1="204" y1="112" x2="226" y2="162" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -218,11 +200,7 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="204" x2="332" y2="204" />
 
   <g clip-path="url(#upp-side-window)">
@@ -288,7 +266,7 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
       <path
         class="ex-muscle-core"
         fill="url(#upp-side-lat)"
-        filter="url(#upp-side-glow)"
+        filter="url(#ex-glow-5)"
         d="M208 112Q224 120 223 152Q215 162 206 158Q204 132 208 112Z"
       />
       <path class="ex-muscle-fiber" d="M210 121L219 128M209 134L220 140M209 146L217 152" />
@@ -331,11 +309,7 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#upp-grip-window)">
     {/* Overhead curved white boom neck feeding into the indexing dial */}
@@ -400,7 +374,7 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
   </g>
 </svg>
 
-<style>
+<style is:global>
   .upp-arm-picker {
     position: absolute;
     z-index: 3;
@@ -449,7 +423,7 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
   }
 
   /* Show the Right/Left switcher only on the Front view where mirroring applies */
-  :global([data-anim="unilateral-plate-pulldown"]:not([data-active-view="front"])) .upp-arm-picker {
+  [data-anim="unilateral-plate-pulldown"]:not([data-active-view="front"]) .upp-arm-picker {
     display: none;
   }
 
@@ -464,7 +438,7 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
     42%, 54% { --mid-upp: 1; }
   }
 
-  :global([data-anim="unilateral-plate-pulldown"] .exercise-svg-frame) {
+  [data-anim="unilateral-plate-pulldown"] .exercise-svg-frame {
     animation: upp-rep 3.4s ease-in-out infinite;
   }
 
@@ -692,7 +666,7 @@ const frontDialHoles = Array.from({ length: 10 }, (_, i) => {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="unilateral-plate-pulldown"] .exercise-svg-frame) {
+    [data-anim="unilateral-plate-pulldown"] .exercise-svg-frame {
       animation: none;
       --mid-upp: 1;
     }

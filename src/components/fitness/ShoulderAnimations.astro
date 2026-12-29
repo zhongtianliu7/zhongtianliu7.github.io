@@ -34,24 +34,13 @@ const sides = [1, -1];
         aria-hidden="true"
       >
         <defs>
-          <filter id="dlr-front-glow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="dlr-front-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
           </linearGradient>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
         <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
         {/* Shoulder-Level Abduction Arc Guides */}
@@ -102,7 +91,7 @@ const sides = [1, -1];
             <g class="dlr-muscle-glow">
               <path
                 class="ex-muscle-aura"
-                filter="url(#dlr-front-glow)"
+                filter="url(#ex-glow-48)"
                 d="M20 66C29 65 35 72 34 83C31 89 24 90 21 84C20 78 19 71 20 66Z"
               />
               <path
@@ -127,24 +116,13 @@ const sides = [1, -1];
         aria-hidden="true"
       >
         <defs>
-          <filter id="dlr-top-glow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="dlr-top-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
           </linearGradient>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
 
         {/* Coronal 0 deg Reference & 28 deg Scapular Plane Guides */}
         <line class="ex-guide-path" x1="72" y1="96" x2="288" y2="96" />
@@ -179,7 +157,7 @@ const sides = [1, -1];
             <g class="dlr-muscle-glow">
               <path
                 class="ex-muscle-aura"
-                filter="url(#dlr-top-glow)"
+                filter="url(#ex-glow-48)"
                 d="M20 84C31 84 37 91 36 101C33 108 24 109 20 104C19 97 19 90 20 84Z"
               />
               <path
@@ -204,24 +182,13 @@ const sides = [1, -1];
         aria-hidden="true"
       >
         <defs>
-          <filter id="dlr-side-glow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="dlr-side-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
           </linearGradient>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
         <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
         {/* Reference Vertical Spine & Shoulder-Height Guides */}
@@ -248,7 +215,7 @@ const sides = [1, -1];
         <g class="dlr-muscle-glow">
           <path
             class="ex-muscle-aura"
-            filter="url(#dlr-side-glow)"
+            filter="url(#ex-glow-48)"
             d="M165 68C177 67 185 74 184 85C182 93 173 95 167 89C163 83 163 74 165 68Z"
           />
           <path
@@ -290,24 +257,13 @@ const sides = [1, -1];
         aria-hidden="true"
       >
         <defs>
-          <filter id="sp-front-glow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="sp-front-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
           </linearGradient>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
         <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
         {/* Smith Machine Gantry Frame, Top Arch Bar, Sawtooth Safety Racks & Adjustable Bench */}
@@ -375,7 +331,7 @@ const sides = [1, -1];
             <g class="sp-muscle-glow">
               <path
                 class="ex-muscle-aura"
-                filter="url(#sp-front-glow)"
+                filter="url(#ex-glow-48)"
                 d="M19 95C29 94 35 101 34 112C31 118 23 119 19 113C18 107 18 100 19 95Z"
               />
               <path
@@ -400,24 +356,13 @@ const sides = [1, -1];
         aria-hidden="true"
       >
         <defs>
-          <filter id="sp-side-glow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="sp-side-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
           </linearGradient>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
         <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
         {/* Smith Machine Side Frame, Guided ~7 deg Rail & Sawtooth Hook Rack */}
@@ -451,7 +396,7 @@ const sides = [1, -1];
         <g class="sp-muscle-glow">
           <path
             class="ex-muscle-aura"
-            filter="url(#sp-side-glow)"
+            filter="url(#ex-glow-48)"
             d="M147 95C159 94 167 101 166 112C164 120 155 122 149 116C145 110 145 101 147 95Z"
           />
           <path
@@ -493,24 +438,13 @@ const sides = [1, -1];
         aria-hidden="true"
       >
         <defs>
-          <filter id="sp-rear-glow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="sp-rear-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
           </linearGradient>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
         <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
         {/* Smith Machine Gantry From Behind */}
@@ -574,7 +508,7 @@ const sides = [1, -1];
             <g class="sp-muscle-glow">
               <path
                 class="ex-muscle-aura"
-                filter="url(#sp-rear-glow)"
+                filter="url(#ex-glow-48)"
                 d="M19 95C29 94 35 101 34 112C31 118 23 119 19 113C18 107 18 100 19 95Z"
               />
               <path
@@ -605,24 +539,13 @@ const sides = [1, -1];
         aria-hidden="true"
       >
         <defs>
-          <filter id="ur-front-glow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="ur-front-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
           </linearGradient>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
         <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
         {/* Vertical Pull Guides & High-Elbow Level Cue */}
@@ -678,7 +601,7 @@ const sides = [1, -1];
             <g class="ur-muscle-glow">
               <path
                 class="ex-muscle-aura"
-                filter="url(#ur-front-glow)"
+                filter="url(#ex-glow-48)"
                 d="M20 64C29 63 35 70 34 81C31 87 24 88 21 82C20 76 19 69 20 64Z"
               />
               <path
@@ -703,24 +626,13 @@ const sides = [1, -1];
         aria-hidden="true"
       >
         <defs>
-          <filter id="ur-side-glow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="ur-side-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
           </linearGradient>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
         <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
         {/* Vertical Close-to-Body Pull Track */}
@@ -745,7 +657,7 @@ const sides = [1, -1];
         <g class="ur-muscle-glow">
           <path
             class="ex-muscle-aura"
-            filter="url(#ur-side-glow)"
+            filter="url(#ex-glow-48)"
             d="M166 67C178 66 186 73 185 84C183 92 174 94 168 88C164 82 164 73 166 67Z"
           />
           <path
@@ -789,11 +701,7 @@ const sides = [1, -1];
             <rect x="12" y="12" width="336" height="196" rx="6" />
           </clipPath>
         </defs>
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
 
         <g clip-path="url(#ur-ez-window)">
           <path class="ex-cue-guide" d="M180 152V84" />
@@ -864,7 +772,7 @@ const sides = [1, -1];
   )
 }
 
-<style>
+<style is:global>
   @property --mid-lat-raise {
     syntax: "<number>";
     inherits: true;
@@ -876,7 +784,7 @@ const sides = [1, -1];
     42%, 54% { --mid-lat-raise: 1; }
   }
 
-  :global([data-anim="dumbbell-lateral-raise"] .exercise-svg-frame) {
+  [data-anim="dumbbell-lateral-raise"] .exercise-svg-frame {
     animation: lateral-raise-rep 3.4s ease-in-out infinite;
   }
 
@@ -934,15 +842,15 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="dumbbell-lateral-raise"] .exercise-svg-frame) {
+    [data-anim="dumbbell-lateral-raise"] .exercise-svg-frame {
       animation: none;
       --mid-lat-raise: 1;
     }
-    :global([data-anim="smith-shoulder-press"] .exercise-svg-frame) {
+    [data-anim="smith-shoulder-press"] .exercise-svg-frame {
       animation: none;
       --mid-smith-press: 1;
     }
-    :global([data-anim="ez-bar-upright-row"] .exercise-svg-frame) {
+    [data-anim="ez-bar-upright-row"] .exercise-svg-frame {
       animation: none;
       --mid-upright-row: 1;
     }
@@ -967,7 +875,7 @@ const sides = [1, -1];
     42%, 54% { --mid-upright-row: 1; }
   }
 
-  :global([data-anim="ez-bar-upright-row"] .exercise-svg-frame) {
+  [data-anim="ez-bar-upright-row"] .exercise-svg-frame {
     animation: upright-row-rep 3.4s ease-in-out infinite;
   }
 
@@ -1116,7 +1024,7 @@ const sides = [1, -1];
     42%, 54% { --mid-smith-press: 1; }
   }
 
-  :global([data-anim="smith-shoulder-press"] .exercise-svg-frame) {
+  [data-anim="smith-shoulder-press"] .exercise-svg-frame {
     animation: smith-press-rep 3.4s ease-in-out infinite;
   }
 

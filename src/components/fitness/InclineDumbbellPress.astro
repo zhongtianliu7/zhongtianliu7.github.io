@@ -11,24 +11,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="idbp-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="idbp-side-grad" x1="112" y1="98" x2="142" y2="118" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Adjustable 30 deg Incline Bench Frame */}
@@ -57,7 +46,7 @@ const sides = [1, -1];
   <g class="idbp-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#idbp-side-glow)"
+      filter="url(#ex-glow-5)"
       d="M114 101C122 98 134 104 139 113C133 119 122 116 114 108Z"
     />
     <path
@@ -101,24 +90,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="idbp-head-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="idbp-head-grad" x1="142" y1="100" x2="218" y2="122" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Incline Bench Backrest Seen From Head End */}
@@ -141,12 +119,12 @@ const sides = [1, -1];
   <g class="idbp-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#idbp-head-glow)"
+      filter="url(#ex-glow-5)"
       d="M142 110C152 102 168 101 177 107C172 117 156 121 142 116Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#idbp-head-glow)"
+      filter="url(#ex-glow-5)"
       d="M218 110C208 102 192 101 183 107C188 117 204 121 218 116Z"
     />
     <path
@@ -209,24 +187,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="idbp-top-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="idbp-top-grad" x1="142" y1="84" x2="218" y2="112" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   {/* Top-Down Incline Bench Pad */}
   <rect class="ex-equip-frame" x="148" y="34" width="64" height="148" rx="8" opacity="0.38" />
@@ -239,12 +206,12 @@ const sides = [1, -1];
   <g class="idbp-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#idbp-top-glow)"
+      filter="url(#ex-glow-5)"
       d="M148 84C158 80 172 82 177 92C172 104 156 106 147 98Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#idbp-top-glow)"
+      filter="url(#ex-glow-5)"
       d="M212 84C202 80 188 82 183 92C188 104 204 106 213 98Z"
     />
     <path
@@ -300,7 +267,7 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="180" y="198" text-anchor="middle">PROTECT SHOULDERS · FULL UPPER PEC SQUEEZE</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-idbp {
     syntax: "<number>";
     inherits: true;
@@ -312,7 +279,7 @@ const sides = [1, -1];
     42%, 54% { --mid-idbp: 1; }
   }
 
-  :global([data-anim="incline-dumbbell-bench-press"] .exercise-svg-frame) {
+  [data-anim="incline-dumbbell-bench-press"] .exercise-svg-frame {
     animation: idbp-rep 3.5s ease-in-out infinite;
   }
 
@@ -427,7 +394,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="incline-dumbbell-bench-press"] .exercise-svg-frame) {
+    [data-anim="incline-dumbbell-bench-press"] .exercise-svg-frame {
       animation: none;
       --mid-idbp: 1;
     }

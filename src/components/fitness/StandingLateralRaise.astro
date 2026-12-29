@@ -11,24 +11,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="smlr-rear-glow" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4.8" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="smlr-rear-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Side Selectorized Weight Stack Cabinet (Left Side, Matching Newtech Photo) & Front Column */}
@@ -99,7 +88,7 @@ const sides = [1, -1];
       <g class="smlr-muscle-glow">
         <path
           class="ex-muscle-aura"
-          filter="url(#smlr-rear-glow)"
+          filter="url(#ex-glow-48)"
           d="M19 67C29 66 35 73 34 84C31 90 23 91 19 85C18 79 18 72 19 67Z"
         />
         <path
@@ -124,13 +113,6 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="smlr-side-glow" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4.8" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="smlr-side-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -140,11 +122,7 @@ const sides = [1, -1];
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Front Machine Tower, Pulley, Rising Weight Stack & Standing Platform */}
@@ -184,7 +162,7 @@ const sides = [1, -1];
   <g class="smlr-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#smlr-side-glow)"
+      filter="url(#ex-glow-48)"
       d="M154 67C166 66 174 73 173 84C171 92 162 94 156 88C152 82 152 73 154 67Z"
     />
     <path
@@ -220,24 +198,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="smlr-top-glow" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4.8" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="smlr-top-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   {/* Front Machine Housing & Standing Platform */}
   <rect class="ex-equip-frame" x="128" y="34" width="104" height="24" rx="5" opacity="0.6" />
@@ -264,7 +231,7 @@ const sides = [1, -1];
       <g class="smlr-muscle-glow">
         <path
           class="ex-muscle-aura"
-          filter="url(#smlr-top-glow)"
+          filter="url(#ex-glow-48)"
           d="M20 102C31 102 37 109 36 119C33 126 24 127 20 122C19 115 19 108 20 102Z"
         />
         <path
@@ -280,7 +247,7 @@ const sides = [1, -1];
   ))}
 </svg>
 
-<style>
+<style is:global>
   @property --mid-smlr {
     syntax: "<number>";
     inherits: true;
@@ -292,7 +259,7 @@ const sides = [1, -1];
     42%, 54% { --mid-smlr: 1; }
   }
 
-  :global([data-anim="standing-machine-lateral-raise"] .exercise-svg-frame) {
+  [data-anim="standing-machine-lateral-raise"] .exercise-svg-frame {
     animation: smlr-rep 3.4s ease-in-out infinite;
   }
 
@@ -392,7 +359,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="standing-machine-lateral-raise"] .exercise-svg-frame) {
+    [data-anim="standing-machine-lateral-raise"] .exercise-svg-frame {
       animation: none;
       --mid-smlr: 1;
     }

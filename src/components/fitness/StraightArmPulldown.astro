@@ -11,13 +11,6 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="sap-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="sap-side-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -27,11 +20,7 @@ const sides = [1, -1];
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* High-Pulley Cable Tower & Weight Stack (Right Side) */}
@@ -80,7 +69,7 @@ const sides = [1, -1];
   <g class="sap-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#sap-side-glow)"
+      filter="url(#ex-glow-5)"
       d="M97 107C106 89 120 75 135 72C139 77 136 88 125 100C115 110 103 114 97 107Z"
     />
     <path
@@ -127,13 +116,6 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="sap-rear-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="5.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="sap-rear-grad" x1="150" y1="100" x2="210" y2="148" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -143,11 +125,7 @@ const sides = [1, -1];
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Cable Frame Overhead Crossbeam & Top Pulley */}
@@ -181,12 +159,12 @@ const sides = [1, -1];
   <g class="sap-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#sap-rear-glow)"
+      filter="url(#ex-glow-55)"
       d="M153 102C149 114 155 130 165 140C171 136 174 123 170 112C165 104 158 99 153 102Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#sap-rear-glow)"
+      filter="url(#ex-glow-55)"
       d="M207 102C211 114 205 130 195 140C189 136 186 123 190 112C195 104 202 99 207 102Z"
     />
     <path
@@ -247,23 +225,12 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="sap-grip-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <clipPath id="sap-grip-window">
       <rect x="12" y="12" width="336" height="196" rx="6" />
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#sap-grip-window)">
     {/* Downward Force Vectors Along Forearms / Palm Heels */}
@@ -327,7 +294,7 @@ const sides = [1, -1];
                 <rect
                   class="ex-muscle-core"
                   fill="var(--ex-muscle-core-1)"
-                  filter="url(#sap-grip-glow)"
+                  filter="url(#ex-glow-45)"
                   x="-21"
                   y="-16"
                   width="42"
@@ -349,7 +316,7 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="332" y="196" text-anchor="end">OPEN THUMB · ZERO GRIP FATIGUE</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-sap {
     syntax: "<number>";
     inherits: true;
@@ -361,7 +328,7 @@ const sides = [1, -1];
     42%, 54% { --mid-sap: 1; }
   }
 
-  :global([data-anim="straight-arm-cable-pulldown"] .exercise-svg-frame) {
+  [data-anim="straight-arm-cable-pulldown"] .exercise-svg-frame {
     animation: sap-rep 3.5s ease-in-out infinite;
   }
 
@@ -505,7 +472,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="straight-arm-cable-pulldown"] .exercise-svg-frame) {
+    [data-anim="straight-arm-cable-pulldown"] .exercise-svg-frame {
       animation: none;
       --mid-sap: 1;
     }

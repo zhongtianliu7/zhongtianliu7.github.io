@@ -11,13 +11,6 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="tpd-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="tpd-side-grad" x1="146" y1="74" x2="162" y2="108" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -27,11 +20,7 @@ const sides = [1, -1];
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Right Cable Station Tower & High Pulley Wheel */}
@@ -76,7 +65,7 @@ const sides = [1, -1];
   <g class="tpd-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#tpd-side-glow)"
+      filter="url(#ex-glow-5)"
       d="M148 76C154 74 159 80 160 92C160 102 155 108 150 105C146 98 146 84 148 76Z"
     />
     <path
@@ -112,23 +101,12 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="tpd-front-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <clipPath id="tpd-front-cable-clip">
       <rect x="172" y="24" width="16" height="126" />
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* High Pulley Overhead Beam */}
@@ -157,7 +135,7 @@ const sides = [1, -1];
         <g class="tpd-muscle-glow">
           <rect
             class="ex-muscle-aura"
-            filter="url(#tpd-front-glow)"
+            filter="url(#ex-glow-5)"
             x="141"
             y="78"
             width="9"
@@ -214,23 +192,12 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="tpd-grip-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <clipPath id="tpd-grip-window">
       <rect x="12" y="12" width="336" height="196" rx="6" />
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#tpd-grip-window)">
     <g class="tpd-grip-unit">
@@ -284,7 +251,7 @@ const sides = [1, -1];
                 <rect
                   class="ex-muscle-core"
                   fill="var(--ex-muscle-core-1)"
-                  filter="url(#tpd-grip-glow)"
+                  filter="url(#ex-glow-45)"
                   x="-21"
                   y="-16"
                   width="42"
@@ -306,7 +273,7 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="332" y="196" text-anchor="end">THUMBS WRAPPED</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-tpd {
     syntax: "<number>";
     inherits: true;
@@ -318,7 +285,7 @@ const sides = [1, -1];
     42%, 54% { --mid-tpd: 1; }
   }
 
-  :global([data-anim="cable-triceps-pushdown"] .exercise-svg-frame) {
+  [data-anim="cable-triceps-pushdown"] .exercise-svg-frame {
     animation: tpd-rep 3.4s ease-in-out infinite;
   }
 
@@ -413,7 +380,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="cable-triceps-pushdown"] .exercise-svg-frame) {
+    [data-anim="cable-triceps-pushdown"] .exercise-svg-frame {
       animation: none;
       --mid-tpd: 1;
     }

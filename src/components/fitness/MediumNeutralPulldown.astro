@@ -11,13 +11,6 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="mnp-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="mnp-rear-grad" x1="150" y1="108" x2="210" y2="152" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -27,11 +20,7 @@ const sides = [1, -1];
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Pulldown Frame, High Pulley, Seat & Thigh Hold-Down Pads */}
@@ -70,12 +59,12 @@ const sides = [1, -1];
   <g class="mnp-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#mnp-rear-glow)"
+      filter="url(#ex-glow-5)"
       d="M154 114C150 126 156 142 166 150C172 146 175 133 171 122C166 114 159 110 154 114Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#mnp-rear-glow)"
+      filter="url(#ex-glow-5)"
       d="M206 114C210 126 204 142 194 150C188 146 185 133 189 122C194 114 201 110 206 114Z"
     />
     <path
@@ -132,23 +121,12 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="mnp-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <clipPath id="mnp-side-cable-clip">
       <rect x="172" y="24" width="24" height="106" />
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Pulley Frame, Seat & Thigh Hold-Down Pad */}
@@ -180,7 +158,7 @@ const sides = [1, -1];
   <g class="mnp-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#mnp-side-glow)"
+      filter="url(#ex-glow-5)"
       d="M136 104C144 98 152 104 152 118C150 130 140 136 134 126Z"
     />
     <path
@@ -220,23 +198,12 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="mnp-grip-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <clipPath id="mnp-grip-window">
       <rect x="12" y="12" width="336" height="196" rx="6" />
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#mnp-grip-window)">
     {/* Facing-Inward Force Arrows Between Twin Parallel Handles */}
@@ -298,7 +265,7 @@ const sides = [1, -1];
                 <rect
                   class="ex-muscle-core"
                   fill="var(--ex-muscle-core-1)"
-                  filter="url(#mnp-grip-glow)"
+                  filter="url(#ex-glow-45)"
                   x="-12"
                   y="-16"
                   width="8"
@@ -320,7 +287,7 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="332" y="196" text-anchor="end">WRISTS NEUTRAL</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-mnp {
     syntax: "<number>";
     inherits: true;
@@ -332,7 +299,7 @@ const sides = [1, -1];
     42%, 54% { --mid-mnp: 1; }
   }
 
-  :global([data-anim="medium-neutral-lat-pulldown"] .exercise-svg-frame) {
+  [data-anim="medium-neutral-lat-pulldown"] .exercise-svg-frame {
     animation: mnp-rep 3.5s ease-in-out infinite;
   }
 
@@ -456,7 +423,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="medium-neutral-lat-pulldown"] .exercise-svg-frame) {
+    [data-anim="medium-neutral-lat-pulldown"] .exercise-svg-frame {
       animation: none;
       --mid-mnp: 1;
     }

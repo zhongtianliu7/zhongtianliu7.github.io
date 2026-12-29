@@ -11,24 +11,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="tb-side-glow" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4.8" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="tb-side-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Nautilus Chest-Supported T-Bar Frame, Footrest Platform & 40 deg Chest Pad */}
@@ -57,7 +46,7 @@ const sides = [1, -1];
   <g class="tb-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#tb-side-glow)"
+      filter="url(#ex-glow-48)"
       d="M131 101C142 86 160 76 173 75C177 80 172 90 160 99C149 107 136 108 131 101Z"
     />
     <path
@@ -111,24 +100,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="tb-front-glow" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4.8" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="tb-front-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Nautilus Wide Floor Rails & Center Crossbar */}
@@ -174,7 +152,7 @@ const sides = [1, -1];
       <g class="tb-muscle-glow">
         <path
           class="ex-muscle-aura"
-          filter="url(#tb-front-glow)"
+          filter="url(#ex-glow-48)"
           d="M6 56Q18 57 30 66Q26 75 16 74Q8 69 6 56Z"
         />
         <path
@@ -211,24 +189,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="tb-rear-glow" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="tb-rear-grad" x1="180" y1="54" x2="180" y2="124" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Nautilus Base & Chest Pad Silhouette Behind Athlete */}
@@ -260,7 +227,7 @@ const sides = [1, -1];
   <g class="tb-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#tb-rear-glow)"
+      filter="url(#ex-glow-5)"
       d="M180 64L204 82L192 104L180 124L168 104L156 82Z"
     />
     <path
@@ -301,7 +268,7 @@ const sides = [1, -1];
   ))}
 </svg>
 
-<style>
+<style is:global>
   @property --mid-tbar {
     syntax: "<number>";
     inherits: true;
@@ -313,7 +280,7 @@ const sides = [1, -1];
     42%, 54% { --mid-tbar: 1; }
   }
 
-  :global([data-anim="tbar-wide-row"] .exercise-svg-frame) {
+  [data-anim="tbar-wide-row"] .exercise-svg-frame {
     animation: tbar-row-rep 3.4s ease-in-out infinite;
   }
 
@@ -445,7 +412,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="tbar-wide-row"] .exercise-svg-frame) {
+    [data-anim="tbar-wide-row"] .exercise-svg-frame {
       animation: none;
       --mid-tbar: 1;
     }

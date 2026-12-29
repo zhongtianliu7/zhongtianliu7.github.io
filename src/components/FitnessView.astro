@@ -19,11 +19,23 @@ const dict = getDictionary(locale);
 const activeGroups = MUSCLE_GROUPS.filter((g) =>
   FITNESS_EXERCISES.some((ex) => ex.group === g.id),
 );
+// Search both languages, including technique names without indexing warnings in cue prose.
+function searchTerms(ex: (typeof FITNESS_EXERCISES)[number]) {
+  const fields = [ex.name, ex.primaryMuscle, ...ex.synergists, groupMap[ex.group].label,
+    ...ex.cues.map(c => c.title).filter(t => /握|掌心/.test(t.zh)),
+    ...ex.views.map(v => v.shortLabel).filter(t => /握/.test(t.zh))];
+  const terms = fields.flatMap(field => [field.zh, field.en]);
+  if (ex.name.zh.includes('单臂')) terms.push('单侧', 'single arm', 'unilateral');
+  if (ex.id === 'machine-split-squat') terms.push('单腿', 'single leg');
+  return terms.join(' ');
+}
+
 const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
 ---
 
 <BaseLayout locale={locale} page="fitness">
   <SportFigure />
+  <noscript><style>.exercise-card > .exercise-stage[data-offscreen="true"] * { animation-play-state: running !important; }</style></noscript>
   <section class="subpage-stage fitness-stage intro-motion" aria-labelledby="fitness-title">
     <div class="page-kicker">
       <span class="section-tick" aria-hidden="true"></span>
@@ -41,6 +53,16 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
     </div>
 
     <div class="fitness-toolbar">
+      <div class="guide-search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" />
+        </svg>
+        <input type="search" aria-label={dict.fitness.search} placeholder={dict.fitness.searchHint}
+          data-exercise-search autocomplete="off" maxlength="100" enterkeyhint="search" />
+        <button type="button" data-clear-search hidden aria-label={dict.fitness.clearSearch}>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" /></svg>
+        </button>
+      </div>
       <div class="fitness-filters" role="group" aria-label={dict.fitness.kicker}>
         <button type="button" class="fitness-tab" data-group-filter="all" aria-pressed="true">
           <span>{dict.fitness.allTab}</span>
@@ -64,40 +86,51 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
         }
       </div>
 
-      <div class="fitness-legend">
-        <span class="legend-pulse-dot" aria-hidden="true"></span>
-        <span>{dict.fitness.primaryLabel} · {dict.fitness.glowPhaseLabel}</span>
+      <div class="guide-results" role="status" aria-atomic="true">
+        {dict.fitness.count} <strong data-result-count>{FITNESS_EXERCISES.length}</strong>
       </div>
+    </div>
+
+    <div class="guide-empty" hidden>
+      <p>{dict.fitness.noResults}</p>
+      <button class="fitness-tab" type="button" data-reset-filters>{dict.fitness.reset}</button>
     </div>
 
     <div class="exercise-grid intro-motion-delay">
       {
-        FITNESS_EXERCISES.map((exercise) => {
+        FITNESS_EXERCISES.map((exercise, exIdx) => {
           const groupMeta = groupMap[exercise.group];
           const viewLabelMap = Object.fromEntries(
             exercise.views.map((v) => [v.id, v.shortLabel[locale]]),
           );
           const initialViewId = exercise.views[0].id;
           return (
-            <article id={exercise.id} class="exercise-card" data-exercise-group={exercise.group}>
+            <article id={exercise.id} class="exercise-card" data-exercise-group={exercise.group} data-search={searchTerms(exercise)}>
+              <div class="exercise-heading">
+                <div class="exercise-title-row">
+                  <h2 class="exercise-name">{exercise.name[locale]}</h2>
+                  {locale === 'zh' && <span class="exercise-name-sub">{exercise.name.en}</span>}
+                </div>
+                <a class="exercise-link" href={'#' + exercise.id} aria-label={dict.fitness.link + ' · ' + exercise.name[locale]} title={dict.fitness.link}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <path d="m9 15 6-6M8 12l-2 2a4 4 0 0 0 6 6l4-4a4 4 0 0 0 0-6M16 12l2-2a4 4 0 0 0-6-6l-4 4a4 4 0 0 0 0 6" />
+                  </svg>
+                </a>
+              </div>
               <ExerciseAnimation
                 id={exercise.id}
                 locale={locale}
-                groupCode={`${groupMeta.label[locale]} / ${groupMeta.code}`}
+                groupCode={locale === 'zh' ? `${groupMeta.label.zh} / ${groupMeta.code}` : groupMeta.code}
                 views={exercise.views}
                 glowPhaseLabel={dict.fitness.glowPhaseLabel}
                 pauseLabel={dict.fitness.pauseLabel}
                 playLabel={dict.fitness.playLabel}
                 autoCycleLabel={dict.fitness.autoCycleLabel}
                 angleSwitchAria={dict.fitness.angleSwitchAria}
+                initiallyVisible={exIdx < 2}
               />
 
               <div class="exercise-body">
-                <div class="exercise-title-row">
-                  <h2 class="exercise-name">{exercise.name[locale]}</h2>
-                  {locale === 'zh' && <span class="exercise-name-sub">{exercise.name.en}</span>}
-                </div>
-
                 <div class="exercise-muscles">
                   <span class="muscle-chip-primary">
                     {dict.fitness.primaryLabel}
@@ -109,11 +142,11 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
                   ))}
                 </div>
 
-                <div class="exercise-cues-block">
-                  <div class="exercise-cues-head">
+                <details class="exercise-cues-block" open>
+                  <summary class="exercise-cues-head">
                     <span>{dict.fitness.cuesHeading}</span>
                     <span class="cues-hint-mono">{exercise.views.length} ANGLES</span>
-                  </div>
+                  </summary>
                   <ol class="exercise-cues">
                     {exercise.cues.map((cue, idx) => (
                       <li>
@@ -133,7 +166,7 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
                       </li>
                     ))}
                   </ol>
-                </div>
+                </details>
               </div>
             </article>
           );
@@ -157,22 +190,142 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
       const filterButtons = Array.from(document.querySelectorAll('[data-group-filter]'));
       const cards = Array.from(document.querySelectorAll('[data-exercise-group]'));
 
-      // 1. Muscle Group Filter Tabs
-      filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.getAttribute('data-group-filter') || 'all';
-          filterButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-          cards.forEach((card) => {
-            const match = target === 'all' || card.getAttribute('data-exercise-group') === target;
-            if (card instanceof HTMLElement) card.hidden = !match;
-          });
+      const toolbar = document.querySelector('.fitness-toolbar');
+      const input = toolbar.querySelector('[data-exercise-search]');
+      const clear = toolbar.querySelector('[data-clear-search]');
+      const count = toolbar.querySelector('[data-result-count]');
+      const empty = document.querySelector('.guide-empty');
+      const language = document.querySelector('.language-button');
+      const groups = filterButtons.map(b => b.dataset.groupFilter);
+      let group = 'all';
+      const normalize = text => text.normalize('NFKC').toLowerCase()
+        .replace(/反握/g, '反手').replace(/单边/g, '单侧').replace(/中立握|平行握/g, '对握')
+        .replace(/[\s·()\-_/]+/g, '');
+      const index = cards.map(card => normalize(card.dataset.search));
+      const mobile = matchMedia('(max-width: 960px)');
+      const behavior = prefersReduced ? 'instant' : 'smooth';
+      // Pin the demo only when the viewport also has room to read a full cue.
+      // Short-circuit before reading offsetHeight to avoid 48x forced layout on desktop.
+      const pinDemo = stage => {
+        const card = stage.closest('article');
+        const open = mobile.matches && !card.hidden && card.querySelector('details').open;
+        if (!open) {
+          if (card.hasAttribute('data-pin')) card.removeAttribute('data-pin');
+          return;
+        }
+        const height = stage.offsetHeight;
+        const pin = height > 0 && innerHeight - toolbar.offsetHeight - height >= 245;
+        card.toggleAttribute('data-pin', pin);
+        if (pin) card.style.setProperty('--demo-height', height + 12 + 'px');
+      };
+      const demoObserver = new ResizeObserver(entries => entries.forEach(e => pinDemo(e.target)));
+      const syncDemoObserver = (card, stage) => {
+        if (mobile.matches && card.querySelector('details').open) {
+          demoObserver.observe(stage);
+          pinDemo(stage);
+        } else {
+          demoObserver.unobserve(stage);
+          if (card.hasAttribute('data-pin')) card.removeAttribute('data-pin');
+        }
+      };
+      const measure = () => {
+        document.documentElement.style.setProperty('--guide-offset', toolbar.offsetHeight + 8 + 'px');
+      };
+      measure();
+      let resizeRaf = 0;
+      window.addEventListener('resize', () => {
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(() => {
+          resizeRaf = 0;
+          measure();
+          cards.forEach(card => syncDemoObserver(card, card.querySelector('.exercise-stage')));
         });
       });
+      new ResizeObserver(measure).observe(toolbar);
 
-      // 2. Per-Card Multi-Angle View Switcher, Auto-Cycle & Pause/Play
+      // Only explicit selections change the address. A cycling camera never rewrites it.
+      function syncAddress(card, view) {
+        const url = new URL(location.href);
+        const other = new URL(language.href);
+        for (const target of [url, other]) {
+          const values = {group: group === 'all' ? '' : group, q: input.value.trim(), view};
+          for (const [key, value] of Object.entries(values)) {
+            if (value) target.searchParams.set(key, value);
+            else target.searchParams.delete(key);
+          }
+          target.hash = card ? card.id : '';
+        }
+        language.href = other.href;
+        // Standalone previews cannot rewrite file query strings through the History API.
+        if (location.protocol === 'file:') url.search = location.search;
+        if (url.href !== location.href) history.replaceState(history.state, '', url);
+      }
+
+      function filter(reposition = true) {
+        const tokens = input.value.trim().replace(/single (arm|leg)/gi, 'single-$1').split(/\s+/).map(normalize).filter(Boolean);
+        let visible = 0;
+        const totals = new Map(groups.map(id => [id, 0]));
+        const beyondToolbar = toolbar.getBoundingClientRect().top <= 1;
+        cards.forEach((card, i) => {
+          const id = card.dataset.exerciseGroup;
+          const match = tokens.every(word => index[i].includes(word));
+          if (match) {
+            totals.set('all', totals.get('all') + 1);
+            totals.set(id, totals.get(id) + 1);
+          }
+          const hide = !match || (group !== 'all' && group !== id);
+          if (hide !== card.hidden) {
+            if (hide) card.dispatchEvent(new Event('beforehide'));
+            card.hidden = hide;
+            if (!hide) card.dispatchEvent(new Event('redisplay'));
+          }
+          if (!card.hidden) visible++;
+        });
+        filterButtons.forEach((button, i) => {
+          button.setAttribute('aria-pressed', String(group === groups[i]));
+          button.querySelector('.fitness-tab-count').textContent = totals.get(groups[i]);
+        });
+        count.textContent = visible;
+        empty.hidden = visible > 0;
+        clear.hidden = !input.value;
+        if (reposition) {
+          syncAddress();
+          if (beyondToolbar) {
+            const results = document.querySelector(visible ? '.exercise-grid' : '.guide-empty');
+            results.scrollIntoView({behavior:'instant', block:'start'});
+          }
+        }
+      }
+      filterButtons.forEach(button => button.addEventListener('click', () => {
+        group = button.dataset.groupFilter;
+        filter();
+      }));
+      input.addEventListener('input', event => { if (!event.isComposing) filter(); });
+      input.addEventListener('compositionend', () => filter());
+      input.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' || event.isComposing) return;
+        const first = cards.find(card => !card.hidden);
+        if (first) first.querySelector('.exercise-link').click();
+      });
+      function resetSearch() {
+        input.value = '';
+        filter();
+        input.focus({preventScroll:true});
+      }
+      clear.addEventListener('click', resetSearch);
+      empty.querySelector('button').addEventListener('click', () => { group = 'all'; resetSearch(); });
+
+      const params = new URLSearchParams(location.search);
+      if (groups.includes(params.get('group'))) group = params.get('group');
+      input.value = (params.get('q') || '').slice(0, 100);
+      filter(false);
+      if (!location.hash) syncAddress();
+
+      // Per-card view switcher, automatic cycling and playback.
       const setCardView = (card, viewId, manual) => {
         const stage = card.querySelector('.exercise-stage');
         if (!(stage instanceof HTMLElement)) return;
+        stage.dispatchEvent(new Event('capturetime'));
         stage.dataset.activeView = viewId;
 
         const panels = Array.from(stage.querySelectorAll('[data-view-panel]'));
@@ -200,6 +353,8 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
         });
 
         if (manual) {
+          syncAddress(card, viewId);
+          card.querySelector('.exercise-link').href = '?view=' + encodeURIComponent(viewId) + '#' + card.id;
           stage.dataset.autocycle = 'false';
           const autoBtn = stage.querySelector('[data-exercise-auto]');
           if (autoBtn) {
@@ -207,8 +362,7 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
             autoBtn.classList.remove('is-active');
           }
         }
-
-        void stage.offsetHeight;
+        stage.dispatchEvent(new Event('rebind'));
       };
 
       cards.forEach((card) => {
@@ -217,15 +371,21 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
         if (!(stage instanceof HTMLElement)) return;
 
         const viewBtns = Array.from(stage.querySelectorAll('[data-view-btn]'));
+        const details = card.querySelector('details');
+        if (mobile.matches) details.open = false;
+        syncDemoObserver(card, stage);
+        details.addEventListener('toggle', () => syncDemoObserver(card, stage));
+        const anchor = card.querySelector('.exercise-link');
+        anchor.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          setCardView(card, stage.dataset.activeView, true);
+          anchor.focus({preventScroll:true});
+          card.scrollIntoView({behavior, block:'start'});
+        });
         const viewOrder = viewBtns.map((b) => b.getAttribute('data-view-btn') || '').filter(Boolean);
         const autoBtn = stage.querySelector('[data-exercise-auto]');
         const toggleBtn = stage.querySelector('[data-exercise-toggle]');
-
-        if (prefersReduced && autoBtn) {
-          stage.dataset.autocycle = 'false';
-          autoBtn.setAttribute('aria-pressed', 'false');
-          autoBtn.classList.remove('is-active');
-        }
 
         // Manual view pill click
         viewBtns.forEach((btn) => {
@@ -240,51 +400,195 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
         cueRows.forEach((row) => {
           row.addEventListener('click', () => {
             const targetView = row.getAttribute('data-jump-view');
-            if (targetView) setCardView(card, targetView, true);
+            if (!targetView) return;
+            setCardView(card, targetView, true);
+            const frame = stage.querySelector('.exercise-svg-frame').getBoundingClientRect();
+            if (frame.top < Math.max(0, toolbar.getBoundingClientRect().bottom) || frame.bottom > innerHeight) {
+              stage.scrollIntoView({behavior, block:'start'});
+            }
           });
         });
 
-        // Auto-cycle toggle button
-        if (autoBtn) {
-          autoBtn.addEventListener('click', () => {
-            const nextAuto = stage.dataset.autocycle !== 'true';
-            stage.dataset.autocycle = nextAuto ? 'true' : 'false';
-            autoBtn.setAttribute('aria-pressed', nextAuto ? 'true' : 'false');
-            autoBtn.classList.toggle('is-active', nextAuto);
-          });
-        }
+        const frame = stage.querySelector('.exercise-svg-frame');
+        const dialog = card.querySelector('.exercise-player');
+        const expand = stage.querySelector('.player-expand');
+        const close = stage.querySelector('.player-close');
+        const range = stage.querySelector('.player-tools input');
+        const muscles = stage.querySelector('.player-muscles');
+        const speeds = stage.querySelectorAll('[data-rate]');
+        const placeholder = document.createElement('div');
+        const title = card.querySelector('.exercise-name').textContent;
+        dialog.setAttribute('aria-label', title);
+        stage.querySelector('.player-title').textContent = title;
 
-        // Play / Pause toggle button
-        if (toggleBtn) {
-          toggleBtn.addEventListener('click', () => {
-            const nextPaused = stage.dataset.paused !== 'true';
-            stage.dataset.paused = nextPaused ? 'true' : 'false';
-            const label = nextPaused
-              ? toggleBtn.getAttribute('data-play-label') || 'Play'
-              : toggleBtn.getAttribute('data-pause-label') || 'Pause';
-            toggleBtn.setAttribute('aria-label', label);
-            const textEl = toggleBtn.querySelector('[data-toggle-text]');
-            if (textEl) textEl.textContent = label;
-          });
+        // Some views animate the frame, others animate individual SVG joints.
+        // Read one shared clock and restore every track after display or DOM changes.
+        let tracks = [];
+        let rate = 1;
+        let duration = 0;
+        let savedTime = 0;
+        let nextCut = 0;
+        let raf = 0;
+        let dragging = false;
+        const clock = () => tracks[0]?.currentTime ?? savedTime;
+        function seek(time) {
+          savedTime = time;
+          for (const track of tracks) track.currentTime = time;
         }
-
-        // Smooth automatic angle switch every 6.8s (= exactly 2 full 3.4s reps)
-        if (viewOrder.length > 1) {
-          window.setInterval(() => {
-            if (
-              card.hidden ||
-              stage.dataset.paused === 'true' ||
-              stage.dataset.offscreen === 'true' ||
-              stage.dataset.autocycle !== 'true'
-            ) {
-              return;
+        function bindTracks(time) {
+          tracks = frame.getAnimations({subtree:true}).filter(a =>
+            a.effect.getTiming().iterations === Infinity && a.effect.getTiming().duration > 0);
+          duration = tracks[0]?.effect.getTiming().duration || 0;
+          for (const track of tracks) track.playbackRate = rate;
+          seek(time);
+          update();
+        }
+        function update() {
+          cancelAnimationFrame(raf);
+          if (!duration || card.hidden) return;
+          const time = clock();
+          const auto = stage.dataset.autocycle === 'true';
+          if (dialog.open && !dragging) {
+            const value = Math.round(time % duration / duration * 1000);
+            if (range.valueAsNumber !== value) {
+              range.value = value;
+              range.setAttribute('aria-valuetext', Math.round(value / 10) + '%');
             }
-            const cur = stage.dataset.activeView || viewOrder[0];
-            const nextIdx = (viewOrder.indexOf(cur) + 1) % viewOrder.length;
-            setCardView(card, viewOrder[nextIdx], false);
-          }, 6800);
+          }
+          if (dragging || stage.dataset.paused === 'true' || document.hidden ||
+              (!dialog.open && (stage.dataset.offscreen === 'true' || document.querySelector('.exercise-player[open]')))) return;
+          if (auto && time >= nextCut) {
+            nextCut += 2 * duration;
+            const index = viewOrder.indexOf(stage.dataset.activeView);
+            setCardView(card, viewOrder[(index + 1) % viewOrder.length], false);
+            return;
+          }
+          if (dialog.open || auto) raf = requestAnimationFrame(update);
         }
+        stage.addEventListener('capturetime', () => {
+          ensureTracks();
+          savedTime = clock();
+        });
+        stage.addEventListener('rebind', () => bindTracks(savedTime));
+        stage.addEventListener('visibilitychange', update);
+        card.addEventListener('beforehide', () => {
+          savedTime = clock();
+          tracks = [];
+          cancelAnimationFrame(raf);
+        });
+        card.addEventListener('redisplay', () => {
+          if (duration) bindTracks(savedTime);
+        });
+        // Bind lazily so opening the guide does not inspect every offscreen SVG.
+        function ensureTracks() {
+          if (!tracks.length) bindTracks(frame.getAnimations({subtree:true})[0]?.currentTime ?? 0);
+        }
+        autoBtn.addEventListener('click', () => {
+          ensureTracks();
+          const auto = stage.dataset.autocycle !== 'true';
+          stage.dataset.autocycle = String(auto);
+          autoBtn.setAttribute('aria-pressed', String(auto));
+          autoBtn.classList.toggle('is-active', auto);
+          anchor.href = (auto ? '' : '?view=' + stage.dataset.activeView) + '#' + card.id;
+          syncAddress(card, auto ? undefined : stage.dataset.activeView);
+          if (auto) {
+            nextCut = 2 * duration;
+            if (stage.dataset.paused !== 'true') seek(0);
+            else seek(clock() % duration);
+          }
+          update();
+        });
+        toggleBtn.addEventListener('click', () => {
+          syncAddress(card, stage.dataset.activeView);
+          const paused = stage.dataset.paused !== 'true';
+          stage.dataset.paused = String(paused);
+          const label = paused ? toggleBtn.dataset.playLabel : toggleBtn.dataset.pauseLabel;
+          toggleBtn.setAttribute('aria-label', label);
+          toggleBtn.querySelector('[data-toggle-text]').textContent = label;
+          update();
+        });
+        speeds.forEach(button => button.addEventListener('click', () => {
+          rate = Number(button.dataset.rate);
+          tracks.forEach(a => a.playbackRate = rate);
+          speeds.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        }));
+        muscles.addEventListener('click', () => {
+          const hidden = stage.classList.toggle('hide-muscles');
+          muscles.setAttribute('aria-pressed', String(!hidden));
+        });
+        range.addEventListener('pointerdown', () => {
+          dragging = true;
+          stage.classList.add('scrubbing');
+        });
+        range.addEventListener('input', () => {
+          const fraction = range.valueAsNumber / 1000;
+          seek(Math.min(duration - 0.01, fraction * duration));
+          nextCut = 2 * duration;
+          range.setAttribute('aria-valuetext', Math.round(fraction * 100) + '%');
+        });
+        function finishSeek() {
+          dragging = false;
+          stage.classList.remove('scrubbing');
+          update();
+        }
+        for (const event of ['change','pointerup','pointercancel','blur']) range.addEventListener(event, finishSeek);
+
+        expand.addEventListener('click', () => {
+          ensureTracks();
+          const time = clock();
+          placeholder.style.height = stage.offsetHeight + 'px';
+          stage.before(placeholder);
+          dialog.append(stage);
+          dialog.showModal();
+          bindTracks(time);
+          close.focus({preventScroll:true});
+        });
+        function dismiss() {
+          const time = clock();
+          placeholder.replaceWith(stage);
+          dialog.close();
+          bindTracks(time);
+          expand.focus({preventScroll:true});
+          const bounds = expand.getBoundingClientRect();
+          if (bounds.top < toolbar.getBoundingClientRect().bottom || bounds.bottom > innerHeight) {
+            card.scrollIntoView({block:'start', behavior:'instant'});
+          }
+          document.querySelectorAll('[data-autocycle="true"]').forEach(el => el.dispatchEvent(new Event('visibilitychange')));
+        }
+        close.addEventListener('click', dismiss);
+        dialog.addEventListener('cancel', event => {
+          event.preventDefault();
+          dismiss();
+        });
       });
+
+      document.addEventListener('visibilitychange', () => {
+        document.documentElement.classList.toggle('guide-hidden', document.hidden);
+        document.querySelectorAll('[data-autocycle="true"], dialog[open] .exercise-stage').forEach(el => el.dispatchEvent(new Event('visibilitychange')));
+      });
+
+      function restoreTarget() {
+        const card = cards.find(c => '#' + c.id === location.hash);
+        if (!card) return;
+        if (card.hidden) {
+          group = 'all';
+          input.value = '';
+          filter(false);
+        }
+        const view = new URLSearchParams(location.search).get('view');
+        if (view && Array.from(card.querySelectorAll('[data-view-btn]')).some(b => b.dataset.viewBtn === view)) {
+          setCardView(card, view, true);
+        } else syncAddress(card);
+        // During entry the grid is translated. Align the card after that transform ends.
+        const align = () => card.scrollIntoView({block:'start', behavior:'instant'});
+        requestAnimationFrame(align);
+        const entry = document.querySelector('.exercise-grid').getAnimations()[0];
+        entry?.finished.then(() => {
+          if (location.hash === '#' + card.id) align();
+        }, () => {});
+      }
+      restoreTarget();
+      window.addEventListener('hashchange', restoreTarget);
 
       // Pause off-screen cards to keep GPU compositing crisp as exercise count grows
       if ('IntersectionObserver' in window) {
@@ -294,6 +598,7 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
               const stage = entry.target.querySelector('.exercise-stage');
               if (stage instanceof HTMLElement) {
                 stage.dataset.offscreen = entry.isIntersecting ? 'false' : 'true';
+                stage.dispatchEvent(new Event('visibilitychange'));
               }
             });
           },

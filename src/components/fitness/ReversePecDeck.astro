@@ -11,24 +11,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="rpd-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="rpd-rear-grad" x1="142" y1="92" x2="218" y2="128" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Pec-Deck Central Weight Stack Tower, Base Beam & Top Pivot Bracket */}
@@ -84,23 +73,23 @@ const sides = [1, -1];
     {/* Bilateral Rear Deltoid Caps */}
     <path
       class="ex-muscle-aura"
-      filter="url(#rpd-rear-glow)"
+      filter="url(#ex-glow-5)"
       d="M144 96C150 91 158 94 159 102C157 109 149 110 144 104Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#rpd-rear-glow)"
+      filter="url(#ex-glow-5)"
       d="M216 96C210 91 202 94 201 102C203 109 211 110 216 104Z"
     />
     {/* Bilateral Mid-Trap & Rhomboid Wings */}
     <path
       class="ex-muscle-aura"
-      filter="url(#rpd-rear-glow)"
+      filter="url(#ex-glow-5)"
       d="M163 95C169 92 177 93 177 103C177 113 170 119 163 113C159 107 160 99 163 95Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#rpd-rear-glow)"
+      filter="url(#ex-glow-5)"
       d="M197 95C191 92 183 93 183 103C183 113 190 119 197 113C201 107 200 99 197 95Z"
     />
     <path
@@ -171,13 +160,6 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="rpd-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="rpd-side-grad" x1="126" y1="84" x2="152" y2="106" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -187,11 +169,7 @@ const sides = [1, -1];
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Machine Base Rail, Rear Weight Stack Tower & Overhead Forward Boom */}
@@ -245,7 +223,7 @@ const sides = [1, -1];
   <g class="rpd-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#rpd-side-glow)"
+      filter="url(#ex-glow-5)"
       d="M128 84C135 80 144 82 146 92C145 102 136 107 128 101C124 96 124 89 128 84Z"
     />
     <path
@@ -284,24 +262,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="rpd-top-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="rpd-top-grad" x1="138" y1="102" x2="222" y2="122" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   {/* Machine Frame, Weight Tower & Vertical Chest Pad (Top Overhead Perspective) */}
   <rect class="ex-equip-frame" x="150" y="22" width="60" height="36" rx="4" opacity="0.4" />
@@ -331,17 +298,17 @@ const sides = [1, -1];
   <g class="rpd-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#rpd-top-glow)"
+      filter="url(#ex-glow-5)"
       d="M140 105C143 114 152 117 160 113C156 105 147 101 140 105Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#rpd-top-glow)"
+      filter="url(#ex-glow-5)"
       d="M220 105C217 114 208 117 200 113C204 105 213 101 220 105Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#rpd-top-glow)"
+      filter="url(#ex-glow-5)"
       d="M163 109H197L191 122H169Z"
     />
     <path
@@ -399,23 +366,12 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="rpd-grip-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <clipPath id="rpd-grip-window">
       <rect x="12" y="12" width="336" height="196" rx="6" />
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#rpd-grip-window)">
     {/* Horizontal Outward Sweep Cue */}
@@ -467,7 +423,7 @@ const sides = [1, -1];
         <rect
           class="ex-muscle-core"
           fill="var(--ex-muscle-core-1)"
-          filter="url(#rpd-grip-glow)"
+          filter="url(#ex-glow-45)"
           x="156"
           y="74"
           width="54"
@@ -483,7 +439,7 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="180" y="192" text-anchor="middle">PALMS DOWN · REDUCES EXTERNAL ROTATION</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-rpd {
     syntax: "<number>";
     inherits: true;
@@ -495,7 +451,7 @@ const sides = [1, -1];
     42%, 54% { --mid-rpd: 1; }
   }
 
-  :global([data-anim="reverse-pec-deck-fly"] .exercise-svg-frame) {
+  [data-anim="reverse-pec-deck-fly"] .exercise-svg-frame {
     animation: rpd-rep 3.5s ease-in-out infinite;
   }
 
@@ -688,7 +644,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="reverse-pec-deck-fly"] .exercise-svg-frame) {
+    [data-anim="reverse-pec-deck-fly"] .exercise-svg-frame {
       animation: none;
       --mid-rpd: 1;
     }

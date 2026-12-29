@@ -7,13 +7,6 @@
   aria-hidden="true"
 >
   <defs>
-    <filter id="sauf-front-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="sauf-front-grad" x1="125" y1="84" x2="150" y2="104" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -23,11 +16,7 @@
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Right Cable Tower & Waist-Height Pulley Wheel */}
@@ -75,7 +64,7 @@
   <g class="sauf-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#sauf-front-glow)"
+      filter="url(#ex-glow-5)"
       d="M127 86C135 81 145 84 147 93C145 102 136 105 128 99C124 94 124 89 127 86Z"
     />
     <path
@@ -120,13 +109,6 @@
   aria-hidden="true"
 >
   <defs>
-    <filter id="sauf-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="sauf-rear-grad" x1="125" y1="84" x2="152" y2="104" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -136,11 +118,7 @@
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <path class="ex-equip-frame" d="M254 18H302V200H254Z" opacity="0.4" />
@@ -183,7 +161,7 @@
   <g class="sauf-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#sauf-rear-glow)"
+      filter="url(#ex-glow-5)"
       d="M127 86C135 81 145 84 147 93C145 102 136 105 128 99C124 94 124 89 127 86Z"
     />
     <path
@@ -224,23 +202,12 @@
   aria-hidden="true"
 >
   <defs>
-    <filter id="sauf-grip-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <clipPath id="sauf-grip-window">
       <rect x="12" y="12" width="336" height="196" rx="6" />
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#sauf-grip-window)">
     {/* Upward-Outward Pull Arrow */}
@@ -285,7 +252,7 @@
         <rect
           class="ex-muscle-core"
           fill="var(--ex-muscle-core-1)"
-          filter="url(#sauf-grip-glow)"
+          filter="url(#ex-glow-45)"
           x="140"
           y="113"
           width="46"
@@ -301,7 +268,7 @@
   <text class="ex-svg-tag" x="180" y="192" text-anchor="middle">NEUTRAL WRIST · DIAGONAL SWEEP ↖</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-sauf {
     syntax: "<number>";
     inherits: true;
@@ -313,7 +280,7 @@
     42%, 54% { --mid-sauf: 1; }
   }
 
-  :global([data-anim="single-arm-underhand-cable-raise"] .exercise-svg-frame) {
+  [data-anim="single-arm-underhand-cable-raise"] .exercise-svg-frame {
     animation: sauf-rep 3.5s ease-in-out infinite;
   }
 
@@ -414,7 +381,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="single-arm-underhand-cable-raise"] .exercise-svg-frame) {
+    [data-anim="single-arm-underhand-cable-raise"] .exercise-svg-frame {
       animation: none;
       --mid-sauf: 1;
     }

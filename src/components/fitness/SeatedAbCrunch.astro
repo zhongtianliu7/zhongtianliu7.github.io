@@ -14,20 +14,9 @@
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
-    <filter id="sac-side-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <g clip-path="url(#sac-side-window)">
@@ -83,19 +72,19 @@
         <path
           class="ex-muscle-core"
           fill="url(#sac-side-abs)"
-          filter="url(#sac-side-glow)"
+          filter="url(#ex-glow-45)"
           d="M172 104H184Q187 104 186 114H172Z"
         />
         <path
           class="ex-muscle-core"
           fill="url(#sac-side-abs)"
-          filter="url(#sac-side-glow)"
+          filter="url(#ex-glow-45)"
           d="M171 117H184Q186 117 185 127H171Z"
         />
         <path
           class="ex-muscle-core"
           fill="url(#sac-side-abs)"
-          filter="url(#sac-side-glow)"
+          filter="url(#ex-glow-45)"
           d="M170 130H183Q185 130 184 142H170Z"
         />
       </g>
@@ -137,20 +126,9 @@
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
-    <filter id="sac-front-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <g clip-path="url(#sac-front-window)">
@@ -199,12 +177,12 @@
 
       {/* 6-Pack Sculpted Glowing Rectus Abdominis (3×2 Grid!) */}
       <g class="sac-abs-glow">
-        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="168" y="92" width="10" height="10" rx="3" />
-        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="182" y="92" width="10" height="10" rx="3" />
-        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="168" y="106" width="10" height="10" rx="3" />
-        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="182" y="106" width="10" height="10" rx="3" />
-        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="169" y="120" width="9" height="11" rx="3" />
-        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#sac-front-glow)" x="182" y="120" width="9" height="11" rx="3" />
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#ex-glow-45)" x="168" y="92" width="10" height="10" rx="3" />
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#ex-glow-45)" x="182" y="92" width="10" height="10" rx="3" />
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#ex-glow-45)" x="168" y="106" width="10" height="10" rx="3" />
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#ex-glow-45)" x="182" y="106" width="10" height="10" rx="3" />
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#ex-glow-45)" x="169" y="120" width="9" height="11" rx="3" />
+        <rect class="ex-muscle-core" fill="url(#sac-front-abs)" filter="url(#ex-glow-45)" x="182" y="120" width="9" height="11" rx="3" />
       </g>
       <circle class="ex-flash-ring sac-flash-ring" cx="180" cy="110" r="17" />
 
@@ -253,20 +231,9 @@
       <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
     </linearGradient>
-    <filter id="sac-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#sac-grip-window)">
     {/* Locked Seat & Pelvis Baseline Reference */}
@@ -299,19 +266,19 @@
         <path
           class="ex-muscle-core"
           fill="url(#sac-cue-grad)"
-          filter="url(#sac-cue-glow)"
+          filter="url(#ex-glow-45)"
           d="M154 62H169Q172 62 172 66V76Q172 79 168 79H154Q151 79 151 75V66Q151 62 154 62Z"
         />
         <path
           class="ex-muscle-core"
           fill="url(#sac-cue-grad)"
-          filter="url(#sac-cue-glow)"
+          filter="url(#ex-glow-45)"
           d="M153 83H168Q171 83 171 87V97Q171 100 167 100H153Q150 100 150 96V87Q150 83 153 83Z"
         />
         <path
           class="ex-muscle-core"
           fill="url(#sac-cue-grad)"
-          filter="url(#sac-cue-glow)"
+          filter="url(#ex-glow-45)"
           d="M153 104H168Q171 104 171 108V122Q171 125 167 125H154Q150 125 150 120V108Q150 104 153 104Z"
         />
         <path class="ex-muscle-fiber" d="M154 70H168M154 91H167M154 114H167" />
@@ -329,7 +296,7 @@
   </g>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-sac {
     syntax: "<number>";
     inherits: true;
@@ -341,7 +308,7 @@
     42%, 54% { --mid-sac: 1; }
   }
 
-  :global([data-anim="plate-loaded-ab-crunch"] .exercise-svg-frame) {
+  [data-anim="plate-loaded-ab-crunch"] .exercise-svg-frame {
     animation: sac-rep 3.4s ease-in-out infinite;
   }
 
@@ -462,7 +429,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="plate-loaded-ab-crunch"] .exercise-svg-frame) {
+    [data-anim="plate-loaded-ab-crunch"] .exercise-svg-frame {
       animation: none;
       --mid-sac: 1;
     }

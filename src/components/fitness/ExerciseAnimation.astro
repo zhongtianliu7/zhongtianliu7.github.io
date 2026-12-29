@@ -1,6 +1,6 @@
 ---
 import type { ExerciseAnimationId, ExerciseViewMeta } from '../../data/fitness';
-import type { Locale } from '../../i18n';
+import { getDictionary, type Locale } from '../../i18n';
 import AbsAnimations from './AbsAnimations.astro';
 import ArmAnimations from './ArmAnimations.astro';
 import BackAnimations from './BackAnimations.astro';
@@ -18,6 +18,7 @@ interface Props {
   playLabel: string;
   autoCycleLabel: string;
   angleSwitchAria: string;
+  initiallyVisible?: boolean;
 }
 
 const {
@@ -30,8 +31,10 @@ const {
   playLabel,
   autoCycleLabel,
   angleSwitchAria,
+  initiallyVisible = false,
 } = Astro.props;
 
+const copy = getDictionary(locale).fitness;
 const initialView = views[0];
 ---
 
@@ -40,9 +43,11 @@ const initialView = views[0];
   data-anim={id}
   data-active-view={initialView.id}
   data-paused="false"
-  data-autocycle="true"
+  data-autocycle="false"
+  data-offscreen={initiallyVisible ? 'false' : 'true'}
 >
   <div class="exercise-stage-top">
+    <strong class="player-title"></strong>
     <span class="exercise-badge">
       <span class="exercise-live-dot" aria-hidden="true"></span>
       <span>{groupCode} · {glowPhaseLabel}</span>
@@ -51,9 +56,9 @@ const initialView = views[0];
     <div class="exercise-stage-controls">
       <button
         type="button"
-        class="exercise-ctrl-btn exercise-auto-btn is-active"
+        class="exercise-ctrl-btn exercise-auto-btn"
         data-exercise-auto
-        aria-pressed="true"
+        aria-pressed="false"
         title={autoCycleLabel}
       >
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -79,6 +84,14 @@ const initialView = views[0];
           <path d="M4.2 2.6 13 8l-8.8 5.4V2.6Z" />
         </svg>
         <span data-toggle-text>{pauseLabel}</span>
+      </button>
+      <button type="button" class="exercise-ctrl-btn player-expand" aria-label={copy.playerExpand} title={copy.playerExpand} aria-haspopup="dialog">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/>
+        </svg>
+      </button>
+      <button type="button" class="exercise-ctrl-btn player-close" aria-label={copy.playerClose} title={copy.playerClose}>
+        <svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg>
       </button>
     </div>
   </div>
@@ -112,4 +125,14 @@ const initialView = views[0];
       {initialView.caption[locale]}
     </span>
   </div>
+  <div class="player-tools">
+    <input type="range" min="0" max="1000" value="0" aria-label={copy.playerProgress} />
+    <div class="player-speeds" role="group" aria-label={copy.playerSpeed}>
+      {[0.5, 0.75, 1].map(rate => (
+        <button type="button" class="view-pill" data-rate={rate} aria-pressed={rate === 1}>{rate}×</button>
+      ))}
+    </div>
+    <button type="button" class="exercise-ctrl-btn player-muscles" aria-pressed="true">{copy.playerMuscles}</button>
+  </div>
 </div>
+<dialog class="exercise-player"></dialog>

@@ -42,20 +42,9 @@ const labels = {
       <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
     </linearGradient>
-    <filter id="sss-side-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <g clip-path="url(#sss-side-window)">
@@ -100,7 +89,7 @@ const labels = {
           <path
             class="ex-muscle-core"
             fill="url(#sss-leg-grad)"
-            filter="url(#sss-side-glow)"
+            filter="url(#ex-glow-45)"
             d="M8 -8Q24 -11 36 -5Q34 2 22 2Q10 1 8 -8Z"
           />
         </g>
@@ -128,7 +117,7 @@ const labels = {
         <circle
           class="ex-muscle-core"
           fill="url(#sss-leg-grad)"
-          filter="url(#sss-side-glow)"
+          filter="url(#ex-glow-45)"
           cx="134"
           cy="112"
           r="9"
@@ -180,20 +169,9 @@ const labels = {
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
-    <filter id="sss-front-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <g clip-path="url(#sss-front-window)">
@@ -220,7 +198,7 @@ const labels = {
           <path
             class="ex-muscle-core"
             fill="url(#sss-front-grad)"
-            filter="url(#sss-front-glow)"
+            filter="url(#ex-glow-45)"
             d="M183 128H201L199 158Q192 164 185 158Z"
           />
         </g>
@@ -278,20 +256,9 @@ const labels = {
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
-    <filter id="sss-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#sss-grip-window)">
     {/* Vertical Alignment Plumb Line Through Hip -> Knee -> Mid-Foot */}
@@ -308,7 +275,7 @@ const labels = {
       <path
         class="ex-muscle-core"
         fill="url(#sss-cue-grad)"
-        filter="url(#sss-cue-glow)"
+        filter="url(#ex-glow-45)"
         d="M162 56Q180 48 198 56L196 102Q180 112 164 102Z"
       />
     </g>
@@ -331,7 +298,7 @@ const labels = {
   </g>
 </svg>
 
-<style>
+<style is:global>
   .sss-leg-picker {
     position: absolute;
     z-index: 3;
@@ -378,7 +345,7 @@ const labels = {
     transform: scaleX(-1);
   }
 
-  :global([data-anim="machine-split-squat"]:not([data-active-view="front"])) .sss-leg-picker {
+  [data-anim="machine-split-squat"]:not([data-active-view="front"]) .sss-leg-picker {
     display: none;
   }
 
@@ -393,7 +360,7 @@ const labels = {
     42%, 54% { --mid-sss: 1; }
   }
 
-  :global([data-anim="machine-split-squat"] .exercise-svg-frame) {
+  [data-anim="machine-split-squat"] .exercise-svg-frame {
     animation: sss-rep 3.6s ease-in-out infinite;
   }
 
@@ -567,7 +534,7 @@ const labels = {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="machine-split-squat"] .exercise-svg-frame) {
+    [data-anim="machine-split-squat"] .exercise-svg-frame {
       animation: none;
       --mid-sss: 1;
     }

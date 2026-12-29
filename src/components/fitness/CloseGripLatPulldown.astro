@@ -19,13 +19,9 @@ const sideLat = 'M99 108Q114 114 118 127L113 143Q101 134 99 108Z';
           <stop stop-color="var(--ex-muscle-core-1)" />
           <stop offset="1" stop-color="var(--ex-muscle-core-2)" />
         </linearGradient>
-        <filter id={`cg-glow-${view}`} x="-70%" y="-70%" width="240%" height="240%">
-          <feGaussianBlur stdDeviation="3.2" />
-        </filter>
       </defs>
     )}
-    <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
-    <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+    <use href="#ex-canvas-bg" />
 
     <g transform={view === 'rear' ? 'translate(180 0) scale(1.26)' :
       view === 'front' ? 'translate(89 -17) scale(1.5)' : undefined}>
@@ -77,7 +73,7 @@ const sideLat = 'M99 108Q114 114 118 127L113 143Q101 134 99 108Z';
           </g>
           <use href="#sport-side" x="-16" y="0" width="32" height="53.6" transform="translate(111 96) rotate(-14)" />
           <g class="cg-muscle">
-            <path class="ex-muscle-aura" d={sideLat} filter="url(#cg-glow-side)" />
+            <path class="ex-muscle-aura" d={sideLat} filter="url(#ex-blur-32)" />
             <path class="ex-muscle-core" d={sideLat} fill="url(#cg-lat-side)" />
             <path class="ex-muscle-fiber" d="M105 114L114 121M107 122L116 129M110 131L115 135" />
           </g>
@@ -189,7 +185,7 @@ const sideLat = 'M99 108Q114 114 118 127L113 143Q101 134 99 108Z';
             <g transform={`scale(${sign} 1)`}>
               <path class="ex-synergist cg-blade" d="M3 100L18 104L9 115L3 111Z" />
               <g class="cg-muscle">
-                <path class="ex-muscle-aura" filter="url(#cg-glow-rear)" d={lat} />
+                <path class="ex-muscle-aura" filter="url(#ex-blur-32)" d={lat} />
                 <path class="ex-muscle-core" fill="url(#cg-lat-rear)" d={lat} />
                 <path class="ex-muscle-fiber" d="M6 120L18 114M6 127L16 121M6 135L12 129" />
               </g>

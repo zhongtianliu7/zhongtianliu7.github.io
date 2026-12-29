@@ -11,24 +11,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="bbs-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="bbs-side-grad" x1="140" y1="100" x2="180" y2="150" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <path class="ex-equip-line" d="M98 20V202M262 20V202M98 28H262" opacity="0.35" />
@@ -52,7 +41,7 @@ const sides = [1, -1];
       <use href="#sport-seated-shorts" x="-10.8" y="-9" width="24" height="18" transform="translate(0 0) rotate(0)" />
     </g>
     <g class="bbs-muscle-glow">
-      <circle class="ex-muscle-aura" filter="url(#bbs-side-glow)" cx="0" cy="0" r="10" />
+      <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="0" cy="0" r="10" />
       <circle class="ex-muscle-core" fill="url(#bbs-side-grad)" cx="0" cy="0" r="9" />
     </g>
     <g class="bbs-side-head"><g transform="translate(0 0) rotate(0)"><use href="#sport-side-neck" x="-10.1" y="3.5" width="18" height="19.6" />
@@ -80,24 +69,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="bbs-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="bbs-rear-grad" x1="152" y1="118" x2="208" y2="158" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Power Rack Cage Uprights & Wooden Platform */}
@@ -132,8 +110,8 @@ const sides = [1, -1];
   <g class="bbs-bi-body">
     <use href="#sport-front-shorts" x="150" y="111" width="60" height="22" />
     <g class="bbs-muscle-glow">
-      <circle class="ex-muscle-aura" filter="url(#bbs-rear-glow)" cx="166" cy="124" r="10" />
-      <circle class="ex-muscle-aura" filter="url(#bbs-rear-glow)" cx="194" cy="124" r="10" />
+      <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="166" cy="124" r="10" />
+      <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="194" cy="124" r="10" />
       <circle class="ex-muscle-core" fill="url(#bbs-rear-grad)" cx="166" cy="124" r="8.5" />
       <circle class="ex-muscle-core" fill="url(#bbs-rear-grad)" cx="194" cy="124" r="8.5" />
     </g>
@@ -171,21 +149,8 @@ const sides = [1, -1];
   fill="none"
   aria-hidden="true"
 >
-  <defs>
-    <filter id="bbs-front-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Outward Knee Tracking Arrows */}
@@ -208,7 +173,7 @@ const sides = [1, -1];
             <use href="#sport-thigh" x="-9" y="0" width="18" height="42" transform="rotate(180 0 21)" />
           </g>
           <g class="bbs-bi-quad-glow bbs-muscle-glow">
-            <rect class="ex-muscle-aura" filter="url(#bbs-front-glow)" x="-6" y="8" width="12" height="24" rx="5" />
+            <rect class="ex-muscle-aura" filter="url(#ex-glow-5)" x="-6" y="8" width="12" height="24" rx="5" />
             <rect class="ex-muscle-core" fill="var(--ex-muscle-core-1)" x="-5" y="10" width="10" height="20" rx="4" />
           </g>
           <g class="bbs-bi-knee">
@@ -247,7 +212,7 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="332" y="182" text-anchor="end">QUADS &amp; GLUTES</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-bbs {
     syntax: "<number>";
     inherits: true;
@@ -259,7 +224,7 @@ const sides = [1, -1];
     42%, 54% { --mid-bbs: 1; }
   }
 
-  :global([data-anim="barbell-back-squat"] .exercise-svg-frame) {
+  [data-anim="barbell-back-squat"] .exercise-svg-frame {
     animation: bbs-rep 3.8s ease-in-out infinite;
   }
 
@@ -361,7 +326,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="barbell-back-squat"] .exercise-svg-frame) {
+    [data-anim="barbell-back-squat"] .exercise-svg-frame {
       animation: none;
       --mid-bbs: 1;
     }

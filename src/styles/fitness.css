@@ -20,12 +20,103 @@
 }
 
 .fitness-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) auto auto;
+  gap: 10px 20px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.guide-search {
+  min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: 9px;
+  padding: 0 4px 0 14px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  color: var(--faint);
 }
+
+.guide-search:focus-within {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 3px var(--control-active-bg);
+}
+
+.guide-search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.guide-search input::placeholder { color: var(--faint); }
+.guide-search input::-webkit-search-cancel-button { display: none; }
+
+.guide-search button:not([hidden]), .exercise-link {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+}
+
+.guide-search button:hover, .exercise-link:hover {
+  color: var(--accent);
+  background: var(--control-active-bg);
+}
+
+.guide-results {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.guide-results strong { margin-inline-start: 5px; color: var(--accent); font-family: var(--font-mono); }
+.guide-empty { text-align: center; padding: 36px 0; color: var(--muted); }
+.guide-empty button { margin-top: 16px; }
+.exercise-grid, .exercise-stage, .exercise-card, .guide-empty {
+  scroll-margin-top: var(--guide-offset, 100px);
+}
+.exercise-heading {
+  padding: 14px 14px 10px 20px;
+  display: grid;
+  grid-template-columns: 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  background: var(--canvas-surface);
+}
+.exercise-heading .exercise-title-row { flex-direction: column; gap: 3px; }
+.exercise-card:target { border-color: var(--accent); }
+.exercise-cues-head { min-height: 40px; cursor: pointer; list-style: none; gap: 10px; }
+.exercise-cues-head::-webkit-details-marker { display: none; }
+.exercise-cues-head:focus-visible { outline: 2px solid var(--accent); }
+.exercise-cues-head .cues-hint-mono { margin-left: auto; }
+.exercise-cues-head::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+details[open] .exercise-cues-head::after { transform: rotate(225deg); }
 
 .fitness-filters {
   display: inline-flex;
@@ -39,7 +130,7 @@
   align-items: center;
   gap: 7px;
   height: 38px;
-  padding: 0 16px;
+  padding: 0 12px;
   border: 1px solid var(--control-border);
   border-radius: var(--radius-pill);
   background: var(--control-bg);
@@ -71,35 +162,6 @@
   opacity: 0.78;
 }
 
-.fitness-legend {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.legend-pulse-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--ex-muscle-dot);
-  box-shadow: 0 0 10px var(--ex-muscle-dot);
-  animation: legendPulse 2.4s ease-in-out infinite;
-}
-
-@keyframes legendPulse {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(0.92);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.18);
-  }
-}
-
 /* Exercise Grid */
 .exercise-grid {
   display: grid;
@@ -109,9 +171,10 @@
 
 .exercise-card {
   position: relative;
-  scroll-margin-top: 32px;
   overflow: hidden;
   contain: layout paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--line);
@@ -120,6 +183,12 @@
   transition:
     border-color var(--duration-base) ease,
     box-shadow var(--duration-base) ease;
+}
+
+.exercise-card[data-pin],
+.exercise-card:target,
+.exercise-card:has(.exercise-player[open]) {
+  content-visibility: visible;
 }
 
 .exercise-card:hover {
@@ -399,9 +468,6 @@
 
 /* Structured 4-Point Coaching List */
 .exercise-cues-block {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   padding-top: 10px;
   border-top: 1px solid var(--line-soft);
 }
@@ -725,7 +791,7 @@
 
 /* Pause Control & Off-Screen GPU Saver */
 .exercise-stage[data-paused="true"] *,
-.exercise-stage[data-offscreen="true"] * {
+.exercise-card > .exercise-stage[data-offscreen="true"] * {
   animation-play-state: paused !important;
 }
 
@@ -1892,6 +1958,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
+    .exercise-heading { grid-column: 1 / -1; }
     .exercise-stage {
       display: flex;
       flex-direction: column;
@@ -1904,29 +1971,67 @@
   }
 }
 
-@media (max-width: 960px) {
-  .exercise-grid {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 1200px) {
+  .fitness-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .fitness-filters { grid-row: 2; grid-column: 1 / -1; }
 }
-
-@media (max-width: 680px) {
-  .fitness-stage .subpage-hero-panel {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 18px;
+@media (max-width: 960px) {
+  .exercise-grid { grid-template-columns: minmax(0, 1fr); }
+  .exercise-card { overflow: clip; contain-intrinsic-size: auto 440px; }
+  .exercise-card[data-pin] .exercise-stage {
+    position: sticky;
+    top: var(--guide-offset);
+    z-index: 1;
+    box-shadow: 0 6px 12px color-mix(in srgb, var(--bg) 80%, transparent);
   }
+  .exercise-card[data-pin] :is(summary, .cue-row) {
+    scroll-margin-top: calc(var(--guide-offset) + var(--demo-height));
+  }
+  .exercise-ctrl-btn, .view-pill, .fitness-tab { min-height: 40px; }
+  .exercise-heading { padding: 12px 12px 6px 16px; }
+  .exercise-cues-block { padding-top: 4px; }
+  .exercise-cues-head { min-height: 44px; }
+  .guide-search input { font-size: 16px; }
+  .fitness-toolbar { gap: 8px; padding: 8px 0; }
+  .fitness-filters { gap: 5px; }
+  .fitness-tab { padding: 0 10px; }
+}
+@media (max-width: 680px) {
+  .fitness-stage .brand-emblem, .fitness-stage .page-kicker { display: none; }
+  :root .fitness-stage .subpage-hero-panel {
+    display: block;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+  .fitness-stage .subpage-subtitle { font-size: 15px; line-height: 1.6; max-width: none; }
+  .fitness-stage .about-rule { display: none; }
+  .fitness-stage { gap: 10px; }
+  .fitness-filters { display: grid; grid-template-columns: repeat(7, auto); gap: 3px; }
+  .fitness-tab-count { display: none; }
+  .fitness-filters .fitness-tab { justify-content: center; padding: 0 3px; font-size: 13px; }
+  html:lang(en) .fitness-filters { grid-template-columns: repeat(4, auto); }
+  .guide-results { font-size: 12px; }
+  .fitness-stage .exercise-heading { grid-template-columns: minmax(0, 1fr) 40px; }
+  .exercise-name { overflow-wrap: anywhere; }
+  .exercise-card[data-pin] .exercise-stage { top: calc(var(--guide-offset) - 8px); }
+  .guide-results strong { margin-inline-start: 0; display: block; font-size: 15px; text-align: center; line-height: 1.2; }
+  .exercise-name-sub { font-size: 12px; line-height: 1.4; }
+  .view-pill { padding: 0 8px; }
+  .exercise-stage-controls { margin-left: auto; }
+  .exercise-badge { letter-spacing: 0; }
+  .exercise-stage-top { gap: 5px; }
+  .exercise-ctrl-btn { padding: 0 8px; }
+  .exercise-svg { max-height: min(286px, 30svh); }
+}
+@media (max-height: 520px) {
+  .fitness-toolbar { position: static; }
+  .fitness-stage { --guide-offset: 8px; }
 }
 
 @media (max-width: 520px) {
-  .fitness-stage .page-kicker {
-    flex-wrap: wrap;
-    row-gap: 4px;
-  }
-
-  .fitness-stage .page-kicker > span:nth-child(2) {
-    white-space: nowrap;
-  }
+  .exercise-badge { font-size: 11px; }
 
   .exercise-stage {
     padding: 12px 12px 10px;
@@ -2031,4 +2136,105 @@
   --offset: sqrt(max(0, var(--tibia) * var(--tibia) - var(--along) * var(--along)));
   --kx: calc(var(--ax) + (var(--along) * var(--leg-dx) - var(--offset) * var(--leg-dy)) / var(--reach));
   --ky: calc(var(--ay) + (var(--along) * var(--leg-dy) + var(--offset) * var(--leg-dx)) / var(--reach));
+}
+
+/* Expanded exercise viewer. The original stage keeps its SVG references and side selection. */
+.player-tools, .player-title, .player-close, .exercise-player .player-expand,
+.exercise-player .exercise-badge { display: none; }
+.exercise-stage.scrubbing *, .guide-hidden .exercise-stage *,
+html:has(.exercise-player[open]) .exercise-card > .exercise-stage * {
+  animation-play-state: paused !important;
+}
+.hide-muscles :is([class*="-glow"], [class*="ex-muscle-"], .ex-flash-ring, .cg-muscle, .exercise-live-dot) {
+  visibility: hidden;
+}
+html:has(.exercise-player[open]) { overflow: hidden; }
+.exercise-player {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+.exercise-player::backdrop { background: var(--bg); }
+.exercise-player[open] .exercise-stage {
+  position: relative;
+  top: auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: max(12px, env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(4vw, env(safe-area-inset-left));
+  border: none;
+}
+.exercise-player .player-title { display: block; font-size: clamp(16px, 2vw, 23px); }
+.exercise-player .player-close { display: inline-flex; }
+.exercise-player .exercise-svg-frame {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+.exercise-player[open] .exercise-stage .exercise-svg {
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+}
+.exercise-player :is(.exercise-stage-footer, .player-tools) {
+  width: min(100%, 940px);
+  margin-inline: auto;
+  gap: 8px;
+}
+.player-tools, .player-speeds {
+  align-items: center;
+  gap: 5px;
+}
+.player-speeds, .exercise-player .player-tools { display: flex; }
+.player-tools { flex-wrap: wrap; padding-top: 8px; }
+.player-tools input {
+  flex: 1 1 180px;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+  touch-action: none;
+}
+.player-muscles { margin-left: auto; }
+.exercise-player :is(.exercise-ctrl-btn, .view-pill) { min-height: 38px; font-size: 14px; }
+.player-tools [aria-pressed="true"] {
+  color: var(--brand);
+  background: var(--control-active-bg);
+  border-color: var(--accent);
+}
+@media (max-width: 560px) {
+  .exercise-stage-controls { gap: 4px; }
+  .exercise-ctrl-btn { padding-inline: 8px; }
+  .exercise-stage:not(dialog *) .exercise-toggle-btn span { display: none; }
+  .exercise-player .exercise-stage-top { justify-content: center; }
+  .exercise-player .exercise-stage-controls { margin-left: 0; }
+  .player-title { width: 100%; text-align: center; }
+  .exercise-player .exercise-stage-footer { justify-content: center; text-align: center; }
+  .player-tools input { flex-basis: 100%; }
+  .exercise-player .view-pill { padding-inline: 8px; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .exercise-player[open] .exercise-stage { padding-block: 4px; padding-inline: max(2vw, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .exercise-player .exercise-stage-top { flex-wrap: nowrap; margin: 0; }
+  .exercise-player .player-title { font-size: 14px; }
+  .exercise-player .exercise-svg-frame { margin-right: 116px; }
+  .exercise-player .exercise-stage-footer { position: absolute; right: max(2vw, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); width: auto; padding: 0; margin: 0; border: 0; }
+  .exercise-player .exercise-views { flex-direction: column; max-width: 112px; }
+  .exercise-player .exercise-views button { height: auto; }
+  .exercise-player .exercise-view-caption { display: none; }
+  .exercise-player :is(.exercise-ctrl-btn, .view-pill) { min-height: 32px; padding-inline: 8px; font-size: 12px; }
+  .player-tools { padding: 0; flex-wrap: nowrap; }
+  .player-tools input { min-width: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exercise-stage :is(.exercise-auto-btn, .exercise-toggle-btn, .player-speeds, .player-tools input) { display: none; }
 }

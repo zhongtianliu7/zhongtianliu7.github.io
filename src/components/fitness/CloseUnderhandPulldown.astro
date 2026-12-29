@@ -11,13 +11,6 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="cup-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="cup-rear-grad" x1="150" y1="118" x2="210" y2="156" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -27,11 +20,7 @@ const sides = [1, -1];
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Pulldown Frame, High Pulley & Seat */}
@@ -67,12 +56,12 @@ const sides = [1, -1];
   <g class="cup-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#cup-rear-glow)"
+      filter="url(#ex-glow-5)"
       d="M155 120C151 132 157 146 167 154C173 149 175 137 170 126C166 120 159 116 155 120Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#cup-rear-glow)"
+      filter="url(#ex-glow-5)"
       d="M205 120C209 132 203 146 193 154C187 149 185 137 190 126C194 120 201 116 205 120Z"
     />
     <path
@@ -129,23 +118,12 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="cup-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <clipPath id="cup-side-cable-clip">
       <rect x="172" y="24" width="24" height="106" />
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <path class="ex-equip-frame" d="M236 18H278V200H236Z" opacity="0.34" />
@@ -175,7 +153,7 @@ const sides = [1, -1];
   <g class="cup-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#cup-side-glow)"
+      filter="url(#ex-glow-5)"
       d="M136 112C144 106 153 112 153 126C151 138 140 142 134 132Z"
     />
     <path
@@ -214,23 +192,12 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="cup-grip-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <clipPath id="cup-grip-window">
       <rect x="12" y="12" width="336" height="196" rx="6" />
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   {/* First-Person Looking Up at Short Straight Pulldown Bar: Palms Facing You, Thumbs Outward */}
   <g clip-path="url(#cup-grip-window)">
@@ -267,7 +234,7 @@ const sides = [1, -1];
                 <rect
                   class="ex-muscle-core"
                   fill="var(--ex-muscle-core-1)"
-                  filter="url(#cup-grip-glow)"
+                  filter="url(#ex-glow-45)"
                   x="-21"
                   y="3"
                   width="42"
@@ -308,7 +275,7 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="332" y="196" text-anchor="end">THUMBS OUTWARD</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-cup {
     syntax: "<number>";
     inherits: true;
@@ -320,7 +287,7 @@ const sides = [1, -1];
     42%, 54% { --mid-cup: 1; }
   }
 
-  :global([data-anim="close-underhand-lat-pulldown"] .exercise-svg-frame) {
+  [data-anim="close-underhand-lat-pulldown"] .exercise-svg-frame {
     animation: cup-rep 3.5s ease-in-out infinite;
   }
 
@@ -443,7 +410,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="close-underhand-lat-pulldown"] .exercise-svg-frame) {
+    [data-anim="close-underhand-lat-pulldown"] .exercise-svg-frame {
       animation: none;
       --mid-cup: 1;
     }

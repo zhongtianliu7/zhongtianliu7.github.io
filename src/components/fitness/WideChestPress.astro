@@ -11,24 +11,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="wcp-front-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="wcp-front-grad" x1="150" y1="80" x2="210" y2="106" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Overhead Main Frame & Wide Ribbed Steel Platform Deck */}
@@ -66,12 +55,12 @@ const sides = [1, -1];
   <g class="wcp-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#wcp-front-glow)"
+      filter="url(#ex-glow-5)"
       d="M152 78C162 72 176 75 178 86C174 96 158 98 150 89Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#wcp-front-glow)"
+      filter="url(#ex-glow-5)"
       d="M208 78C198 72 184 75 182 86C186 96 202 98 210 89Z"
     />
     <path
@@ -159,24 +148,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="wcp-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="wcp-side-grad" x1="138" y1="84" x2="170" y2="108" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Newtech Overhead Frame, Base Deck & Upright Backrest */}
@@ -205,7 +183,7 @@ const sides = [1, -1];
   <g class="wcp-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#wcp-side-glow)"
+      filter="url(#ex-glow-5)"
       d="M150 84C158 80 166 84 168 94C164 102 154 104 148 96Z"
     />
     <path
@@ -259,28 +237,15 @@ const sides = [1, -1];
   fill="none"
   aria-hidden="true"
 >
-  <defs>
-    <filter id="wcp-top-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <rect class="ex-equip-frame" x="150" y="102" width="60" height="44" rx="8" opacity="0.38" />
   <use href="#sport-top" x="138" y="103" width="84" height="31" />
 
   <g class="wcp-muscle-glow">
-    <path class="ex-muscle-aura" filter="url(#wcp-top-glow)" d="M148 106C158 100 172 102 178 110C172 118 156 120 148 114Z" />
-    <path class="ex-muscle-aura" filter="url(#wcp-top-glow)" d="M212 106C202 100 188 102 182 110C188 118 204 120 212 114Z" />
+    <path class="ex-muscle-aura" filter="url(#ex-glow-5)" d="M148 106C158 100 172 102 178 110C172 118 156 120 148 114Z" />
+    <path class="ex-muscle-aura" filter="url(#ex-glow-5)" d="M212 106C202 100 188 102 182 110C188 118 204 120 212 114Z" />
     <path class="ex-muscle-core" fill="var(--ex-muscle-core-1)" d="M148 106C158 100 172 102 178 110C172 118 156 120 148 114Z" />
     <path class="ex-muscle-core" fill="var(--ex-muscle-core-1)" d="M212 106C202 100 188 102 182 110C188 118 204 120 212 114Z" />
   </g>
@@ -319,7 +284,7 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="180" y="192" text-anchor="middle">DRIVE ELBOWS INWARD · SQUEEZE MID-CHEST</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-wcp {
     syntax: "<number>";
     inherits: true;
@@ -331,7 +296,7 @@ const sides = [1, -1];
     42%, 54% { --mid-wcp: 1; }
   }
 
-  :global([data-anim="newtech-wide-chest-press"] .exercise-svg-frame) {
+  [data-anim="newtech-wide-chest-press"] .exercise-svg-frame {
     animation: wcp-rep 3.5s ease-in-out infinite;
   }
 
@@ -475,7 +440,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="newtech-wide-chest-press"] .exercise-svg-frame) {
+    [data-anim="newtech-wide-chest-press"] .exercise-svg-frame {
       animation: none;
       --mid-wcp: 1;
     }

@@ -16,16 +16,12 @@ const sides = [1, -1];
     aria-hidden="true"
   >
     <defs>
-      <filter id={`pd-glow-${view}`} x="-70%" y="-70%" width="240%" height="240%">
-        <feGaussianBlur stdDeviation="3.5" />
-      </filter>
       <linearGradient id={`pd-muscle-${view}`} x1="0" y1="0" x2=".7" y2="1">
         <stop stop-color="var(--ex-muscle-core-1)" />
         <stop offset="1" stop-color="var(--ex-muscle-core-2)" />
       </linearGradient>
     </defs>
-    <path class="canvas-grid" d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220" />
-    <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+    <use href="#ex-canvas-bg" />
 
     {view === 'side' && (
       <>
@@ -59,7 +55,7 @@ const sides = [1, -1];
           </g>
           <use href="#sport-side" x="-16.8" y="0" width="33.5" height="57.8" transform="translate(107.7 90) rotate(0)" />
           <g class="lp-muscle-glow">
-            <path class="ex-muscle-aura" filter="url(#pd-glow-side)" d="M94 103Q113 109 109 123L101 140Q96 129 94 103Z" />
+            <path class="ex-muscle-aura" filter="url(#ex-blur-35)" d="M94 103Q113 109 109 123L101 140Q96 129 94 103Z" />
             <path class="ex-muscle-core" fill="url(#pd-muscle-side)" d="M94 103Q113 109 109 123L101 140Q96 129 94 103Z" />
             <path class="ex-muscle-fiber" d="M97 110L106 116M98 119L106 125M100 127L103 132" />
           </g>
@@ -164,7 +160,7 @@ const sides = [1, -1];
                 <g transform={`scale(${sign} 1)`}>
                   <path class="ex-synergist pd-blade" d="M3 96L18 100L8 111L3 106Z" />
                   <g class="lp-muscle-glow">
-                    <path class="ex-muscle-aura" filter="url(#pd-glow-rear)" d="M3 111Q10 110 24 103Q19 129 4 142Z" />
+                    <path class="ex-muscle-aura" filter="url(#ex-blur-35)" d="M3 111Q10 110 24 103Q19 129 4 142Z" />
                     <path class="ex-muscle-core" fill="url(#pd-muscle-rear)" d="M3 111Q10 110 24 103Q19 129 4 142Z" />
                     <path class="ex-muscle-fiber" d="M6 115L20 109M6 123L17 116M6 132L13 124" />
                   </g>

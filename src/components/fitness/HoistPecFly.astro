@@ -11,24 +11,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="hpf-front-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="hpf-front-grad" x1="150" y1="84" x2="210" y2="106" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* HOIST Weight Stack Shroud (Offset Rear-Left Silhouette Like Photos 1 & 2) */}
@@ -58,12 +47,12 @@ const sides = [1, -1];
   <g class="hpf-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#hpf-front-glow)"
+      filter="url(#ex-glow-5)"
       d="M154 78C164 73 176 76 178 86C174 96 160 98 152 90Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#hpf-front-glow)"
+      filter="url(#ex-glow-5)"
       d="M206 78C196 73 184 76 182 86C186 96 200 98 208 90Z"
     />
     <path
@@ -123,23 +112,12 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="hpf-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <clipPath id="hpf-stack-clip">
       <rect x="242" y="42" width="34" height="148" />
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Base Rail & Rear Weight Stack Tower */}
@@ -177,7 +155,7 @@ const sides = [1, -1];
 
     {/* Glowing Chest */}
     <g class="hpf-muscle-glow">
-      <circle class="ex-muscle-aura" filter="url(#hpf-side-glow)" cx="146" cy="96" r="11" />
+      <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="146" cy="96" r="11" />
       <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="146" cy="96" r="9" />
     </g>
     <circle class="ex-flash-ring hpf-flash-ring" cx="146" cy="96" r="13" />
@@ -212,28 +190,15 @@ const sides = [1, -1];
   fill="none"
   aria-hidden="true"
 >
-  <defs>
-    <filter id="hpf-top-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <rect class="ex-equip-frame" x="150" y="102" width="60" height="44" rx="8" opacity="0.38" />
   <use href="#sport-top" x="138" y="103" width="84" height="31" />
 
   <g class="hpf-muscle-glow">
-    <path class="ex-muscle-aura" filter="url(#hpf-top-glow)" d="M148 106C158 100 172 102 178 110C172 118 156 120 148 114Z" />
-    <path class="ex-muscle-aura" filter="url(#hpf-top-glow)" d="M212 106C202 100 188 102 182 110C188 118 204 120 212 114Z" />
+    <path class="ex-muscle-aura" filter="url(#ex-glow-5)" d="M148 106C158 100 172 102 178 110C172 118 156 120 148 114Z" />
+    <path class="ex-muscle-aura" filter="url(#ex-glow-5)" d="M212 106C202 100 188 102 182 110C188 118 204 120 212 114Z" />
     <path class="ex-muscle-core" fill="var(--ex-muscle-core-1)" d="M148 106C158 100 172 102 178 110C172 118 156 120 148 114Z" />
     <path class="ex-muscle-core" fill="var(--ex-muscle-core-1)" d="M212 106C202 100 188 102 182 110C188 118 204 120 212 114Z" />
   </g>
@@ -266,7 +231,7 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="180" y="26" text-anchor="middle">WIDE CIRCULAR HUG · SQUEEZE INNER CHEST</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-hpf {
     syntax: "<number>";
     inherits: true;
@@ -278,7 +243,7 @@ const sides = [1, -1];
     42%, 54% { --mid-hpf: 1; }
   }
 
-  :global([data-anim="hoist-rocit-pec-fly"] .exercise-svg-frame) {
+  [data-anim="hoist-rocit-pec-fly"] .exercise-svg-frame {
     animation: hpf-rep 3.5s ease-in-out infinite;
   }
 
@@ -404,7 +369,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="hoist-rocit-pec-fly"] .exercise-svg-frame) {
+    [data-anim="hoist-rocit-pec-fly"] .exercise-svg-frame {
       animation: none;
       --mid-hpf: 1;
     }

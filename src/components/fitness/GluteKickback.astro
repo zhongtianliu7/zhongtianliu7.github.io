@@ -6,21 +6,8 @@
   fill="none"
   aria-hidden="true"
 >
-  <defs>
-    <filter id="gkb-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <path class="ex-equip-frame" d="M72 192H272V200H72Z" opacity="0.52" />
@@ -49,7 +36,7 @@
   <use href="#sport-side-shoe" x="-9" y="-5.5" width="18" height="11" transform="translate(197 156) rotate(28)" />
 
   <g class="gkb-muscle-glow">
-    <circle class="ex-muscle-aura" filter="url(#gkb-side-glow)" cx="176" cy="108" r="12" />
+    <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="176" cy="108" r="12" />
     <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="176" cy="108" r="9" />
   </g>
   <circle class="ex-flash-ring gkb-flash-ring" cx="176" cy="108" r="14" />
@@ -81,21 +68,8 @@
   fill="none"
   aria-hidden="true"
 >
-  <defs>
-    <filter id="gkb-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Vertical Frame Tower & Side Guide Rails */}
@@ -134,7 +108,7 @@
 
   {/* Glowing Working Right Glute */}
   <g class="gkb-muscle-glow">
-    <circle class="ex-muscle-aura" filter="url(#gkb-rear-glow)" cx="196" cy="124" r="12" />
+    <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="196" cy="124" r="12" />
     <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="196" cy="124" r="9.5" />
   </g>
   <circle class="ex-flash-ring gkb-flash-ring" cx="196" cy="124" r="14" />
@@ -144,7 +118,7 @@
   <text class="ex-svg-tag" x="332" y="182" text-anchor="end">NO PELVIC TWIST</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-gkb {
     syntax: "<number>";
     inherits: true;
@@ -156,7 +130,7 @@
     42%, 54% { --mid-gkb: 1; }
   }
 
-  :global([data-anim="machine-glute-kickback"] .exercise-svg-frame) {
+  [data-anim="machine-glute-kickback"] .exercise-svg-frame {
     animation: gkb-rep 3.5s ease-in-out infinite;
   }
 
@@ -224,7 +198,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="machine-glute-kickback"] .exercise-svg-frame) {
+    [data-anim="machine-glute-kickback"] .exercise-svg-frame {
       animation: none;
       --mid-gkb: 1;
     }

@@ -11,13 +11,6 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="crr-side-glow" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4.8" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="crr-side-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -27,11 +20,7 @@ const sides = [1, -1];
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Cable Station Tower (Right Side), Lowest-Hole Swivel Pulley & Rising Weight Stack */}
@@ -75,7 +64,7 @@ const sides = [1, -1];
   <g class="crr-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#crr-side-glow)"
+      filter="url(#ex-glow-48)"
       d="M167 74C178 71 188 76 188 86C185 95 174 96 167 90C164 84 164 78 167 74Z"
     />
     <path
@@ -117,13 +106,6 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="crr-top-glow" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4.8" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="crr-top-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -133,11 +115,7 @@ const sides = [1, -1];
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   {/* Low Cable Tower Housing at Top (-Y) */}
   <rect class="ex-equip-frame" x="148" y="14" width="64" height="18" rx="4" opacity="0.6" />
@@ -186,7 +164,7 @@ const sides = [1, -1];
       <g class="crr-muscle-glow">
         <path
           class="ex-muscle-aura"
-          filter="url(#crr-top-glow)"
+          filter="url(#ex-glow-48)"
           d="M19 99C30 98 37 104 36 114C33 121 24 122 19 116C18 110 18 103 19 99Z"
         />
         <path
@@ -211,24 +189,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="crr-rear-glow" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4.8" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="crr-rear-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Low Cable Pulley Column Seen Ahead Beyond Athlete */}
@@ -275,7 +242,7 @@ const sides = [1, -1];
       <g class="crr-muscle-glow">
         <path
           class="ex-muscle-aura"
-          filter="url(#crr-rear-glow)"
+          filter="url(#ex-glow-48)"
           d="M21 71C32 70 39 77 37 88C34 95 25 96 21 90C19 84 19 77 21 71Z"
         />
         <path
@@ -291,7 +258,7 @@ const sides = [1, -1];
   ))}
 </svg>
 
-<style>
+<style is:global>
   @property --mid-rear-delt {
     syntax: "<number>";
     inherits: true;
@@ -303,7 +270,7 @@ const sides = [1, -1];
     42%, 54% { --mid-rear-delt: 1; }
   }
 
-  :global([data-anim="cable-rear-delt-row"] .exercise-svg-frame) {
+  [data-anim="cable-rear-delt-row"] .exercise-svg-frame {
     animation: rear-delt-rep 3.4s ease-in-out infinite;
   }
 
@@ -438,7 +405,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="cable-rear-delt-row"] .exercise-svg-frame) {
+    [data-anim="cable-rear-delt-row"] .exercise-svg-frame {
       animation: none;
       --mid-rear-delt: 1;
     }

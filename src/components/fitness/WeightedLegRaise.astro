@@ -7,24 +7,13 @@
   aria-hidden="true"
 >
   <defs>
-    <filter id="wlr-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="wlr-side-grad" x1="146" y1="84" x2="168" y2="118" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Plate-Loaded Vertical Leg Raise Station Frame */}
@@ -51,7 +40,7 @@
   <g class="wlr-muscle-glow">
     <rect
       class="ex-muscle-aura"
-      filter="url(#wlr-side-glow)"
+      filter="url(#ex-glow-5)"
       x="152"
       y="84"
       width="11"
@@ -101,24 +90,13 @@
   aria-hidden="true"
 >
   <defs>
-    <filter id="wlr-front-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="wlr-front-grad" x1="168" y1="84" x2="192" y2="118" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* H-Frame Upright Base & Curved Side Handles */}
@@ -143,7 +121,7 @@
   <g class="wlr-muscle-glow">
     <rect
       class="ex-muscle-aura"
-      filter="url(#wlr-front-glow)"
+      filter="url(#ex-glow-5)"
       x="167"
       y="82"
       width="26"
@@ -197,20 +175,9 @@
       <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
     </linearGradient>
-    <filter id="wlr-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#wlr-grip-window)">
     {/* Backrest pad with leather stitching seam & mounting brackets */}
@@ -250,19 +217,19 @@
         <path
           class="ex-muscle-core"
           fill="url(#wlr-core-grad)"
-          filter="url(#wlr-cue-glow)"
+          filter="url(#ex-glow-45)"
           d="M168 62H183Q186 62 186 66L185 75Q185 78 181 78H169Q166 78 166 74V66Q166 62 168 62Z"
         />
         <path
           class="ex-muscle-core"
           fill="url(#wlr-core-grad)"
-          filter="url(#wlr-cue-glow)"
+          filter="url(#ex-glow-45)"
           d="M168 81H183Q186 81 186 85L186 95Q186 98 182 98H169Q166 98 166 94V85Q166 81 168 81Z"
         />
         <path
           class="ex-muscle-core"
           fill="url(#wlr-core-grad)"
-          filter="url(#wlr-cue-glow)"
+          filter="url(#ex-glow-45)"
           d="M169 101H184Q187 101 188 106L189 120Q189 124 184 124H172Q168 124 168 119V106Q168 101 169 101Z"
         />
         <path class="ex-muscle-fiber" d="M169 70H182M169 90H183M171 112H185" />
@@ -280,7 +247,7 @@
   </g>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-wlr {
     syntax: "<number>";
     inherits: true;
@@ -292,7 +259,7 @@
     42%, 54% { --mid-wlr: 1; }
   }
 
-  :global([data-anim="plate-loaded-leg-raise"] .exercise-svg-frame) {
+  [data-anim="plate-loaded-leg-raise"] .exercise-svg-frame {
     animation: wlr-rep 3.5s ease-in-out infinite;
   }
 
@@ -389,7 +356,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="plate-loaded-leg-raise"] .exercise-svg-frame) {
+    [data-anim="plate-loaded-leg-raise"] .exercise-svg-frame {
       animation: none;
       --mid-wlr: 1;
     }

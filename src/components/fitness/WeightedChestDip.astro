@@ -11,24 +11,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="dip-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="dip-side-grad" x1="150" y1="74" x2="180" y2="96" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Dip Station Upright Frame & Parallel Handle */}
@@ -68,7 +57,7 @@ const sides = [1, -1];
     <g class="dip-muscle-glow">
       <path
         class="ex-muscle-aura"
-        filter="url(#dip-side-glow)"
+        filter="url(#ex-glow-5)"
         d="M158 76C166 72 178 76 180 85C175 94 163 96 156 89Z"
       />
       <path
@@ -106,24 +95,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="dip-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="dip-rear-grad" x1="146" y1="68" x2="214" y2="100" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Dip Station Twin Uprights, Upper Pull-Up Handles & Side Step Platforms */}
@@ -160,12 +138,12 @@ const sides = [1, -1];
     <g class="dip-muscle-glow">
       <path
         class="ex-muscle-aura"
-        filter="url(#dip-rear-glow)"
+        filter="url(#ex-glow-5)"
         d="M152 68C156 78 158 92 152 98C144 92 144 76 152 68Z"
       />
       <path
         class="ex-muscle-aura"
-        filter="url(#dip-rear-glow)"
+        filter="url(#ex-glow-5)"
         d="M208 68C204 78 202 92 208 98C216 92 216 76 208 68Z"
       />
       <path
@@ -213,24 +191,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="dip-front-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="dip-front-grad" x1="146" y1="74" x2="214" y2="96" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <path class="ex-bar-shaft" d="M116 110H136M224 110H244" />
@@ -255,12 +222,12 @@ const sides = [1, -1];
     <g class="dip-muscle-glow">
       <path
         class="ex-muscle-aura"
-        filter="url(#dip-front-glow)"
+        filter="url(#ex-glow-5)"
         d="M150 76C156 70 172 72 178 82C174 92 158 95 149 87Z"
       />
       <path
         class="ex-muscle-aura"
-        filter="url(#dip-front-glow)"
+        filter="url(#ex-glow-5)"
         d="M210 76C204 70 188 72 182 82C186 92 202 95 211 87Z"
       />
       <path
@@ -300,7 +267,7 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="336" y="190" text-anchor="end">LOWER PECS</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-dip {
     syntax: "<number>";
     inherits: true;
@@ -312,7 +279,7 @@ const sides = [1, -1];
     42%, 54% { --mid-dip: 1; }
   }
 
-  :global([data-anim="weighted-chest-dip"] .exercise-svg-frame) {
+  [data-anim="weighted-chest-dip"] .exercise-svg-frame {
     animation: dip-rep 3.5s ease-in-out infinite;
   }
 
@@ -405,7 +372,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="weighted-chest-dip"] .exercise-svg-frame) {
+    [data-anim="weighted-chest-dip"] .exercise-svg-frame {
       animation: none;
       --mid-dip: 1;
     }

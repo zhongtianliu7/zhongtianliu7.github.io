@@ -26,13 +26,6 @@ const sides = [1, -1];
         aria-hidden="true"
       >
         <defs>
-          <filter id="ac-side-glow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="ac-side-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -42,11 +35,7 @@ const sides = [1, -1];
           </clipPath>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
         <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
         {/* Rear/Side Selectorized Weight Stack Tower + Rising Active Plates */}
@@ -95,7 +84,7 @@ const sides = [1, -1];
           <g class="ac-muscle-glow">
             <path
               class="ex-muscle-aura"
-              filter="url(#ac-side-glow)"
+              filter="url(#ex-glow-48)"
               d="M6 -7.5C15 -11.5 28 -10.5 34 -4.5C28 -1.5 14 -1.5 6 -4.5Z"
             />
             <path
@@ -133,24 +122,13 @@ const sides = [1, -1];
         aria-hidden="true"
       >
         <defs>
-          <filter id="ac-front-glow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <linearGradient id="ac-front-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
             <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
           </linearGradient>
         </defs>
 
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
         <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
         {/* Left-Side Weight Stack Tower (Matching Photo Background) & Machine Base */}
@@ -185,7 +163,7 @@ const sides = [1, -1];
             <g class="ac-muscle-glow">
               <path
                 class="ex-muscle-aura"
-                filter="url(#ac-front-glow)"
+                filter="url(#ex-glow-48)"
                 d="M24 79C32 78 39 86 38 97C36 104 28 105 24 99C22 93 22 85 24 79Z"
               />
               <path
@@ -239,11 +217,7 @@ const sides = [1, -1];
             <rect x="12" y="12" width="336" height="196" rx="6" />
           </clipPath>
         </defs>
-        <path
-          class="canvas-grid"
-          d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-        />
-        <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+        <use href="#ex-canvas-bg" />
 
         <g clip-path="url(#ac-grip-window)">
           <text class="ex-svg-tag" x="180" y="26" text-anchor="middle">SUPINATED · SWIVEL GRIPS</text>
@@ -318,7 +292,7 @@ const sides = [1, -1];
   )
 }
 
-<style>
+<style is:global>
   @property --mid-arm-curl {
     syntax: "<number>";
     inherits: true;
@@ -330,7 +304,7 @@ const sides = [1, -1];
     42%, 54% { --mid-arm-curl: 1; }
   }
 
-  :global([data-anim="seated-machine-arm-curl"] .exercise-svg-frame) {
+  [data-anim="seated-machine-arm-curl"] .exercise-svg-frame {
     animation: arm-curl-rep 3.4s ease-in-out infinite;
   }
 
@@ -467,7 +441,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="seated-machine-arm-curl"] .exercise-svg-frame) {
+    [data-anim="seated-machine-arm-curl"] .exercise-svg-frame {
       animation: none;
       --mid-arm-curl: 1;
     }

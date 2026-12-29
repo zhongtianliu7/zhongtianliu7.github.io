@@ -7,13 +7,6 @@
   aria-hidden="true"
 >
   <defs>
-    <filter id="sle-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="sle-side-grad" x1="126" y1="122" x2="174" y2="138" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
@@ -23,11 +16,7 @@
     </clipPath>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Leg Extension Frame & Right-Side Weight Stack Tower */}
@@ -70,7 +59,7 @@
   <g class="sle-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#sle-side-glow)"
+      filter="url(#ex-glow-5)"
       d="M124 122C138 118 158 120 172 128C168 134 144 136 124 130Z"
     />
     <path
@@ -114,24 +103,13 @@
   aria-hidden="true"
 >
   <defs>
-    <filter id="sle-front-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="sle-front-grad" x1="150" y1="118" x2="210" y2="142" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Machine Backrest, Seat & Side Handles */}
@@ -162,12 +140,12 @@
   <g class="sle-muscle-glow">
     <path
       class="ex-muscle-aura"
-      filter="url(#sle-front-glow)"
+      filter="url(#ex-glow-5)"
       d="M156 120C162 118 172 119 174 128C174 138 168 142 158 140C153 136 153 126 156 120Z"
     />
     <path
       class="ex-muscle-aura"
-      filter="url(#sle-front-glow)"
+      filter="url(#ex-glow-5)"
       d="M204 120C198 118 188 119 186 128C186 138 192 142 202 140C207 136 207 126 204 120Z"
     />
     <path
@@ -217,20 +195,9 @@
       <stop offset="0%" stop-color="var(--ex-muscle-core-2)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-1)" />
     </linearGradient>
-    <filter id="sle-cue-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
 
   <g clip-path="url(#sle-grip-window)">
     {/* Seat edge & crosshair alignment reference */}
@@ -247,7 +214,7 @@
       <path
         class="ex-muscle-core"
         fill="url(#sle-quad-grad)"
-        filter="url(#sle-cue-glow)"
+        filter="url(#ex-glow-45)"
         d="M72 89Q114 85 152 92Q164 95 162 103Q156 110 136 109Q104 108 72 104Z"
       />
       <path class="ex-muscle-fiber" d="M84 95Q118 93 148 97M92 102Q120 101 144 104" />
@@ -297,7 +264,7 @@
   </g>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-sle {
     syntax: "<number>";
     inherits: true;
@@ -309,7 +276,7 @@
     42%, 54% { --mid-sle: 1; }
   }
 
-  :global([data-anim="seated-leg-extension"] .exercise-svg-frame) {
+  [data-anim="seated-leg-extension"] .exercise-svg-frame {
     animation: sle-rep 3.5s ease-in-out infinite;
   }
 
@@ -418,7 +385,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="seated-leg-extension"] .exercise-svg-frame) {
+    [data-anim="seated-leg-extension"] .exercise-svg-frame {
       animation: none;
       --mid-sle: 1;
     }

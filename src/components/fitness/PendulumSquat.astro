@@ -11,24 +11,13 @@ const sides = [1, -1];
   aria-hidden="true"
 >
   <defs>
-    <filter id="hs-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="hs-side-grad" x1="126" y1="90" x2="176" y2="146" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Facing-Machine Hack Squat Frame (Matches User Reference Poster!) */}
@@ -70,11 +59,11 @@ const sides = [1, -1];
     </g>
     {/* Glowing Glutes & Hamstrings/Quads (Matches Poster Red Muscle Map!) */}
     <g class="hs-p-glute pms-muscle-glow">
-      <circle class="ex-muscle-aura" filter="url(#hs-side-glow)" cx="0" cy="0" r="12" />
+      <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="0" cy="0" r="12" />
       <circle class="ex-muscle-core" fill="url(#hs-side-grad)" cx="0" cy="0" r="10" />
     </g>
     <g class="hs-p-quad pms-muscle-glow">
-      <rect class="ex-muscle-aura" filter="url(#hs-side-glow)" x="-6" y="8" width="12" height="24" rx="5" />
+      <rect class="ex-muscle-aura" filter="url(#ex-glow-5)" x="-6" y="8" width="12" height="24" rx="5" />
       <rect class="ex-muscle-core" fill="var(--ex-muscle-core-1)" x="-5" y="10" width="10" height="20" rx="4" />
     </g>
     <g class="hs-p-knee">
@@ -99,21 +88,8 @@ const sides = [1, -1];
   fill="none"
   aria-hidden="true"
 >
-  <defs>
-    <filter id="hs-rear-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Angled 3/4 Perspective Rails & Wide Footplate */}
@@ -152,8 +128,8 @@ const sides = [1, -1];
     <rect class="ex-plate" x="268" y="72" width="12" height="40" rx="3" />
     <use href="#sport-front-shorts" x="144" y="109" width="72" height="24" />
     <g class="pms-muscle-glow">
-      <circle class="ex-muscle-aura" filter="url(#hs-rear-glow)" cx="164" cy="124" r="12" />
-      <circle class="ex-muscle-aura" filter="url(#hs-rear-glow)" cx="196" cy="124" r="12" />
+      <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="164" cy="124" r="12" />
+      <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="196" cy="124" r="12" />
       <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="164" cy="124" r="10" />
       <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="196" cy="124" r="10" />
     </g>
@@ -181,21 +157,8 @@ const sides = [1, -1];
   fill="none"
   aria-hidden="true"
 >
-  <defs>
-    <filter id="hs-front-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Mirrored Facing-Machine Hack Squat Frame (Left-Side Profile View!) */}
@@ -230,11 +193,11 @@ const sides = [1, -1];
         <use href="#sport-half-shorts" x="-9" y="28.2" width="18" height="15.8" />
       </g>
       <g class="hs-p-glute pms-muscle-glow">
-        <circle class="ex-muscle-aura" filter="url(#hs-front-glow)" cx="0" cy="0" r="12" />
+        <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="0" cy="0" r="12" />
         <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="0" cy="0" r="10" />
       </g>
       <g class="hs-p-quad pms-muscle-glow">
-        <rect class="ex-muscle-aura" filter="url(#hs-front-glow)" x="-6" y="8" width="12" height="24" rx="5" />
+        <rect class="ex-muscle-aura" filter="url(#ex-glow-5)" x="-6" y="8" width="12" height="24" rx="5" />
         <rect class="ex-muscle-core" fill="var(--ex-muscle-core-1)" x="-5" y="10" width="10" height="20" rx="4" />
       </g>
       <g class="hs-p-knee">
@@ -248,7 +211,7 @@ const sides = [1, -1];
   <text class="ex-svg-tag" x="332" y="188" text-anchor="end">NO LOCKOUT</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-pms {
     syntax: "<number>";
     inherits: true;
@@ -260,7 +223,7 @@ const sides = [1, -1];
     42%, 54% { --mid-pms: 1; }
   }
 
-  :global([data-anim="pendulum-machine-squat"] .exercise-svg-frame) {
+  [data-anim="pendulum-machine-squat"] .exercise-svg-frame {
     animation: pms-rep 3.8s ease-in-out infinite;
   }
 
@@ -353,7 +316,7 @@ const sides = [1, -1];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="pendulum-machine-squat"] .exercise-svg-frame) {
+    [data-anim="pendulum-machine-squat"] .exercise-svg-frame {
       animation: none;
       --mid-pms: 1;
     }

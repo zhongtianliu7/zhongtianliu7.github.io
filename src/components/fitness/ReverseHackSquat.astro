@@ -7,24 +7,13 @@
   aria-hidden="true"
 >
   <defs>
-    <filter id="rhs-side-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
     <linearGradient id="rhs-side-grad" x1="120" y1="100" x2="170" y2="150" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--ex-muscle-core-1)" />
       <stop offset="100%" stop-color="var(--ex-muscle-core-2)" />
     </linearGradient>
   </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   <path class="ex-equip-frame" d="M88 192H272V200H88Z" opacity="0.52" />
@@ -57,7 +46,7 @@
       <use href="#sport-half-shorts" x="-8" y="28.2" width="16" height="15.8" />
     </g>
     <g class="rhs-muscle-glow">
-      <circle class="ex-muscle-aura" filter="url(#rhs-side-glow)" cx="0" cy="0" r="11" />
+      <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="0" cy="0" r="11" />
       <circle class="ex-muscle-core" fill="url(#rhs-side-grad)" cx="0" cy="0" r="9.5" />
     </g>
   </g>
@@ -74,21 +63,8 @@
   fill="none"
   aria-hidden="true"
 >
-  <defs>
-    <filter id="rhs-34-glow" x="-65%" y="-65%" width="230%" height="230%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
 
-  <path
-    class="canvas-grid"
-    d="M0 44H360M0 88H360M0 132H360M0 176H360M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"
-  />
-  <path class="canvas-corner" d="M6 18V6H18M342 6H354V18M6 202V214H18M342 214H354V202" />
+  <use href="#ex-canvas-bg" />
   <line class="ex-floor" x1="28" y1="202" x2="332" y2="202" />
 
   {/* Base Frame + Rear Vertical Strut + Strictly Parallel 62 deg Guide Rails */}
@@ -158,11 +134,11 @@
       <use href="#sport-half-shorts" x="-9" y="25.6" width="18" height="14.4" />
     </g>
     <g class="rhs-34-near-quad rhs-muscle-glow">
-      <rect class="ex-muscle-aura" filter="url(#rhs-34-glow)" x="-6" y="6" width="12" height="24" rx="5" />
+      <rect class="ex-muscle-aura" filter="url(#ex-glow-5)" x="-6" y="6" width="12" height="24" rx="5" />
       <rect class="ex-muscle-core" fill="var(--ex-muscle-core-1)" x="-5" y="8" width="10" height="20" rx="4" />
     </g>
     <g class="rhs-34-near-glute rhs-muscle-glow">
-      <circle class="ex-muscle-aura" filter="url(#rhs-34-glow)" cx="0" cy="0" r="11" />
+      <circle class="ex-muscle-aura" filter="url(#ex-glow-5)" cx="0" cy="0" r="11" />
       <circle class="ex-muscle-core" fill="var(--ex-muscle-core-1)" cx="0" cy="0" r="9" />
     </g>
     <g class="rhs-34-near-knee">
@@ -175,7 +151,7 @@
   <text class="ex-svg-tag" x="336" y="196" text-anchor="end">UNIFIED RAIL TRACK</text>
 </svg>
 
-<style>
+<style is:global>
   @property --mid-rhs {
     syntax: "<number>";
     inherits: true;
@@ -187,7 +163,7 @@
     42%, 54% { --mid-rhs: 1; }
   }
 
-  :global([data-anim="reverse-hack-squat"] .exercise-svg-frame) {
+  [data-anim="reverse-hack-squat"] .exercise-svg-frame {
     animation: rhs-rep 3.8s ease-in-out infinite;
   }
 
@@ -301,7 +277,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global([data-anim="reverse-hack-squat"] .exercise-svg-frame) {
+    [data-anim="reverse-hack-squat"] .exercise-svg-frame {
       animation: none;
       --mid-rhs: 1;
     }
