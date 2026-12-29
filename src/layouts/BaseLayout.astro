@@ -3,6 +3,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import manropeFontUrl from '../assets/fonts/manrope-latin.woff2?url';
 import soraFontUrl from '../assets/fonts/sora-latin.woff2?url';
+import { profile } from '../data/profile';
 import { getPagePath, siteConfig, withBase } from '../data/site';
 import { getDictionary, type Locale, type PageKey } from '../i18n';
 import '../styles/fonts.css';
@@ -39,6 +40,34 @@ const ogImageAlt =
     ? 'MID — 学习、探索与生活的个人空间'
     : 'MID — Personal Space for Learning, Exploration & Life';
 const faviconHref = withBase('/favicon.svg');
+const appleTouchIconHref = withBase('/apple-touch-icon.png');
+const manifestHref = withBase('/site.webmanifest');
+const siteRootUrl = toAbsoluteUrl(withBase('/'));
+const structuredDataJson = !isNotFound
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': `${siteRootUrl}#website`,
+          url: siteRootUrl,
+          name: siteConfig.brandName,
+          description: dict.meta.home.description,
+          inLanguage: ['zh-CN', 'en'],
+          publisher: { '@id': `${siteRootUrl}#person` },
+        },
+        {
+          '@type': 'Person',
+          '@id': `${siteRootUrl}#person`,
+          name: profile.publicName,
+          url: siteRootUrl,
+          image: ogImageUrl,
+          description: dict.meta.about.description,
+          sameAs: profile.contacts.filter((contact) => contact.external).map((contact) => contact.href),
+        },
+      ],
+    }).replaceAll('</', '<\\/')
+  : null;
 const themeStorageKey = siteConfig.themeStorageKey;
 const darkColor = siteConfig.themeColors.dark;
 const lightColor = siteConfig.themeColors.light;
@@ -73,6 +102,10 @@ const enableBoot = !isNotFound;
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <link rel="apple-touch-icon" sizes="180x180" href={appleTouchIconHref} />
+    <link rel="manifest" href={manifestHref} />
+    <meta name="apple-mobile-web-app-title" content={siteConfig.brandName} />
+    {structuredDataJson && <script type="application/ld+json" set:html={structuredDataJson} />}
     {!isNotFound && <link rel="canonical" href={canonicalUrl} />}
     {!isNotFound && <link rel="alternate" hreflang="zh-CN" href={zhUrl} />}
     {!isNotFound && <link rel="alternate" hreflang="en" href={enUrl} />}

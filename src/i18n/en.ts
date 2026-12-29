@@ -49,7 +49,7 @@ export const en: SiteDictionary = {
     fitness: {
       title: 'Fitness Movement Guide — MID',
       description:
-        'Strength training movements and target muscle activation visualizations across chest, back, shoulders, and legs.',
+        'Strength training movement guide with 48 multi-angle biomechanical visualizations across chest, back, shoulders, arms, abs, and legs.',
     },
   },
   home: {
@@ -110,7 +110,9 @@ export const en: SiteDictionary = {
     noResults: 'No exercises found',
     reset: 'Show all exercises',
     count: 'Matches',
-    link: 'Link to this exercise',
+    link: 'Copy link to this exercise',
+    linkCopied: 'Link copied',
+    backToTop: 'Back to top',
     allTab: 'All',
     primaryLabel: 'Primary Muscle',
     synergistLabel: 'Synergists',

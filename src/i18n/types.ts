@@ -84,6 +84,8 @@ export interface SiteDictionary {
     reset: string;
     count: string;
     link: string;
+    linkCopied: string;
+    backToTop: string;
     allTab: string;
     primaryLabel: string;
     synergistLabel: string;

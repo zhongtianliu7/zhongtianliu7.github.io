@@ -44,7 +44,7 @@ export const zh: SiteDictionary = {
     },
     fitness: {
       title: '健身动作图鉴 — MID',
-      description: 'MID 的力量训练动作与发力肌群可视化示意图鉴（胸、背、肩、腿）。',
+      description: 'MID 的力量训练动作与发力肌群可视化示意图鉴，涵盖胸、背、肩、手臂、腹部、腿 6 大部位共 48 个动作。',
     },
   },
   home: {
@@ -103,7 +103,9 @@ export const zh: SiteDictionary = {
     noResults: '没有找到匹配的动作',
     reset: '显示全部动作',
     count: '匹配动作',
-    link: '定位到此动作',
+    link: '定位并复制动作链接',
+    linkCopied: '已复制动作链接',
+    backToTop: '返回顶部',
     allTab: '全部',
     primaryLabel: '主发力肌群',
     synergistLabel: '协同肌群',

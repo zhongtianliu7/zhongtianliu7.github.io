@@ -112,8 +112,11 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
                   {locale === 'zh' && <span class="exercise-name-sub">{exercise.name.en}</span>}
                 </div>
                 <a class="exercise-link" href={'#' + exercise.id} aria-label={dict.fitness.link + ' · ' + exercise.name[locale]} title={dict.fitness.link}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <svg class="icon-link" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
                     <path d="m9 15 6-6M8 12l-2 2a4 4 0 0 0 6 6l4-4a4 4 0 0 0 0-6M16 12l2-2a4 4 0 0 0-6-6l-4 4a4 4 0 0 0 0 6" />
+                  </svg>
+                  <svg class="icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 13l4 4L19 7" />
                   </svg>
                 </a>
               </div>
@@ -181,6 +184,21 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
       nextPage="explore"
       nextLabel={dict.fitness.nextExplore}
     />
+
+    <button
+      type="button"
+      class="guide-top-btn"
+      data-back-to-top
+      aria-label={dict.fitness.backToTop}
+      title={dict.fitness.backToTop}
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5m-6 6 6-6 6 6" />
+      </svg>
+    </button>
+    <div class="guide-toast" data-copy-toast role="status" aria-live="polite" data-copied-text={dict.fitness.linkCopied}></div>
   </section>
 
   <script is:inline>
@@ -196,6 +214,66 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
       const count = toolbar.querySelector('[data-result-count]');
       const empty = document.querySelector('.guide-empty');
       const language = document.querySelector('.language-button');
+      const topBtn = document.querySelector('[data-back-to-top]');
+      const toast = document.querySelector('[data-copy-toast]');
+      let toastTimer = 0;
+      let copiedAnchor = null;
+      let copiedTimer = 0;
+      const showCopyFeedback = (anchor) => {
+        if (copiedAnchor && copiedAnchor !== anchor) copiedAnchor.classList.remove('is-copied');
+        copiedAnchor = anchor;
+        anchor.classList.add('is-copied');
+        clearTimeout(copiedTimer);
+        copiedTimer = window.setTimeout(() => anchor.classList.remove('is-copied'), 1600);
+        if (toast instanceof HTMLElement) {
+          toast.textContent = toast.dataset.copiedText || '';
+          toast.classList.add('is-visible');
+          clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 1600);
+        }
+      };
+      const copyShareLink = (anchor) => {
+        const shareUrl = location.protocol === 'file:'
+          ? new URL(anchor.getAttribute('href') || '', location.href).href
+          : location.href;
+        const done = () => showCopyFeedback(anchor);
+        const fallbackCopy = () => {
+          try {
+            const area = document.createElement('textarea');
+            area.value = shareUrl;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.append(area);
+            area.select();
+            const execCopy = Reflect.get(document, 'execCommand');
+            if (typeof execCopy === 'function' && execCopy.call(document, 'copy')) done();
+            area.remove();
+          } catch {}
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(shareUrl).then(done, fallbackCopy);
+          return;
+        }
+        fallbackCopy();
+      };
+      if (topBtn instanceof HTMLButtonElement) {
+        let topRaf = 0;
+        const syncTopBtn = () => {
+          topRaf = 0;
+          const visible = window.scrollY > 560;
+          topBtn.classList.toggle('is-visible', visible);
+          topBtn.setAttribute('aria-hidden', String(!visible));
+          topBtn.tabIndex = visible ? 0 : -1;
+        };
+        syncTopBtn();
+        window.addEventListener('scroll', () => {
+          if (!topRaf) topRaf = requestAnimationFrame(syncTopBtn);
+        }, { passive: true });
+        topBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior });
+        });
+      }
       const groups = filterButtons.map(b => b.dataset.groupFilter);
       let group = 'all';
       const normalize = text => text.normalize('NFKC').toLowerCase()
@@ -303,9 +381,34 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
       input.addEventListener('input', event => { if (!event.isComposing) filter(); });
       input.addEventListener('compositionend', () => filter());
       input.addEventListener('keydown', event => {
-        if (event.key !== 'Enter' || event.isComposing) return;
+        if (event.isComposing) return;
+        if (event.key === 'Escape') {
+          if (input.value) {
+            event.preventDefault();
+            resetSearch();
+          } else {
+            input.blur();
+          }
+          return;
+        }
+        if (event.key !== 'Enter') return;
         const first = cards.find(card => !card.hidden);
         if (first) first.querySelector('.exercise-link').click();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+        if (document.querySelector('.exercise-player[open]')) return;
+        const t = event.target;
+        if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        event.preventDefault();
+        requestAnimationFrame(() => {
+          input.focus({ preventScroll: true });
+          input.select();
+          const rect = toolbar.getBoundingClientRect();
+          if (rect.top < 0 || rect.bottom > innerHeight) {
+            toolbar.scrollIntoView({ behavior, block: 'nearest' });
+          }
+        });
       });
       function resetSearch() {
         input.value = '';
@@ -380,6 +483,7 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           setCardView(card, stage.dataset.activeView, true);
+          if (event.isTrusted) copyShareLink(anchor);
           anchor.focus({preventScroll:true});
           card.scrollIntoView({behavior, block:'start'});
         });
@@ -541,7 +645,32 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
           dialog.append(stage);
           dialog.showModal();
           bindTracks(time);
-          close.focus({preventScroll:true});
+          (prefersReduced ? close : toggleBtn).focus({preventScroll:true});
+        });
+        dialog.addEventListener('keydown', event => {
+          if (!dialog.open || prefersReduced || event.ctrlKey || event.metaKey || event.altKey) return;
+          if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && duration > 0) {
+            event.preventDefault();
+            ensureTracks();
+            const step = (event.shiftKey ? 0.02 : 0.05) * duration;
+            const delta = event.key === 'ArrowRight' ? step : -step;
+            const next = ((clock() + delta) % duration + duration) % duration;
+            seek(next);
+            nextCut = 2 * duration;
+            const value = Math.round((next / duration) * 1000);
+            range.value = String(value);
+            range.setAttribute('aria-valuetext', Math.round(value / 10) + '%');
+            return;
+          }
+          if (event.key === 'k' || event.key === 'K') {
+            event.preventDefault();
+            toggleBtn.click();
+            return;
+          }
+          if (event.key === ' ' && !(event.target instanceof HTMLButtonElement)) {
+            event.preventDefault();
+            toggleBtn.click();
+          }
         });
         function dismiss() {
           const time = clock();
