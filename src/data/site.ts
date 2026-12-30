@@ -5,6 +5,7 @@ export const siteConfig = {
   defaultLocale: 'zh' as Locale,
   copyrightYear: 2026,
   themeStorageKey: 'mid-site-theme',
+  favoritesStorageKey: 'mid-fitness-favorites',
   themeColors: {
     dark: '#0B1117',
     light: '#F4F8FB',

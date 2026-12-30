@@ -4,6 +4,7 @@ import ExerciseAnimation from './fitness/ExerciseAnimation.astro';
 import SportFigure from './fitness/SportFigure.astro';
 import PageJumpBar from './PageJumpBar.astro';
 import { FITNESS_EXERCISES, MUSCLE_GROUPS } from '../data/fitness';
+import { siteConfig } from '../data/site';
 import { getDictionary, type Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/fitness.css';
@@ -31,6 +32,7 @@ function searchTerms(ex: (typeof FITNESS_EXERCISES)[number]) {
 }
 
 const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
+const favoritesStorageKey = siteConfig.favoritesStorageKey;
 ---
 
 <BaseLayout locale={locale} page="fitness">
@@ -68,6 +70,11 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
           <span>{dict.fitness.allTab}</span>
           <span class="fitness-tab-count">{FITNESS_EXERCISES.length}</span>
         </button>
+        <button type="button" class="fitness-tab fitness-tab-fav" data-group-filter="favorites" aria-pressed="false" data-has-favorites="false">
+          <svg class="tab-star" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><use href="#ico-star" /></svg>
+          <span>{dict.fitness.favoritesTab}</span>
+          <span class="fitness-tab-count">0</span>
+        </button>
         {
           activeGroups.map((group) => {
             const count = FITNESS_EXERCISES.filter((ex) => ex.group === group.id).length;
@@ -92,7 +99,7 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
     </div>
 
     <div class="guide-empty" hidden>
-      <p>{dict.fitness.noResults}</p>
+      <p data-empty-msg data-no-results={dict.fitness.noResults} data-no-favorites={dict.fitness.noFavorites}>{dict.fitness.noResults}</p>
       <button class="fitness-tab" type="button" data-reset-filters>{dict.fitness.reset}</button>
     </div>
 
@@ -111,14 +118,26 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
                   <h2 class="exercise-name">{exercise.name[locale]}</h2>
                   {locale === 'zh' && <span class="exercise-name-sub">{exercise.name.en}</span>}
                 </div>
-                <a class="exercise-link" href={'#' + exercise.id} data-astro-prefetch="false" aria-label={dict.fitness.link + ' · ' + exercise.name[locale]} title={dict.fitness.link}>
-                  <svg class="icon-link" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                    <path d="m9 15 6-6M8 12l-2 2a4 4 0 0 0 6 6l4-4a4 4 0 0 0 0-6M16 12l2-2a4 4 0 0 0-6-6l-4 4a4 4 0 0 0 0 6" />
-                  </svg>
-                  <svg class="icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 13l4 4L19 7" />
-                  </svg>
-                </a>
+                <div class="exercise-actions">
+                  <button
+                    type="button"
+                    class="exercise-fav"
+                    data-fav-toggle={exercise.id}
+                    aria-pressed="false"
+                    data-star-label={dict.fitness.starAdd + ' · ' + exercise.name[locale]}
+                    data-unstar-label={dict.fitness.starRemove + ' · ' + exercise.name[locale]}
+                    data-star-title={dict.fitness.starAdd}
+                    data-unstar-title={dict.fitness.starRemove}
+                    aria-label={dict.fitness.starAdd + ' · ' + exercise.name[locale]}
+                    title={dict.fitness.starAdd}
+                  >
+                    <svg class="icon-star" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><use href="#ico-star" /></svg>
+                  </button>
+                  <a class="exercise-link" href={'#' + exercise.id} data-astro-prefetch="false" aria-label={dict.fitness.link + ' · ' + exercise.name[locale]} title={dict.fitness.link}>
+                    <svg class="icon-link" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#ico-link" /></svg>
+                    <svg class="icon-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-check" /></svg>
+                  </a>
+                </div>
               </div>
               <ExerciseAnimation
                 id={exercise.id}
@@ -201,12 +220,45 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
     <div class="guide-toast" data-copy-toast role="status" aria-live="polite" data-copied-text={dict.fitness.linkCopied}></div>
   </section>
 
-  <script is:inline>
+  <script is:inline define:vars={{ favoritesStorageKey }}>
     (() => {
       const prefersReduced =
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const filterButtons = Array.from(document.querySelectorAll('[data-group-filter]'));
       const cards = Array.from(document.querySelectorAll('[data-exercise-group]'));
+      const validIds = new Set(cards.map(c => c.id));
+      const favTab = document.querySelector('[data-group-filter="favorites"]');
+      const emptyMsg = document.querySelector('[data-empty-msg]');
+      const readFavorites = () => {
+        try {
+          const raw = localStorage.getItem(favoritesStorageKey);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          return new Set(Array.isArray(parsed) ? parsed.filter(id => typeof id === 'string' && validIds.has(id)) : []);
+        } catch {
+          return new Set();
+        }
+      };
+      let favorites = readFavorites();
+      const saveFavorites = () => {
+        try {
+          localStorage.setItem(favoritesStorageKey, JSON.stringify(Array.from(favorites)));
+        } catch {}
+      };
+      const syncFavoriteButtons = () => {
+        cards.forEach(card => {
+          const btn = card.querySelector('[data-fav-toggle]');
+          if (!(btn instanceof HTMLButtonElement)) return;
+          const active = favorites.has(card.id);
+          btn.setAttribute('aria-pressed', String(active));
+          btn.setAttribute('aria-label', active ? btn.dataset.unstarLabel : btn.dataset.starLabel);
+          btn.setAttribute('title', active ? btn.dataset.unstarTitle : btn.dataset.starTitle);
+        });
+        if (favTab instanceof HTMLElement) {
+          favTab.dataset.hasFavorites = String(favorites.size > 0);
+        }
+      };
+      syncFavoriteButtons();
 
       const toolbar = document.querySelector('.fitness-toolbar');
       const input = toolbar.querySelector('[data-exercise-search]');
@@ -346,12 +398,15 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
         const beyondToolbar = toolbar.getBoundingClientRect().top <= 1;
         cards.forEach((card, i) => {
           const id = card.dataset.exerciseGroup;
+          const isFav = favorites.has(card.id);
           const match = tokens.every(word => index[i].includes(word));
           if (match) {
             totals.set('all', totals.get('all') + 1);
             totals.set(id, totals.get(id) + 1);
+            if (isFav) totals.set('favorites', totals.get('favorites') + 1);
           }
-          const hide = !match || (group !== 'all' && group !== id);
+          const inGroup = group === 'all' || (group === 'favorites' ? isFav : group === id);
+          const hide = !match || !inGroup;
           if (hide !== card.hidden) {
             if (hide) card.dispatchEvent(new Event('beforehide'));
             card.hidden = hide;
@@ -363,8 +418,17 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
           button.setAttribute('aria-pressed', String(group === groups[i]));
           button.querySelector('.fitness-tab-count').textContent = totals.get(groups[i]);
         });
+        if (favTab instanceof HTMLElement) {
+          favTab.dataset.hasFavorites = String(favorites.size > 0);
+        }
         count.textContent = visible;
         empty.hidden = visible > 0;
+        if (emptyMsg instanceof HTMLElement) {
+          emptyMsg.textContent =
+            group === 'favorites' && favorites.size === 0 && !input.value.trim()
+              ? emptyMsg.dataset.noFavorites
+              : emptyMsg.dataset.noResults;
+        }
         clear.hidden = !input.value;
         if (reposition) {
           syncAddress();
@@ -378,6 +442,23 @@ const groupMap = Object.fromEntries(MUSCLE_GROUPS.map((g) => [g.id, g]));
         group = button.dataset.groupFilter;
         filter();
       }));
+      cards.forEach(card => {
+        const favBtn = card.querySelector('[data-fav-toggle]');
+        if (!(favBtn instanceof HTMLButtonElement)) return;
+        favBtn.addEventListener('click', () => {
+          if (favorites.has(card.id)) favorites.delete(card.id);
+          else favorites.add(card.id);
+          saveFavorites();
+          syncFavoriteButtons();
+          filter(false);
+        });
+      });
+      window.addEventListener('storage', event => {
+        if (event.key !== favoritesStorageKey) return;
+        favorites = readFavorites();
+        syncFavoriteButtons();
+        filter(false);
+      });
       input.addEventListener('input', event => { if (!event.isComposing) filter(); });
       input.addEventListener('compositionend', () => filter());
       input.addEventListener('keydown', event => {

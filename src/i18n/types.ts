@@ -81,12 +81,16 @@ export interface SiteDictionary {
     searchHint: string;
     clearSearch: string;
     noResults: string;
+    noFavorites: string;
     reset: string;
     count: string;
     link: string;
     linkCopied: string;
+    starAdd: string;
+    starRemove: string;
     backToTop: string;
     allTab: string;
+    favoritesTab: string;
     primaryLabel: string;
     synergistLabel: string;
     glowPhaseLabel: string;

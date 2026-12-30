@@ -16,9 +16,9 @@
 - **双语健身动作图鉴（`/interests/fitness/` · `/en/interests/fitness/`）**：
   - 收录胸、背、肩、手臂、腹部、腿 6 大部位共 **48 个**力量训练动作；
   - 纯 SVG + CSS 多视角动画演示，向心阶段同步高亮主导肌群；
-  - 支持双语关键词组合检索、吸顶部位筛选、全屏进度拖动与倍速播放（支持键盘快捷键 `Space` / `K`、`←` / `→`、`1`–`4`、`M`、`Esc`）以及一键复制带视角直达链接。
+  - 支持双语关键词组合检索、吸顶部位筛选、本地星标常用动作（`localStorage` 记忆）、全屏进度拖动与倍速播放（支持键盘快捷键 `Space` / `K`、`←` / `→`、`1`–`4`、`M`、`Esc`）以及一键复制带视角直达链接。
 - **深浅双色与精微动效**：首次访问自动跟随系统主题（`prefers-color-scheme`），手动切换持久化记忆且首屏无闪烁；完整适配 `prefers-reduced-motion`。
-- **完整 SEO 与分享支持**：静态生成 `sitemap.xml`（含双语 `hreflang`）、`robots.txt`、`site.webmanifest`、高清桌面图标（`apple-touch-icon` / `192` / `512`）、`1200×630` Open Graph 分享封面图与 JSON-LD 结构化数据。
+- **离线可用、SEO 与分享支持**：内置轻量原生 Service Worker（`sw.js`）实现访问后离线缓存与断网回落；静态生成 `sitemap.xml`（含双语 `hreflang`）、`robots.txt`、`site.webmanifest`、高清桌面图标（`apple-touch-icon` / `192` / `512`）、`1200×630` Open Graph 分享封面图与 JSON-LD 结构化数据。
 
 ---
 
@@ -55,7 +55,7 @@
 │   │   └── fitness/            # 按肌群拆分的动作数据模块与类型定义
 │   ├── i18n/                   # 中英文词典与类型定义
 │   ├── layouts/BaseLayout.astro
-│   ├── pages/                  # 中英文路由、404 及 sitemap/robots/webmanifest 端点
+│   ├── pages/                  # 中英文路由、404 及 sitemap/robots/webmanifest/sw.js 端点
 │   └── styles/                 # 字体、Design Tokens、全站与健身图鉴样式
 ├── astro.config.mjs
 ├── package.json

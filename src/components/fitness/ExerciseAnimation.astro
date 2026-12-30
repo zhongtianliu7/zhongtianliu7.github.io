@@ -61,10 +61,7 @@ const initialView = views[0];
         aria-pressed="false"
         title={autoCycleLabel}
       >
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M13 8a5 5 0 1 1-1.4-3.5" />
-          <path d="M13 2.5v2.8h-2.8" />
-        </svg>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ico-auto" /></svg>
         <span>{autoCycleLabel}</span>
       </button>
 
@@ -76,22 +73,15 @@ const initialView = views[0];
         data-play-label={playLabel}
         aria-label={pauseLabel}
       >
-        <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
-          <rect x="3.5" y="2.5" width="3.2" height="11" rx="1" />
-          <rect x="9.3" y="2.5" width="3.2" height="11" rx="1" />
-        </svg>
-        <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M4.2 2.6 13 8l-8.8 5.4V2.6Z" />
-        </svg>
+        <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><use href="#ico-pause" /></svg>
+        <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><use href="#ico-play" /></svg>
         <span data-toggle-text>{pauseLabel}</span>
       </button>
       <button type="button" class="exercise-ctrl-btn player-expand" aria-label={copy.playerExpand} title={copy.playerExpand} aria-haspopup="dialog">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/>
-        </svg>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#ico-expand" /></svg>
       </button>
       <button type="button" class="exercise-ctrl-btn player-close" aria-label={copy.playerClose} title={copy.playerClose}>
-        <svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg>
+        <svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><use href="#ico-close" /></svg>
       </button>
     </div>
   </div>
